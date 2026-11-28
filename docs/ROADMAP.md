@@ -16,7 +16,7 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 - [x] [S] Widget kit part 2: SearchBar, SegmentedTabs, HeroAmountCard, InfoBanner, Empty/Error/Loading views, OfflineBanner.
 - [x] [S] A hidden "Widget gallery" screen that shows every widget (to check sizes on the emulator).
 - [x] [S] l10n setup (en/si/ta ARB) + language switch provider.
-- [ ] [S] ApiClient (Dio) + ApiException + logger.
+- [x] [S] ApiClient (Dio) + ApiException + logger.
 - [ ] [S] SecureStore + session model (role + permissions) + `sessionProvider`.
 - [ ] [O] Design local DB (drift tables + outbox) and SyncEngine — plan only, split into tasks.
 - [ ] [S] drift setup: `app_database.dart` with outbox table + connectivity provider + OfflineBanner.
