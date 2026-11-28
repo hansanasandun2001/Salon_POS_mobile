@@ -58,4 +58,11 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get emptyList => 'තවම කිසිවක් නැත';
+
+  @override
+  String get noAccessTitle => 'ප්‍රවේශය නැත';
+
+  @override
+  String get noAccessMessage =>
+      'මෙම පිටුව විවෘත කිරීමට ඔබට අවසරයක් නැත. හිමිකරුගෙන් විමසන්න.';
 }

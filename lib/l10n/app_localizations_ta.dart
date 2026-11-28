@@ -58,4 +58,11 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get emptyList => 'இன்னும் எதுவும் இல்லை';
+
+  @override
+  String get noAccessTitle => 'அணுகல் இல்லை';
+
+  @override
+  String get noAccessMessage =>
+      'இந்தப் பக்கத்தைத் திறக்க உங்களுக்கு அனுமதி இல்லை. உரிமையாளரிடம் கேளுங்கள்.';
 }

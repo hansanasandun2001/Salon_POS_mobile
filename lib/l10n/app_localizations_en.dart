@@ -58,4 +58,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emptyList => 'Nothing here yet';
+
+  @override
+  String get noAccessTitle => 'No access';
+
+  @override
+  String get noAccessMessage =>
+      'You do not have permission to open this page. Ask the owner.';
 }

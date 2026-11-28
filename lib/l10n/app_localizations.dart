@@ -183,6 +183,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing here yet'**
   String get emptyList;
+
+  /// No description provided for @noAccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No access'**
+  String get noAccessTitle;
+
+  /// No description provided for @noAccessMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to open this page. Ask the owner.'**
+  String get noAccessMessage;
 }
 
 class _AppLocalizationsDelegate

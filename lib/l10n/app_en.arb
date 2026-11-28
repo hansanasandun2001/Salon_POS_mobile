@@ -18,5 +18,7 @@
   },
   "errorGeneric": "Something went wrong. Please try again.",
   "errorNetwork": "No internet connection.",
-  "emptyList": "Nothing here yet"
+  "emptyList": "Nothing here yet",
+  "noAccessTitle": "No access",
+  "noAccessMessage": "You do not have permission to open this page. Ask the owner."
 }
