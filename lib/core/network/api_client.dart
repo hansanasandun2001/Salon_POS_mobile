@@ -2,9 +2,11 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/auth/session_provider.dart';
 import 'package:pos/core/config/env.dart';
 import 'package:pos/core/network/api_exception.dart';
 import 'package:pos/core/network/token_store.dart';
+import 'package:pos/core/storage/secure_store.dart';
 import 'package:pos/core/utils/logger.dart';
 
 /// Path of the refresh endpoint (see docs/API.md).
@@ -186,9 +188,13 @@ class ApiClient {
   }
 }
 
-/// Default token store until SecureStore is wired (session task).
-final tokenStoreProvider = Provider<TokenStore>((ref) => MemoryTokenStore());
+final tokenStoreProvider =
+    Provider<TokenStore>((ref) => ref.watch(secureStoreProvider));
 
 final apiClientProvider = Provider<ApiClient>(
-  (ref) => ApiClient(tokens: ref.watch(tokenStoreProvider)),
+  (ref) => ApiClient(
+    tokens: ref.watch(tokenStoreProvider),
+    // Refresh was rejected → forget the session → router sends user to Login.
+    onSessionExpired: () => ref.read(sessionProvider.notifier).signOut(),
+  ),
 );

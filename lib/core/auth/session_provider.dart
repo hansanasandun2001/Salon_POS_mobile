@@ -1,0 +1,42 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/auth/session.dart';
+import 'package:pos/core/storage/secure_store.dart';
+
+/// The logged-in session, or `null` when logged out.
+/// Starts as loading while it reads the phone storage (splash screen waits).
+class SessionController extends AsyncNotifier<Session?> {
+  SecureStore get _store => ref.read(secureStoreProvider);
+
+  @override
+  Future<Session?> build() => _store.readSession();
+
+  /// Call after login / register-complete / switch business.
+  Future<void> signIn({
+    required Session session,
+    required String accessToken,
+    required String refreshToken,
+  }) async {
+    await _store.saveTokens(
+      accessToken: accessToken,
+      refreshToken: refreshToken,
+    );
+    await _store.saveSession(session);
+    state = AsyncData(session);
+  }
+
+  /// Update role/permissions (e.g. after `/auth/me`) without touching tokens.
+  Future<void> replaceSession(Session session) async {
+    await _store.saveSession(session);
+    state = AsyncData(session);
+  }
+
+  /// Logout, or the refresh token was rejected.
+  /// (Blocking logout while offline bills are pending comes with the sync task.)
+  Future<void> signOut() async {
+    await _store.clear();
+    state = const AsyncData(null);
+  }
+}
+
+final sessionProvider =
+    AsyncNotifierProvider<SessionController, Session?>(SessionController.new);

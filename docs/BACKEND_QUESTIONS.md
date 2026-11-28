@@ -13,3 +13,11 @@ Write the answer under each question, then update `docs/API.md` and tell Claude.
 - When a request fails (400/401/422/500), what does the JSON look like?
   We accept `{"detail": "text"}`, `{"message": "text"}` and `{"detail": [{"loc": [...], "msg": "text"}]}`.
 - Is there an error `code` field we should use (e.g. `OUT_OF_STOCK`)?
+
+## Q3. Login / register-complete / `/auth/me` response (asked 2026-11-28)
+- Please paste one real JSON example of each (hide the tokens).
+- **Assumed in code** (`lib/core/auth/session.dart` → `Session.fromLoginResponse`):
+  `access_token`, `refresh_token`, `user {id, name, email, role}`, `salon {id, name, pos_type}`, `permissions {key: bool}`.
+- What are the exact `role` values (`owner` / `staff` / others)?
+- What is the POS type field called (`pos_type`? `industry`?) — also Q1 in ARCHITECTURE.md §10.
+- What are all permission keys (e.g. `checkout.create`, `dashboard.view`)? We need the full list for the staff gating task.

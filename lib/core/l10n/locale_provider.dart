@@ -1,13 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/storage/secure_store.dart';
 
 /// Current app language. `null` = follow the phone's language.
-/// TODO(session task): save the choice in SecureStore so it survives restart.
+/// The choice is saved on the phone and loaded again at start-up.
 class LocaleController extends Notifier<Locale?> {
   @override
-  Locale? build() => null;
+  Locale? build() {
+    _load();
+    return null;
+  }
 
-  void setLocale(Locale? locale) => state = locale;
+  Future<void> _load() async {
+    final code = await ref.read(secureStoreProvider).readLocaleCode();
+    if (code != null && ref.mounted) state = Locale(code);
+  }
+
+  void setLocale(Locale locale) {
+    state = locale;
+    ref.read(secureStoreProvider).saveLocaleCode(locale.languageCode);
+  }
 }
 
 final localeProvider =
