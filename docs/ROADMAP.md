@@ -10,7 +10,7 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 - [x] [S] Add packages from CLAUDE.md stack, run `flutter pub get`, app shows "Hello" on emulator. First commit.
 
 ## Phase 1 — Core foundation  (screens: see ARCHITECTURE.md §11)
-- [ ] [S] `core/config/env.dart` + run config with `--dart-define`.
+- [x] [S] `core/config/env.dart` + run config with `--dart-define`.
 - [ ] [S] Theme tokens + `app_theme.dart` exactly as `docs/DESIGN.md` §1 (Inter + Noto Sans Sinhala/Tamil).
 - [ ] [S] Widget kit part 1: AppButton, AppTextField, AppCard, ListRowCard, DisplayRow, StatusChip (DESIGN.md §2).
 - [ ] [S] Widget kit part 2: SearchBar, SegmentedTabs, HeroAmountCard, InfoBanner, Empty/Error/Loading views, OfflineBanner.
