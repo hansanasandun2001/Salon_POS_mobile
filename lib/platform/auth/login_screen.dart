@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pos/core/auth/session.dart';
 import 'package:pos/core/auth/session_provider.dart';
+import 'package:pos/core/l10n/language_switcher.dart';
 import 'package:pos/core/router/app_redirect.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
@@ -31,6 +32,8 @@ class LoginScreen extends ConsumerWidget {
                 style: AppTextStyles.title,
                 textAlign: TextAlign.center,
               ),
+              const SizedBox(height: AppSpacing.xl),
+              const LanguageSwitcher(),
               if (kDebugMode) ...[
                 const SizedBox(height: AppSpacing.xxl),
                 // Dev-only helpers (not shown in release builds).
@@ -48,7 +51,7 @@ class LoginScreen extends ConsumerWidget {
                 AppButton(
                   label: 'DEV: widget gallery',
                   variant: AppButtonVariant.text,
-                  onPressed: () => context.go(AppPaths.devGallery),
+                  onPressed: () => context.push(AppPaths.devGallery),
                 ),
               ],
             ],

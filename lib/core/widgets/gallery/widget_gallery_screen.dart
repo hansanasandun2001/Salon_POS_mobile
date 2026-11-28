@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:pos/l10n/app_localizations.dart';
+
 import '../../l10n/language_switcher.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
@@ -47,12 +49,28 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Widget gallery')),
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.screenPadding),
         children: [
-          _section('Language', const LanguageSwitcher()),
+          _section(
+            'Language',
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.sm,
+              children: [
+                const LanguageSwitcher(),
+                // These texts come from ARB files: they change with the switch.
+                Text(l10n.appName, style: AppTextStyles.title),
+                Text(l10n.pendingBills(3), style: AppTextStyles.body),
+                Text(l10n.errorGeneric, style: AppTextStyles.body),
+                Text(l10n.noAccessTitle, style: AppTextStyles.body),
+                Text(l10n.logout, style: AppTextStyles.body),
+              ],
+            ),
+          ),
           _section(
             'Typography',
             Column(

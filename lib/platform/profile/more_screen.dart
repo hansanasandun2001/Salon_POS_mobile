@@ -1,5 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:pos/core/router/app_redirect.dart';
 import 'package:pos/core/auth/session_provider.dart';
 import 'package:pos/core/l10n/language_switcher.dart';
 import 'package:pos/core/theme/app_spacing.dart';
@@ -34,6 +37,14 @@ class MoreScreen extends ConsumerWidget {
           const SizedBox(height: AppSpacing.md),
           const LanguageSwitcher(),
           const SizedBox(height: AppSpacing.sectionGap),
+          if (kDebugMode) ...[
+            AppButton(
+              label: 'DEV: widget gallery',
+              variant: AppButtonVariant.text,
+              onPressed: () => context.push(AppPaths.devGallery),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+          ],
           AppButton(
             label: l10n.logout,
             variant: AppButtonVariant.secondary,
