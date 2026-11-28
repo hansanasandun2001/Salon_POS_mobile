@@ -22,7 +22,7 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 - [x] [S] drift setup: `app_database.dart` with `outbox`, `cache_entries`, `meta` tables + DAOs + connectivity provider + OfflineBanner + DAO tests (OFFLINE_SYNC.md §2–3).
 - [x] [S] Permissions: `can()`, `PermissionGate`, router guard, nav filtering.
 - [x] [O] PosModule contract (+ `outboxHandlers`, OFFLINE_SYNC.md §3) + module_registry + ComingSoonModule + shell with bottom nav from module.
-- [ ] [S] go_router with auth redirect (splash → login / home).
+- [x] [S] go_router with auth redirect (splash → login / home).
 
 ## Phase 2 — Auth & POS selection
 - [ ] [S] Login screen + `/auth/login` + save session (owner and staff use the same login).

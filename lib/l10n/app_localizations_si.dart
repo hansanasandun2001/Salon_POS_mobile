@@ -95,4 +95,16 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get navMore => 'තවත්';
+
+  @override
+  String get loginTitle => 'පිවිසෙන්න';
+
+  @override
+  String get logout => 'ඉවත් වන්න';
+
+  @override
+  String get profileName => 'නම';
+
+  @override
+  String get profileBusiness => 'ව්‍යාපාරය';
 }

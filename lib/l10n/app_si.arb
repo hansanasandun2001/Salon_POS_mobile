@@ -25,5 +25,9 @@
   "navAppointments": "හමුවීම්",
   "navCheckout": "බිල්පත",
   "navCustomers": "පාරිභෝගිකයින්",
-  "navMore": "තවත්"
+  "navMore": "තවත්",
+  "loginTitle": "පිවිසෙන්න",
+  "logout": "ඉවත් වන්න",
+  "profileName": "නම",
+  "profileBusiness": "ව්‍යාපාරය"
 }

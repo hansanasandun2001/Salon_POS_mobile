@@ -95,4 +95,16 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get navMore => 'மேலும்';
+
+  @override
+  String get loginTitle => 'உள்நுழைக';
+
+  @override
+  String get logout => 'வெளியேறு';
+
+  @override
+  String get profileName => 'பெயர்';
+
+  @override
+  String get profileBusiness => 'வணிகம்';
 }

@@ -95,4 +95,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navMore => 'More';
+
+  @override
+  String get loginTitle => 'Sign in';
+
+  @override
+  String get logout => 'Log out';
+
+  @override
+  String get profileName => 'Name';
+
+  @override
+  String get profileBusiness => 'Business';
 }

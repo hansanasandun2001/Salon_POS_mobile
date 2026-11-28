@@ -1,0 +1,68 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:pos/core/auth/permissions.dart';
+import 'package:pos/core/auth/session_provider.dart';
+import 'package:pos/core/router/app_redirect.dart';
+import 'package:pos/core/widgets/gallery/widget_gallery_screen.dart';
+import 'package:pos/core/widgets/no_access_view.dart';
+import 'package:pos/modules/module_registry.dart';
+import 'package:pos/platform/auth/login_screen.dart';
+import 'package:pos/platform/auth/splash_screen.dart';
+import 'package:pos/platform/profile/more_screen.dart';
+import 'package:pos/platform/shell/home_shell.dart';
+
+/// The app's single GoRouter. Re-checks redirects whenever the session
+/// changes (login, logout, token refresh failed).
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(sessionProvider, (_, _) => refresh.value++);
+  ref.onDispose(refresh.dispose);
+
+  final router = GoRouter(
+    initialLocation: AppPaths.splash,
+    refreshListenable: refresh,
+    redirect: (context, state) => computeRedirect(
+      session: ref.read(sessionProvider),
+      location: state.uri.path,
+      module: ref.read(activeModuleProvider),
+      perms: ref.read(permissionsProvider),
+      debugScreens: kDebugMode,
+    ),
+    routes: [
+      GoRoute(
+        path: AppPaths.splash,
+        builder: (_, _) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.login,
+        builder: (_, _) => const LoginScreen(),
+      ),
+      if (kDebugMode)
+        GoRoute(
+          path: AppPaths.devGallery,
+          builder: (_, _) => const WidgetGalleryScreen(),
+        ),
+      // Home: bottom nav + tab pages of the module.
+      ShellRoute(
+        builder: (_, _, child) => HomeShell(child: child),
+        routes: [
+          for (final m in allModules) ...m.routes,
+          GoRoute(
+            path: AppPaths.more,
+            pageBuilder: (_, _) => const NoTransitionPage(child: MoreScreen()),
+          ),
+          GoRoute(
+            path: AppPaths.noAccess,
+            pageBuilder: (_, _) => const NoTransitionPage(
+              child: Scaffold(body: NoAccessView()),
+            ),
+          ),
+        ],
+      ),
+    ],
+  );
+  ref.onDispose(router.dispose);
+  return router;
+});

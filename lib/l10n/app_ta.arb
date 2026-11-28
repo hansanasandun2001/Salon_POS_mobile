@@ -25,5 +25,9 @@
   "navAppointments": "முன்பதிவுகள்",
   "navCheckout": "பில்லிங்",
   "navCustomers": "வாடிக்கையாளர்கள்",
-  "navMore": "மேலும்"
+  "navMore": "மேலும்",
+  "loginTitle": "உள்நுழைக",
+  "logout": "வெளியேறு",
+  "profileName": "பெயர்",
+  "profileBusiness": "வணிகம்"
 }
