@@ -4,7 +4,7 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 
 ## Phase 0 — Setup (owner + Claude)
 - [x] [H] Install Flutter SDK, Android Studio, create an Android emulator (Pixel, API 34+). `flutter doctor` all green. (Only Visual Studio is red; not needed for Android.)
-- [ ] [H] Unzip the Figma PNGs into `docs/design/` (rename: `01-account.png`, `02-home-appointments.png`, ...).
+- [x] [H] Unzip the Figma PNGs into `docs/design/` (rename: `01-account.png`, `02-home-appointments.png`, ...).
 - [ ] [H] Learn Dart basics (dart.dev "Language tour") + Flutter codelab "Your first Flutter app" — 3–5 days.
 - [x] [S] `flutter create` in the repo (org `lk.salora`, project name `pos` → package `lk.salora.pos`, Android only), add CLAUDE.md + docs/, `.gitignore`, `analysis_options.yaml` (flutter_lints).
 - [x] [S] Add packages from CLAUDE.md stack, run `flutter pub get`, app shows "Hello" on emulator. First commit.
