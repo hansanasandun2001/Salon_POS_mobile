@@ -107,6 +107,8 @@ Welcome → "Start a new business" → POS picker (available types enabled, othe
 - Offline: permissions are cached with the session; a staff member offline can only do what they could do online.
 
 ## 7. Offline (bills offline, sync later)
+Full design (tables, DAOs, SyncEngine rules, task split): `docs/OFFLINE_SYNC.md`.
+
 Scope: **checkout / bills** work fully offline. Everything else is read-only offline (cached).
 Appointment create/edit offline comes later, only if needed (double-booking risk).
 

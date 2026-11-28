@@ -21,3 +21,12 @@ Write the answer under each question, then update `docs/API.md` and tell Claude.
 - What are the exact `role` values (`owner` / `staff` / others)?
 - What is the POS type field called (`pos_type`? `industry`?) — also Q1 in ARCHITECTURE.md §10.
 - What are all permission keys (e.g. `checkout.create`, `dashboard.view`)? We need the full list for the staff gating task.
+
+## Q4. Offline bills / checkout sync (asked 2026-11-28 — needed before Phase 3 sync task)
+- Can `POST /api/v1/salon/invoices/checkout` accept an `Idempotency-Key: <uuid>` header and return the SAME invoice
+  (not a new one) when the same key is sent again?
+- Can it accept `client_created_at` (ISO time) so reports show the real bill time, not the sync time?
+- If a product's stock would go below zero, or a price changed while the phone was offline: reject (4xx with a clear
+  message) or accept? Which error codes/messages?
+- Is there (or could there be) a bulk endpoint to send many bills at once?
+- Please share the request body for checkout (JSON example).

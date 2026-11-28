@@ -18,10 +18,10 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 - [x] [S] l10n setup (en/si/ta ARB) + language switch provider.
 - [x] [S] ApiClient (Dio) + ApiException + logger.
 - [x] [S] SecureStore + session model (role + permissions) + `sessionProvider`.
-- [ ] [O] Design local DB (drift tables + outbox) and SyncEngine — plan only, split into tasks.
-- [ ] [S] drift setup: `app_database.dart` with outbox table + connectivity provider + OfflineBanner.
+- [x] [O] Design local DB (drift tables + outbox) and SyncEngine — plan only, split into tasks. → `docs/OFFLINE_SYNC.md`
+- [ ] [S] drift setup: `app_database.dart` with `outbox`, `cache_entries`, `meta` tables + DAOs + connectivity provider + OfflineBanner + DAO tests (OFFLINE_SYNC.md §2–3).
 - [ ] [S] Permissions: `can()`, `PermissionGate`, router guard, nav filtering.
-- [ ] [O] PosModule contract + module_registry + ComingSoonModule + shell with bottom nav from module.
+- [ ] [O] PosModule contract (+ `outboxHandlers`, OFFLINE_SYNC.md §3) + module_registry + ComingSoonModule + shell with bottom nav from module.
 - [ ] [S] go_router with auth redirect (splash → login / home).
 
 ## Phase 2 — Auth & POS selection
@@ -43,7 +43,7 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 - [ ] [S] Cache services/products/customers/staff in drift (refresh on open + pull).
 - [ ] [S] Checkout: cart + billing reading from local DB.
 - [ ] [S] Pay online → `/invoices/checkout`; pay offline → save bill + outbox row + local receipt.
-- [ ] [S] SyncEngine: send outbox with idempotency key, retry with back-off, pending badge.
+- [ ] [S] SyncEngine + salon checkout OutboxHandler: idempotency key, retry with back-off, pending badge, logout/switch guard (OFFLINE_SYNC.md §3).
 - [ ] [S] "Sync problems" screen (failed bills: retry / edit / delete).
 - [ ] [S] Invoice view + PDF share + WhatsApp send.
 
