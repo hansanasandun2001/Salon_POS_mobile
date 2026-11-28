@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/config/env.dart';
+import 'package:pos/core/theme/app_theme.dart';
 
 void main() {
   assert(
@@ -15,8 +16,9 @@ class HelloApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
+    return MaterialApp(
+      theme: AppTheme.light(),
+      home: const Scaffold(
         body: Center(child: Text('Hello')),
       ),
     );

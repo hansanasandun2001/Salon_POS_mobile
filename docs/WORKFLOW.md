@@ -2,6 +2,8 @@
 
 > RULE: Always explain everything to Hansana in simple Sinhala (Sinhala script). Keep only code, commands and technical words in English.
 
+> RULE: End every reply with a short section "ඔබ කරන්න ඕනේ:" that has only numbered steps Hansana must do (max 3).
+
 Read this at the start of every session, together with CLAUDE.md and docs/ROADMAP.md.
 
 ## Who you work with
