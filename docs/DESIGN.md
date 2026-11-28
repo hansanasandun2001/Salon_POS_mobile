@@ -1,0 +1,72 @@
+# Design system & Figma review — Salora POS Mobile
+
+The Figma draft ("Salora POS · Mobile UI Draft 01", ~90 screens, exported PNGs in `docs/design/`) is a
+**rough reference only**. This file wins where they differ. Attach ONE screen PNG to a chat only when building that screen.
+
+## 1. Tokens (implement in `lib/core/theme/`)
+
+### Colors
+| Token | Hex | Use |
+|---|---|---|
+| plum | #59083C | brand dark, hero cards, headings accent |
+| rose | #D9145A | primary buttons, active tab, prices |
+| petal | #FCE7F3 | secondary buttons, selected chips |
+| paper | #FFFAFC | screen background |
+| surface | #FFFFFF | cards, fields |
+| ink | #251827 | main text |
+| inkMuted | #6B5A6E | secondary text, labels |
+| border | #EADCE4 | card/field borders |
+| disabledBg | #EADDE5 | disabled button bg; text #7A6A78 |
+| success | #126649 on #E7F4EE | confirmed, paid, synced |
+| warning | #9A5B00 on #FFF1D6 | pending, offline, unknown payment |
+| error | #B42318 on #FEE4E2 | failed, cancelled, validation |
+Status always = color + text (never color alone).
+
+### Typography (sp) — Inter + fallback `Noto Sans Sinhala`, `Noto Sans Tamil` (Inter has NO Sinhala/Tamil glyphs)
+| Style | Size / weight / line height |
+|---|---|
+| display (amounts) | 28 / 700 / 34 |
+| title (screen title) | 22 / 700 / 28 |
+| section | 18 / 600 / 24 |
+| body | 16 / 400 / 22 |
+| bodySmall | 14 / 400 / 20 |
+| label (field label, chips, nav) | 12 / 500 / 16 — **minimum size anywhere** |
+Sinhala/Tamil text runs ~15–20% wider/taller: never fix heights on text; allow 2 lines on buttons.
+
+### Spacing, radius, sizes (dp)
+- Spacing scale: 4, 8, 12, 16, 24, 32. Screen side padding 16. Gap between list cards 8, between sections 24.
+- Radius: fields/cards 12, buttons 14, chips/pills 999, hero card 16.
+- Touch target min 48×48. Primary button height 52, full width. Secondary button 48.
+- Text field height 56 (label 12 + value 16 inside). List row min height 64. Bottom nav 64 + system inset, icons 24.
+- Sticky bottom action bar: 16 padding, above system gesture bar (use SafeArea).
+- Icons: Material Symbols Rounded 24 (20 inside rows).
+
+## 2. Components (`lib/core/widgets/`)
+AppButton (primary / secondary / text / disabled / loading), AppTextField (label inside, error text below),
+AppCard, ListRowCard (title, subtitle, trailing, chevron), AppointmentCard (time, client, service·staff, status),
+ItemCard (name, meta, price, Add+ / qty stepper), StatusChip, SegmentedTabs (Today/Upcoming/All, Walk-in/Load appointment),
+SearchBar, HeroAmountCard (plum), InfoBanner (success/warning/error), **DisplayRow** (read-only label+value — NOT a text field),
+EmptyView, ErrorView, LoadingSkeleton, OfflineBanner, PendingSyncBadge, PermissionGate, ConfirmSheet (bottom sheet).
+
+## 3. Figma flaws to fix in the app (do NOT copy these)
+1. **No POS-type picker**; texts hard-code "salon" ("Create a salon account", "Salon details", "Your salon is ready").
+   → Welcome + POS picker screens; generic "business" wording in `platform/`, module supplies its own words.
+2. **"Checkout unavailable offline"** screen contradicts our rule. → Offline checkout works: "Saved · will sync" receipt,
+   pending-sync badge, Sync problems screen.
+3. **"Your salon is ready → Back to login"**: register/complete already returns a token. → Go straight to Home.
+4. **No staff/permission states**: every tab/button visible. → Hide nav items and buttons by permission; "No access" view.
+5. **No business switcher** in More/Profile. → "My businesses" + "Add a business".
+6. **Read-only screens drawn as input fields** (Appointment, Customer, Service, Staff details). → Use DisplayRow; fields only on edit screens.
+7. **Two back-button styles** (arrow vs pink chevron box) and **inconsistent bottom nav** (Customers/More screens have no icons
+   and show back + nav together). → One AppBar style; nav only on the 5 tab roots; pushed screens have back only.
+8. **Text too small** in labels/hints (~9–10 px). → Minimum 12 sp (see typography).
+9. **Language setting shows "English / [blank] / தமிழ்"** — Sinhala glyphs missing. → Noto Sans Sinhala fallback.
+10. **No loading / empty / error states** except payment. → Every list: skeleton, empty, error + retry, pull-to-refresh.
+11. **Payment**: only "Cash full / Card full"; no change-to-give, no split. → Show change when cash received > due;
+    split payment later (Phase 6) if backend supports it.
+12. **Receipt** only has "View invoice". → Share PDF / WhatsApp (online); simple local receipt (offline).
+13. Customer phone shows "Not shown in demo"; dates without year in lists — fine for demo, use real data + `intl`.
+
+## 4. Mobile scope (what NOT to build on mobile yet)
+Packages/subscription, Shared Web, Referrals, Receipt layout, Notifications settings, Categories editor,
+Operating hours editor — these stay on the web app for now (Phase 6+). Mobile "More" shows only what is built.

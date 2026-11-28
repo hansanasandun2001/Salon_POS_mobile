@@ -1,0 +1,67 @@
+# Roadmap — one line = one Claude chat (then /clear)
+
+Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself / Haiku is enough.
+
+## Phase 0 — Setup (owner + Claude)
+- [ ] [H] Install Flutter SDK, Android Studio, create an Android emulator (Pixel, API 34+). `flutter doctor` all green.
+- [ ] [H] Unzip the Figma PNGs into `docs/design/` (rename: `01-account.png`, `02-home-appointments.png`, ...).
+- [ ] [H] Learn Dart basics (dart.dev "Language tour") + Flutter codelab "Your first Flutter app" — 3–5 days.
+- [x] [S] `flutter create` in the repo (org `lk.salora`, project name `pos` → package `lk.salora.pos`, Android only), add CLAUDE.md + docs/, `.gitignore`, `analysis_options.yaml` (flutter_lints).
+- [ ] [S] Add packages from CLAUDE.md stack, run `flutter pub get`, app shows "Hello" on emulator. First commit.
+
+## Phase 1 — Core foundation  (screens: see ARCHITECTURE.md §11)
+- [ ] [S] `core/config/env.dart` + run config with `--dart-define`.
+- [ ] [S] Theme tokens + `app_theme.dart` exactly as `docs/DESIGN.md` §1 (Inter + Noto Sans Sinhala/Tamil).
+- [ ] [S] Widget kit part 1: AppButton, AppTextField, AppCard, ListRowCard, DisplayRow, StatusChip (DESIGN.md §2).
+- [ ] [S] Widget kit part 2: SearchBar, SegmentedTabs, HeroAmountCard, InfoBanner, Empty/Error/Loading views, OfflineBanner.
+- [ ] [S] A hidden "Widget gallery" screen that shows every widget (to check sizes on the emulator).
+- [ ] [S] l10n setup (en/si/ta ARB) + language switch provider.
+- [ ] [S] ApiClient (Dio) + ApiException + logger.
+- [ ] [S] SecureStore + session model (role + permissions) + `sessionProvider`.
+- [ ] [O] Design local DB (drift tables + outbox) and SyncEngine — plan only, split into tasks.
+- [ ] [S] drift setup: `app_database.dart` with outbox table + connectivity provider + OfflineBanner.
+- [ ] [S] Permissions: `can()`, `PermissionGate`, router guard, nav filtering.
+- [ ] [O] PosModule contract + module_registry + ComingSoonModule + shell with bottom nav from module.
+- [ ] [S] go_router with auth redirect (splash → login / home).
+
+## Phase 2 — Auth & POS selection
+- [ ] [S] Login screen + `/auth/login` + save session (owner and staff use the same login).
+- [ ] [S] Token refresh interceptor (`/auth/refresh`) + logout.
+- [ ] [S] Welcome screen + POS picker grid (from registry).
+- [ ] [S] Register step 1 owner details + `/register/initiate`.
+- [ ] [S] Register step 2 OTP (+ resend with cooldown).
+- [ ] [S] Register step 3 business details (common + module fields, slug check) + `/register/complete`.
+- [ ] [S] Forgot password (initiate → OTP → confirm).
+- [ ] [S] `/auth/me` on start-up + business switcher (`/auth/switch-salon`).
+
+## Phase 3 — Salon MVP (the money path)
+- [ ] [S] Salon dashboard: summary cards (+ 1 chart).
+- [ ] [S] Appointments list (by date, status filter, pull-to-refresh).
+- [ ] [S] Appointment details + change status / cancel.
+- [ ] [S] Create appointment (customer, services, staff, time).
+- [ ] [O] Plan checkout flow (cart, payments, invoice, offline save) before coding.
+- [ ] [S] Cache services/products/customers/staff in drift (refresh on open + pull).
+- [ ] [S] Checkout: cart + billing reading from local DB.
+- [ ] [S] Pay online → `/invoices/checkout`; pay offline → save bill + outbox row + local receipt.
+- [ ] [S] SyncEngine: send outbox with idempotency key, retry with back-off, pending badge.
+- [ ] [S] "Sync problems" screen (failed bills: retry / edit / delete).
+- [ ] [S] Invoice view + PDF share + WhatsApp send.
+
+## Phase 4 — Catalogue & customers
+- [ ] [S] Services list/search + add/edit + toggle.
+- [ ] [S] Products list + stock in/adjust.
+- [ ] [S] Customers list + details + history.
+
+## Phase 5 — Offline + release
+- [ ] [S] Read-only offline cache for appointments / dashboard.
+- [ ] [H] Offline test day: airplane mode, make 10 bills, turn internet on, check backend.
+- [ ] [S] App icon, splash, app name, version.
+- [ ] [S] Release signing + `flutter build apk` / appbundle.
+- [ ] [H] Google Play internal testing track.
+
+## Phase 6 — Later
+- [ ] Staff management screens (add staff, set roles)
+- [ ] Ledger (income / expenses)
+- [ ] Bluetooth thermal printer
+- [ ] iOS build
+- [ ] POS type #2 module (when backend is ready) — start with [O]
