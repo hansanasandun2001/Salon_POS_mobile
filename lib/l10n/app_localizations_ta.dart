@@ -107,4 +107,49 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get profileBusiness => 'வணிகம்';
+
+  @override
+  String get loginEmail => 'மின்னஞ்சல்';
+
+  @override
+  String get loginPassword => 'கடவுச்சொல்';
+
+  @override
+  String get loginButton => 'உள்நுழைக';
+
+  @override
+  String get loginFieldRequired => 'இது தேவை';
+
+  @override
+  String get loginInvalidCredentials => 'மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு';
+
+  @override
+  String get loginOffline => 'இணைய இணைப்பு இல்லை. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get loginFailed => 'உள்நுழைய முடியவில்லை. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get loginWelcome => 'மீண்டும் வருக';
+
+  @override
+  String get loginSubtitle => 'உங்கள் சலூன் பணியிடத்தில் உள்நுழையுங்கள்.';
+
+  @override
+  String get loginShow => 'காட்டு';
+
+  @override
+  String get loginHide => 'மறை';
+
+  @override
+  String get loginForgot => 'கடவுச்சொல் மறந்துவிட்டதா?';
+
+  @override
+  String get loginCreateAccount => 'சலூன் கணக்கை உருவாக்கு';
+
+  @override
+  String get loginServerError => 'சேவையக சிக்கல். பின்னர் முயற்சிக்கவும்.';
+
+  @override
+  String get brandTagline => 'சலூன் விற்பனை முனையம்';
 }

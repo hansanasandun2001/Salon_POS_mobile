@@ -33,3 +33,9 @@ Write the answer under each question, then update `docs/API.md` and tell Claude.
 
 ## Q5. POS type list (asked 2026-11-28)
 - What are the 8–9 POS type keys (we have `salon`, and placeholders `retail`, `restaurant`)? Exact key strings please.
+
+## Q6. Login returns 500 (found 2026-11-28)
+- `POST /api/v1/auth/login` with `{"email":"test@example.com","password":"wrongpass"}` returns **500 Internal Server Error**
+  (plain text, not JSON). We expect **401** + JSON `{"detail": "..."}` for wrong credentials.
+- Field names `email` + `password` are accepted (422 lists them as required).
+- Please fix, and send one real success response for an owner and one for a staff user (hide the tokens).

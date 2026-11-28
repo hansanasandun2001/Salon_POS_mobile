@@ -85,7 +85,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navDashboard => 'Dashboard';
 
   @override
-  String get navAppointments => 'Appointments';
+  String get navAppointments => 'Bookings';
 
   @override
   String get navCheckout => 'Checkout';
@@ -107,4 +107,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileBusiness => 'Business';
+
+  @override
+  String get loginEmail => 'Email';
+
+  @override
+  String get loginPassword => 'Password';
+
+  @override
+  String get loginButton => 'Sign in';
+
+  @override
+  String get loginFieldRequired => 'This field is required';
+
+  @override
+  String get loginInvalidCredentials => 'Wrong email or password';
+
+  @override
+  String get loginOffline => 'No internet connection. Please try again.';
+
+  @override
+  String get loginFailed => 'Could not sign in. Please try again.';
+
+  @override
+  String get loginWelcome => 'Welcome back';
+
+  @override
+  String get loginSubtitle => 'Sign in to your salon workspace.';
+
+  @override
+  String get loginShow => 'Show';
+
+  @override
+  String get loginHide => 'Hide';
+
+  @override
+  String get loginForgot => 'Forgot password?';
+
+  @override
+  String get loginCreateAccount => 'Create a salon account';
+
+  @override
+  String get loginServerError => 'Server problem. Please try again later.';
+
+  @override
+  String get brandTagline => 'Salon point of sale';
 }

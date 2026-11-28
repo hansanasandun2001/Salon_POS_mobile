@@ -6,7 +6,7 @@
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
-      "args": ["--dart-define=API_BASE_URL=https://sribees-gkbeajd5dzatf3gc.southeastasia-01.azurewebsites.net"]
+      "args": ["--dart-define=DEV_TOOLS=true", "--dart-define=API_BASE_URL=https://sribees-gkbeajd5dzatf3gc.southeastasia-01.azurewebsites.net"]
     }
   ]
 }

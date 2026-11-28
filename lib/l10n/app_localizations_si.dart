@@ -107,4 +107,49 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get profileBusiness => 'ව්‍යාපාරය';
+
+  @override
+  String get loginEmail => 'ඊමේල්';
+
+  @override
+  String get loginPassword => 'මුරපදය';
+
+  @override
+  String get loginButton => 'පිවිසෙන්න';
+
+  @override
+  String get loginFieldRequired => 'මෙය අනිවාර්යයි';
+
+  @override
+  String get loginInvalidCredentials => 'ඊමේල් හෝ මුරපදය වැරදියි';
+
+  @override
+  String get loginOffline => 'අන්තර්ජාල සම්බන්ධතාවයක් නැත. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get loginFailed => 'පිවිසීමට නොහැකි විය. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get loginWelcome => 'නැවත සාදරයෙන් පිළිගනිමු';
+
+  @override
+  String get loginSubtitle => 'ඔබේ සැලෝන් වැඩබිමට පිවිසෙන්න.';
+
+  @override
+  String get loginShow => 'පෙන්වන්න';
+
+  @override
+  String get loginHide => 'සඟවන්න';
+
+  @override
+  String get loginForgot => 'මුරපදය අමතකද?';
+
+  @override
+  String get loginCreateAccount => 'සැලෝන් ගිණුමක් සාදන්න';
+
+  @override
+  String get loginServerError => 'සේවාදායකයේ ගැටලුවකි. පසුව නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get brandTagline => 'සැලෝන් විකුණුම් පද්ධතිය';
 }

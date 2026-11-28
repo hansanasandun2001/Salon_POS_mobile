@@ -235,7 +235,7 @@ abstract class AppLocalizations {
   /// No description provided for @navAppointments.
   ///
   /// In en, this message translates to:
-  /// **'Appointments'**
+  /// **'Bookings'**
   String get navAppointments;
 
   /// No description provided for @navCheckout.
@@ -279,6 +279,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Business'**
   String get profileBusiness;
+
+  /// No description provided for @loginEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get loginEmail;
+
+  /// No description provided for @loginPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get loginPassword;
+
+  /// No description provided for @loginButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get loginButton;
+
+  /// No description provided for @loginFieldRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get loginFieldRequired;
+
+  /// No description provided for @loginInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email or password'**
+  String get loginInvalidCredentials;
+
+  /// No description provided for @loginOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Please try again.'**
+  String get loginOffline;
+
+  /// No description provided for @loginFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not sign in. Please try again.'**
+  String get loginFailed;
+
+  /// No description provided for @loginWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get loginWelcome;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to your salon workspace.'**
+  String get loginSubtitle;
+
+  /// No description provided for @loginShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get loginShow;
+
+  /// No description provided for @loginHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get loginHide;
+
+  /// No description provided for @loginForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get loginForgot;
+
+  /// No description provided for @loginCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a salon account'**
+  String get loginCreateAccount;
+
+  /// No description provided for @loginServerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Server problem. Please try again later.'**
+  String get loginServerError;
+
+  /// No description provided for @brandTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Salon point of sale'**
+  String get brandTagline;
 }
 
 class _AppLocalizationsDelegate
