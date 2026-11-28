@@ -65,4 +65,34 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get noAccessMessage =>
       'இந்தப் பக்கத்தைத் திறக்க உங்களுக்கு அனுமதி இல்லை. உரிமையாளரிடம் கேளுங்கள்.';
+
+  @override
+  String get posSalon => 'சலூன்';
+
+  @override
+  String get posRetail => 'சில்லறைக் கடை';
+
+  @override
+  String get posRestaurant => 'உணவகம்';
+
+  @override
+  String get posUnknown => 'பிற வணிகம்';
+
+  @override
+  String get comingSoon => 'விரைவில்';
+
+  @override
+  String get navDashboard => 'டாஷ்போர்டு';
+
+  @override
+  String get navAppointments => 'முன்பதிவுகள்';
+
+  @override
+  String get navCheckout => 'பில்லிங்';
+
+  @override
+  String get navCustomers => 'வாடிக்கையாளர்கள்';
+
+  @override
+  String get navMore => 'மேலும்';
 }

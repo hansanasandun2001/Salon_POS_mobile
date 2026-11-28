@@ -20,5 +20,15 @@
   "errorNetwork": "No internet connection.",
   "emptyList": "Nothing here yet",
   "noAccessTitle": "No access",
-  "noAccessMessage": "You do not have permission to open this page. Ask the owner."
+  "noAccessMessage": "You do not have permission to open this page. Ask the owner.",
+  "posSalon": "Salon",
+  "posRetail": "Retail shop",
+  "posRestaurant": "Restaurant",
+  "posUnknown": "Other business",
+  "comingSoon": "Coming soon",
+  "navDashboard": "Dashboard",
+  "navAppointments": "Appointments",
+  "navCheckout": "Checkout",
+  "navCustomers": "Customers",
+  "navMore": "More"
 }

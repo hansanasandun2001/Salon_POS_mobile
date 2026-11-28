@@ -15,5 +15,15 @@
   "errorNetwork": "இணைய இணைப்பு இல்லை.",
   "emptyList": "இன்னும் எதுவும் இல்லை",
   "noAccessTitle": "அணுகல் இல்லை",
-  "noAccessMessage": "இந்தப் பக்கத்தைத் திறக்க உங்களுக்கு அனுமதி இல்லை. உரிமையாளரிடம் கேளுங்கள்."
+  "noAccessMessage": "இந்தப் பக்கத்தைத் திறக்க உங்களுக்கு அனுமதி இல்லை. உரிமையாளரிடம் கேளுங்கள்.",
+  "posSalon": "சலூன்",
+  "posRetail": "சில்லறைக் கடை",
+  "posRestaurant": "உணவகம்",
+  "posUnknown": "பிற வணிகம்",
+  "comingSoon": "விரைவில்",
+  "navDashboard": "டாஷ்போர்டு",
+  "navAppointments": "முன்பதிவுகள்",
+  "navCheckout": "பில்லிங்",
+  "navCustomers": "வாடிக்கையாளர்கள்",
+  "navMore": "மேலும்"
 }

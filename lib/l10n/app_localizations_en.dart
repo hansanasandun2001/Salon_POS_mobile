@@ -65,4 +65,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noAccessMessage =>
       'You do not have permission to open this page. Ask the owner.';
+
+  @override
+  String get posSalon => 'Salon';
+
+  @override
+  String get posRetail => 'Retail shop';
+
+  @override
+  String get posRestaurant => 'Restaurant';
+
+  @override
+  String get posUnknown => 'Other business';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String get navDashboard => 'Dashboard';
+
+  @override
+  String get navAppointments => 'Appointments';
+
+  @override
+  String get navCheckout => 'Checkout';
+
+  @override
+  String get navCustomers => 'Customers';
+
+  @override
+  String get navMore => 'More';
 }

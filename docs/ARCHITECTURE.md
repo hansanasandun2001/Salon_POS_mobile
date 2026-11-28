@@ -80,6 +80,9 @@ PosModule moduleFor(String posType) => allModules.firstWhere((m) => m.id == posT
 - After login, the backend tells us the business (and later its POS type). `activeModuleProvider` picks the module.
 - `shell/` builds the bottom navigation and routes from `activeModule`. Core code never says "salon".
 - Adding POS #2 = create `modules/<type>/`, implement `PosModule`, add one line to the registry. Nothing else changes.
+- Implemented (2026-11-28): `lib/modules/pos_module.dart` also has `outboxHandlers` and `permissionFor(location)`.
+  The shell (`platform/shell/`) always adds a platform "More" tab (`/more`) after the module's 2–4 tabs.
+  Unknown backend POS type → `ComingSoonModule` (no crash). Salon permission keys: `modules/salon/salon_permissions.dart`.
 - When two modules need the same feature (e.g. customers, invoices), move it to `platform/` then — not before.
 
 ## 5. Main user flows

@@ -30,3 +30,6 @@ Write the answer under each question, then update `docs/API.md` and tell Claude.
   message) or accept? Which error codes/messages?
 - Is there (or could there be) a bulk endpoint to send many bills at once?
 - Please share the request body for checkout (JSON example).
+
+## Q5. POS type list (asked 2026-11-28)
+- What are the 8–9 POS type keys (we have `salon`, and placeholders `retail`, `restaurant`)? Exact key strings please.

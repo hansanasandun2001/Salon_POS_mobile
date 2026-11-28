@@ -65,4 +65,34 @@ class AppLocalizationsSi extends AppLocalizations {
   @override
   String get noAccessMessage =>
       'මෙම පිටුව විවෘත කිරීමට ඔබට අවසරයක් නැත. හිමිකරුගෙන් විමසන්න.';
+
+  @override
+  String get posSalon => 'සැලූන්';
+
+  @override
+  String get posRetail => 'සිල්ලර කඩය';
+
+  @override
+  String get posRestaurant => 'අවන්හල';
+
+  @override
+  String get posUnknown => 'වෙනත් ව්‍යාපාරය';
+
+  @override
+  String get comingSoon => 'ළඟදීම';
+
+  @override
+  String get navDashboard => 'Dashboard';
+
+  @override
+  String get navAppointments => 'හමුවීම්';
+
+  @override
+  String get navCheckout => 'බිල්පත';
+
+  @override
+  String get navCustomers => 'පාරිභෝගිකයින්';
+
+  @override
+  String get navMore => 'තවත්';
 }

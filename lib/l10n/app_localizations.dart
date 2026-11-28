@@ -195,6 +195,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You do not have permission to open this page. Ask the owner.'**
   String get noAccessMessage;
+
+  /// No description provided for @posSalon.
+  ///
+  /// In en, this message translates to:
+  /// **'Salon'**
+  String get posSalon;
+
+  /// No description provided for @posRetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Retail shop'**
+  String get posRetail;
+
+  /// No description provided for @posRestaurant.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant'**
+  String get posRestaurant;
+
+  /// No description provided for @posUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Other business'**
+  String get posUnknown;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get comingSoon;
+
+  /// No description provided for @navDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get navDashboard;
+
+  /// No description provided for @navAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get navAppointments;
+
+  /// No description provided for @navCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout'**
+  String get navCheckout;
+
+  /// No description provided for @navCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers'**
+  String get navCustomers;
+
+  /// No description provided for @navMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get navMore;
 }
 
 class _AppLocalizationsDelegate
