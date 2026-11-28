@@ -1,0 +1,31 @@
+import 'dart:io';
+
+import 'package:drift/drift.dart';
+import 'package:drift/native.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:pos/core/db/tables.dart';
+
+part 'app_database.g.dart';
+
+/// Local SQLite database: offline outbox + cached lists + small meta values.
+/// Design: docs/OFFLINE_SYNC.md.
+@DriftDatabase(tables: [Outbox, CacheEntries, Meta])
+class AppDatabase extends _$AppDatabase {
+  AppDatabase(super.e);
+
+  /// Opens `salora.sqlite` in the app's private documents folder.
+  factory AppDatabase.open() {
+    return AppDatabase(
+      LazyDatabase(() async {
+        final dir = await getApplicationDocumentsDirectory();
+        return NativeDatabase.createInBackground(
+          File(p.join(dir.path, 'salora.sqlite')),
+        );
+      }),
+    );
+  }
+
+  @override
+  int get schemaVersion => 1;
+}

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/config/env.dart';
 import 'package:pos/core/l10n/locale_provider.dart';
+import 'package:pos/core/sync/offline_banner_host.dart';
 import 'package:pos/core/theme/app_theme.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/core/widgets/gallery/widget_gallery_screen.dart';
@@ -23,6 +24,7 @@ class HelloApp extends ConsumerWidget {
     return MaterialApp(
       theme: AppTheme.light(),
       locale: ref.watch(localeProvider),
+      builder: (context, child) => OfflineBannerHost(child: child),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       home: const _HelloScreen(),
