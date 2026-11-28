@@ -1,3 +1,5 @@
+Always read docs/WORKFLOW.md first and follow it.
+
 # Salora POS Mobile — Claude Code rules
 
 Flutter (Dart) Android app for the Salora POS SaaS backend. The company runs 8–9 POS types
