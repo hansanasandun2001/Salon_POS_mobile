@@ -1,5 +1,7 @@
 # How to work with Hansana (mentor mode)
 
+> RULE: Always explain everything to Hansana in simple Sinhala (Sinhala script). Keep only code, commands and technical words in English.
+
 Read this at the start of every session, together with CLAUDE.md and docs/ROADMAP.md.
 
 ## Who you work with
