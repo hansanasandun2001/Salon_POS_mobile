@@ -1,0 +1,22 @@
+{
+  "@@locale": "en",
+  "appName": "Salora POS",
+  "language": "Language",
+  "languageEnglish": "English",
+  "languageSinhala": "සිංහල",
+  "languageTamil": "தமிழ்",
+  "retry": "Retry",
+  "cancel": "Cancel",
+  "save": "Save",
+  "search": "Search",
+  "offlineMessage": "You are offline",
+  "pendingBills": "{count, plural, =1{1 bill waiting to sync} other{{count} bills waiting to sync}}",
+  "@pendingBills": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "errorGeneric": "Something went wrong. Please try again.",
+  "errorNetwork": "No internet connection.",
+  "emptyList": "Nothing here yet"
+}

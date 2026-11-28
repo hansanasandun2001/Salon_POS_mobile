@@ -1,0 +1,17 @@
+{
+  "@@locale": "si",
+  "appName": "Salora POS",
+  "language": "භාෂාව",
+  "languageEnglish": "English",
+  "languageSinhala": "සිංහල",
+  "languageTamil": "தமிழ்",
+  "retry": "නැවත උත්සාහ කරන්න",
+  "cancel": "අවලංගු කරන්න",
+  "save": "සුරකින්න",
+  "search": "සොයන්න",
+  "offlineMessage": "ඔබ අන්තර්ජාලයෙන් බැහැරයි",
+  "pendingBills": "{count, plural, =1{සමමුහුර්ත කිරීමට බිල්පත් 1ක් බලා සිටී} other{සමමුහුර්ත කිරීමට බිල්පත් {count}ක් බලා සිටී}}",
+  "errorGeneric": "යම් දෝෂයක් සිදු විය. කරුණාකර නැවත උත්සාහ කරන්න.",
+  "errorNetwork": "අන්තර්ජාල සම්බන්ධතාවක් නැත.",
+  "emptyList": "තවම කිසිවක් නැත"
+}

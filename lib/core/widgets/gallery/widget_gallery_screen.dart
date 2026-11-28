@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/language_switcher.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
@@ -51,6 +52,7 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.screenPadding),
         children: [
+          _section('Language', const LanguageSwitcher()),
           _section(
             'Typography',
             Column(

@@ -2,7 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/config/env.dart';
+import 'package:pos/core/l10n/locale_provider.dart';
 import 'package:pos/core/theme/app_theme.dart';
+import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/core/widgets/gallery/widget_gallery_screen.dart';
 
 void main() {
@@ -13,13 +15,16 @@ void main() {
   runApp(const ProviderScope(child: HelloApp()));
 }
 
-class HelloApp extends StatelessWidget {
+class HelloApp extends ConsumerWidget {
   const HelloApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp(
       theme: AppTheme.light(),
+      locale: ref.watch(localeProvider),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       home: const _HelloScreen(),
     );
   }

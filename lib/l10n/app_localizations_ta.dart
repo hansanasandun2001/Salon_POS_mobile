@@ -1,0 +1,61 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Tamil (`ta`).
+class AppLocalizationsTa extends AppLocalizations {
+  AppLocalizationsTa([String locale = 'ta']) : super(locale);
+
+  @override
+  String get appName => 'Salora POS';
+
+  @override
+  String get language => 'மொழி';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageSinhala => 'සිංහල';
+
+  @override
+  String get languageTamil => 'தமிழ்';
+
+  @override
+  String get retry => 'மீண்டும் முயற்சிக்கவும்';
+
+  @override
+  String get cancel => 'ரத்து செய்';
+
+  @override
+  String get save => 'சேமி';
+
+  @override
+  String get search => 'தேடு';
+
+  @override
+  String get offlineMessage => 'நீங்கள் ஆஃப்லைனில் உள்ளீர்கள்';
+
+  @override
+  String pendingBills(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ஒத்திசைக்க $count பில்கள் காத்திருக்கின்றன',
+      one: 'ஒத்திசைக்க 1 பில் காத்திருக்கிறது',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get errorGeneric => 'ஏதோ தவறு நடந்தது. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get errorNetwork => 'இணைய இணைப்பு இல்லை.';
+
+  @override
+  String get emptyList => 'இன்னும் எதுவும் இல்லை';
+}
