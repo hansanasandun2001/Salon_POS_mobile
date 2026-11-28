@@ -13,7 +13,7 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 - [x] [S] `core/config/env.dart` + run config with `--dart-define`.
 - [x] [S] Theme tokens + `app_theme.dart` exactly as `docs/DESIGN.md` §1 (Inter + Noto Sans Sinhala/Tamil).
 - [x] [S] Widget kit part 1: AppButton, AppTextField, AppCard, ListRowCard, DisplayRow, StatusChip (DESIGN.md §2).
-- [ ] [S] Widget kit part 2: SearchBar, SegmentedTabs, HeroAmountCard, InfoBanner, Empty/Error/Loading views, OfflineBanner.
+- [x] [S] Widget kit part 2: SearchBar, SegmentedTabs, HeroAmountCard, InfoBanner, Empty/Error/Loading views, OfflineBanner.
 - [ ] [S] A hidden "Widget gallery" screen that shows every widget (to check sizes on the emulator).
 - [ ] [S] l10n setup (en/si/ta ARB) + language switch provider.
 - [ ] [S] ApiClient (Dio) + ApiException + logger.
