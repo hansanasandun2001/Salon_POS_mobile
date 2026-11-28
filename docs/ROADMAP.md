@@ -7,7 +7,7 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 - [ ] [H] Unzip the Figma PNGs into `docs/design/` (rename: `01-account.png`, `02-home-appointments.png`, ...).
 - [ ] [H] Learn Dart basics (dart.dev "Language tour") + Flutter codelab "Your first Flutter app" — 3–5 days.
 - [x] [S] `flutter create` in the repo (org `lk.salora`, project name `pos` → package `lk.salora.pos`, Android only), add CLAUDE.md + docs/, `.gitignore`, `analysis_options.yaml` (flutter_lints).
-- [ ] [S] Add packages from CLAUDE.md stack, run `flutter pub get`, app shows "Hello" on emulator. First commit.
+- [x] [S] Add packages from CLAUDE.md stack, run `flutter pub get`, app shows "Hello" on emulator. First commit.
 
 ## Phase 1 — Core foundation  (screens: see ARCHITECTURE.md §11)
 - [ ] [S] `core/config/env.dart` + run config with `--dart-define`.
