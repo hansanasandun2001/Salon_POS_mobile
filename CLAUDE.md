@@ -1,5 +1,7 @@
 Always read docs/WORKFLOW.md first and follow it.
 
+**At the start of every chat, read CLAUDE.md, WORKFLOW.md, DESIGN.md, ROADMAP.md, DECISIONS.md, API.md, WEB_REFERENCE.md and BACKEND_QUESTIONS.md before doing anything.** (This overrides "read only when the task needs it" below. Still never read the web repo, and read ARCHITECTURE.md / one Figma PNG only when the task needs them.)
+
 # Salora POS Mobile — Claude Code rules
 
 Flutter (Dart) Android app for the Salora POS SaaS backend. The company runs 8–9 POS types
@@ -7,8 +9,10 @@ Flutter (Dart) Android app for the Salora POS SaaS backend. The company runs 8�
 Owner is a beginner developer: explain changes briefly in simple words. Reply in simple English
 (or Singlish if the owner writes Singlish); use Sinhala script only when asked — it costs many more tokens.
 
-## Read first (only when the task needs it)
+## Read first (file guide)
 - `docs/ARCHITECTURE.md` — folders, module system, data flow. Read before adding a feature or module.
+- `docs/DECISIONS.md` — dated list of decisions and why. Add one line every time we decide something.
+- `docs/BACKEND_QUESTIONS.md` — open questions for the backend team.
 - `docs/ROADMAP.md` — phases and the task list. Tick a task `[x]` when it is done.
 - `docs/DESIGN.md` — colors, font sizes, spacing, components, Figma flaws to avoid. Read before any UI task.
 - `docs/design/*.png` — Figma screens; open only the ONE screen the task builds.
@@ -16,6 +20,13 @@ Owner is a beginner developer: explain changes briefly in simple words. Reply in
   fake/hardcoded values (fake "+100%" changes, gauge targets like 50000 / 20, invented revenues `×2500`) or web fallbacks that
   fake success (fake invoices, fake "upgrade sent"). Show only real backend data; on failure show the error.
 - `docs/API.md` — backend endpoints we use. Do NOT open the web repo to find endpoints; ask the owner to add missing ones here.
+
+## Future-proof (every task)
+- Each feature lives in its own module/feature folder; never mix features. A new POS type = a new `modules/<type>/` folder + one line in `module_registry.dart`.
+- API calls only behind repositories (Screen → Provider → Repository → ApiService / LocalDb). Swapping the backend or adding a cache must not touch screens.
+- No hard-coded text, colors, roles, permission strings or URLs: use ARB, theme tokens, `Env`, and permission constants.
+- Roles and permissions are data-driven (backend `permissions` map + `can()`), never `if (role == 'owner')` in screens.
+- Design so later modules (inventory, ledger, packages, multi-branch, offline) can be added without rewriting existing code: small interfaces, no cross-module imports, shared code in `core/` or `platform/`.
 
 ## Token rules (Pro plan — keep usage low)
 - Do ONE roadmap task per chat. Stop when it is done; the owner will `/clear`.
@@ -76,6 +87,7 @@ lib/
 - Release APK: `flutter build apk --release --dart-define=API_BASE_URL=...`
 
 ## Definition of done (every task)
+0. At the end of EVERY task: tick ROADMAP, add lines to DECISIONS.md, update BACKEND_QUESTIONS.md if anything changed, then commit and push.
 1. `flutter analyze` has no errors. 2. The screen runs on the emulator (also check: as staff, and with internet off). 3. Text is in ARB files (en/si/ta).
 4. Roadmap task ticked. 5. Tell the owner the git commit message to use (Conventional Commits, e.g. `feat(auth): login screen`).
 
