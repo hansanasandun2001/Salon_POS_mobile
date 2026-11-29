@@ -935,4 +935,170 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get coPickFailed => 'ලැයිස්තුව පූරණය කළ නොහැක.';
+
+  @override
+  String get profileEmail => 'ඊමේල්';
+
+  @override
+  String get profileRole => 'භූමිකාව';
+
+  @override
+  String get profileBusinesses => 'මගේ ව්‍යාපාර';
+
+  @override
+  String get profileCurrent => 'දැනට';
+
+  @override
+  String get profileSwitchTitle => 'ව්‍යාපාරය මාරු කරන්නද?';
+
+  @override
+  String profileSwitchMessage(String name) {
+    return 'ඔබට $name හි දත්ත පෙනේ.';
+  }
+
+  @override
+  String get profileSwitch => 'මාරු කරන්න';
+
+  @override
+  String get profileLogoutConfirm => 'මෙම දුරකථනයෙන් ඉවත් වෙනවාද?';
+
+  @override
+  String get profileLoadFailed => 'ඔබේ පැතිකඩ පූරණය කළ නොහැක.';
+
+  @override
+  String get notifTitle => 'දැනුම්දීම්';
+
+  @override
+  String get notifNone => 'දැනුම්දීම් නැත';
+
+  @override
+  String get notifNoneMessage => 'ඔබ සියල්ල බලා අවසන්.';
+
+  @override
+  String get notifMarkAll => 'සියල්ල කියවූ ලෙස සලකුණු කරන්න';
+
+  @override
+  String notifUnread(String n) {
+    return 'නොකියවූ $n';
+  }
+
+  @override
+  String get packagesTitle => 'පැකේජ';
+
+  @override
+  String get packagesCurrent => 'ඔබේ සැලැස්ම';
+
+  @override
+  String get packagesMonthly => 'මාසික';
+
+  @override
+  String get packagesYearly => 'වාර්ෂික';
+
+  @override
+  String get packagesPerMonth => 'මසකට';
+
+  @override
+  String get packagesPerYear => 'වසරකට';
+
+  @override
+  String get packagesPopular => 'ජනප්‍රිය';
+
+  @override
+  String get packagesRequest => 'උසස් කිරීමට ඉල්ලන්න';
+
+  @override
+  String get packagesRequestSent => 'ඉල්ලීම යැවිණි. අපි ඔබව සම්බන්ධ කරගනිමු.';
+
+  @override
+  String get packagesNone => 'සැලසුම් නැත';
+
+  @override
+  String packagesLimits(String staff, String services) {
+    return 'කාර්ය මණ්ඩල $staff · සේවා $services දක්වා';
+  }
+
+  @override
+  String get packagesNotes => 'අපට සටහනක් (විකල්ප)';
+
+  @override
+  String get settingsGeneral => 'ව්‍යාපාර පැතිකඩ';
+
+  @override
+  String get settingsGeneralSub => 'නම, සම්බන්ධතා, වේලාවන්';
+
+  @override
+  String get settingsCategories => 'කාණ්ඩ';
+
+  @override
+  String get settingsCategoriesSub => 'සේවා, නිෂ්පාදන, වියදම්';
+
+  @override
+  String get settingsReferrals => 'නිර්දේශ';
+
+  @override
+  String get settingsReferralsSub => 'වෙනත් සැලූන් ආරාධනා කරන්න';
+
+  @override
+  String get settingsLanguageSub => 'යෙදුමේ භාෂාව';
+
+  @override
+  String get settingsSalonName => 'ව්‍යාපාරයේ නම';
+
+  @override
+  String get settingsAddress => 'ලිපිනය';
+
+  @override
+  String get settingsTaxRate => 'බදු අනුපාතය (%)';
+
+  @override
+  String get settingsTaxNote =>
+      'සුරැකේ, නමුත් POS Terminal බදු එකතු නොකරයි (වෙබ් එක මෙන්).';
+
+  @override
+  String get settingsOpening => 'විවෘත වේලාව';
+
+  @override
+  String get settingsClosing => 'වසන වේලාව';
+
+  @override
+  String get settingsNotAllowed => 'Settings විවෘත කළ හැක්කේ හිමිකරුට පමණි.';
+
+  @override
+  String get categoriesService => 'සේවා කාණ්ඩ';
+
+  @override
+  String get categoriesProduct => 'නිෂ්පාදන කාණ්ඩ';
+
+  @override
+  String get categoriesExpense => 'වියදම් කාණ්ඩ';
+
+  @override
+  String get categoryAdd => 'කාණ්ඩයක් එක් කරන්න';
+
+  @override
+  String get categoryEdit => 'කාණ්ඩය සංස්කරණය';
+
+  @override
+  String get categoryLabel => 'කාණ්ඩයේ නම';
+
+  @override
+  String get categoryNoneYet => 'තවම කාණ්ඩ නැත';
+
+  @override
+  String get referralCode => 'ඔබේ නිර්දේශ කේතය';
+
+  @override
+  String get referralShare => 'සබැඳිය බෙදාගන්න';
+
+  @override
+  String get referralTotal => 'නිර්දේශ';
+
+  @override
+  String get referralSuccessful => 'සාර්ථක';
+
+  @override
+  String get referralFreeMonths => 'උපයාගත් නොමිලේ මාස';
+
+  @override
+  String get referralRecent => 'මෑත නිර්දේශ';
 }

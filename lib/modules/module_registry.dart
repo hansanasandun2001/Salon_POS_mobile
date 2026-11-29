@@ -41,7 +41,9 @@ final activeModuleProvider = Provider<PosModule>((ref) {
 });
 
 /// All offline senders of all modules, for the SyncEngine.
-final outboxHandlersProvider = Provider((ref) => {
-      for (final m in allModules)
-        for (final h in m.outboxHandlers) h.type: h,
-    });
+final outboxHandlersProvider = Provider(
+  (ref) => {
+    for (final m in allModules)
+      for (final h in m.outboxHandlers) h.type: h,
+  },
+);

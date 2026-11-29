@@ -35,10 +35,6 @@ class ShellHeaderBar extends ConsumerWidget implements PreferredSizeWidget {
     final posPath = module.posTerminalPath;
     final showPos = posPath != null && perms.can(module.posTerminalPermission);
 
-    void comingSoon() => ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(t.comingSoon)));
-
     return AppHeaderBar(
       title: title,
       subtitle: subtitle,
@@ -49,18 +45,13 @@ class ShellHeaderBar extends ConsumerWidget implements PreferredSizeWidget {
         onPressed: () => shellScaffoldKey.currentState?.openDrawer(),
       ),
       actions: [
-        IconButton(
-          tooltip: t.search,
-          visualDensity: VisualDensity.compact,
-          icon: const Icon(Icons.search_rounded),
-          onPressed: comingSoon,
-        ),
-        IconButton(
-          tooltip: t.navNotifications,
-          visualDensity: VisualDensity.compact,
-          icon: const Icon(Icons.notifications_none_rounded),
-          onPressed: comingSoon,
-        ),
+        if (module.notificationsPath != null)
+          IconButton(
+            tooltip: t.navNotifications,
+            visualDensity: VisualDensity.compact,
+            icon: const Icon(Icons.notifications_none_rounded),
+            onPressed: () => context.go(module.notificationsPath!),
+          ),
         if (showPos)
           width >= 420
               ? Padding(

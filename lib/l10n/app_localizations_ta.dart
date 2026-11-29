@@ -944,4 +944,172 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get coPickFailed => 'பட்டியலை ஏற்ற முடியவில்லை.';
+
+  @override
+  String get profileEmail => 'மின்னஞ்சல்';
+
+  @override
+  String get profileRole => 'பங்கு';
+
+  @override
+  String get profileBusinesses => 'எனது வணிகங்கள்';
+
+  @override
+  String get profileCurrent => 'தற்போதைய';
+
+  @override
+  String get profileSwitchTitle => 'வணிகத்தை மாற்றவா?';
+
+  @override
+  String profileSwitchMessage(String name) {
+    return 'நீங்கள் $name இன் தரவைப் பார்ப்பீர்கள்.';
+  }
+
+  @override
+  String get profileSwitch => 'மாற்று';
+
+  @override
+  String get profileLogoutConfirm => 'இந்த தொலைபேசியிலிருந்து வெளியேறவா?';
+
+  @override
+  String get profileLoadFailed => 'உங்கள் சுயவிவரத்தை ஏற்ற முடியவில்லை.';
+
+  @override
+  String get notifTitle => 'அறிவிப்புகள்';
+
+  @override
+  String get notifNone => 'அறிவிப்புகள் இல்லை';
+
+  @override
+  String get notifNoneMessage => 'அனைத்தையும் பார்த்துவிட்டீர்கள்.';
+
+  @override
+  String get notifMarkAll => 'அனைத்தையும் படித்ததாகக் குறி';
+
+  @override
+  String notifUnread(String n) {
+    return '$n படிக்காதவை';
+  }
+
+  @override
+  String get packagesTitle => 'தொகுப்புகள்';
+
+  @override
+  String get packagesCurrent => 'உங்கள் திட்டம்';
+
+  @override
+  String get packagesMonthly => 'மாதாந்திரம்';
+
+  @override
+  String get packagesYearly => 'ஆண்டு';
+
+  @override
+  String get packagesPerMonth => 'மாதத்திற்கு';
+
+  @override
+  String get packagesPerYear => 'ஆண்டுக்கு';
+
+  @override
+  String get packagesPopular => 'பிரபலமானது';
+
+  @override
+  String get packagesRequest => 'மேம்படுத்தக் கோரு';
+
+  @override
+  String get packagesRequestSent =>
+      'கோரிக்கை அனுப்பப்பட்டது. நாங்கள் தொடர்பு கொள்வோம்.';
+
+  @override
+  String get packagesNone => 'திட்டங்கள் இல்லை';
+
+  @override
+  String packagesLimits(String staff, String services) {
+    return '$staff பணியாளர்கள் · $services சேவைகள் வரை';
+  }
+
+  @override
+  String get packagesNotes => 'எங்களுக்கான குறிப்பு (விருப்பம்)';
+
+  @override
+  String get settingsGeneral => 'வணிக சுயவிவரம்';
+
+  @override
+  String get settingsGeneralSub => 'பெயர், தொடர்பு, நேரம்';
+
+  @override
+  String get settingsCategories => 'வகைகள்';
+
+  @override
+  String get settingsCategoriesSub => 'சேவைகள், பொருட்கள், செலவுகள்';
+
+  @override
+  String get settingsReferrals => 'பரிந்துரைகள்';
+
+  @override
+  String get settingsReferralsSub => 'மற்ற சலூன்களை அழை';
+
+  @override
+  String get settingsLanguageSub => 'பயன்பாட்டு மொழி';
+
+  @override
+  String get settingsSalonName => 'வணிகப் பெயர்';
+
+  @override
+  String get settingsAddress => 'முகவரி';
+
+  @override
+  String get settingsTaxRate => 'வரி விகிதம் (%)';
+
+  @override
+  String get settingsTaxNote =>
+      'சேமிக்கப்படும், ஆனால் POS Terminal இல் வரி சேர்க்கப்படாது (வலைத்தளம் போல).';
+
+  @override
+  String get settingsOpening => 'திறக்கும் நேரம்';
+
+  @override
+  String get settingsClosing => 'மூடும் நேரம்';
+
+  @override
+  String get settingsNotAllowed =>
+      'உரிமையாளர் மட்டுமே அமைப்புகளைத் திறக்க முடியும்.';
+
+  @override
+  String get categoriesService => 'சேவை வகைகள்';
+
+  @override
+  String get categoriesProduct => 'பொருள் வகைகள்';
+
+  @override
+  String get categoriesExpense => 'செலவு வகைகள்';
+
+  @override
+  String get categoryAdd => 'வகையைச் சேர்';
+
+  @override
+  String get categoryEdit => 'வகையைத் திருத்து';
+
+  @override
+  String get categoryLabel => 'வகைப் பெயர்';
+
+  @override
+  String get categoryNoneYet => 'இன்னும் வகைகள் இல்லை';
+
+  @override
+  String get referralCode => 'உங்கள் பரிந்துரைக் குறியீடு';
+
+  @override
+  String get referralShare => 'இணைப்பைப் பகிர்';
+
+  @override
+  String get referralTotal => 'பரிந்துரைகள்';
+
+  @override
+  String get referralSuccessful => 'வெற்றிகரமான';
+
+  @override
+  String get referralFreeMonths => 'பெற்ற இலவச மாதங்கள்';
+
+  @override
+  String get referralRecent => 'சமீபத்திய பரிந்துரைகள்';
 }

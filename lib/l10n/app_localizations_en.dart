@@ -941,4 +941,170 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coPickFailed => 'Could not load the list.';
+
+  @override
+  String get profileEmail => 'Email';
+
+  @override
+  String get profileRole => 'Role';
+
+  @override
+  String get profileBusinesses => 'My businesses';
+
+  @override
+  String get profileCurrent => 'Current';
+
+  @override
+  String get profileSwitchTitle => 'Switch business?';
+
+  @override
+  String profileSwitchMessage(String name) {
+    return 'You will see the data of $name.';
+  }
+
+  @override
+  String get profileSwitch => 'Switch';
+
+  @override
+  String get profileLogoutConfirm => 'Log out of this phone?';
+
+  @override
+  String get profileLoadFailed => 'Could not load your profile.';
+
+  @override
+  String get notifTitle => 'Notifications';
+
+  @override
+  String get notifNone => 'No notifications';
+
+  @override
+  String get notifNoneMessage => 'You are all caught up.';
+
+  @override
+  String get notifMarkAll => 'Mark all as read';
+
+  @override
+  String notifUnread(String n) {
+    return '$n unread';
+  }
+
+  @override
+  String get packagesTitle => 'Packages';
+
+  @override
+  String get packagesCurrent => 'Your plan';
+
+  @override
+  String get packagesMonthly => 'Monthly';
+
+  @override
+  String get packagesYearly => 'Yearly';
+
+  @override
+  String get packagesPerMonth => 'per month';
+
+  @override
+  String get packagesPerYear => 'per year';
+
+  @override
+  String get packagesPopular => 'Popular';
+
+  @override
+  String get packagesRequest => 'Request upgrade';
+
+  @override
+  String get packagesRequestSent => 'Request sent. We will contact you.';
+
+  @override
+  String get packagesNone => 'No plans available';
+
+  @override
+  String packagesLimits(String staff, String services) {
+    return 'Up to $staff staff · $services services';
+  }
+
+  @override
+  String get packagesNotes => 'Note for us (optional)';
+
+  @override
+  String get settingsGeneral => 'Business profile';
+
+  @override
+  String get settingsGeneralSub => 'Name, contact, hours';
+
+  @override
+  String get settingsCategories => 'Categories';
+
+  @override
+  String get settingsCategoriesSub => 'Services, products, expenses';
+
+  @override
+  String get settingsReferrals => 'Referrals';
+
+  @override
+  String get settingsReferralsSub => 'Invite other salons';
+
+  @override
+  String get settingsLanguageSub => 'App language';
+
+  @override
+  String get settingsSalonName => 'Business name';
+
+  @override
+  String get settingsAddress => 'Address';
+
+  @override
+  String get settingsTaxRate => 'Tax rate (%)';
+
+  @override
+  String get settingsTaxNote =>
+      'Saved, but POS Terminal does not add tax yet (same as the web).';
+
+  @override
+  String get settingsOpening => 'Opening time';
+
+  @override
+  String get settingsClosing => 'Closing time';
+
+  @override
+  String get settingsNotAllowed => 'Only the owner can open Settings.';
+
+  @override
+  String get categoriesService => 'Service categories';
+
+  @override
+  String get categoriesProduct => 'Product categories';
+
+  @override
+  String get categoriesExpense => 'Expense categories';
+
+  @override
+  String get categoryAdd => 'Add category';
+
+  @override
+  String get categoryEdit => 'Edit category';
+
+  @override
+  String get categoryLabel => 'Category name';
+
+  @override
+  String get categoryNoneYet => 'No categories yet';
+
+  @override
+  String get referralCode => 'Your referral code';
+
+  @override
+  String get referralShare => 'Share link';
+
+  @override
+  String get referralTotal => 'Referrals';
+
+  @override
+  String get referralSuccessful => 'Successful';
+
+  @override
+  String get referralFreeMonths => 'Free months earned';
+
+  @override
+  String get referralRecent => 'Recent referrals';
 }

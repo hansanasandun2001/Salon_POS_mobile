@@ -343,5 +343,82 @@
   "coNewSale": "New sale",
   "coDone": "Done",
   "coPickEmpty": "Nothing to pick.",
-  "coPickFailed": "Could not load the list."
+  "coPickFailed": "Could not load the list.",
+  "profileEmail": "Email",
+  "profileRole": "Role",
+  "profileBusinesses": "My businesses",
+  "profileCurrent": "Current",
+  "profileSwitchTitle": "Switch business?",
+  "profileSwitchMessage": "You will see the data of {name}.",
+  "@profileSwitchMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSwitch": "Switch",
+  "profileLogoutConfirm": "Log out of this phone?",
+  "profileLoadFailed": "Could not load your profile.",
+  "notifTitle": "Notifications",
+  "notifNone": "No notifications",
+  "notifNoneMessage": "You are all caught up.",
+  "notifMarkAll": "Mark all as read",
+  "notifUnread": "{n} unread",
+  "@notifUnread": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "packagesTitle": "Packages",
+  "packagesCurrent": "Your plan",
+  "packagesMonthly": "Monthly",
+  "packagesYearly": "Yearly",
+  "packagesPerMonth": "per month",
+  "packagesPerYear": "per year",
+  "packagesPopular": "Popular",
+  "packagesRequest": "Request upgrade",
+  "packagesRequestSent": "Request sent. We will contact you.",
+  "packagesNone": "No plans available",
+  "packagesLimits": "Up to {staff} staff · {services} services",
+  "@packagesLimits": {
+    "placeholders": {
+      "staff": {
+        "type": "String"
+      },
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "packagesNotes": "Note for us (optional)",
+  "settingsGeneral": "Business profile",
+  "settingsGeneralSub": "Name, contact, hours",
+  "settingsCategories": "Categories",
+  "settingsCategoriesSub": "Services, products, expenses",
+  "settingsReferrals": "Referrals",
+  "settingsReferralsSub": "Invite other salons",
+  "settingsLanguageSub": "App language",
+  "settingsSalonName": "Business name",
+  "settingsAddress": "Address",
+  "settingsTaxRate": "Tax rate (%)",
+  "settingsTaxNote": "Saved, but POS Terminal does not add tax yet (same as the web).",
+  "settingsOpening": "Opening time",
+  "settingsClosing": "Closing time",
+  "settingsNotAllowed": "Only the owner can open Settings.",
+  "categoriesService": "Service categories",
+  "categoriesProduct": "Product categories",
+  "categoriesExpense": "Expense categories",
+  "categoryAdd": "Add category",
+  "categoryEdit": "Edit category",
+  "categoryLabel": "Category name",
+  "categoryNoneYet": "No categories yet",
+  "referralCode": "Your referral code",
+  "referralShare": "Share link",
+  "referralTotal": "Referrals",
+  "referralSuccessful": "Successful",
+  "referralFreeMonths": "Free months earned",
+  "referralRecent": "Recent referrals"
 }

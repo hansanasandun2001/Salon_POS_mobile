@@ -98,7 +98,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.next,
                 enabled: !login.isLoading,
-                errorText: _requiredError(_email.text, l10n) ??
+                errorText:
+                    _requiredError(_email.text, l10n) ??
                     (_showErrors && !Validators.email(_email.text)
                         ? l10n.fieldEmailInvalid
                         : null),

@@ -15,9 +15,9 @@ final NavItem moreNavItem = NavItem(
 
 /// Tabs this user may see: module tabs filtered by permission + "More".
 List<NavItem> visibleNavItems(PosModule module, Permissions perms) => [
-      ...perms.filter(module.bottomNav, (i) => i.permission),
-      moreNavItem,
-    ];
+  ...perms.filter(module.bottomNav, (i) => i.permission),
+  moreNavItem,
+];
 
 /// Where to land after login: first allowed tab (falls back to "More").
 String homePath(PosModule module, Permissions perms) =>

@@ -5,6 +5,9 @@ import 'package:pos/modules/pos_module.dart';
 import 'package:pos/modules/salon/features/appointments/presentation/appointments_screen.dart';
 import 'package:pos/modules/salon/features/checkout/presentation/checkout_page.dart';
 import 'package:pos/modules/salon/features/customers/presentation/customers_screen.dart';
+import 'package:pos/modules/salon/features/notifications/notifications_feature.dart';
+import 'package:pos/modules/salon/features/packages/packages_feature.dart';
+import 'package:pos/modules/salon/features/settings/presentation/settings_screen.dart';
 import 'package:pos/modules/salon/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:pos/modules/salon/features/services/presentation/services_screen.dart';
 import 'package:pos/modules/salon/features/staff/presentation/staff_screen.dart';
@@ -30,6 +33,7 @@ class SalonModule extends PosModule {
   static const transactionsPath = '/salon/ledger/transactions';
   static const settingsPath = '/salon/settings';
   static const packagesPath = '/salon/packages';
+  static const notificationsRoute = '/salon/notifications';
 
   @override
   String get id => 'salon';
@@ -77,6 +81,9 @@ class SalonModule extends PosModule {
       permission: SalonPermissions.customersView,
     ),
   ];
+
+  @override
+  String? get notificationsPath => notificationsRoute;
 
   @override
   String? get posTerminalPath => checkoutPath;
@@ -193,6 +200,9 @@ class SalonModule extends PosModule {
   static final Map<String, Widget Function()> _screens = {
     dashboardPath: () => const DashboardScreen(),
     customersPath: () => const CustomersScreen(),
+    settingsPath: () => const SettingsScreen(),
+    packagesPath: () => const PackagesScreen(),
+    notificationsRoute: () => const NotificationsScreen(),
     appointmentsPath: () => const AppointmentsScreen(),
     checkoutPath: () => const CheckoutPage(embedded: true),
     ledgerPath: () => const IncomeScreen(),

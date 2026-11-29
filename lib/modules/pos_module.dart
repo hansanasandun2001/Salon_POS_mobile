@@ -102,6 +102,9 @@ abstract class PosModule {
   String? get posTerminalPath => null;
   String? get posTerminalPermission => null;
 
+  /// Page of the header bell (notifications). `null` = no bell.
+  String? get notificationsPath => null;
+
   /// go_router routes of this module (tab roots + their sub-pages).
   /// The router puts them inside the home shell.
   List<RouteBase> get routes => const [];

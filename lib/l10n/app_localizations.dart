@@ -1869,6 +1869,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load the list.'**
   String get coPickFailed;
+
+  /// No description provided for @profileEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get profileEmail;
+
+  /// No description provided for @profileRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get profileRole;
+
+  /// No description provided for @profileBusinesses.
+  ///
+  /// In en, this message translates to:
+  /// **'My businesses'**
+  String get profileBusinesses;
+
+  /// No description provided for @profileCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get profileCurrent;
+
+  /// No description provided for @profileSwitchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch business?'**
+  String get profileSwitchTitle;
+
+  /// No description provided for @profileSwitchMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You will see the data of {name}.'**
+  String profileSwitchMessage(String name);
+
+  /// No description provided for @profileSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch'**
+  String get profileSwitch;
+
+  /// No description provided for @profileLogoutConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out of this phone?'**
+  String get profileLogoutConfirm;
+
+  /// No description provided for @profileLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your profile.'**
+  String get profileLoadFailed;
+
+  /// No description provided for @notifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifTitle;
+
+  /// No description provided for @notifNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications'**
+  String get notifNone;
+
+  /// No description provided for @notifNoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You are all caught up.'**
+  String get notifNoneMessage;
+
+  /// No description provided for @notifMarkAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get notifMarkAll;
+
+  /// No description provided for @notifUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} unread'**
+  String notifUnread(String n);
+
+  /// No description provided for @packagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Packages'**
+  String get packagesTitle;
+
+  /// No description provided for @packagesCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get packagesCurrent;
+
+  /// No description provided for @packagesMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get packagesMonthly;
+
+  /// No description provided for @packagesYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get packagesYearly;
+
+  /// No description provided for @packagesPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'per month'**
+  String get packagesPerMonth;
+
+  /// No description provided for @packagesPerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'per year'**
+  String get packagesPerYear;
+
+  /// No description provided for @packagesPopular.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular'**
+  String get packagesPopular;
+
+  /// No description provided for @packagesRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request upgrade'**
+  String get packagesRequest;
+
+  /// No description provided for @packagesRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. We will contact you.'**
+  String get packagesRequestSent;
+
+  /// No description provided for @packagesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No plans available'**
+  String get packagesNone;
+
+  /// No description provided for @packagesLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {staff} staff · {services} services'**
+  String packagesLimits(String staff, String services);
+
+  /// No description provided for @packagesNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Note for us (optional)'**
+  String get packagesNotes;
+
+  /// No description provided for @settingsGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'Business profile'**
+  String get settingsGeneral;
+
+  /// No description provided for @settingsGeneralSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, contact, hours'**
+  String get settingsGeneralSub;
+
+  /// No description provided for @settingsCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get settingsCategories;
+
+  /// No description provided for @settingsCategoriesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Services, products, expenses'**
+  String get settingsCategoriesSub;
+
+  /// No description provided for @settingsReferrals.
+  ///
+  /// In en, this message translates to:
+  /// **'Referrals'**
+  String get settingsReferrals;
+
+  /// No description provided for @settingsReferralsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite other salons'**
+  String get settingsReferralsSub;
+
+  /// No description provided for @settingsLanguageSub.
+  ///
+  /// In en, this message translates to:
+  /// **'App language'**
+  String get settingsLanguageSub;
+
+  /// No description provided for @settingsSalonName.
+  ///
+  /// In en, this message translates to:
+  /// **'Business name'**
+  String get settingsSalonName;
+
+  /// No description provided for @settingsAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get settingsAddress;
+
+  /// No description provided for @settingsTaxRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax rate (%)'**
+  String get settingsTaxRate;
+
+  /// No description provided for @settingsTaxNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved, but POS Terminal does not add tax yet (same as the web).'**
+  String get settingsTaxNote;
+
+  /// No description provided for @settingsOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening time'**
+  String get settingsOpening;
+
+  /// No description provided for @settingsClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing time'**
+  String get settingsClosing;
+
+  /// No description provided for @settingsNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner can open Settings.'**
+  String get settingsNotAllowed;
+
+  /// No description provided for @categoriesService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service categories'**
+  String get categoriesService;
+
+  /// No description provided for @categoriesProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product categories'**
+  String get categoriesProduct;
+
+  /// No description provided for @categoriesExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense categories'**
+  String get categoriesExpense;
+
+  /// No description provided for @categoryAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add category'**
+  String get categoryAdd;
+
+  /// No description provided for @categoryEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit category'**
+  String get categoryEdit;
+
+  /// No description provided for @categoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category name'**
+  String get categoryLabel;
+
+  /// No description provided for @categoryNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories yet'**
+  String get categoryNoneYet;
+
+  /// No description provided for @referralCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Your referral code'**
+  String get referralCode;
+
+  /// No description provided for @referralShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share link'**
+  String get referralShare;
+
+  /// No description provided for @referralTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Referrals'**
+  String get referralTotal;
+
+  /// No description provided for @referralSuccessful.
+  ///
+  /// In en, this message translates to:
+  /// **'Successful'**
+  String get referralSuccessful;
+
+  /// No description provided for @referralFreeMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Free months earned'**
+  String get referralFreeMonths;
+
+  /// No description provided for @referralRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent referrals'**
+  String get referralRecent;
 }
 
 class _AppLocalizationsDelegate
