@@ -11,17 +11,33 @@ final dashboardRepositoryProvider = Provider<DashboardRepository>(
   (ref) => DashboardRepositoryImpl(DashboardApi(ref.watch(apiClientProvider))),
 );
 
-/// Selected Today / This week / This month tab.
+/// A selected period. Used for the header chip and for each chart chip.
 class DashboardPeriodNotifier extends Notifier<DashboardPeriod> {
+  DashboardPeriodNotifier(this._initial);
+  final DashboardPeriod _initial;
+
   @override
-  DashboardPeriod build() => DashboardPeriod.today;
+  DashboardPeriod build() => _initial;
 
   void select(DashboardPeriod period) => state = period;
 }
 
+/// Header chip: drives the cards, top lists and payment types.
 final dashboardPeriodProvider =
     NotifierProvider<DashboardPeriodNotifier, DashboardPeriod>(
-      DashboardPeriodNotifier.new,
+      () => DashboardPeriodNotifier(DashboardPeriod.today),
+    );
+
+/// Each bar chart has its own chip. The backend only knows today / this week /
+/// this month, so the charts offer this week / this month (default this week).
+final serviceChartPeriodProvider =
+    NotifierProvider<DashboardPeriodNotifier, DashboardPeriod>(
+      () => DashboardPeriodNotifier(DashboardPeriod.thisWeek),
+    );
+
+final productChartPeriodProvider =
+    NotifierProvider<DashboardPeriodNotifier, DashboardPeriod>(
+      () => DashboardPeriodNotifier(DashboardPeriod.thisWeek),
     );
 
 /// What this user may see on the dashboard (owner = everything).
@@ -35,8 +51,40 @@ final dashboardAccessProvider = Provider<DashboardAccess>((ref) {
   );
 });
 
-final dashboardDataProvider = FutureProvider.autoDispose<DashboardData>((ref) {
-  final period = ref.watch(dashboardPeriodProvider);
-  final access = ref.watch(dashboardAccessProvider);
-  return ref.watch(dashboardRepositoryProvider).load(period, access);
-});
+// One provider per section, so each shows its own loading / error / empty.
+
+final dashboardSummaryProvider = FutureProvider.autoDispose<DashboardSummary>(
+  (ref) => ref
+      .watch(dashboardRepositoryProvider)
+      .summary(ref.watch(dashboardPeriodProvider)),
+);
+
+final serviceOrdersProvider = FutureProvider.autoDispose<List<OrdersPoint>>(
+  (ref) => ref
+      .watch(dashboardRepositoryProvider)
+      .orders(ref.watch(serviceChartPeriodProvider), products: false),
+);
+
+final productOrdersProvider = FutureProvider.autoDispose<List<OrdersPoint>>(
+  (ref) => ref
+      .watch(dashboardRepositoryProvider)
+      .orders(ref.watch(productChartPeriodProvider), products: true),
+);
+
+final topServicesProvider = FutureProvider.autoDispose<List<RankedItem>>(
+  (ref) => ref
+      .watch(dashboardRepositoryProvider)
+      .topServices(ref.watch(dashboardPeriodProvider)),
+);
+
+final topProductsProvider = FutureProvider.autoDispose<List<RankedItem>>(
+  (ref) => ref
+      .watch(dashboardRepositoryProvider)
+      .topProducts(ref.watch(dashboardPeriodProvider)),
+);
+
+final paymentTypesProvider = FutureProvider.autoDispose<List<PaymentSlice>>(
+  (ref) => ref
+      .watch(dashboardRepositoryProvider)
+      .paymentTypes(ref.watch(dashboardPeriodProvider)),
+);

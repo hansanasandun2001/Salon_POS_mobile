@@ -218,4 +218,16 @@ class AppLocalizationsSi extends AppLocalizations {
   @override
   String get dashNoAccessMessage =>
       'ඔබේ ගිණුමට උපකරණ පුවරුවේ සංඛ්‍යා බැලිය නොහැක. හිමිකරුගෙන් විමසන්න.';
+
+  @override
+  String get dashProductOrdersChart => 'භාණ්ඩ ඇණවුම්';
+
+  @override
+  String get dashChoosePeriod => 'කාල සීමාව තෝරන්න';
+
+  @override
+  String get dashSectionEmpty => 'මෙම කාලයට දත්ත නැත';
+
+  @override
+  String get dashSectionError => 'මෙම කොටස පූරණය කළ නොහැක';
 }

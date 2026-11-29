@@ -72,5 +72,9 @@
   "dashEmptyTitle": "No activity yet",
   "dashEmptyMessage": "Sales and bookings for this period will show here.",
   "dashNoAccessTitle": "Nothing to show",
-  "dashNoAccessMessage": "Your account cannot see dashboard numbers. Ask the owner."
+  "dashNoAccessMessage": "Your account cannot see dashboard numbers. Ask the owner.",
+  "dashProductOrdersChart": "Product orders",
+  "dashChoosePeriod": "Choose period",
+  "dashSectionEmpty": "No data for this period",
+  "dashSectionError": "Could not load this section"
 }

@@ -495,6 +495,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account cannot see dashboard numbers. Ask the owner.'**
   String get dashNoAccessMessage;
+
+  /// No description provided for @dashProductOrdersChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Product orders'**
+  String get dashProductOrdersChart;
+
+  /// No description provided for @dashChoosePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose period'**
+  String get dashChoosePeriod;
+
+  /// No description provided for @dashSectionEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No data for this period'**
+  String get dashSectionEmpty;
+
+  /// No description provided for @dashSectionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this section'**
+  String get dashSectionError;
 }
 
 class _AppLocalizationsDelegate

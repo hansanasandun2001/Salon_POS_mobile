@@ -77,33 +77,6 @@ class PaymentSlice {
       PaymentSlice(type: '${j['type'] ?? ''}', amount: _num(j['amount']));
 }
 
-/// Everything the dashboard screen shows. Sections the user may not see
-/// (or that failed to load) are empty lists.
-class DashboardData {
-  const DashboardData({
-    required this.summary,
-    this.serviceOrders = const [],
-    this.topServices = const [],
-    this.topProducts = const [],
-    this.paymentTypes = const [],
-  });
-
-  final DashboardSummary summary;
-  final List<OrdersPoint> serviceOrders;
-  final List<RankedItem> topServices;
-  final List<RankedItem> topProducts;
-  final List<PaymentSlice> paymentTypes;
-
-  /// True when the period has no activity at all.
-  bool get isEmpty =>
-      summary.revenue == 0 &&
-      summary.appointments == 0 &&
-      summary.customers == 0 &&
-      summary.payments == 0 &&
-      summary.soldProducts == 0 &&
-      serviceOrders.every((p) => p.orders == 0);
-}
-
 /// Which parts of the dashboard the current user may see.
 class DashboardAccess {
   const DashboardAccess({

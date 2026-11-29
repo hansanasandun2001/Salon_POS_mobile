@@ -218,4 +218,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dashNoAccessMessage =>
       'Your account cannot see dashboard numbers. Ask the owner.';
+
+  @override
+  String get dashProductOrdersChart => 'Product orders';
+
+  @override
+  String get dashChoosePeriod => 'Choose period';
+
+  @override
+  String get dashSectionEmpty => 'No data for this period';
+
+  @override
+  String get dashSectionError => 'Could not load this section';
 }

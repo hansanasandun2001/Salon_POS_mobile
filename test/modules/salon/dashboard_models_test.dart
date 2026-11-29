@@ -21,11 +21,8 @@ void main() {
     expect(RankedItem.fromJson({'name': 'Gel', 'quantity': 7}).count, 7);
   });
 
-  test('empty data is detected', () {
-    expect(const DashboardData(summary: DashboardSummary()).isEmpty, isTrue);
-    expect(
-      const DashboardData(summary: DashboardSummary(revenue: 1)).isEmpty,
-      isFalse,
-    );
+  test('access.any is false when nothing is allowed', () {
+    expect(const DashboardAccess().any, isFalse);
+    expect(const DashboardAccess(customers: true).any, isTrue);
   });
 }

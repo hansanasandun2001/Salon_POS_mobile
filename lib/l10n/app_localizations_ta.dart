@@ -218,4 +218,16 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get dashNoAccessMessage =>
       'உங்கள் கணக்கால் டாஷ்போர்டு எண்களைப் பார்க்க முடியாது. உரிமையாளரிடம் கேளுங்கள்.';
+
+  @override
+  String get dashProductOrdersChart => 'பொருள் ஆர்டர்கள்';
+
+  @override
+  String get dashChoosePeriod => 'காலத்தைத் தேர்ந்தெடுக்கவும்';
+
+  @override
+  String get dashSectionEmpty => 'இந்தக் காலத்திற்கு தரவு இல்லை';
+
+  @override
+  String get dashSectionError => 'இந்தப் பகுதியை ஏற்ற முடியவில்லை';
 }
