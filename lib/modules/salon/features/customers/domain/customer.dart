@@ -99,11 +99,11 @@ class CustomerVisit {
   final String status;
 
   factory CustomerVisit.fromJson(Map<String, dynamic> j) => CustomerVisit(
-    id: J.str(j, ['id', 'appointment_id']),
-    number: J.str(j, ['appointment_number', 'invoice_number']),
+    id: J.str(j, ['id', 'appointmentId', 'appointment_id']),
+    number: J.str(j, ['appointmentNumber', 'appointment_number', 'invoiceNumber', 'invoice_number']),
     date: J.date(j, ['date']),
-    service: J.str(j, ['service_name']),
-    staff: J.str(j, ['staff_name']),
+    service: J.str(j, ['serviceName', 'service_name']),
+    staff: J.str(j, ['staffName', 'staff_name']),
     price: J.number(j, ['price']),
     status: J.str(j, ['status']),
   );

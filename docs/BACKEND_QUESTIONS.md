@@ -183,3 +183,19 @@ Hi team. We built all the mobile screens from /openapi.json. Please answer, grou
 
 Thanks!
 ```
+
+
+### Part 3 - real issues found on the LIVE server (2026-11-30)
+```
+Hi team. We tested the live API with a real login. Everything we need works. These are the real problems:
+
+1. Dashboard numbers do not match the ledger. GET /salon/dashboard/summary says revenue 15095 but GET /salon/ledger/income/summary says totalIncome 154
+   (and transactions total received 154). Which one is correct? What does "revenue" in the dashboard include?
+2. Inconsistent field names: /salon/appointments uses snake_case (page_size, appointment_number) but /customers, /services, /staff, /products, /ledger use camelCase (pageSize, totalVisits).
+   Please keep one style, or tell us it will not change (the app now accepts both).
+3. GET /salon/appointments items have NO total amount. Please add total_amount (the app only sums the services now). Service lines have no service_id (only id) and unit_price is a string "85.00" - please send a number.
+4. GET /salon/customers/{id}/history returns camelCase while the appointment list is snake_case (see 2). Customer list returns serviceHistory: [] always - is it unused?
+5. Staff "role" in GET /salon/staff is free text ("senior hair stylist") but GET /salon/staff/roles has values like "admin". Which value must POST/PUT staff send as role?
+6. Unknown query values: dashboard charts return 422 for period=week / last_7_days; we use from/to and it works. Please list the allowed period values.
+7. POST /salon/invoices/checkout works (INV-2026-0001). Please confirm the app should send customer_name + customer_phone for walk-ins, and that stock is reduced for products.
+```

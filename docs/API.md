@@ -212,3 +212,13 @@ Lists: query `page`, `page_size`, `search` + filters. Response `{items:[...], pa
 | Profile | `GET /api/v1/auth/me` (memberships), `POST /api/v1/auth/switch-salon {salon_id}` | typed |
 
 Not in the app yet: logo upload, shared-web, refunds, staff roles/permission editor, invoice PDF download, `POST ledger/income|transactions`.
+
+
+---
+## LIVE check (2026-11-30, real test login, nothing written about the login)
+Checked with a logged-in call: login, appointments (list), customers (list, stats, history), services, staff, products, ledger income/expenses/transactions + summaries, notifications, packages, settings/general, staff/roles, dashboard summary + charts, `POST invoices/checkout` (walk-in) and `GET invoices/{id}`.
+- Lists: appointments return `{items,page,page_size,total}` (snake_case fields); customers/services/staff/products/ledger return `{items,page,pageSize,total}` (camelCase). `page_size=100` works. `date_from/date_to` filter works; `from_date/to_date` is ignored.
+- Appointment item: `id, appointment_number, customer_id, customer_name, customer_phone, assigned_staff_id, staff_name, appointment_date, start_time, end_time, status, booking_source, notes, has_invoice, invoice_id, invoice_number, services[{id,name,quantity,unit_price:"85.00" (string),duration_minutes}]`. There is NO total_amount (app sums the services).
+- Customer history item (camelCase): `id, appointmentId, invoiceId, appointmentNumber, invoiceNumber, date, serviceName, staffName, price, durationMinutes, status`. Stats: `totalCustomers,totalVisits,totalRevenue,avgSpendPerCustomer`.
+- Checkout response matches the app (`id, invoice_number, subtotal, discount, tax, total, paid, outstanding, payment_status, pdf_url, salon{}, customer{}, items[{description,quantity,unit_price,line_total}], payments[]`).
+- Dashboard charts accept `from`/`to` (period names like week/last_7_days are rejected with 422).

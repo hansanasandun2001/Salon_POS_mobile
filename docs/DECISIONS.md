@@ -66,3 +66,4 @@ Format: `- YYYY-MM-DD — decision. Why: reason.`
 - 2026-11-30: POS Terminal is ONLINE only for now; offline shows the real network error (no fake invoice). Discount = absolute Rs. amount, full payment required, tax always 0 (web rules). Receipt = in-app page + text share + WhatsApp `wa.me` link.
 - 2026-11-30: Package upgrade shows the real error on failure (the web fakes success). Notifications can only be marked read (no delete endpoint). Header search icon removed (each list has its own search).
 - 2026-11-30: Profile: business list from `/auth/me` memberships, switch via `/auth/switch-salon` wipes the local DB first. Editing own name/phone has no endpoint (asked).
+- 2026-11-30: LIVE check done with a test login (login never stored). Shapes match the tolerant parsers; fixed customer history camelCase keys. Details in API.md "LIVE check" and BACKEND_QUESTIONS Part 3.

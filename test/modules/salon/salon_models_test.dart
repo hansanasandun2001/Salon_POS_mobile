@@ -132,4 +132,28 @@ void main() {
       expect(ReceiptPage.whatsappNumber(''), isNull);
     });
   });
+
+  test('live shapes: customer visit camelCase + appointment string price', () {
+    final v = CustomerVisit.fromJson({
+      'id': 'a_b',
+      'appointmentNumber': 'APT-0008',
+      'date': '2026-12-01',
+      'serviceName': 'Hydra Deep Facial',
+      'staffName': 'Isabella Gomez',
+      'price': 85.0,
+      'status': 'Approved',
+    });
+    expect(v.number, 'APT-0008');
+    expect(v.service, 'Hydra Deep Facial');
+    expect(v.staff, 'Isabella Gomez');
+    final s = AppointmentService.fromJson({
+      'id': 's1',
+      'name': 'Facial',
+      'quantity': 1,
+      'unit_price': '85.00',
+      'duration_minutes': 60,
+    });
+    expect(s.unitPrice, 85);
+    expect(s.serviceId, 's1');
+  });
 }
