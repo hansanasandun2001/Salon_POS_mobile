@@ -29,19 +29,27 @@ void main() {
   });
 
   test('staff sees only allowed tabs; home = first allowed', () {
-    const p = Permissions(Session(
-      role: UserRole.staff,
-      permissions: {SalonPermissions.checkoutCreate: true},
-    ));
+    const p = Permissions(
+      Session(
+        role: UserRole.staff,
+        permissions: {SalonPermissions.checkoutCreate: true},
+      ),
+    );
     final paths = visibleNavItems(const SalonModule(), p).map((i) => i.path);
-    expect(paths, [SalonModule.checkoutPath, morePath]);
-    expect(homePath(const SalonModule(), p), SalonModule.checkoutPath);
+    expect(paths, [
+      SalonModule.dashboardPath,
+      SalonModule.checkoutPath,
+      morePath,
+    ]);
+    expect(homePath(const SalonModule(), p), SalonModule.dashboardPath);
   });
 
   test('permissionFor matches tab roots and sub-pages', () {
     const m = SalonModule();
-    expect(m.permissionFor('/salon/checkout/pay'),
-        SalonPermissions.checkoutCreate);
+    expect(
+      m.permissionFor('/salon/checkout/pay'),
+      SalonPermissions.checkoutCreate,
+    );
     expect(m.permissionFor('/salon/dashboard'), SalonPermissions.dashboardView);
     expect(m.permissionFor('/more'), isNull);
   });

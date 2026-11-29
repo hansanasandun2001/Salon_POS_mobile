@@ -159,4 +159,63 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get languagePickerSubtitle =>
       'You can change this later on the login screen.';
+
+  @override
+  String get dashToday => 'Today';
+
+  @override
+  String get dashThisWeek => 'This week';
+
+  @override
+  String get dashThisMonth => 'This month';
+
+  @override
+  String get dashRevenue => 'Revenue';
+
+  @override
+  String get dashRevenueCaption => 'From completed sales';
+
+  @override
+  String get dashPayments => 'Payments received';
+
+  @override
+  String get dashAppointments => 'Bookings';
+
+  @override
+  String get dashCancelled => 'Cancelled';
+
+  @override
+  String get dashBookingRate => 'Booking rate';
+
+  @override
+  String get dashCustomers => 'Customers';
+
+  @override
+  String get dashSoldProducts => 'Products sold';
+
+  @override
+  String get dashOrdersChart => 'Service orders';
+
+  @override
+  String get dashTopServices => 'Top services';
+
+  @override
+  String get dashTopProducts => 'Top products';
+
+  @override
+  String get dashPaymentTypes => 'Payment types';
+
+  @override
+  String get dashEmptyTitle => 'No activity yet';
+
+  @override
+  String get dashEmptyMessage =>
+      'Sales and bookings for this period will show here.';
+
+  @override
+  String get dashNoAccessTitle => 'Nothing to show';
+
+  @override
+  String get dashNoAccessMessage =>
+      'Your account cannot see dashboard numbers. Ask the owner.';
 }

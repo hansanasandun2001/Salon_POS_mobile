@@ -159,4 +159,63 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get languagePickerSubtitle =>
       'இதை பின்னர் உள்நுழைவு திரையில் மாற்றலாம்.';
+
+  @override
+  String get dashToday => 'இன்று';
+
+  @override
+  String get dashThisWeek => 'இந்த வாரம்';
+
+  @override
+  String get dashThisMonth => 'இந்த மாதம்';
+
+  @override
+  String get dashRevenue => 'வருமானம்';
+
+  @override
+  String get dashRevenueCaption => 'முடிந்த விற்பனையிலிருந்து';
+
+  @override
+  String get dashPayments => 'பெற்ற கட்டணங்கள்';
+
+  @override
+  String get dashAppointments => 'முன்பதிவுகள்';
+
+  @override
+  String get dashCancelled => 'ரத்து செய்யப்பட்டவை';
+
+  @override
+  String get dashBookingRate => 'முன்பதிவு விகிதம்';
+
+  @override
+  String get dashCustomers => 'வாடிக்கையாளர்கள்';
+
+  @override
+  String get dashSoldProducts => 'விற்ற பொருட்கள்';
+
+  @override
+  String get dashOrdersChart => 'சேவை ஆர்டர்கள்';
+
+  @override
+  String get dashTopServices => 'சிறந்த சேவைகள்';
+
+  @override
+  String get dashTopProducts => 'சிறந்த பொருட்கள்';
+
+  @override
+  String get dashPaymentTypes => 'கட்டண வகைகள்';
+
+  @override
+  String get dashEmptyTitle => 'இன்னும் செயல்பாடு இல்லை';
+
+  @override
+  String get dashEmptyMessage =>
+      'இந்தக் காலத்தின் விற்பனையும் முன்பதிவுகளும் இங்கே தெரியும்.';
+
+  @override
+  String get dashNoAccessTitle => 'காட்ட எதுவும் இல்லை';
+
+  @override
+  String get dashNoAccessMessage =>
+      'உங்கள் கணக்கால் டாஷ்போர்டு எண்களைப் பார்க்க முடியாது. உரிமையாளரிடம் கேளுங்கள்.';
 }

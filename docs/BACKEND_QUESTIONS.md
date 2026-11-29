@@ -71,5 +71,12 @@ Hi team, thanks for fixing login. Mobile app (Flutter) still needs these answers
 
 8. Registration (postponed, SMTP): please send a real example of POST /auth/register/complete when ready.
 
+9. Dashboard (/api/v1/salon/dashboard/*): the spec has no example values.
+   - Which permission key must staff have to call the dashboard? Does it return 403 without it?
+   - Is "revenue" (summary) different from "payments"? (we show revenue as the big number)
+   - Do the chart "date" values come as YYYY-MM-DD? Are days with no orders included (as 0)?
+   - Are payment-types "type" values fixed keys (cash, card, ...) or free text? We need the list to translate them.
+   - We need an "upcoming appointments" list for the home screen: use GET /salon/appointments with a date filter? Please document its query params and response.
+
 Thanks!
 ```

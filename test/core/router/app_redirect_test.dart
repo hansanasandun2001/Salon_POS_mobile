@@ -10,7 +10,7 @@ void main() {
   const owner = Session(role: UserRole.owner);
   const staff = Session(
     role: UserRole.staff,
-    permissions: {'checkout.create': true},
+    permissions: {'accessPosCheckout': true},
   );
 
   String? go(AsyncValue<Session?> s, String loc, {bool dev = false}) =>
@@ -68,12 +68,14 @@ void main() {
     expect(go(o, AppPaths.splash), SalonModule.dashboardPath);
     expect(go(o, AppPaths.login), SalonModule.dashboardPath);
     const s = AsyncData<Session?>(staff);
-    expect(go(s, AppPaths.login), SalonModule.checkoutPath);
+    // The dashboard is open to everyone (it hides what staff may not see).
+    expect(go(s, AppPaths.login), SalonModule.dashboardPath);
   });
 
   test('staff is blocked from pages without permission', () {
     const s = AsyncData<Session?>(staff);
-    expect(go(s, SalonModule.dashboardPath), AppPaths.noAccess);
+    expect(go(s, SalonModule.customersPath), AppPaths.noAccess);
+    expect(go(s, SalonModule.dashboardPath), isNull);
     expect(go(s, SalonModule.checkoutPath), isNull);
     expect(go(s, AppPaths.more), isNull);
   });

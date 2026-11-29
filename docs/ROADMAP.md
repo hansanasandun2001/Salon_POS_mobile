@@ -36,7 +36,7 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 - [ ] [S] `/auth/me` on start-up + business switcher (`/auth/switch-salon`).
 
 ## Phase 3 — Salon MVP (the money path)
-- [ ] [S] Salon dashboard: summary cards (+ 1 chart).
+- [x] [S] Salon dashboard: summary cards (+ 1 chart). (Today/week/month tabs, role-based cards, chart, top lists. "Upcoming appointments" list comes with the Appointments task.)
 - [ ] [S] Appointments list (by date, status filter, pull-to-refresh).
 - [ ] [S] Appointment details + change status / cancel.
 - [ ] [S] Create appointment (customer, services, staff, time).

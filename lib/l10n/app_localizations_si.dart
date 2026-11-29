@@ -159,4 +159,63 @@ class AppLocalizationsSi extends AppLocalizations {
   @override
   String get languagePickerSubtitle =>
       'මෙය පසුව පිවිසුම් තිරයෙන් වෙනස් කළ හැක.';
+
+  @override
+  String get dashToday => 'අද';
+
+  @override
+  String get dashThisWeek => 'මේ සතිය';
+
+  @override
+  String get dashThisMonth => 'මේ මාසය';
+
+  @override
+  String get dashRevenue => 'ආදායම';
+
+  @override
+  String get dashRevenueCaption => 'සම්පූර්ණ කළ විකුණුම් වලින්';
+
+  @override
+  String get dashPayments => 'ලැබූ ගෙවීම්';
+
+  @override
+  String get dashAppointments => 'වෙන්කිරීම්';
+
+  @override
+  String get dashCancelled => 'අවලංගු කළ';
+
+  @override
+  String get dashBookingRate => 'වෙන්කිරීම් අනුපාතය';
+
+  @override
+  String get dashCustomers => 'පාරිභෝගිකයින්';
+
+  @override
+  String get dashSoldProducts => 'විකුණූ භාණ්ඩ';
+
+  @override
+  String get dashOrdersChart => 'සේවා ඇණවුම්';
+
+  @override
+  String get dashTopServices => 'ජනප්‍රිය සේවා';
+
+  @override
+  String get dashTopProducts => 'ජනප්‍රිය භාණ්ඩ';
+
+  @override
+  String get dashPaymentTypes => 'ගෙවීම් වර්ග';
+
+  @override
+  String get dashEmptyTitle => 'තවම ක්‍රියාකාරකමක් නැත';
+
+  @override
+  String get dashEmptyMessage =>
+      'මෙම කාලයේ විකුණුම් සහ වෙන්කිරීම් මෙහි පෙන්වයි.';
+
+  @override
+  String get dashNoAccessTitle => 'පෙන්වීමට කිසිවක් නැත';
+
+  @override
+  String get dashNoAccessMessage =>
+      'ඔබේ ගිණුමට උපකරණ පුවරුවේ සංඛ්‍යා බැලිය නොහැක. හිමිකරුගෙන් විමසන්න.';
 }

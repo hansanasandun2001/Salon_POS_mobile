@@ -66,6 +66,27 @@ No token → `401 {"detail":"Authentication required"}`.
 **Error shape:** `{"detail": "text"}` (422 uses `{"detail": [{"loc": [...], "msg": "...", "type": "..."}]}`).
 
 ## DASHBOARD
+**Verified 2026-11-29** against the live `/openapi.json`. All are `GET`, Bearer token, same query params:
+`period` = `today` | `this_week` | `this_month` (documented values), or `from` / `to` as `YYYY-MM-DD`.
+The mobile app only sends `period`. Top lists also accept `limit` (default 5).
+The OpenAPI file has NO real example values and does not say which permission the dashboard needs
+(asked in BACKEND_QUESTIONS → TO SEND).
+
+`GET /api/v1/salon/dashboard/summary` →
+```json
+{"revenue": 24800.0, "appointments": 3, "cancelled_appointments": 1, "appointment_rate": 67,
+ "customers": 5, "payments": 24800.0, "sold_products": 2}
+```
+`GET .../charts/service-orders` and `.../charts/product-orders` → `{"data": [{"date": "2026-11-29", "orders": 3}]}`
+`GET .../charts/top-services` → `{"data": [{"name": "Haircut", "orders": 12}]}`
+`GET .../charts/top-products` → `{"data": [{"name": "Shampoo", "quantity": 8}]}`
+`GET .../charts/payment-types` → `{"data": [{"type": "cash", "amount": 15000.0}]}`
+(Example values are made up; field names/types are from the spec.)
+
+Mobile gating (our own rule, until the backend says otherwise): money cards + payment types need
+`viewFinancialLedger`; booking cards + chart + top services need `viewAppointments`; customers card
+`viewCustomers`; sold products + top products `viewProducts`. Owner sees all.
+
 - `SUMMARY` → `/api/v1/salon/dashboard/summary`
 - `SERVICE_ORDERS` → `/api/v1/salon/dashboard/charts/service-orders`
 - `PRODUCT_ORDERS` → `/api/v1/salon/dashboard/charts/product-orders`

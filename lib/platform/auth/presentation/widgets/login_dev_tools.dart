@@ -22,7 +22,7 @@ class LoginDevTools extends ConsumerWidget {
             businessId: 'dev-biz',
             businessName: 'Dev Salon',
             permissions: role == UserRole.staff
-                ? const {'checkout.create': true}
+                ? const {'accessPosCheckout': true}
                 : const {},
           ),
           accessToken: 'dev',

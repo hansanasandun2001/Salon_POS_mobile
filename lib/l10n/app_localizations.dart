@@ -381,6 +381,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can change this later on the login screen.'**
   String get languagePickerSubtitle;
+
+  /// No description provided for @dashToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get dashToday;
+
+  /// No description provided for @dashThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get dashThisWeek;
+
+  /// No description provided for @dashThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get dashThisMonth;
+
+  /// No description provided for @dashRevenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Revenue'**
+  String get dashRevenue;
+
+  /// No description provided for @dashRevenueCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'From completed sales'**
+  String get dashRevenueCaption;
+
+  /// No description provided for @dashPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments received'**
+  String get dashPayments;
+
+  /// No description provided for @dashAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings'**
+  String get dashAppointments;
+
+  /// No description provided for @dashCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get dashCancelled;
+
+  /// No description provided for @dashBookingRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking rate'**
+  String get dashBookingRate;
+
+  /// No description provided for @dashCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers'**
+  String get dashCustomers;
+
+  /// No description provided for @dashSoldProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Products sold'**
+  String get dashSoldProducts;
+
+  /// No description provided for @dashOrdersChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Service orders'**
+  String get dashOrdersChart;
+
+  /// No description provided for @dashTopServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Top services'**
+  String get dashTopServices;
+
+  /// No description provided for @dashTopProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Top products'**
+  String get dashTopProducts;
+
+  /// No description provided for @dashPaymentTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment types'**
+  String get dashPaymentTypes;
+
+  /// No description provided for @dashEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity yet'**
+  String get dashEmptyTitle;
+
+  /// No description provided for @dashEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales and bookings for this period will show here.'**
+  String get dashEmptyMessage;
+
+  /// No description provided for @dashNoAccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to show'**
+  String get dashNoAccessTitle;
+
+  /// No description provided for @dashNoAccessMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot see dashboard numbers. Ask the owner.'**
+  String get dashNoAccessMessage;
 }
 
 class _AppLocalizationsDelegate

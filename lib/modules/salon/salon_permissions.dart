@@ -1,11 +1,17 @@
-/// Salon permission keys.
-/// GUESSED names — confirm with the backend (docs/BACKEND_QUESTIONS.md Q3)
-/// and change only here.
+/// Salon permission keys. These are the REAL camelCase keys the web app uses
+/// (docs/API.md). The full list is still asked (docs/BACKEND_QUESTIONS.md);
+/// change only here when it arrives.
 class SalonPermissions {
   const SalonPermissions._();
 
-  static const dashboardView = 'dashboard.view';
-  static const appointmentsView = 'appointments.view';
-  static const checkoutCreate = 'checkout.create';
-  static const customersView = 'customers.view';
+  /// The dashboard tab is open to every logged-in user. What it SHOWS is
+  /// filtered by the keys below (money cards need [ledgerView], etc.).
+  static const String? dashboardView = null;
+
+  static const appointmentsView = 'viewAppointments';
+  static const checkoutCreate = 'accessPosCheckout';
+  static const customersView = 'viewCustomers';
+  static const productsView = 'viewProducts';
+  static const servicesManage = 'manageServices';
+  static const ledgerView = 'viewFinancialLedger';
 }
