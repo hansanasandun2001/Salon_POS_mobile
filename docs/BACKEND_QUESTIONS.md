@@ -76,6 +76,8 @@ Hi team, thanks for fixing login. Mobile app (Flutter) still needs these answers
    - Is "revenue" (summary) different from "payments"? (we show revenue as the big number)
    - Do the chart "date" values come as YYYY-MM-DD? Are days with no orders included (as 0)?
    - Are payment-types "type" values fixed keys (cash, card, ...) or free text? We need the list to translate them.
+   - The web dashboard cards show a % ring (Revenue 30%, Customers 45%, Sold products 10%) and "Total Count". The summary API only gives `appointment_rate`. Where do the other % and "Total Count" come from? Can the summary return them (e.g. `revenue_percent`, `total_count`)? Until then the app shows no ring except on Appointments.
+   - The web has "Orders Based on Products" (charts/product-orders) with a 7-day range and Top lists with a 30-day range: do `period` values `last_7_days` / `last_30_days` exist? (spec lists only today, this_week, this_month)
    - We need an "upcoming appointments" list for the home screen: use GET /salon/appointments with a date filter? Please document its query params and response.
 
 Thanks!
