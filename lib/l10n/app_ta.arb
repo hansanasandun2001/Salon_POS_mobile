@@ -34,6 +34,7 @@
   "loginPassword": "கடவுச்சொல்",
   "loginButton": "உள்நுழைக",
   "loginFieldRequired": "இது தேவை",
+  "fieldEmailInvalid": "சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்",
   "loginInvalidCredentials": "மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு",
   "loginOffline": "இணைய இணைப்பு இல்லை. மீண்டும் முயற்சிக்கவும்.",
   "loginFailed": "உள்நுழைய முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",

@@ -121,6 +121,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get loginFieldRequired => 'இது தேவை';
 
   @override
+  String get fieldEmailInvalid => 'சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்';
+
+  @override
   String get loginInvalidCredentials => 'மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு';
 
   @override

@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 /// App settings that come from `--dart-define` at run/build time.
 /// Example: flutter run --dart-define=API_BASE_URL=https://example.com
 class Env {
@@ -6,10 +8,21 @@ class Env {
   /// Backend base URL. No default on purpose: if it is missing we want to know.
   static const String apiBaseUrl = String.fromEnvironment('API_BASE_URL');
 
-  /// Dev-only buttons/screens (fake sign-in, widget gallery). Off by default.
-  /// Turn on with --dart-define=DEV_TOOLS=true (debug builds only).
-  static const bool devTools = bool.fromEnvironment('DEV_TOOLS');
+  static const bool _devToolsFlag = bool.fromEnvironment('DEV_TOOLS');
 
-  /// True when API_BASE_URL was given.
-  static bool get hasApiBaseUrl => apiBaseUrl.isNotEmpty;
+  /// Dev-only buttons/screens (fake sign-in, widget gallery). Can never be
+  /// on in a release build, even if DEV_TOOLS=true is passed by mistake.
+  static bool get devTools => kDebugMode && _devToolsFlag;
+
+  /// True when API_BASE_URL was given AND is safe: HTTPS only. Plain http is
+  /// allowed in debug builds only (local backend / emulator).
+  static bool get hasApiBaseUrl => isSafeBaseUrl(apiBaseUrl);
+
+  /// HTTPS only; http only when [allowHttp] (debug builds).
+  static bool isSafeBaseUrl(String url, {bool? allowHttp}) {
+    final uri = Uri.tryParse(url.trim());
+    if (uri == null || uri.host.isEmpty) return false;
+    if (uri.scheme == 'https') return true;
+    return uri.scheme == 'http' && (allowHttp ?? kDebugMode);
+  }
 }

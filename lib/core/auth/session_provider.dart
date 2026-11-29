@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/auth/session.dart';
+import 'package:pos/core/db/database_providers.dart';
+import 'package:pos/core/utils/logger.dart';
 import 'package:pos/core/storage/secure_store.dart';
 
 /// The logged-in session, or `null` when logged out.
@@ -32,11 +34,19 @@ class SessionController extends AsyncNotifier<Session?> {
 
   /// Logout, or the refresh token was rejected.
   /// (Blocking logout while offline bills are pending comes with the sync task.)
+  /// Wipes tokens, session AND the local database (cache, outbox) so the next
+  /// user never sees this business's data.
   Future<void> signOut() async {
     await _store.clear();
+    try {
+      await ref.read(appDatabaseProvider).wipe();
+    } catch (e, st) {
+      AppLogger.e('Could not wipe local DB', error: e, stackTrace: st);
+    }
     state = const AsyncData(null);
   }
 }
 
-final sessionProvider =
-    AsyncNotifierProvider<SessionController, Session?>(SessionController.new);
+final sessionProvider = AsyncNotifierProvider<SessionController, Session?>(
+  SessionController.new,
+);

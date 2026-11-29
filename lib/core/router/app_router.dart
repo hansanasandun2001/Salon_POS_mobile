@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -33,7 +32,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       location: state.uri.path,
       module: ref.read(activeModuleProvider),
       perms: ref.read(permissionsProvider),
-      debugScreens: kDebugMode && Env.devTools,
+      debugScreens: Env.devTools,
       languageChosen: ref.read(localeProvider) != null,
       splashDone: ref.read(splashDoneProvider).hasValue,
     ),
@@ -44,7 +43,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const LanguagePickerScreen(),
       ),
       GoRoute(path: AppPaths.login, builder: (_, _) => const LoginScreen()),
-      if (kDebugMode && Env.devTools)
+      if (Env.devTools)
         GoRoute(
           path: AppPaths.devGallery,
           builder: (_, _) => const WidgetGalleryScreen(),

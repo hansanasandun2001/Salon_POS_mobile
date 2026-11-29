@@ -121,6 +121,9 @@ class AppLocalizationsSi extends AppLocalizations {
   String get loginFieldRequired => 'මෙය අනිවාර්යයි';
 
   @override
+  String get fieldEmailInvalid => 'වලංගු ඊමේල් ලිපිනයක් ඇතුළත් කරන්න';
+
+  @override
   String get loginInvalidCredentials => 'ඊමේල් හෝ මුරපදය වැරදියි';
 
   @override

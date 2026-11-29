@@ -304,6 +304,12 @@ abstract class AppLocalizations {
   /// **'This field is required'**
   String get loginFieldRequired;
 
+  /// No description provided for @fieldEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get fieldEmailInvalid;
+
   /// No description provided for @loginInvalidCredentials.
   ///
   /// In en, this message translates to:

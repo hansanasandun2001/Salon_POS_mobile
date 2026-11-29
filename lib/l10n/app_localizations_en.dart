@@ -121,6 +121,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginFieldRequired => 'This field is required';
 
   @override
+  String get fieldEmailInvalid => 'Enter a valid email address';
+
+  @override
   String get loginInvalidCredentials => 'Wrong email or password';
 
   @override

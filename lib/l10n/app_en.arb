@@ -41,6 +41,7 @@
   "loginPassword": "Password",
   "loginButton": "Sign in",
   "loginFieldRequired": "This field is required",
+  "fieldEmailInvalid": "Enter a valid email address",
   "loginInvalidCredentials": "Wrong email or password",
   "loginOffline": "No internet connection. Please try again.",
   "loginFailed": "Could not sign in. Please try again.",

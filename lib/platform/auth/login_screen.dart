@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/config/env.dart';
@@ -6,6 +5,7 @@ import 'package:pos/core/network/api_exception.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
+import 'package:pos/core/utils/validators.dart';
 import 'package:pos/core/widgets/app_button.dart';
 import 'package:pos/core/widgets/app_text_field.dart';
 import 'package:pos/l10n/app_localizations.dart';
@@ -37,7 +37,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   void _submit() {
     setState(() => _showErrors = true);
-    if (_email.text.trim().isEmpty || _password.text.isEmpty) return;
+    if (_email.text.trim().isEmpty ||
+        !Validators.email(_email.text) ||
+        _password.text.isEmpty) {
+      return;
+    }
     FocusScope.of(context).unfocus();
     ref
         .read(loginControllerProvider.notifier)
@@ -94,7 +98,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.next,
                 enabled: !login.isLoading,
-                errorText: _requiredError(_email.text, l10n),
+                errorText: _requiredError(_email.text, l10n) ??
+                    (_showErrors && !Validators.email(_email.text)
+                        ? l10n.fieldEmailInvalid
+                        : null),
                 onChanged: (_) => setState(() {}),
               ),
               const SizedBox(height: AppSpacing.md),
@@ -138,7 +145,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 variant: AppButtonVariant.secondary,
                 onPressed: _comingSoon,
               ),
-              if (kDebugMode && Env.devTools) ...[
+              if (Env.devTools) ...[
                 const SizedBox(height: AppSpacing.xl),
                 const LoginDevTools(),
               ],
