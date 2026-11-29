@@ -13,6 +13,10 @@ class AuthApi {
     '/api/v1/auth/login',
     data: {'email': email, 'password': password},
   );
+
+  /// Current user + role + permissions (needs the Bearer token).
+  Future<Map<String, dynamic>> me() =>
+      _client.get<Map<String, dynamic>>('/api/v1/auth/me');
 }
 
 final authApiProvider = Provider<AuthApi>(

@@ -9,6 +9,9 @@ Copied from the web app's `src/config/api.config.ts` on 2026-11-27. Extra endpoi
 
 Update this file when the backend changes. Claude must not read the web repo for endpoints.
 
+**Verified 2026-11-29** against the live `/openapi.json` (auth section below) and with real calls
+(wrong password → `401 {"detail":"Invalid email or password"}`).
+
 
 ## AUTH
 - `LOGIN` → `/api/v1/auth/login`
@@ -22,6 +25,45 @@ Update this file when the backend changes. Claude must not read the web repo for
 - `PASSWORD_RESET_VERIFY_OTP` → `/api/v1/auth/password-reset/verify-otp`
 - `PASSWORD_RESET_RESEND_OTP` → `/api/v1/auth/password-reset/resend-otp`
 - `PASSWORD_RESET_CONFIRM` → `/api/v1/auth/password-reset/confirm`
+
+### Auth details (real shapes)
+**POST `/api/v1/auth/login`** (no token). Body: `{"email": "a@b.com", "password": "..." , "salon_id": "optional"}`.
+Response 200 (flat JSON, same shape for `/auth/refresh` and `/auth/switch-salon`):
+```json
+{
+  "access_token": "...", "refresh_token": "... or null", "token_type": "bearer", "expires_in": 3600,
+  "user_id": "...", "salon_id": "...", "salon_name": "... or null", "role": "<string>",
+  "is_superuser": false,
+  "salons": [{"id": "...", "name": "...", "slug": "...", "role": "...", "is_active": true}],
+  "permissions": {"viewProducts": true, "manageStaff": false}
+}
+```
+- Has NO user name/email and NO `pos_type`. The app reads name/email from `/auth/me` and uses `salon` as POS type for now.
+- Permission keys are camelCase (the web uses `accessPosCheckout`, `manageServices`, `manageStaff`, `viewAppointments`,
+  `viewCustomers`, `viewFinancialLedger`, `viewProducts`). Full list: still asked (BACKEND_QUESTIONS).
+- Role is a free string. Web rule (we copy it): role containing `admin`, `owner`, `salon_manager` or `is_superuser` = full access; anything else = staff.
+
+**POST `/api/v1/auth/refresh`** (no token). Body `{"refresh_token": "..."}`. Response 200 = same as login.
+`refresh_token` may be `null` → keep the old one. Bad token → `401 {"detail":"Invalid authentication token"}`.
+Access token lives `expires_in` seconds (default 3600).
+
+**GET `/api/v1/auth/me`** (Bearer). Response 200:
+```json
+{
+  "id": "...", "email": "...", "full_name": "... or null", "phone": "... or null",
+  "is_active": true, "is_superuser": false,
+  "current_salon_id": "...", "current_role": "<string>",
+  "memberships": [{"id": "...", "salon_id": "...", "salon_name": "...", "salon_slug": "...", "role_name": "...", "is_active": true}],
+  "permissions": {"viewProducts": true}
+}
+```
+No token → `401 {"detail":"Authentication required"}`.
+
+**POST `/api/v1/auth/switch-salon`** (Bearer). Body `{"salon_id": "..."}`. Response = login response.
+
+**Logout:** there is NO logout endpoint. Logout is on the phone only: delete tokens + session from secure storage.
+
+**Error shape:** `{"detail": "text"}` (422 uses `{"detail": [{"loc": [...], "msg": "...", "type": "..."}]}`).
 
 ## DASHBOARD
 - `SUMMARY` → `/api/v1/salon/dashboard/summary`

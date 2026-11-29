@@ -35,9 +35,25 @@ void main() {
   });
 
   test('unknown role from backend is treated as staff', () {
-    final s = Session.fromLoginResponse({
-      'user': {'role': 'cashier'},
-    });
+    final s = Session.fromLoginResponse({'role': 'cashier'});
     expect(s.role, UserRole.staff);
+  });
+
+  test('real login JSON: owner/admin = owner, permissions are read', () {
+    final json = {
+      'access_token': 'a',
+      'user_id': 'u1',
+      'salon_id': 's1',
+      'salon_name': 'Test Salon',
+      'role': 'Admin',
+      'permissions': {'viewProducts': true, 'manageStaff': false},
+    };
+    final s = Session.fromLoginResponse(json);
+    expect(s.role, UserRole.owner);
+    expect(s.businessId, 's1');
+    expect(s.permissions['viewProducts'], isTrue);
+    final staff = Session.fromLoginResponse({...json, 'role': 'Cashier'});
+    expect(Permissions(staff).can('viewProducts'), isTrue);
+    expect(Permissions(staff).can('manageStaff'), isFalse);
   });
 }

@@ -32,31 +32,58 @@ abstract class Session with _$Session {
 
   bool get isOwner => role == UserRole.owner;
 
-  /// Builds a session from the login / register-complete / auth-me response.
-  /// ASSUMED shape (docs/BACKEND_QUESTIONS.md Q3): top-level `user`, `salon`,
-  /// `permissions`; role in `user.role`. Unknown role → staff (safest).
+  /// Builds a session from the REAL login / refresh response (flat JSON):
+  /// `user_id`, `salon_id`, `salon_name`, `role`, `is_superuser`, `permissions`.
+  /// It has no user name/email: [withProfile] adds them from `/auth/me`.
   factory Session.fromLoginResponse(Map<String, dynamic> json) {
-    final user = _map(json['user']);
-    final business = _map(json['salon'] ?? json['business']);
-    final roleText = (user['role'] ?? json['role'] ?? '').toString();
     final perms = <String, bool>{};
-    final rawPerms = json['permissions'] ?? user['permissions'];
+    final rawPerms = json['permissions'];
     if (rawPerms is Map) {
       rawPerms.forEach((k, v) => perms[k.toString()] = v == true);
     }
     return Session(
-      role: roleText.toLowerCase() == 'owner' ? UserRole.owner : UserRole.staff,
+      role:
+          _isOwnerRole(
+            (json['role'] ?? '').toString(),
+            json['is_superuser'] == true,
+          )
+          ? UserRole.owner
+          : UserRole.staff,
       permissions: perms,
-      userId: (user['id'] ?? '').toString(),
-      userName: (user['name'] ?? user['full_name'] ?? '').toString(),
-      userEmail: (user['email'] ?? '').toString(),
-      businessId: (business['id'] ?? '').toString(),
-      businessName: (business['name'] ?? '').toString(),
-      posType: (business['pos_type'] ?? business['industry'] ?? 'salon')
-          .toString(),
+      userId: (json['user_id'] ?? '').toString(),
+      businessId: (json['salon_id'] ?? '').toString(),
+      businessName: (json['salon_name'] ?? '').toString(),
     );
   }
 
-  static Map<String, dynamic> _map(Object? v) =>
-      v is Map ? Map<String, dynamic>.from(v) : <String, dynamic>{};
+  /// Adds name/email (and fresh role/permissions) from the `/auth/me` JSON.
+  Session withProfile(Map<String, dynamic> me) {
+    final perms = <String, bool>{};
+    final rawPerms = me['permissions'];
+    if (rawPerms is Map) {
+      rawPerms.forEach((k, v) => perms[k.toString()] = v == true);
+    }
+    final roleText = (me['current_role'] ?? '').toString();
+    return copyWith(
+      role: roleText.isEmpty
+          ? role
+          : (_isOwnerRole(roleText, me['is_superuser'] == true)
+                ? UserRole.owner
+                : UserRole.staff),
+      permissions: rawPerms is Map ? perms : permissions,
+      userName: (me['full_name'] ?? '').toString(),
+      userEmail: (me['email'] ?? '').toString(),
+    );
+  }
+
+  /// Same rule as the web app: admin / owner / salon manager / superuser
+  /// have every permission. Anything else is staff (safest).
+  static bool _isOwnerRole(String role, bool isSuperuser) {
+    final r = role.toLowerCase();
+    return isSuperuser ||
+        r.contains('admin') ||
+        r.contains('owner') ||
+        r.contains('salon_manager') ||
+        r.contains('salon manager');
+  }
 }

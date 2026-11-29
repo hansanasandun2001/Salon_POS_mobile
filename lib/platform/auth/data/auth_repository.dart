@@ -15,19 +15,26 @@ class AuthRepository {
     final json = await _api.login(email: email, password: password);
     final access = json['access_token'];
     final refresh = json['refresh_token'];
-    if (access is! String || refresh is! String) {
+    if (access is! String || refresh is! String || refresh.isEmpty) {
       throw const ApiException(
         type: ApiErrorType.unknown,
         message: 'Unexpected login response.',
       );
     }
-    await _ref
-        .read(sessionProvider.notifier)
-        .signIn(
-          session: Session.fromLoginResponse(json),
-          accessToken: access,
-          refreshToken: refresh,
-        );
+    final notifier = _ref.read(sessionProvider.notifier);
+    var session = Session.fromLoginResponse(json);
+    await notifier.signIn(
+      session: session,
+      accessToken: access,
+      refreshToken: refresh,
+    );
+    // Login has no name/email: fetch them. Failure here must not block login.
+    try {
+      session = session.withProfile(await _api.me());
+      await notifier.replaceSession(session);
+    } on ApiException {
+      // Keep the basic session; the name stays empty until the next start.
+    }
   }
 }
 
