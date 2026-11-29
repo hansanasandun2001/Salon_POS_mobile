@@ -7,6 +7,7 @@ import 'package:pos/modules/salon/features/dashboard/presentation/dashboard_scre
 import 'package:pos/modules/salon/features/services/presentation/services_screen.dart';
 import 'package:pos/modules/salon/features/staff/presentation/staff_screen.dart';
 import 'package:pos/modules/salon/features/products/presentation/products_screen.dart';
+import 'package:pos/modules/salon/features/ledger/presentation/ledger_screens.dart';
 import 'package:pos/modules/salon/salon_permissions.dart';
 import 'package:pos/modules/salon/salon_tab_placeholder.dart';
 
@@ -24,6 +25,7 @@ class SalonModule extends PosModule {
   static const ledgerPath = '/salon/ledger';
   static const incomePath = '/salon/ledger/income';
   static const expensesPath = '/salon/ledger/expenses';
+  static const transactionsPath = '/salon/ledger/transactions';
   static const settingsPath = '/salon/settings';
   static const packagesPath = '/salon/packages';
 
@@ -138,6 +140,12 @@ class SalonModule extends PosModule {
           label: (c) => AppLocalizations.of(c).navExpenses,
           permission: SalonPermissions.ledgerView,
         ),
+        DrawerItem(
+          path: transactionsPath,
+          icon: Icons.swap_horiz_rounded,
+          label: (c) => AppLocalizations.of(c).navTransactions,
+          permission: SalonPermissions.ledgerView,
+        ),
       ],
     ),
   ];
@@ -183,6 +191,10 @@ class SalonModule extends PosModule {
   static final Map<String, Widget Function()> _screens = {
     dashboardPath: () => const DashboardScreen(),
     customersPath: () => const CustomersScreen(),
+    ledgerPath: () => const IncomeScreen(),
+    incomePath: () => const IncomeScreen(),
+    expensesPath: () => const ExpensesScreen(),
+    transactionsPath: () => const TransactionsScreen(),
     productsPath: () => const ProductsScreen(),
     staffPath: () => const StaffScreen(),
     servicesPath: () => const ServicesScreen(),

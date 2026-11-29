@@ -648,4 +648,100 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get productNoMovements => 'තවම තොග වෙනස්කම් නැත';
+
+  @override
+  String get navTransactions => 'ගනුදෙනු';
+
+  @override
+  String get ledgerSearch => 'සොයන්න';
+
+  @override
+  String get ledgerDateRange => 'දින පරාසය';
+
+  @override
+  String get ledgerClearDates => 'දින ඉවත් කරන්න';
+
+  @override
+  String get incomeTotal => 'මුළු ආදායම';
+
+  @override
+  String get incomeService => 'සේවා ආදායම';
+
+  @override
+  String get incomeProduct => 'නිෂ්පාදන ආදායම';
+
+  @override
+  String get incomeNone => 'ආදායම් වාර්තා නැත';
+
+  @override
+  String get expenseTotal => 'මුළු වියදම්';
+
+  @override
+  String get expenseThisMonth => 'මෙම මාසය';
+
+  @override
+  String get expenseCategoryCount => 'කාණ්ඩ';
+
+  @override
+  String get expenseNone => 'තවම වියදම් නැත';
+
+  @override
+  String get expenseNoneMessage => 'වියදමක් සටහන් කිරීමට එක් කරන්න ඔබන්න.';
+
+  @override
+  String get expenseAdd => 'වියදමක් එක් කරන්න';
+
+  @override
+  String get expenseEdit => 'වියදම සංස්කරණය';
+
+  @override
+  String get expenseTitleField => 'මාතෘකාව';
+
+  @override
+  String get expensePayment => 'ගෙවීම් ක්‍රමය';
+
+  @override
+  String get expenseDeleteMessage => 'මෙම වියදම මකන්නද?';
+
+  @override
+  String get txCount => 'ගනුදෙනු';
+
+  @override
+  String get txReceived => 'ලැබුණු';
+
+  @override
+  String get txRefunded => 'ආපසු ගෙවූ';
+
+  @override
+  String get txNone => 'ගනුදෙනු නැත';
+
+  @override
+  String get txPayment => 'ගෙවීම';
+
+  @override
+  String get txRefund => 'ආපසු ගෙවීම';
+
+  @override
+  String get txSuccessful => 'සාර්ථකයි';
+
+  @override
+  String get txFailed => 'අසාර්ථකයි';
+
+  @override
+  String get payCash => 'මුදල්';
+
+  @override
+  String get payCard => 'කාඩ්පත';
+
+  @override
+  String get payBank => 'බැංකු මාරුව';
+
+  @override
+  String get payDigital => 'ඩිජිටල් / QR';
+
+  @override
+  String get typeService => 'සේවා';
+
+  @override
+  String get typeProduct => 'නිෂ්පාදන';
 }

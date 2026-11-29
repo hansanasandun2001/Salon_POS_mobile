@@ -655,4 +655,100 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get productNoMovements => 'இன்னும் இருப்பு மாற்றங்கள் இல்லை';
+
+  @override
+  String get navTransactions => 'பரிவர்த்தனைகள்';
+
+  @override
+  String get ledgerSearch => 'தேடு';
+
+  @override
+  String get ledgerDateRange => 'தேதி வரம்பு';
+
+  @override
+  String get ledgerClearDates => 'தேதிகளை அழி';
+
+  @override
+  String get incomeTotal => 'மொத்த வருமானம்';
+
+  @override
+  String get incomeService => 'சேவை வருமானம்';
+
+  @override
+  String get incomeProduct => 'பொருள் வருமானம்';
+
+  @override
+  String get incomeNone => 'வருமானப் பதிவுகள் இல்லை';
+
+  @override
+  String get expenseTotal => 'மொத்த செலவுகள்';
+
+  @override
+  String get expenseThisMonth => 'இந்த மாதம்';
+
+  @override
+  String get expenseCategoryCount => 'வகைகள்';
+
+  @override
+  String get expenseNone => 'இன்னும் செலவுகள் இல்லை';
+
+  @override
+  String get expenseNoneMessage => 'செலவைப் பதிவு செய்ய சேர் என்பதை தட்டவும்.';
+
+  @override
+  String get expenseAdd => 'செலவைச் சேர்';
+
+  @override
+  String get expenseEdit => 'செலவைத் திருத்து';
+
+  @override
+  String get expenseTitleField => 'தலைப்பு';
+
+  @override
+  String get expensePayment => 'கட்டண முறை';
+
+  @override
+  String get expenseDeleteMessage => 'இந்த செலவை நீக்கவா?';
+
+  @override
+  String get txCount => 'பரிவர்த்தனைகள்';
+
+  @override
+  String get txReceived => 'பெறப்பட்டது';
+
+  @override
+  String get txRefunded => 'திரும்பக் கொடுக்கப்பட்டது';
+
+  @override
+  String get txNone => 'பரிவர்த்தனைகள் இல்லை';
+
+  @override
+  String get txPayment => 'கட்டணம்';
+
+  @override
+  String get txRefund => 'பணத்திருப்பம்';
+
+  @override
+  String get txSuccessful => 'வெற்றி';
+
+  @override
+  String get txFailed => 'தோல்வி';
+
+  @override
+  String get payCash => 'பணம்';
+
+  @override
+  String get payCard => 'அட்டை';
+
+  @override
+  String get payBank => 'வங்கி பரிமாற்றம்';
+
+  @override
+  String get payDigital => 'டிஜிட்டல் / QR';
+
+  @override
+  String get typeService => 'சேவை';
+
+  @override
+  String get typeProduct => 'பொருள்';
 }

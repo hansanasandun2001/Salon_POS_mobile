@@ -1305,6 +1305,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No stock changes yet'**
   String get productNoMovements;
+
+  /// No description provided for @navTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get navTransactions;
+
+  /// No description provided for @ledgerSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get ledgerSearch;
+
+  /// No description provided for @ledgerDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Date range'**
+  String get ledgerDateRange;
+
+  /// No description provided for @ledgerClearDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear dates'**
+  String get ledgerClearDates;
+
+  /// No description provided for @incomeTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total income'**
+  String get incomeTotal;
+
+  /// No description provided for @incomeService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service income'**
+  String get incomeService;
+
+  /// No description provided for @incomeProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product income'**
+  String get incomeProduct;
+
+  /// No description provided for @incomeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No income records'**
+  String get incomeNone;
+
+  /// No description provided for @expenseTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total expenses'**
+  String get expenseTotal;
+
+  /// No description provided for @expenseThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get expenseThisMonth;
+
+  /// No description provided for @expenseCategoryCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get expenseCategoryCount;
+
+  /// No description provided for @expenseNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses yet'**
+  String get expenseNone;
+
+  /// No description provided for @expenseNoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Add to record an expense.'**
+  String get expenseNoneMessage;
+
+  /// No description provided for @expenseAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get expenseAdd;
+
+  /// No description provided for @expenseEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit expense'**
+  String get expenseEdit;
+
+  /// No description provided for @expenseTitleField.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get expenseTitleField;
+
+  /// No description provided for @expensePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get expensePayment;
+
+  /// No description provided for @expenseDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this expense? This cannot be undone.'**
+  String get expenseDeleteMessage;
+
+  /// No description provided for @txCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get txCount;
+
+  /// No description provided for @txReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get txReceived;
+
+  /// No description provided for @txRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get txRefunded;
+
+  /// No description provided for @txNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions'**
+  String get txNone;
+
+  /// No description provided for @txPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get txPayment;
+
+  /// No description provided for @txRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get txRefund;
+
+  /// No description provided for @txSuccessful.
+  ///
+  /// In en, this message translates to:
+  /// **'Successful'**
+  String get txSuccessful;
+
+  /// No description provided for @txFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get txFailed;
+
+  /// No description provided for @payCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get payCash;
+
+  /// No description provided for @payCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get payCard;
+
+  /// No description provided for @payBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer'**
+  String get payBank;
+
+  /// No description provided for @payDigital.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital / QR'**
+  String get payDigital;
+
+  /// No description provided for @typeService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get typeService;
+
+  /// No description provided for @typeProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get typeProduct;
 }
 
 class _AppLocalizationsDelegate

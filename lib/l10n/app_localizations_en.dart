@@ -651,4 +651,101 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get productNoMovements => 'No stock changes yet';
+
+  @override
+  String get navTransactions => 'Transactions';
+
+  @override
+  String get ledgerSearch => 'Search';
+
+  @override
+  String get ledgerDateRange => 'Date range';
+
+  @override
+  String get ledgerClearDates => 'Clear dates';
+
+  @override
+  String get incomeTotal => 'Total income';
+
+  @override
+  String get incomeService => 'Service income';
+
+  @override
+  String get incomeProduct => 'Product income';
+
+  @override
+  String get incomeNone => 'No income records';
+
+  @override
+  String get expenseTotal => 'Total expenses';
+
+  @override
+  String get expenseThisMonth => 'This month';
+
+  @override
+  String get expenseCategoryCount => 'Categories';
+
+  @override
+  String get expenseNone => 'No expenses yet';
+
+  @override
+  String get expenseNoneMessage => 'Tap Add to record an expense.';
+
+  @override
+  String get expenseAdd => 'Add expense';
+
+  @override
+  String get expenseEdit => 'Edit expense';
+
+  @override
+  String get expenseTitleField => 'Title';
+
+  @override
+  String get expensePayment => 'Payment method';
+
+  @override
+  String get expenseDeleteMessage =>
+      'Delete this expense? This cannot be undone.';
+
+  @override
+  String get txCount => 'Transactions';
+
+  @override
+  String get txReceived => 'Received';
+
+  @override
+  String get txRefunded => 'Refunded';
+
+  @override
+  String get txNone => 'No transactions';
+
+  @override
+  String get txPayment => 'Payment';
+
+  @override
+  String get txRefund => 'Refund';
+
+  @override
+  String get txSuccessful => 'Successful';
+
+  @override
+  String get txFailed => 'Failed';
+
+  @override
+  String get payCash => 'Cash';
+
+  @override
+  String get payCard => 'Card';
+
+  @override
+  String get payBank => 'Bank transfer';
+
+  @override
+  String get payDigital => 'Digital / QR';
+
+  @override
+  String get typeService => 'Service';
+
+  @override
+  String get typeProduct => 'Product';
 }
