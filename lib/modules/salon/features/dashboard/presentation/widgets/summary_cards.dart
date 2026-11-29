@@ -77,6 +77,11 @@ class _TwoColumns extends StatelessWidget {
     final rows = <Widget>[];
     for (var i = 0; i < children.length; i += 2) {
       if (i > 0) rows.add(const SizedBox(height: AppSpacing.listGap));
+      // A lonely last card spans the full width, so there is no empty hole.
+      if (i + 1 >= children.length && children.length > 1) {
+        rows.add(children[i]);
+        continue;
+      }
       rows.add(
         IntrinsicHeight(
           child: Row(
