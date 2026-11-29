@@ -41,21 +41,21 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 - [x] [S] Dashboard redesign 2/3 (+ This year / Last 7 / Last 30 days via `from`/`to`, like the web): rebuild dashboard screen to match web (header + "Today ▾" chip, 2×2 gradient cards, Services + Products bar charts each with own "Last 7 days ▾" chip, Top products/services progress lists, Payment types). Section-wise providers; real backend data only (ring % only on Appointments card = `appointment_rate`). Check si/ta.
 - [x] [S] Dashboard redesign 3/3: nicer placeholder tabs (no email dump), one AppBar style on every tab.
 - [x] [S] Web wording everywhere (Appointments, POS Terminal, Revenues ...), header bar (search, bell, POS Terminal, avatar), side drawer by permission, dashboard matched to the web screenshot (4 cards + honest % rings, Summary chip, "Orders Based on ..." charts, top lists). Bottom nav = 4 main screens.
-- [ ] [S] Appointments list (by date, status filter, pull-to-refresh).
-- [ ] [S] Appointment details + change status / cancel.
-- [ ] [S] Create appointment (customer, services, staff, time).
+- [x] [S] Appointments list (by date, status filter, pull-to-refresh). (done 2026-11-30)
+- [x] [S] Appointment details + change status / cancel. (done; status flow Open → Approved → In Progress → Done needs invoice)
+- [x] [S] Create appointment (customer, services, staff, time). (done; also edit)
 - [ ] [O] Plan checkout flow (cart, payments, invoice, offline save) before coding.
 - [ ] [S] Cache services/products/customers/staff in drift (refresh on open + pull).
 - [ ] [S] Checkout: cart + billing reading from local DB.
 - [ ] [S] Pay online → `/invoices/checkout`; pay offline → save bill + outbox row + local receipt.
 - [ ] [S] SyncEngine + salon checkout OutboxHandler: idempotency key, retry with back-off, pending badge, logout/switch guard (OFFLINE_SYNC.md §3).
 - [ ] [S] "Sync problems" screen (failed bills: retry / edit / delete).
-- [ ] [S] Invoice view + PDF share + WhatsApp send.
+- [x] [S] Invoice view + PDF share + WhatsApp send. (receipt page + text share + WhatsApp deep link done; PDF download later)
 
 ## Phase 4 — Catalogue & customers
-- [ ] [S] Services list/search + add/edit + toggle.
-- [ ] [S] Products list + stock in/adjust.
-- [ ] [S] Customers list + details + history.
+- [x] [S] Services list/search + add/edit + toggle. (done)
+- [x] [S] Products list + stock in/adjust. (done)
+- [x] [S] Customers list + details + history. (done)
 
 ## Phase 5 — Offline + release
 - [ ] [S] Read-only offline cache for appointments / dashboard.
@@ -65,8 +65,8 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 - [ ] [H] Google Play internal testing track.
 
 ## Phase 6 — Later
-- [ ] Staff management screens (add staff, set roles)
-- [ ] Ledger (permission `viewFinancialLedger`): Income (read-only), Expenses (add/edit/delete + categories), Transactions (read-only). There is NO separate "Reports" module in the web, so the app has none either. Totals come from the `/ledger/*/stats` or `/summary` endpoints if they work, else from the server-filtered list.
+- [x] Staff management screens (add staff, set roles) (list/add/edit/toggle/delete done; roles & permission editor later)
+- [x] Ledger (permission `viewFinancialLedger`): Income (read-only), Expenses (add/edit/delete + categories), Transactions (read-only). There is NO separate "Reports" module in the web, so the app has none either. Totals come from the `/ledger/*/stats` or `/summary` endpoints if they work, else from the server-filtered list. (Income, Expenses, Transactions done)
 - [ ] Bluetooth thermal printer
 - [ ] iOS build
 - [ ] POS type #2 module (when backend is ready) — start with [O]
@@ -75,13 +75,23 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 Every chunk: real backend only, web wording, permission-aware, skeleton / empty / error+retry / pull-to-refresh / offline message, validation, confirm-before-delete, success snackbar, session-expired -> login, si/ta fit, haptics, a11y labels, tests, `flutter analyze` clean.
 - [x] A1. % rings only when exact (only Appointments `appointment_rate`); removed the made-up rings.
 - [x] A2. Premium UI: floating nav bar, gradient/raised header, soft-shadow cards, glow primary button, dialogs/sheets/snackbars, page transitions. DESIGN.md updated.
-- [ ] C0. Shared list kit: `PagedListView` (skeleton, empty, error+retry, pull-to-refresh, load-more), `ConfirmDialog`, success/error snackbar helper, shared list/ paging models.
-- [ ] B1. Appointments: list (search/status/date, server filter), calendar day strip, details, create/edit, status change, cancel.
-- [ ] B2. Customers: list + search, profile, history, add/edit.
-- [ ] B3. Services: list + add/edit/toggle (+ categories).
-- [ ] B4. Staff: list, add/edit, toggle, roles.
-- [ ] B5. Products: list, add/edit, stock in / adjustment, movements.
-- [ ] B6. POS Terminal / Checkout: cart (services + products), discount, payment, receipt (+ offline outbox, see Phase 3 tasks).
-- [ ] B7. Ledger: Income, Expenses (add/edit/delete + categories), Transactions.
-- [ ] B8. Packages, Notifications, Settings, Profile (edit name/phone, switch business, language, logout).
+- [x] C0. Shared list kit: `PagedListView` (skeleton, empty, error+retry, pull-to-refresh, load-more), `ConfirmDialog`, success/error snackbar helper, shared list/ paging models.
+- [x] B1. Appointments: list (search/status/date, server filter), calendar day strip, details, create/edit, status change, cancel.
+- [x] B2. Customers: list + search, profile, history, add/edit.
+- [x] B3. Services: list + add/edit/toggle (+ categories). (categories live under Settings)
+- [x] B4. Staff: list, add/edit, toggle, roles. (roles dropdown only; no role editor)
+- [x] B5. Products: list, add/edit, stock in / adjustment, movements. (movements API wired in repo, no history screen yet)
+- [x] B6. POS Terminal / Checkout: cart (services + products), discount, payment, receipt (+ offline outbox, see Phase 3 tasks). (ONLINE only. Offline outbox/sync still open, see Phase 3 tasks)
+- [x] B7. Ledger: Income, Expenses (add/edit/delete + categories), Transactions.
+- [x] B8. Packages, Notifications, Settings, Profile (edit name/phone, switch business, language, logout). (Profile edit name/phone not possible: no backend endpoint)
 - [ ] B9. Final QA pass: small phones, si/ta overflow, accessibility, offline.
+
+## Phase 8 - Security / UI / speed pass (2026-11-30)
+- [x] Dashboard Top lists: bars = value / highest value (test added).
+- [x] Flat, simple bottom nav + app bar (DESIGN.md, DECISIONS.md updated).
+- [x] Performance clean-up: unused packages removed, lazy lists, autoDispose providers, no heavy animations.
+- [x] Security pass + `docs/SECURITY.md` (https only, wipe on logout, validators, release hardening).
+- [ ] LIVE check of every screen with a test login (the login was not available on 2026-11-30): confirm JSON shapes, fix parsers.
+- [ ] Offline checkout (drift outbox + SyncEngine) and cached lists.
+- [ ] Refund screen, logo upload, staff roles/permission editor, invoice PDF.
+- [ ] B9 QA pass: small phones, si/ta overflow, accessibility, offline.

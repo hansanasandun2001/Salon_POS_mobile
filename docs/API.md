@@ -190,3 +190,25 @@ Mobile gating (our own rule, until the backend says otherwise): money cards + pa
 ## PACKAGES
 - `BASE` → `/api/v1/salon/packages`
 - `REQUEST_UPGRADE` → `/api/v1/salon/packages/request-upgrade`
+
+
+---
+## Screen endpoints used by the app (added 2026-11-30)
+**How this was checked:** from the live public `GET /openapi.json` (request bodies, query params and TYPED responses). It was NOT checked with a logged-in call (no test login was available), so every item below marked **(untyped)** has no response schema in the spec and the app reads it with tolerant parsing (`lib/core/data/json_read.dart`) from the web analysis. Open questions: BACKEND_QUESTIONS.md → TO SEND → Part 2.
+Lists: query `page`, `page_size`, `search` + filters. Response `{items:[...], page, pageSize, total}` (typed) or a bare array; the app accepts both (`parsePage`).
+
+| Screen | Calls (all `/api/v1/salon/...`) | Typed? |
+|---|---|---|
+| Customers | `GET customers?page&page_size&search`, `GET customers/stats`, `GET customers/{id}/history`, `POST customers`, `PUT customers/{id}`, `DELETE customers/{id}` body `{name, phone, email, gender}` | **untyped** |
+| Services | `GET services?page&page_size&search&category&is_active` → `{items:[{id,name,category,durationMinutes,price,description,isActive}]}`; `POST/PUT services[/{id}]` `{name,category,durationMinutes,price,description,isActive}`; `PATCH services/{id}/toggle-status`; `DELETE`; `GET services/categories` → `[{id,label,value}]` | typed |
+| Staff | `GET staff?page&page_size&search&status` → `{items:[{id,name,role,email,phone,commissionRate,status,canAccessPos,bio...}]}`; `POST/PUT staff[/{id}]` `{name,role,email,phone,commissionRate,status,canAccessPos,bio,password?}`; `PATCH staff/{id}/toggle-status`; `DELETE`; `GET staff/roles` → `[{label,value,permissions}]` | typed |
+| Products | `GET products?page&page_size&search&category&brand&stock_status&status` → `{items:[{id,name,sku,category,brand,costPrice,sellingPrice,stock,lowStockLevel,status,...}]}`; `POST/PUT products[/{id}]`; `PATCH products/{id}/toggle-status`; `POST products/{id}/stock-in {quantity,note}`; `POST products/{id}/adjustment {type:damaged|lost|correction,quantity,reason}`; `GET products/{id}/movements`; `GET products/categories` | typed |
+| Appointments | `GET appointments?page&page_size&search&status&date_from&date_to&staff_id`; `POST appointments` `{customer_name,customer_phone,assigned_staff_id,appointment_date,start_time,notes,booking_source,services[{service_id,name,unit_price,duration_minutes,quantity}]}`; `PATCH appointments/{id}`; `PATCH appointments/{id}/status {status,reason?}`; `POST appointments/{id}/cancel {status,reason?}`; status values `Open, Approved, In Progress, Done, Cancelled` | request typed, **response untyped** |
+| Checkout | `POST invoices/checkout` (walk-in) and `POST appointments/{id}/checkout` body `{appointment_id?,customer_name,customer_phone,include_appointment_services,additional_services[{service_id,quantity}],products[{product_id,quantity}],discount,tax,payments[{method,amount,reference?}],notes}`; `GET invoices/{id}`; `GET invoices/{id}/pdf`, `.../receipt-pdf`; `POST invoices/{id}/refund {amount,reason}` (no UI yet) | request typed, **response untyped** |
+| Ledger | `GET ledger/income`, `ledger/expenses`, `ledger/transactions` (`page,page_size,search,start_date,end_date`) → typed items; `GET ledger/{income,expenses,transactions}/summary` → `{totalIncome,serviceIncome,productIncome}` / `{totalExpenses,thisMonth,expenseCategoriesCount}` / `{totalTransactions,totalReceived,totalRefunded}`; `POST/PUT/DELETE ledger/expenses[/{id}]` `{title,category,amount,paymentMethod,date,description}`; `GET/POST/PUT/DELETE ledger/expenses/categories` | typed |
+| Notifications | `GET notifications` → `{items:[{id,type,title,message,timestamp,read,link,priority}], unread_count}`; `POST notifications/{id}/read`; `POST notifications/read-all` | list typed |
+| Packages | `GET packages` → `{plans:[{id,name,price_monthly,price_yearly,max_staff,max_services,features,is_popular}], current_subscription:{plan_id,plan_name,billing_cycle}}`; `POST packages/request-upgrade {plan_id,billing_cycle,notes}` | typed (request: untyped response) |
+| Settings | `GET/PUT settings/general` `{salon_name,phone,email,address,tax_rate,opening_time,closing_time,...}`; `GET referrals/summary` | typed |
+| Profile | `GET /api/v1/auth/me` (memberships), `POST /api/v1/auth/switch-salon {salon_id}` | typed |
+
+Not in the app yet: logo upload, shared-web, refunds, staff roles/permission editor, invoice PDF download, `POST ledger/income|transactions`.

@@ -40,8 +40,10 @@ Write the answer under each question, then update `docs/API.md` and tell Claude.
 - Field names `email` + `password` are accepted (422 lists them as required).
 - Please fix, and send one real success response for an owner and one for a staff user (hide the tokens).
 
-## TO SEND - message for backend team
-(Not sent yet. Copy everything inside the box and send it in one go. Updated 2026-11-29: login 500 is fixed, thanks.)
+## TO SEND - final list for backend team
+(Not sent yet. Copy each box and send. Part 1 = older questions. Part 2 = new, found on 2026-11-30 while building every screen, grouped by screen. Updated 2026-11-30.)
+
+### Part 1 - earlier questions
 
 ```
 Hi team, thanks for fixing login. Mobile app (Flutter) still needs these answers:
@@ -90,6 +92,94 @@ Hi team, thanks for fixing login. Mobile app (Flutter) still needs these answers
 12. Settings stored only in the browser (web localStorage): staff policies, invoice layout / receipt header-footer, notification settings. Will these get backend endpoints? Until then the mobile app cannot read them and will not show them.
 
 13. Server-side filtering / pagination: the web loads whole lists and filters in the browser (customers are capped at 100). For mobile please confirm query params for appointments, customers, services, products, staff, ledger (`search`, `status`, `from_date`/`to_date`, `page`, and `page_size` vs `pageSize`) and the response shape (`{items,total}` or array).
+
+Thanks!
+```
+
+### Part 2 - new, by screen (2026-11-30)
+Note: the mobile developer had NO test login this session, so the answers could not be checked on the live server. We read the live `/openapi.json` (public) instead. In many places the spec says the response is just `{}` (no fields), so we need real examples.
+
+```
+Hi team. We built all the mobile screens from /openapi.json. Please answer, grouped by screen:
+
+0. GENERAL
+ a) Many responses have NO schema in /openapi.json (response is "{}"): GET/POST/PATCH /salon/appointments (list item + detail),
+    POST /salon/appointments/{id}/checkout, POST /salon/invoices/checkout, GET /salon/invoices/{id}, GET/POST .../appointments/{id}/invoice,
+    GET /salon/customers (+ /stats, /{id}/history), POST /salon/notifications/*/read, POST /salon/packages/request-upgrade.
+    What we need: one real JSON example for each (hide tokens). We guessed the fields from the web code (snake_case: appointment_number,
+    customer_name, appointment_date, start_time, total_amount, invoice_id ...). Please confirm or correct.
+ b) The spec lists duplicate old paths without "v1" (/api/salon/..., /api/public/salons/...). Which set is the real one? We use /api/v1/salon/*.
+ c) List endpoints: we send page + page_size (+ search, status ...). Confirm the response is {items,total,page,page_size} everywhere
+    and that page_size=100 is allowed. Appointments in the spec use date_from/date_to, the web uses from_date/to_date: which one is real?
+
+1. APPOINTMENTS (/salon/appointments)
+ - We send GET ?page&page_size&search&status&date_from&date_to. Status values we send: Open, Approved, In Progress, Done, Cancelled. Correct?
+ - Create: POST body (from the web): customer_name, customer_phone, assigned_staff_id, appointment_date, start_time "HH:MM:SS", notes,
+   booking_source "walk_in", services[{service_id,name,unit_price,duration_minutes,quantity}]. Does the server find/create the customer by phone? Is there a customer_id option?
+ - Does the server block two bookings for the same staff at the same time (409?). The web only checks on the phone.
+ - Cancel: POST /appointments/{id}/cancel needs body StatusUpdate {status, reason}. We send {"status":"Cancelled","reason":"..."}. Is "status" really required there?
+ - After POST /appointments/{id}/checkout is paid, does the SERVER set the appointment to "Done", or must the app call PATCH .../status Done?
+   (Web rule: Done is allowed only after an invoice exists.)
+ - Which permission keys does the server check for create / edit / cancel? (web has createAppointments, editCancelAppointments, checkoutAppointments but never uses them).
+
+2. CUSTOMERS (/salon/customers)
+ - Not typed in the spec. We send GET ?page&page_size&search, POST/PUT {name, phone, email, gender}, DELETE. Please confirm fields, the gender values
+   (female, male, other, prefer_not_to_say) and that DELETE works for a customer who has visits (409?).
+ - GET /customers/stats: confirm fields totalCustomers, totalVisits, totalRevenue, avgSpendPerCustomer.
+ - GET /customers/{id}/history: confirm item fields (appointment_number, invoice_number, date, service_name, staff_name, price, status).
+ - Is "manageCustomers" checked by the server? (web never checks it)
+
+3. SERVICES (/salon/services)
+ - Spec is typed (good). It needs permission manageServices to even LIST. A cashier/receptionist needs the service list to book and to sell.
+   Please allow a read-only list for anyone who has viewAppointments or accessPosCheckout (or tell us a different endpoint, e.g. /services/list).
+ - We send PUT with the full body and PATCH /{id}/toggle-status (no body). OK?
+
+4. STAFF (/salon/staff)
+ - Same problem: listing staff needs manageStaff, but the appointment form and POS need a staff list for receptionists. Please add a read-only staff list for them.
+ - Create: password is optional. If we send a password, does the server create a login user for that staff? What email is used? Minimum password length (we check 8)?
+ - Roles: GET /staff/roles returns {label,value,permissions}. Is "value" what we must send as `role`?
+ - Status values we send: active, inactive (toggle). The web also has on_leave, break. Confirm.
+
+5. PRODUCTS (/salon/products)
+ - Query "stock_status": what exact values? We send in_stock, low_stock, out_of_stock (guess from the web).
+ - POST /products/{id}/adjustment {type: damaged|lost|correction, quantity, reason}: is quantity positive (we send positive) or signed? For "correction" can stock go up?
+ - Stock-in sends {quantity, note}. Are costPrice/supplier kept when we omit them?
+ - Does checkout reduce stock on the server? We assume yes (the web has no call).
+ - Which permission does the server need for create/edit/stock (manageInventory)? Staff with only viewProducts can look; we hide the buttons.
+
+6. POS TERMINAL / CHECKOUT (/salon/invoices/checkout, /salon/appointments/{id}/checkout)
+ - We send: {appointment_id?, customer_name, customer_phone, include_appointment_services, additional_services:[{service_id,quantity}],
+   products:[{product_id,quantity}], discount, tax:0, payments:[{method,amount}], notes}. The web also sends name/price per line; the spec only has ids + quantity.
+   Does the server use its own prices (we assume yes)? Is customer_name required for a walk-in?
+ - What do we get back? We read: id, invoice_number, subtotal, discount, total, paid, outstanding, payment_status, customer{name,phone}, items[{description,quantity,unit_price,line_total}].
+   Please confirm.
+ - Payment methods: cash, card, bank, digital. Are all four accepted? (ledger only knows cash/card/bank)
+ - Receipt for sharing: is GET /invoices/{id}/receipt-pdf public or does it need a token? We want a shareable link/PDF for WhatsApp.
+   Please return a signed public receipt URL in the checkout response.
+ - Refund: POST /invoices/{id}/refund exists. Which permission (processRefunds)? We have not built a refund screen yet; tell us the rules (full/partial, stock back?).
+ - Offline billing questions are in Part 1 (item 7).
+
+7. LEDGER (/salon/ledger/*)
+ - Typed in the spec (good). We use /income/summary, /expenses/summary, /transactions/summary with start_date/end_date.
+   Do the summaries honor the dates? (the spec shows no params on expenses/transactions summary)
+ - Payment methods: expenses accept bank_transfer, income only cash/card/bank. We show both as "Bank transfer". OK?
+ - Income and transactions are read-only in the web. Should the app stay read-only?
+
+8. PACKAGES (/salon/packages)
+ - POST /packages/request-upgrade has no response schema. What do we get on success? We show the real error on failure (the web fakes success; we do not).
+ - Is there any payment? Right now it is only a "contact me" request. Who contacts the owner?
+
+9. NOTIFICATIONS (/salon/notifications)
+ - There is no delete / clear endpoint (the web deletes locally only). Add one? The app can only mark as read.
+ - What does "link" contain (a web path?). Please send mobile-friendly deep links (type + id) or tell us the format.
+ - Push notifications for the phone (FCM): is there a device-token endpoint? Without it the app only shows notifications when opened.
+
+10. SETTINGS / PROFILE
+ - PUT /settings/general works for us with salon_name, phone, email, address, tax_rate, opening_time, closing_time. Is business_hours required when sent partly? Does `language` change anything?
+ - Logo upload (POST /settings/logo multipart) and shared-web are not in the app yet. Tell us the max file size / allowed types.
+ - There is NO endpoint to edit my own profile (name, phone) or to change my password after login. Please add (e.g. PATCH /auth/me, POST /auth/change-password).
+ - Staff policies, invoice layout and notification settings are only in the browser (Part 1, item 12).
+ - POST /auth/switch-salon: please confirm it returns a NEW refresh_token and that the old business token stops working.
 
 Thanks!
 ```

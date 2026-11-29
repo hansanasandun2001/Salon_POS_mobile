@@ -54,6 +54,8 @@ Sinhala/Tamil text runs ~15–20% wider/taller: never fix heights on text; allow
 - Dialogs radius 24, bottom sheets radius 24 + drag handle, snackbars floating plum. Page transition = FadeForwards.
 
 ## 2. Components (`lib/core/widgets/`)
+List kit (`lib/core/widgets/lists/`, added 2026-11-30): PagedListView (skeleton / empty / error+retry / pull-to-refresh / load-more), DebouncedSearch, FilterChips, StatStrip, AppFormPage (title + fields + sticky Save), confirmDialog, AppSnack (+ `errorText`), pushPage. Every list screen = header (stats, search, chips) + PagedListView + FAB add (hidden without permission).
+
 AppNavBar, AppButton (primary / secondary / text / disabled / loading), AppTextField (label inside, error text below),
 AppCard, ListRowCard (title, subtitle, trailing, chevron), AppointmentCard (time, client, service·staff, status),
 ItemCard (name, meta, price, Add+ / qty stepper), StatusChip, SegmentedTabs (Today/Upcoming/All, Walk-in/Load appointment),
