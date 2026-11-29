@@ -209,5 +209,38 @@
   "staffDeleteMessage": "Their POS access and appointment schedules will be permanently revoked.",
   "staffStatusOnLeave": "On leave",
   "staffStatusBreak": "On break",
-  "staffBio": "Bio"
+  "staffBio": "Bio",
+  "productAdd": "Add product",
+  "productEdit": "Edit product",
+  "productSearch": "Search products",
+  "productSku": "SKU",
+  "productBrand": "Brand",
+  "productCost": "Cost price",
+  "productSelling": "Selling price",
+  "productStock": "Stock",
+  "productLowLevel": "Low stock level",
+  "productSupplier": "Supplier",
+  "productNone": "No products yet",
+  "productNoneMessage": "Tap Add to create your first product.",
+  "productDeleteMessage": "Delete this product? This cannot be undone.",
+  "productInStock": "In stock",
+  "productLowStock": "Low stock",
+  "productOutOfStock": "Out of stock",
+  "productStockIn": "Stock in",
+  "productAdjust": "Adjust stock",
+  "productQuantity": "Quantity",
+  "productReason": "Reason",
+  "productDamaged": "Damaged",
+  "productLost": "Lost",
+  "productCorrection": "Correction",
+  "productStockUnits": "{n} in stock",
+  "@productStockUnits": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "productMovements": "Stock history",
+  "productNoMovements": "No stock changes yet"
 }

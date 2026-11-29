@@ -570,4 +570,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get staffBio => 'Bio';
+
+  @override
+  String get productAdd => 'Add product';
+
+  @override
+  String get productEdit => 'Edit product';
+
+  @override
+  String get productSearch => 'Search products';
+
+  @override
+  String get productSku => 'SKU';
+
+  @override
+  String get productBrand => 'Brand';
+
+  @override
+  String get productCost => 'Cost price';
+
+  @override
+  String get productSelling => 'Selling price';
+
+  @override
+  String get productStock => 'Stock';
+
+  @override
+  String get productLowLevel => 'Low stock level';
+
+  @override
+  String get productSupplier => 'Supplier';
+
+  @override
+  String get productNone => 'No products yet';
+
+  @override
+  String get productNoneMessage => 'Tap Add to create your first product.';
+
+  @override
+  String get productDeleteMessage =>
+      'Delete this product? This cannot be undone.';
+
+  @override
+  String get productInStock => 'In stock';
+
+  @override
+  String get productLowStock => 'Low stock';
+
+  @override
+  String get productOutOfStock => 'Out of stock';
+
+  @override
+  String get productStockIn => 'Stock in';
+
+  @override
+  String get productAdjust => 'Adjust stock';
+
+  @override
+  String get productQuantity => 'Quantity';
+
+  @override
+  String get productReason => 'Reason';
+
+  @override
+  String get productDamaged => 'Damaged';
+
+  @override
+  String get productLost => 'Lost';
+
+  @override
+  String get productCorrection => 'Correction';
+
+  @override
+  String productStockUnits(String n) {
+    return '$n in stock';
+  }
+
+  @override
+  String get productMovements => 'Stock history';
+
+  @override
+  String get productNoMovements => 'No stock changes yet';
 }

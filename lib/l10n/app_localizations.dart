@@ -1149,6 +1149,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bio'**
   String get staffBio;
+
+  /// No description provided for @productAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add product'**
+  String get productAdd;
+
+  /// No description provided for @productEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit product'**
+  String get productEdit;
+
+  /// No description provided for @productSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search products'**
+  String get productSearch;
+
+  /// No description provided for @productSku.
+  ///
+  /// In en, this message translates to:
+  /// **'SKU'**
+  String get productSku;
+
+  /// No description provided for @productBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get productBrand;
+
+  /// No description provided for @productCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost price'**
+  String get productCost;
+
+  /// No description provided for @productSelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Selling price'**
+  String get productSelling;
+
+  /// No description provided for @productStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get productStock;
+
+  /// No description provided for @productLowLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock level'**
+  String get productLowLevel;
+
+  /// No description provided for @productSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier'**
+  String get productSupplier;
+
+  /// No description provided for @productNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No products yet'**
+  String get productNone;
+
+  /// No description provided for @productNoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Add to create your first product.'**
+  String get productNoneMessage;
+
+  /// No description provided for @productDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this product? This cannot be undone.'**
+  String get productDeleteMessage;
+
+  /// No description provided for @productInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In stock'**
+  String get productInStock;
+
+  /// No description provided for @productLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get productLowStock;
+
+  /// No description provided for @productOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get productOutOfStock;
+
+  /// No description provided for @productStockIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock in'**
+  String get productStockIn;
+
+  /// No description provided for @productAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust stock'**
+  String get productAdjust;
+
+  /// No description provided for @productQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get productQuantity;
+
+  /// No description provided for @productReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get productReason;
+
+  /// No description provided for @productDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'Damaged'**
+  String get productDamaged;
+
+  /// No description provided for @productLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost'**
+  String get productLost;
+
+  /// No description provided for @productCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Correction'**
+  String get productCorrection;
+
+  /// No description provided for @productStockUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} in stock'**
+  String productStockUnits(String n);
+
+  /// No description provided for @productMovements.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock history'**
+  String get productMovements;
+
+  /// No description provided for @productNoMovements.
+  ///
+  /// In en, this message translates to:
+  /// **'No stock changes yet'**
+  String get productNoMovements;
 }
 
 class _AppLocalizationsDelegate

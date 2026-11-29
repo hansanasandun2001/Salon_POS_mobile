@@ -6,6 +6,7 @@ import 'package:pos/modules/salon/features/customers/presentation/customers_scre
 import 'package:pos/modules/salon/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:pos/modules/salon/features/services/presentation/services_screen.dart';
 import 'package:pos/modules/salon/features/staff/presentation/staff_screen.dart';
+import 'package:pos/modules/salon/features/products/presentation/products_screen.dart';
 import 'package:pos/modules/salon/salon_permissions.dart';
 import 'package:pos/modules/salon/salon_tab_placeholder.dart';
 
@@ -182,6 +183,7 @@ class SalonModule extends PosModule {
   static final Map<String, Widget Function()> _screens = {
     dashboardPath: () => const DashboardScreen(),
     customersPath: () => const CustomersScreen(),
+    productsPath: () => const ProductsScreen(),
     staffPath: () => const StaffScreen(),
     servicesPath: () => const ServicesScreen(),
   };

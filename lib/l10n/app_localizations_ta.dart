@@ -574,4 +574,85 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get staffBio => 'சுயவிவரம்';
+
+  @override
+  String get productAdd => 'பொருளைச் சேர்';
+
+  @override
+  String get productEdit => 'பொருளைத் திருத்து';
+
+  @override
+  String get productSearch => 'பொருட்களைத் தேடு';
+
+  @override
+  String get productSku => 'SKU';
+
+  @override
+  String get productBrand => 'பிராண்ட்';
+
+  @override
+  String get productCost => 'செலவு விலை';
+
+  @override
+  String get productSelling => 'விற்பனை விலை';
+
+  @override
+  String get productStock => 'இருப்பு';
+
+  @override
+  String get productLowLevel => 'குறைந்த இருப்பு நிலை';
+
+  @override
+  String get productSupplier => 'விநியோகஸ்தர்';
+
+  @override
+  String get productNone => 'இன்னும் பொருட்கள் இல்லை';
+
+  @override
+  String get productNoneMessage =>
+      'உங்கள் முதல் பொருளை உருவாக்க சேர் என்பதை தட்டவும்.';
+
+  @override
+  String get productDeleteMessage => 'இந்த பொருளை நீக்கவா?';
+
+  @override
+  String get productInStock => 'இருப்பில் உள்ளது';
+
+  @override
+  String get productLowStock => 'குறைந்த இருப்பு';
+
+  @override
+  String get productOutOfStock => 'இருப்பு இல்லை';
+
+  @override
+  String get productStockIn => 'இருப்பு சேர்';
+
+  @override
+  String get productAdjust => 'இருப்பை சரிசெய்';
+
+  @override
+  String get productQuantity => 'அளவு';
+
+  @override
+  String get productReason => 'காரணம்';
+
+  @override
+  String get productDamaged => 'சேதமடைந்தது';
+
+  @override
+  String get productLost => 'இழந்தது';
+
+  @override
+  String get productCorrection => 'திருத்தம்';
+
+  @override
+  String productStockUnits(String n) {
+    return 'இருப்பு $n';
+  }
+
+  @override
+  String get productMovements => 'இருப்பு வரலாறு';
+
+  @override
+  String get productNoMovements => 'இன்னும் இருப்பு மாற்றங்கள் இல்லை';
 }

@@ -568,4 +568,84 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get staffBio => 'හැඳින්වීම';
+
+  @override
+  String get productAdd => 'නිෂ්පාදනයක් එක් කරන්න';
+
+  @override
+  String get productEdit => 'නිෂ්පාදනය සංස්කරණය';
+
+  @override
+  String get productSearch => 'නිෂ්පාදන සොයන්න';
+
+  @override
+  String get productSku => 'SKU';
+
+  @override
+  String get productBrand => 'වෙළඳ නාමය';
+
+  @override
+  String get productCost => 'පිරිවැය මිල';
+
+  @override
+  String get productSelling => 'විකුණුම් මිල';
+
+  @override
+  String get productStock => 'තොගය';
+
+  @override
+  String get productLowLevel => 'අඩු තොග මට්ටම';
+
+  @override
+  String get productSupplier => 'සැපයුම්කරු';
+
+  @override
+  String get productNone => 'තවම නිෂ්පාදන නැත';
+
+  @override
+  String get productNoneMessage => 'ඔබේ පළමු නිෂ්පාදනය සෑදීමට එක් කරන්න ඔබන්න.';
+
+  @override
+  String get productDeleteMessage => 'මෙම නිෂ්පාදනය මකන්නද?';
+
+  @override
+  String get productInStock => 'තොගයේ ඇත';
+
+  @override
+  String get productLowStock => 'අඩු තොගය';
+
+  @override
+  String get productOutOfStock => 'තොග අවසන්';
+
+  @override
+  String get productStockIn => 'තොග එකතු කිරීම';
+
+  @override
+  String get productAdjust => 'තොගය සකසන්න';
+
+  @override
+  String get productQuantity => 'ප්‍රමාණය';
+
+  @override
+  String get productReason => 'හේතුව';
+
+  @override
+  String get productDamaged => 'හානි වී';
+
+  @override
+  String get productLost => 'නැති වී';
+
+  @override
+  String get productCorrection => 'නිවැරදි කිරීම';
+
+  @override
+  String productStockUnits(String n) {
+    return 'තොගයේ $nක්';
+  }
+
+  @override
+  String get productMovements => 'තොග ඉතිහාසය';
+
+  @override
+  String get productNoMovements => 'තවම තොග වෙනස්කම් නැත';
 }

@@ -1,0 +1,191 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/auth/permissions.dart';
+import 'package:pos/core/theme/app_spacing.dart';
+import 'package:pos/core/utils/money.dart';
+import 'package:pos/core/widgets/list_row_card.dart';
+import 'package:pos/core/widgets/lists/app_snack.dart';
+import 'package:pos/core/widgets/lists/confirm_dialog.dart';
+import 'package:pos/core/widgets/lists/debounced_search.dart';
+import 'package:pos/core/widgets/lists/filter_chips.dart';
+import 'package:pos/core/widgets/lists/paged_list_view.dart';
+import 'package:pos/core/widgets/lists/push_page.dart';
+import 'package:pos/core/widgets/status_chip.dart';
+import 'package:pos/l10n/app_localizations.dart';
+import 'package:pos/modules/salon/features/products/domain/product.dart';
+import 'package:pos/modules/salon/features/products/presentation/product_form_page.dart';
+import 'package:pos/modules/salon/features/products/presentation/products_providers.dart';
+import 'package:pos/modules/salon/features/products/presentation/stock_dialogs.dart';
+import 'package:pos/modules/salon/salon_permissions.dart';
+import 'package:pos/platform/shell/shell_header_bar.dart';
+
+/// Products page: search, stock filter, list. Staff with only `viewProducts`
+/// can look; add / edit / stock needs `manageInventory`.
+class ProductsScreen extends ConsumerWidget {
+  const ProductsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context);
+    final list = ref.watch(productsProvider);
+    final notifier = ref.read(productsProvider.notifier);
+    final filters = ref.watch(productFiltersProvider);
+    final canManage = ref
+        .watch(permissionsProvider)
+        .can(SalonPermissions.inventoryManage);
+    final repo = ref.read(productsRepositoryProvider);
+
+    Future<void> open([Product? p]) async {
+      if (await pushPage<bool>(context, ProductFormPage(product: p)) == true) {
+        notifier.refresh();
+      }
+    }
+
+    Future<void> run(
+      Future<void> Function() action, {
+      bool deleted = false,
+    }) async {
+      try {
+        await action();
+        if (deleted && context.mounted) {
+          AppSnack.success(context, t.commonDeleted);
+        }
+        notifier.refresh();
+      } catch (e) {
+        if (context.mounted) AppSnack.error(context, e);
+      }
+    }
+
+    Future<void> remove(Product p) async {
+      final ok = await confirmDialog(context, message: t.productDeleteMessage);
+      if (ok) await run(() => repo.delete(p.id), deleted: true);
+    }
+
+    Future<void> stock(Product p, {required bool adjust}) async {
+      final changed = adjust
+          ? await showAdjustDialog(context, repo, p)
+          : await showStockInDialog(context, repo, p);
+      if (changed) notifier.refresh();
+    }
+
+    Widget status(Product p) {
+      if (!p.isActive) {
+        return StatusChip(label: t.commonInactive, kind: StatusKind.neutral);
+      }
+      if (p.outOfStock) {
+        return StatusChip(label: t.productOutOfStock, kind: StatusKind.error);
+      }
+      if (p.lowStock) {
+        return StatusChip(label: t.productLowStock, kind: StatusKind.warning);
+      }
+      return StatusChip(label: t.productInStock, kind: StatusKind.success);
+    }
+
+    return Scaffold(
+      appBar: ShellHeaderBar(title: t.navProducts),
+      floatingActionButton: canManage
+          ? FloatingActionButton.extended(
+              onPressed: open,
+              icon: const Icon(Icons.add_rounded),
+              label: Text(t.commonAdd),
+            )
+          : null,
+      body: PagedListView(
+        value: list,
+        onRefresh: notifier.refresh,
+        onLoadMore: notifier.loadMore,
+        emptyIcon: Icons.inventory_2_outlined,
+        emptyTitle: t.productNone,
+        emptyMessage: canManage ? t.productNoneMessage : null,
+        header: Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+          child: Column(
+            children: [
+              DebouncedSearch(
+                hint: t.productSearch,
+                onChanged: ref.read(productFiltersProvider.notifier).setSearch,
+              ),
+              const SizedBox(height: AppSpacing.md),
+              FilterChips(
+                labels: [
+                  t.commonAll,
+                  t.productInStock,
+                  t.productLowStock,
+                  t.productOutOfStock,
+                ],
+                selected: filters.stock,
+                onChanged: ref.read(productFiltersProvider.notifier).setStock,
+              ),
+            ],
+          ),
+        ),
+        itemBuilder: (context, p) => ListRowCard(
+          title: p.name,
+          subtitle: [
+            if (p.sku.isNotEmpty) p.sku,
+            t.productStockUnits('${p.stock}'),
+            Money.format(p.sellingPrice),
+          ].join(' · '),
+          trailing: status(p),
+          onTap: !canManage
+              ? null
+              : () => showModalBottomSheet<void>(
+                  context: context,
+                  showDragHandle: true,
+                  builder: (ctx) => SafeArea(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _Action(
+                          ctx,
+                          Icons.edit_outlined,
+                          t.commonEdit,
+                          () => open(p),
+                        ),
+                        _Action(
+                          ctx,
+                          Icons.add_box_outlined,
+                          t.productStockIn,
+                          () => stock(p, adjust: false),
+                        ),
+                        _Action(
+                          ctx,
+                          Icons.tune_rounded,
+                          t.productAdjust,
+                          () => stock(p, adjust: true),
+                        ),
+                        _Action(
+                          ctx,
+                          p.isActive
+                              ? Icons.toggle_off_outlined
+                              : Icons.toggle_on_outlined,
+                          p.isActive ? t.commonInactive : t.commonActive,
+                          () => run(() => repo.toggle(p.id)),
+                        ),
+                        _Action(
+                          ctx,
+                          Icons.delete_outline_rounded,
+                          t.commonDelete,
+                          () => remove(p),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Action extends ListTile {
+  _Action(BuildContext ctx, IconData icon, String label, VoidCallback run)
+    : super(
+        leading: Icon(icon),
+        title: Text(label),
+        onTap: () {
+          Navigator.pop(ctx);
+          run();
+        },
+      );
+}
