@@ -1,29 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pos/core/widgets/floating_nav_bar.dart';
+import 'package:pos/core/widgets/app_nav_bar.dart';
 
 void main() {
   const items = [
-    FloatingNavItem(
+    AppNavItem(
       icon: Icons.home_outlined,
       selectedIcon: Icons.home,
       label: 'Dashboard',
     ),
-    FloatingNavItem(
+    AppNavItem(
       icon: Icons.event_outlined,
       selectedIcon: Icons.event,
       label: 'Appointments',
     ),
   ];
 
-  testWidgets('shows label only on the selected tab and reports taps', (
+  testWidgets('shows every label and reports taps', (
     tester,
   ) async {
     var tapped = -1;
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          bottomNavigationBar: FloatingNavBar(
+          bottomNavigationBar: AppNavBar(
             items: items,
             selectedIndex: 0,
             onSelected: (i) => tapped = i,
@@ -32,16 +32,16 @@ void main() {
       ),
     );
     expect(find.text('Dashboard'), findsOneWidget);
-    expect(find.text('Appointments'), findsNothing);
+    expect(find.text('Appointments'), findsOneWidget);
     await tester.tap(find.byIcon(Icons.event_outlined));
     expect(tapped, 1);
   });
 
-  testWidgets('no tab selected shows no label', (tester) async {
+  testWidgets('no tab selected still shows labels, none selected', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          bottomNavigationBar: FloatingNavBar(
+          bottomNavigationBar: AppNavBar(
             items: items,
             selectedIndex: null,
             onSelected: (_) {},
@@ -49,6 +49,7 @@ void main() {
         ),
       ),
     );
-    expect(find.text('Dashboard'), findsNothing);
+    expect(find.text('Dashboard'), findsOneWidget);
+    expect(find.byIcon(Icons.home), findsNothing);
   });
 }

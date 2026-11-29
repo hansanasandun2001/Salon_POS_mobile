@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pos/core/auth/permissions.dart';
-import 'package:pos/core/widgets/floating_nav_bar.dart';
+import 'package:pos/core/widgets/app_nav_bar.dart';
 import 'package:pos/modules/module_registry.dart';
 import 'package:pos/platform/shell/app_drawer.dart';
 import 'package:pos/platform/shell/shell_nav.dart';
@@ -33,12 +33,12 @@ class HomeShell extends ConsumerWidget {
     // The floating bar needs at least 2 tabs. On a drawer-only page
     // (Services, Staff ...) no tab looks selected.
     final Widget? bar = items.length >= 2
-        ? FloatingNavBar(
+        ? AppNavBar(
             selectedIndex: inactive ? null : index,
             onSelected: (i) => context.go(items[i].path),
             items: [
               for (final item in items)
-                FloatingNavItem(
+                AppNavItem(
                   icon: item.icon,
                   selectedIcon: item.selectedIcon ?? item.icon,
                   label: item.label(context),

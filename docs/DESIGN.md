@@ -45,14 +45,16 @@ Sinhala/Tamil text runs ~15–20% wider/taller: never fix heights on text; allow
 - Sticky bottom action bar: 16 padding, above system gesture bar (use SafeArea).
 - Icons: Material Symbols Rounded 24 (20 inside rows).
 
-### Depth & motion (premium look, added 2026-11-30)
-- Shadows (`AppShadows`): `card` (soft, resting cards), `raised` (header bar, floating nav), `button` (rose glow). Always plum-tinted, never grey/black.
-- Gradients: `gradientHeader` (white → blush, header bar), `gradientRose` (primary button, selected nav pill), `gradientPlum`.
-- Header bar: gradient, bottom corners radius 24, `raised` shadow. Bottom nav = `FloatingNavBar`: floats 16 dp from the sides, radius 28, selected tab = rose pill with label (260 ms ease-out), other tabs icon-only with a screen-reader label, light haptic on change.
-- Dialogs radius 24, bottom sheets radius 24 + drag handle, snackbars floating plum. Buttons/cards give a light haptic on tap. Page transition = FadeForwards.
+### Flat look (simplified 2026-11-30, replaces the "premium 3D" look)
+- Surfaces are flat white with a 1 px `border` line. Only resting cards get one very faint shadow (`AppShadows.card`). No glow, no big shadows, no gradients on app bar, nav or buttons.
+- Header bar (`AppHeaderBar`): white, 1 px bottom divider, no shadow, no rounded corners.
+- Bottom nav = `AppNavBar`: full width, white, 1 px top divider, 64 dp. Every tab = icon + label (12 sp). Selected tab = plum icon/label + short rose line on top. Light haptic on change, no animation.
+- Primary button = solid rose, no gradient/glow. Brand colours stay plum `#59083C` and rose `#D9145A`.
+- Dashboard cards keep their blue/orange/green/red gradients (Figma/web match).
+- Dialogs radius 24, bottom sheets radius 24 + drag handle, snackbars floating plum. Page transition = FadeForwards.
 
 ## 2. Components (`lib/core/widgets/`)
-FloatingNavBar, AppButton (primary / secondary / text / disabled / loading), AppTextField (label inside, error text below),
+AppNavBar, AppButton (primary / secondary / text / disabled / loading), AppTextField (label inside, error text below),
 AppCard, ListRowCard (title, subtitle, trailing, chevron), AppointmentCard (time, client, service·staff, status),
 ItemCard (name, meta, price, Add+ / qty stepper), StatusChip, SegmentedTabs (Today/Upcoming/All, Walk-in/Load appointment),
 SearchBar, HeroAmountCard (plum), InfoBanner (success/warning/error), **DisplayRow** (read-only label+value — NOT a text field),

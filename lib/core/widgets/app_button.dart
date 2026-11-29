@@ -89,9 +89,6 @@ class AppButton extends StatelessWidget {
             ],
           );
 
-    // Primary: rose gradient + glow. The gradient sits behind a transparent
-    // TextButton so ripple and shape stay normal.
-    final raised = isPrimary && !disabled;
     final button = TextButton(
       onPressed: disabled
           ? null
@@ -101,29 +98,12 @@ class AppButton extends StatelessWidget {
                     HapticFeedback.lightImpact();
                     onPressed!();
                   }),
-      style: raised
-          ? style.copyWith(
-              backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
-            )
-          : style,
+      style: style,
       child: child,
     );
     return SizedBox(
       width: variant == AppButtonVariant.text ? null : double.infinity,
-      child: raised
-          ? DecoratedBox(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(AppRadius.button),
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: AppColors.gradientRose,
-                ),
-                boxShadow: AppShadows.button,
-              ),
-              child: button,
-            )
-          : button,
+      child: button,
     );
   }
 }

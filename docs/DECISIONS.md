@@ -53,3 +53,5 @@ Format: `- YYYY-MM-DD — decision. Why: reason.`
 
 ## Open decisions (waiting for the backend)
 - Exact owner role value, full permission key list, tax handling, `from`/`to` support, server-side pagination, settings stored only in the browser. See `docs/BACKEND_QUESTIONS.md`.
+
+- 2026-11-30: UI simplified. Flat bottom nav (`AppNavBar`, icon+label, top divider, plum selected + rose line), flat white app bar with divider, solid rose buttons, only a faint card shadow. Removed gradientRose/Plum/Header, raised/button shadows and the floating pill. Why: owner wants clean, simple, professional, no 3D/glow.

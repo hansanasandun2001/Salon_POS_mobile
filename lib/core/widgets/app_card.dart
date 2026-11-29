@@ -25,7 +25,6 @@ class AppCard extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
-        boxShadow: AppShadows.card,
       ),
       child: Material(
         color: color,
