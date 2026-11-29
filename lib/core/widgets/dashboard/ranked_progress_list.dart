@@ -70,17 +70,33 @@ class RankedProgressList extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadius.pill),
-            child: LinearProgressIndicator(
-              value: items[i].fraction.clamp(0.0, 1.0),
-              minHeight: 6,
-              backgroundColor: AppColors.petal,
-              valueColor: AlwaysStoppedAnimation(color),
-            ),
-          ),
+          _Bar(fraction: items[i].fraction, color: color),
         ],
       ],
+    );
+  }
+}
+
+/// Thin bar: filled part = [fraction] of the track (0..1), nothing else.
+class _Bar extends StatelessWidget {
+  const _Bar({required this.fraction, required this.color});
+
+  final double fraction;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppRadius.pill),
+      child: Container(
+        height: 6,
+        color: AppColors.petal,
+        alignment: Alignment.centerLeft,
+        child: FractionallySizedBox(
+          widthFactor: fraction.isFinite ? fraction.clamp(0.0, 1.0) : 0,
+          child: ColoredBox(color: color, child: const SizedBox(height: 6)),
+        ),
+      ),
     );
   }
 }
