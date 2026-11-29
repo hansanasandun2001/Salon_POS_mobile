@@ -152,4 +152,11 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get brandTagline => 'சலூன் விற்பனை முனையம்';
+
+  @override
+  String get languagePickerTitle => 'உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்';
+
+  @override
+  String get languagePickerSubtitle =>
+      'இதை பின்னர் உள்நுழைவு திரையில் மாற்றலாம்.';
 }

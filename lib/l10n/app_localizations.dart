@@ -369,6 +369,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Salon point of sale'**
   String get brandTagline;
+
+  /// No description provided for @languagePickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your language'**
+  String get languagePickerTitle;
+
+  /// No description provided for @languagePickerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this later on the login screen.'**
+  String get languagePickerSubtitle;
 }
 
 class _AppLocalizationsDelegate

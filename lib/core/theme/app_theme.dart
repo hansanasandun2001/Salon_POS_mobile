@@ -34,12 +34,11 @@ class AppTheme {
     );
 
     OutlineInputBorder fieldBorder(Color color) => OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.field),
-          borderSide: BorderSide(color: color),
-        );
+      borderRadius: BorderRadius.circular(AppRadius.field),
+      borderSide: BorderSide(color: color),
+    );
 
-    final buttonText =
-        AppTextStyles.body.copyWith(fontWeight: FontWeight.w600);
+    final buttonText = AppTextStyles.body.copyWith(fontWeight: FontWeight.w600);
     final buttonShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppRadius.button),
     );
@@ -112,6 +111,13 @@ class AppTheme {
         focusedBorder: fieldBorder(AppColors.rose),
         errorBorder: fieldBorder(AppColors.error),
         focusedErrorBorder: fieldBorder(AppColors.error),
+      ),
+      // Small, single-line labels so Sinhala/Tamil names fit 5 tabs.
+      navigationBarTheme: NavigationBarThemeData(
+        labelPadding: EdgeInsets.zero,
+        labelTextStyle: WidgetStatePropertyAll(
+          AppTextStyles.label.copyWith(overflow: TextOverflow.ellipsis),
+        ),
       ),
       dividerTheme: const DividerThemeData(color: AppColors.border, space: 1),
     );

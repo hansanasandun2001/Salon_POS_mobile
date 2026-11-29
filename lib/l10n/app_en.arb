@@ -13,7 +13,9 @@
   "pendingBills": "{count, plural, =1{1 bill waiting to sync} other{{count} bills waiting to sync}}",
   "@pendingBills": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "errorGeneric": "Something went wrong. Please try again.",
@@ -49,5 +51,7 @@
   "loginForgot": "Forgot password?",
   "loginCreateAccount": "Create a salon account",
   "loginServerError": "Server problem. Please try again later.",
-  "brandTagline": "Salon point of sale"
+  "brandTagline": "Salon point of sale",
+  "languagePickerTitle": "Choose your language",
+  "languagePickerSubtitle": "You can change this later on the login screen."
 }

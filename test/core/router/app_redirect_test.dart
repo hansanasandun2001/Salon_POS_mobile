@@ -22,6 +22,34 @@ void main() {
         debugScreens: dev,
       );
 
+  test('first run (no language) → language picker; chosen → login', () {
+    const out = AsyncData<Session?>(null);
+    String? run(String loc, {required bool chosen}) => computeRedirect(
+      session: out,
+      location: loc,
+      module: salon,
+      perms: Permissions(null),
+      languageChosen: chosen,
+    );
+    expect(run(AppPaths.splash, chosen: false), AppPaths.language);
+    expect(run(AppPaths.language, chosen: false), isNull);
+    expect(run(AppPaths.language, chosen: true), AppPaths.login);
+  });
+
+  test('splash waits for the animation', () {
+    const o = AsyncData<Session?>(owner);
+    expect(
+      computeRedirect(
+        session: o,
+        location: AppPaths.splash,
+        module: salon,
+        perms: Permissions(owner),
+        splashDone: false,
+      ),
+      isNull,
+    );
+  });
+
   test('loading → splash', () {
     expect(go(const AsyncLoading(), '/login'), AppPaths.splash);
     expect(go(const AsyncLoading(), AppPaths.splash), isNull);

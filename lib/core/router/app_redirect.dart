@@ -10,6 +10,7 @@ class AppPaths {
   const AppPaths._();
 
   static const splash = '/splash';
+  static const language = '/language';
   static const login = '/login';
   static const noAccess = '/no-access';
   static const more = morePath;
@@ -22,7 +23,9 @@ class AppPaths {
 /// Pure function (no Flutter, no providers) so it is easy to test.
 ///
 /// Rules:
+/// 0. Splash stays until the session is read AND the splash animation is done.
 /// 1. Session still loading → splash.
+/// 1b. Logged out + no language chosen yet (first run) → language picker.
 /// 2. Logged out → login (only login + debug screens are open).
 /// 3. Logged in on splash / login / "/" → first allowed tab.
 /// 4. Pages of another POS type → home.
@@ -33,7 +36,11 @@ String? computeRedirect({
   required PosModule module,
   required Permissions perms,
   bool debugScreens = false,
+  bool languageChosen = true,
+  bool splashDone = true,
 }) {
+  if (!splashDone && location == AppPaths.splash) return null;
+
   if (session.isLoading && !session.hasValue) {
     return location == AppPaths.splash ? null : AppPaths.splash;
   }
@@ -42,6 +49,10 @@ String? computeRedirect({
   final isDev = debugScreens && location.startsWith('/dev/');
 
   if (!loggedIn) {
+    if (!languageChosen) {
+      return location == AppPaths.language ? null : AppPaths.language;
+    }
+    if (location == AppPaths.language) return AppPaths.login;
     if (location == AppPaths.login || isDev) return null;
     return AppPaths.login;
   }
@@ -51,6 +62,7 @@ String? computeRedirect({
   final home = homePath(module, perms);
   if (location == AppPaths.splash ||
       location == AppPaths.login ||
+      location == AppPaths.language ||
       location == '/') {
     return home;
   }

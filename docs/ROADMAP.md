@@ -27,7 +27,7 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 ## Phase 2 — Auth & POS selection
 - [x] [S] Login screen + `/auth/login` + save session (owner and staff use the same login).
 - [x] [S] Token refresh interceptor (`/auth/refresh`) + logout.
-- [ ] [S] Animated splash (logo fade+scale, plum→rose gradient) → first-run language picker → login. Keep language switcher on login.
+- [x] [S] Animated splash (logo fade+scale, plum→rose gradient) → first-run language picker → login. Keep language switcher on login.
 - [ ] [S] Welcome screen + POS picker grid (from registry).
 - [ ] [S] Register step 1 owner details + `/register/initiate`.
 - [ ] [S] Register step 2 OTP (+ resend with cooldown).

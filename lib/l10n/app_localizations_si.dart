@@ -82,7 +82,7 @@ class AppLocalizationsSi extends AppLocalizations {
   String get comingSoon => 'ළඟදීම';
 
   @override
-  String get navDashboard => 'Dashboard';
+  String get navDashboard => 'උපකරණ පුවරුව';
 
   @override
   String get navAppointments => 'හමුවීම්';
@@ -152,4 +152,11 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get brandTagline => 'සැලෝන් විකුණුම් පද්ධතිය';
+
+  @override
+  String get languagePickerTitle => 'ඔබේ භාෂාව තෝරන්න';
+
+  @override
+  String get languagePickerSubtitle =>
+      'මෙය පසුව පිවිසුම් තිරයෙන් වෙනස් කළ හැක.';
 }

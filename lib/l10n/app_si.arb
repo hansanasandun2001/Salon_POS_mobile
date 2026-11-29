@@ -21,7 +21,7 @@
   "posRestaurant": "අවන්හල",
   "posUnknown": "වෙනත් ව්‍යාපාරය",
   "comingSoon": "ළඟදීම",
-  "navDashboard": "Dashboard",
+  "navDashboard": "උපකරණ පුවරුව",
   "navAppointments": "හමුවීම්",
   "navCheckout": "බිල්පත",
   "navCustomers": "පාරිභෝගිකයින්",
@@ -44,5 +44,7 @@
   "loginForgot": "මුරපදය අමතකද?",
   "loginCreateAccount": "සැලෝන් ගිණුමක් සාදන්න",
   "loginServerError": "සේවාදායකයේ ගැටලුවකි. පසුව නැවත උත්සාහ කරන්න.",
-  "brandTagline": "සැලෝන් විකුණුම් පද්ධතිය"
+  "brandTagline": "සැලෝන් විකුණුම් පද්ධතිය",
+  "languagePickerTitle": "ඔබේ භාෂාව තෝරන්න",
+  "languagePickerSubtitle": "මෙය පසුව පිවිසුම් තිරයෙන් වෙනස් කළ හැක."
 }

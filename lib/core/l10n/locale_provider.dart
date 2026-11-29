@@ -3,30 +3,30 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/storage/secure_store.dart';
 import 'package:pos/core/utils/logger.dart';
 
-/// Current app language. `null` = follow the phone's language.
-/// The choice is saved on the phone and loaded again at start-up.
+/// Saved language code, read in `main()` BEFORE the first screen is drawn
+/// (so the app never flashes the wrong language). `null` = first run.
+final initialLocaleCodeProvider = Provider<String?>((ref) => null);
+
+/// Current app language. `null` = the user has never chosen one (first run).
+/// The choice is saved on the phone and applied instantly.
 class LocaleController extends Notifier<Locale?> {
   @override
   Locale? build() {
-    _load();
-    return null;
-  }
-
-  Future<void> _load() async {
-    try {
-      final code = await ref.read(secureStoreProvider).readLocaleCode();
-      if (code != null && ref.mounted) state = Locale(code);
-    } catch (e, st) {
-      // Storage problem: keep the phone's language instead of crashing.
-      AppLogger.e('Could not load language', error: e, stackTrace: st);
-    }
+    final code = ref.read(initialLocaleCodeProvider);
+    return code == null ? null : Locale(code);
   }
 
   void setLocale(Locale locale) {
     state = locale;
-    ref.read(secureStoreProvider).saveLocaleCode(locale.languageCode);
+    ref
+        .read(secureStoreProvider)
+        .saveLocaleCode(locale.languageCode)
+        .catchError((Object e, StackTrace st) {
+          AppLogger.e('Could not save language', error: e, stackTrace: st);
+        });
   }
 }
 
-final localeProvider =
-    NotifierProvider<LocaleController, Locale?>(LocaleController.new);
+final localeProvider = NotifierProvider<LocaleController, Locale?>(
+  LocaleController.new,
+);

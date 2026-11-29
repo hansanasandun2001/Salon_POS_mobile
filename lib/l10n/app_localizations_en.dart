@@ -152,4 +152,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get brandTagline => 'Salon point of sale';
+
+  @override
+  String get languagePickerTitle => 'Choose your language';
+
+  @override
+  String get languagePickerSubtitle =>
+      'You can change this later on the login screen.';
 }

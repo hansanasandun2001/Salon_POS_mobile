@@ -5,10 +5,12 @@ import 'package:go_router/go_router.dart';
 import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/auth/session_provider.dart';
 import 'package:pos/core/config/env.dart';
+import 'package:pos/core/l10n/locale_provider.dart';
 import 'package:pos/core/router/app_redirect.dart';
 import 'package:pos/core/widgets/gallery/widget_gallery_screen.dart';
 import 'package:pos/core/widgets/no_access_view.dart';
 import 'package:pos/modules/module_registry.dart';
+import 'package:pos/platform/auth/language_picker_screen.dart';
 import 'package:pos/platform/auth/login_screen.dart';
 import 'package:pos/platform/auth/splash_screen.dart';
 import 'package:pos/platform/profile/more_screen.dart';
@@ -19,6 +21,8 @@ import 'package:pos/platform/shell/home_shell.dart';
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref.listen(sessionProvider, (_, _) => refresh.value++);
+  ref.listen(localeProvider, (_, _) => refresh.value++);
+  ref.listen(splashDoneProvider, (_, _) => refresh.value++);
   ref.onDispose(refresh.dispose);
 
   final router = GoRouter(
@@ -30,9 +34,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       module: ref.read(activeModuleProvider),
       perms: ref.read(permissionsProvider),
       debugScreens: kDebugMode && Env.devTools,
+      languageChosen: ref.read(localeProvider) != null,
+      splashDone: ref.read(splashDoneProvider).hasValue,
     ),
     routes: [
       GoRoute(path: AppPaths.splash, builder: (_, _) => const SplashScreen()),
+      GoRoute(
+        path: AppPaths.language,
+        builder: (_, _) => const LanguagePickerScreen(),
+      ),
       GoRoute(path: AppPaths.login, builder: (_, _) => const LoginScreen()),
       if (kDebugMode && Env.devTools)
         GoRoute(
