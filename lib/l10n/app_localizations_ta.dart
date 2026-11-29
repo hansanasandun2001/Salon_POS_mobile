@@ -88,7 +88,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get navAppointments => 'முன்பதிவுகள்';
 
   @override
-  String get navCheckout => 'பில்லிங்';
+  String get navCheckout => 'POS டெர்மினல்';
 
   @override
   String get navCustomers => 'வாடிக்கையாளர்கள்';
@@ -170,7 +170,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get dashThisMonth => 'இந்த மாதம்';
 
   @override
-  String get dashRevenue => 'வருமானம்';
+  String get dashRevenue => 'வருவாய்';
 
   @override
   String get dashRevenueCaption => 'முடிந்த விற்பனையிலிருந்து';
@@ -194,7 +194,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get dashSoldProducts => 'விற்ற பொருட்கள்';
 
   @override
-  String get dashOrdersChart => 'சேவை ஆர்டர்கள்';
+  String get dashOrdersChart => 'சேவைகள் அடிப்படையிலான ஆர்டர்கள்';
 
   @override
   String get dashTopServices => 'சிறந்த சேவைகள்';
@@ -220,7 +220,7 @@ class AppLocalizationsTa extends AppLocalizations {
       'உங்கள் கணக்கால் டாஷ்போர்டு எண்களைப் பார்க்க முடியாது. உரிமையாளரிடம் கேளுங்கள்.';
 
   @override
-  String get dashProductOrdersChart => 'பொருள் ஆர்டர்கள்';
+  String get dashProductOrdersChart => 'பொருட்கள் அடிப்படையிலான ஆர்டர்கள்';
 
   @override
   String get dashChoosePeriod => 'காலத்தைத் தேர்ந்தெடுக்கவும்';
@@ -243,4 +243,77 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get comingSoonMessage =>
       'இந்தத் திரை உருவாக்கப்பட்டு வருகிறது. விரைவில் புதுப்பிப்பில் வரும்.';
+
+  @override
+  String get navServices => 'சேவைகள்';
+
+  @override
+  String get navStaff => 'ஊழியர்கள்';
+
+  @override
+  String get navProducts => 'பொருட்கள்';
+
+  @override
+  String get navLedger => 'பேரேடு';
+
+  @override
+  String get navIncome => 'வருமானம்';
+
+  @override
+  String get navExpenses => 'செலவுகள்';
+
+  @override
+  String get navSettings => 'அமைப்புகள்';
+
+  @override
+  String get navPackages => 'தொகுப்புகள்';
+
+  @override
+  String get navPosTerminal => 'POS டெர்மினல்';
+
+  @override
+  String get navNotifications => 'அறிவிப்புகள்';
+
+  @override
+  String get navMenu => 'மெனு';
+
+  @override
+  String get navProfile => 'சுயவிவரம்';
+
+  @override
+  String get dashSummary => 'சுருக்கம்';
+
+  @override
+  String dashTotalCount(String count) {
+    return 'மொத்த எண்ணிக்கை : $count';
+  }
+
+  @override
+  String dashTotalBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count முன்பதிவுகள்',
+      one: '1 முன்பதிவு',
+    );
+    return 'மொத்தம்: $_temp0';
+  }
+
+  @override
+  String dashTotalSales(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count விற்பனைகள்',
+      one: '1 விற்பனை',
+    );
+    return 'மொத்தம்: $_temp0';
+  }
+
+  @override
+  String get dashRingRate => 'முன்பதிவு விகிதம்';
+
+  @override
+  String get dashRingVsPrevious =>
+      'முந்தைய காலத்துடன் ஒப்பீடு (100% = சமம் அல்லது அதிகம்)';
 }

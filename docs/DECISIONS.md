@@ -16,7 +16,8 @@ Format: `- YYYY-MM-DD — decision. Why: reason.`
 - 2026-11-28 — Dev-only tools (fake sign-in, widget gallery) are hidden behind `--dart-define=DEV_TOOLS=true` and only in debug builds (`Env.devTools`). Why: release builds must never show test tools.
 - 2026-11-28 — Offline checkout must work (save to drift + outbox, sync later with a client UUID). The Figma "Checkout unavailable offline" screen is NOT followed. Why: salons lose internet; sales must not stop.
 - 2026-11-29 — Splash (animated) → first-run language picker → login; language is loaded before the first frame; no language switcher on the login screen (it lives in More). Why: clean first impression, no flicker.
-- 2026-11-29 — Bottom-nav label for appointments is "Bookings" (route/permission names stay "appointments"). Why: simpler word for salon staff.
+- 2026-11-29 — ~~Bottom-nav label "Bookings"~~ — REPLACED on 2026-11-30, see the "same words as the web" line below.
+- 2026-11-30 — Use the exact same words as the web app everywhere (Appointments, Services, Customers, Staff, Products, Ledger, Income, Expenses, Settings, Packages, Logout, POS Terminal, Summary, Revenues, Sold Products, Total Count, Orders Based on Services / Products, Last 7 Days ...). "Bookings" is gone. Long labels are fixed with layout (fewer tabs, 12 sp single-line labels), never by renaming. si/ta translate the same meaning. Why: staff use web and mobile side by side.
 - 2026-11-29 — Launcher icon built from the brand logo on the brand background. Why: matches the web brand.
 - 2026-11-30 — Dashboard follows the web layout: header + period chip, 2×2 gradient cards, two bar charts (each with its own chip), progress lists, payment types. Why: users know the web screen.
 - 2026-11-30 — The last summary card spans the full width when the card count is odd. Why: no empty hole in the grid.

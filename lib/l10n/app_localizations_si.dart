@@ -88,7 +88,7 @@ class AppLocalizationsSi extends AppLocalizations {
   String get navAppointments => 'හමුවීම්';
 
   @override
-  String get navCheckout => 'බිල්පත';
+  String get navCheckout => 'POS ටර්මිනලය';
 
   @override
   String get navCustomers => 'පාරිභෝගිකයින්';
@@ -179,7 +179,7 @@ class AppLocalizationsSi extends AppLocalizations {
   String get dashPayments => 'ලැබූ ගෙවීම්';
 
   @override
-  String get dashAppointments => 'වෙන්කිරීම්';
+  String get dashAppointments => 'හමුවීම්';
 
   @override
   String get dashCancelled => 'අවලංගු කළ';
@@ -194,7 +194,7 @@ class AppLocalizationsSi extends AppLocalizations {
   String get dashSoldProducts => 'විකුණූ භාණ්ඩ';
 
   @override
-  String get dashOrdersChart => 'සේවා ඇණවුම්';
+  String get dashOrdersChart => 'සේවා අනුව ඇණවුම්';
 
   @override
   String get dashTopServices => 'ජනප්‍රිය සේවා';
@@ -220,7 +220,7 @@ class AppLocalizationsSi extends AppLocalizations {
       'ඔබේ ගිණුමට උපකරණ පුවරුවේ සංඛ්‍යා බැලිය නොහැක. හිමිකරුගෙන් විමසන්න.';
 
   @override
-  String get dashProductOrdersChart => 'භාණ්ඩ ඇණවුම්';
+  String get dashProductOrdersChart => 'භාණ්ඩ අනුව ඇණවුම්';
 
   @override
   String get dashChoosePeriod => 'කාල සීමාව තෝරන්න';
@@ -232,7 +232,7 @@ class AppLocalizationsSi extends AppLocalizations {
   String get dashSectionError => 'මෙම කොටස පූරණය කළ නොහැක';
 
   @override
-  String get dashThisYear => 'මෙම වසර';
+  String get dashThisYear => 'මේ වසර';
 
   @override
   String get dashLast7Days => 'පසුගිය දින 7';
@@ -243,4 +243,74 @@ class AppLocalizationsSi extends AppLocalizations {
   @override
   String get comingSoonMessage =>
       'මෙම තිරය සකස් කරමින් පවතී. ඉක්මනින් යාවත්කාලීනයකින් ලැබෙනු ඇත.';
+
+  @override
+  String get navServices => 'සේවා';
+
+  @override
+  String get navStaff => 'කාර්ය මණ්ඩලය';
+
+  @override
+  String get navProducts => 'භාණ්ඩ';
+
+  @override
+  String get navLedger => 'ලෙජරය';
+
+  @override
+  String get navIncome => 'ආදායම';
+
+  @override
+  String get navExpenses => 'වියදම්';
+
+  @override
+  String get navSettings => 'සැකසුම්';
+
+  @override
+  String get navPackages => 'පැකේජ';
+
+  @override
+  String get navPosTerminal => 'POS ටර්මිනලය';
+
+  @override
+  String get navNotifications => 'දැනුම්දීම්';
+
+  @override
+  String get navMenu => 'මෙනුව';
+
+  @override
+  String get navProfile => 'පැතිකඩ';
+
+  @override
+  String get dashSummary => 'සාරාංශය';
+
+  @override
+  String dashTotalCount(String count) {
+    return 'මුළු ගණන : $count';
+  }
+
+  @override
+  String dashTotalBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'හමුවීම් $count',
+    );
+    return 'මුළු: $_temp0';
+  }
+
+  @override
+  String dashTotalSales(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'විකුණුම් $count',
+    );
+    return 'මුළු: $_temp0';
+  }
+
+  @override
+  String get dashRingRate => 'හමුවීම් අනුපාතය';
+
+  @override
+  String get dashRingVsPrevious => 'පෙර කාලය සමග සැසඳීම (100% = සමාන හෝ වැඩි)';
 }

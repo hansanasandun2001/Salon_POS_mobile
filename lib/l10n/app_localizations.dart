@@ -235,13 +235,13 @@ abstract class AppLocalizations {
   /// No description provided for @navAppointments.
   ///
   /// In en, this message translates to:
-  /// **'Bookings'**
+  /// **'Appointments'**
   String get navAppointments;
 
   /// No description provided for @navCheckout.
   ///
   /// In en, this message translates to:
-  /// **'Checkout'**
+  /// **'POS Terminal'**
   String get navCheckout;
 
   /// No description provided for @navCustomers.
@@ -265,7 +265,7 @@ abstract class AppLocalizations {
   /// No description provided for @logout.
   ///
   /// In en, this message translates to:
-  /// **'Log out'**
+  /// **'Logout'**
   String get logout;
 
   /// No description provided for @profileName.
@@ -391,19 +391,19 @@ abstract class AppLocalizations {
   /// No description provided for @dashThisWeek.
   ///
   /// In en, this message translates to:
-  /// **'This week'**
+  /// **'This Week'**
   String get dashThisWeek;
 
   /// No description provided for @dashThisMonth.
   ///
   /// In en, this message translates to:
-  /// **'This month'**
+  /// **'This Month'**
   String get dashThisMonth;
 
   /// No description provided for @dashRevenue.
   ///
   /// In en, this message translates to:
-  /// **'Revenue'**
+  /// **'Revenues'**
   String get dashRevenue;
 
   /// No description provided for @dashRevenueCaption.
@@ -421,7 +421,7 @@ abstract class AppLocalizations {
   /// No description provided for @dashAppointments.
   ///
   /// In en, this message translates to:
-  /// **'Bookings'**
+  /// **'Appointments'**
   String get dashAppointments;
 
   /// No description provided for @dashCancelled.
@@ -445,31 +445,31 @@ abstract class AppLocalizations {
   /// No description provided for @dashSoldProducts.
   ///
   /// In en, this message translates to:
-  /// **'Products sold'**
+  /// **'Sold Products'**
   String get dashSoldProducts;
 
   /// No description provided for @dashOrdersChart.
   ///
   /// In en, this message translates to:
-  /// **'Service orders'**
+  /// **'Orders Based on Services'**
   String get dashOrdersChart;
 
   /// No description provided for @dashTopServices.
   ///
   /// In en, this message translates to:
-  /// **'Top services'**
+  /// **'Top Services'**
   String get dashTopServices;
 
   /// No description provided for @dashTopProducts.
   ///
   /// In en, this message translates to:
-  /// **'Top products'**
+  /// **'Top Products'**
   String get dashTopProducts;
 
   /// No description provided for @dashPaymentTypes.
   ///
   /// In en, this message translates to:
-  /// **'Payment types'**
+  /// **'Payment Types'**
   String get dashPaymentTypes;
 
   /// No description provided for @dashEmptyTitle.
@@ -499,7 +499,7 @@ abstract class AppLocalizations {
   /// No description provided for @dashProductOrdersChart.
   ///
   /// In en, this message translates to:
-  /// **'Product orders'**
+  /// **'Orders Based on Products'**
   String get dashProductOrdersChart;
 
   /// No description provided for @dashChoosePeriod.
@@ -523,19 +523,19 @@ abstract class AppLocalizations {
   /// No description provided for @dashThisYear.
   ///
   /// In en, this message translates to:
-  /// **'This year'**
+  /// **'This Year'**
   String get dashThisYear;
 
   /// No description provided for @dashLast7Days.
   ///
   /// In en, this message translates to:
-  /// **'Last 7 days'**
+  /// **'Last 7 Days'**
   String get dashLast7Days;
 
   /// No description provided for @dashLast30Days.
   ///
   /// In en, this message translates to:
-  /// **'Last 30 days'**
+  /// **'Last 30 Days'**
   String get dashLast30Days;
 
   /// No description provided for @comingSoonMessage.
@@ -543,6 +543,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We are building this screen. It will arrive in an update soon.'**
   String get comingSoonMessage;
+
+  /// No description provided for @navServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get navServices;
+
+  /// No description provided for @navStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get navStaff;
+
+  /// No description provided for @navProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get navProducts;
+
+  /// No description provided for @navLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Ledger'**
+  String get navLedger;
+
+  /// No description provided for @navIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get navIncome;
+
+  /// No description provided for @navExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get navExpenses;
+
+  /// No description provided for @navSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettings;
+
+  /// No description provided for @navPackages.
+  ///
+  /// In en, this message translates to:
+  /// **'Packages'**
+  String get navPackages;
+
+  /// No description provided for @navPosTerminal.
+  ///
+  /// In en, this message translates to:
+  /// **'POS Terminal'**
+  String get navPosTerminal;
+
+  /// No description provided for @navNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get navNotifications;
+
+  /// No description provided for @navMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get navMenu;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
+
+  /// No description provided for @dashSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get dashSummary;
+
+  /// No description provided for @dashTotalCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Count : {count}'**
+  String dashTotalCount(String count);
+
+  /// No description provided for @dashTotalBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {count, plural, =1{1 booking} other{{count} bookings}}'**
+  String dashTotalBookings(int count);
+
+  /// No description provided for @dashTotalSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {count, plural, =1{1 sale} other{{count} sales}}'**
+  String dashTotalSales(int count);
+
+  /// No description provided for @dashRingRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment rate'**
+  String get dashRingRate;
+
+  /// No description provided for @dashRingVsPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Compared with the previous period (100% = same or higher)'**
+  String get dashRingVsPrevious;
 }
 
 class _AppLocalizationsDelegate

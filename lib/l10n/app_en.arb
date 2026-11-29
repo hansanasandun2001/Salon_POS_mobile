@@ -29,12 +29,12 @@
   "posUnknown": "Other business",
   "comingSoon": "Coming soon",
   "navDashboard": "Dashboard",
-  "navAppointments": "Bookings",
-  "navCheckout": "Checkout",
+  "navAppointments": "Appointments",
+  "navCheckout": "POS Terminal",
   "navCustomers": "Customers",
   "navMore": "More",
   "loginTitle": "Sign in",
-  "logout": "Log out",
+  "logout": "Logout",
   "profileName": "Name",
   "profileBusiness": "Business",
   "loginEmail": "Email",
@@ -55,30 +55,69 @@
   "languagePickerTitle": "Choose your language",
   "languagePickerSubtitle": "You can change this later on the login screen.",
   "dashToday": "Today",
-  "dashThisWeek": "This week",
-  "dashThisMonth": "This month",
-  "dashRevenue": "Revenue",
+  "dashThisWeek": "This Week",
+  "dashThisMonth": "This Month",
+  "dashRevenue": "Revenues",
   "dashRevenueCaption": "From completed sales",
   "dashPayments": "Payments received",
-  "dashAppointments": "Bookings",
+  "dashAppointments": "Appointments",
   "dashCancelled": "Cancelled",
   "dashBookingRate": "Booking rate",
   "dashCustomers": "Customers",
-  "dashSoldProducts": "Products sold",
-  "dashOrdersChart": "Service orders",
-  "dashTopServices": "Top services",
-  "dashTopProducts": "Top products",
-  "dashPaymentTypes": "Payment types",
+  "dashSoldProducts": "Sold Products",
+  "dashOrdersChart": "Orders Based on Services",
+  "dashTopServices": "Top Services",
+  "dashTopProducts": "Top Products",
+  "dashPaymentTypes": "Payment Types",
   "dashEmptyTitle": "No activity yet",
   "dashEmptyMessage": "Sales and bookings for this period will show here.",
   "dashNoAccessTitle": "Nothing to show",
   "dashNoAccessMessage": "Your account cannot see dashboard numbers. Ask the owner.",
-  "dashProductOrdersChart": "Product orders",
+  "dashProductOrdersChart": "Orders Based on Products",
   "dashChoosePeriod": "Choose period",
   "dashSectionEmpty": "No data for this period",
   "dashSectionError": "Could not load this section",
-  "dashThisYear": "This year",
-  "dashLast7Days": "Last 7 days",
-  "dashLast30Days": "Last 30 days",
-  "comingSoonMessage": "We are building this screen. It will arrive in an update soon."
+  "dashThisYear": "This Year",
+  "dashLast7Days": "Last 7 Days",
+  "dashLast30Days": "Last 30 Days",
+  "comingSoonMessage": "We are building this screen. It will arrive in an update soon.",
+  "navServices": "Services",
+  "navStaff": "Staff",
+  "navProducts": "Products",
+  "navLedger": "Ledger",
+  "navIncome": "Income",
+  "navExpenses": "Expenses",
+  "navSettings": "Settings",
+  "navPackages": "Packages",
+  "navPosTerminal": "POS Terminal",
+  "navNotifications": "Notifications",
+  "navMenu": "Menu",
+  "navProfile": "Profile",
+  "dashSummary": "Summary",
+  "dashTotalCount": "Total Count : {count}",
+  "@dashTotalCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashTotalBookings": "Total: {count, plural, =1{1 booking} other{{count} bookings}}",
+  "@dashTotalBookings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashTotalSales": "Total: {count, plural, =1{1 sale} other{{count} sales}}",
+  "@dashTotalSales": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashRingRate": "Appointment rate",
+  "dashRingVsPrevious": "Compared with the previous period (100% = same or higher)"
 }

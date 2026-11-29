@@ -85,10 +85,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navDashboard => 'Dashboard';
 
   @override
-  String get navAppointments => 'Bookings';
+  String get navAppointments => 'Appointments';
 
   @override
-  String get navCheckout => 'Checkout';
+  String get navCheckout => 'POS Terminal';
 
   @override
   String get navCustomers => 'Customers';
@@ -100,7 +100,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginTitle => 'Sign in';
 
   @override
-  String get logout => 'Log out';
+  String get logout => 'Logout';
 
   @override
   String get profileName => 'Name';
@@ -164,13 +164,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashToday => 'Today';
 
   @override
-  String get dashThisWeek => 'This week';
+  String get dashThisWeek => 'This Week';
 
   @override
-  String get dashThisMonth => 'This month';
+  String get dashThisMonth => 'This Month';
 
   @override
-  String get dashRevenue => 'Revenue';
+  String get dashRevenue => 'Revenues';
 
   @override
   String get dashRevenueCaption => 'From completed sales';
@@ -179,7 +179,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashPayments => 'Payments received';
 
   @override
-  String get dashAppointments => 'Bookings';
+  String get dashAppointments => 'Appointments';
 
   @override
   String get dashCancelled => 'Cancelled';
@@ -191,19 +191,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashCustomers => 'Customers';
 
   @override
-  String get dashSoldProducts => 'Products sold';
+  String get dashSoldProducts => 'Sold Products';
 
   @override
-  String get dashOrdersChart => 'Service orders';
+  String get dashOrdersChart => 'Orders Based on Services';
 
   @override
-  String get dashTopServices => 'Top services';
+  String get dashTopServices => 'Top Services';
 
   @override
-  String get dashTopProducts => 'Top products';
+  String get dashTopProducts => 'Top Products';
 
   @override
-  String get dashPaymentTypes => 'Payment types';
+  String get dashPaymentTypes => 'Payment Types';
 
   @override
   String get dashEmptyTitle => 'No activity yet';
@@ -220,7 +220,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your account cannot see dashboard numbers. Ask the owner.';
 
   @override
-  String get dashProductOrdersChart => 'Product orders';
+  String get dashProductOrdersChart => 'Orders Based on Products';
 
   @override
   String get dashChoosePeriod => 'Choose period';
@@ -232,15 +232,88 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashSectionError => 'Could not load this section';
 
   @override
-  String get dashThisYear => 'This year';
+  String get dashThisYear => 'This Year';
 
   @override
-  String get dashLast7Days => 'Last 7 days';
+  String get dashLast7Days => 'Last 7 Days';
 
   @override
-  String get dashLast30Days => 'Last 30 days';
+  String get dashLast30Days => 'Last 30 Days';
 
   @override
   String get comingSoonMessage =>
       'We are building this screen. It will arrive in an update soon.';
+
+  @override
+  String get navServices => 'Services';
+
+  @override
+  String get navStaff => 'Staff';
+
+  @override
+  String get navProducts => 'Products';
+
+  @override
+  String get navLedger => 'Ledger';
+
+  @override
+  String get navIncome => 'Income';
+
+  @override
+  String get navExpenses => 'Expenses';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get navPackages => 'Packages';
+
+  @override
+  String get navPosTerminal => 'POS Terminal';
+
+  @override
+  String get navNotifications => 'Notifications';
+
+  @override
+  String get navMenu => 'Menu';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get dashSummary => 'Summary';
+
+  @override
+  String dashTotalCount(String count) {
+    return 'Total Count : $count';
+  }
+
+  @override
+  String dashTotalBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bookings',
+      one: '1 booking',
+    );
+    return 'Total: $_temp0';
+  }
+
+  @override
+  String dashTotalSales(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sales',
+      one: '1 sale',
+    );
+    return 'Total: $_temp0';
+  }
+
+  @override
+  String get dashRingRate => 'Appointment rate';
+
+  @override
+  String get dashRingVsPrevious =>
+      'Compared with the previous period (100% = same or higher)';
 }
