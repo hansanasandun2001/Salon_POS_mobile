@@ -230,4 +230,13 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get dashSectionError => 'මෙම කොටස පූරණය කළ නොහැක';
+
+  @override
+  String get dashThisYear => 'මෙම වසර';
+
+  @override
+  String get dashLast7Days => 'පසුගිය දින 7';
+
+  @override
+  String get dashLast30Days => 'පසුගිය දින 30';
 }

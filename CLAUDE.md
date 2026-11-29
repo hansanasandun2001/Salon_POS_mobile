@@ -12,6 +12,9 @@ Owner is a beginner developer: explain changes briefly in simple words. Reply in
 - `docs/ROADMAP.md` — phases and the task list. Tick a task `[x]` when it is done.
 - `docs/DESIGN.md` — colors, font sizes, spacing, components, Figma flaws to avoid. Read before any UI task.
 - `docs/design/*.png` — Figma screens; open only the ONE screen the task builds.
+- `docs/WEB_REFERENCE.md` — read-only facts from the web app. Use it as the reference for features and API, but NEVER copy web
+  fake/hardcoded values (fake "+100%" changes, gauge targets like 50000 / 20, invented revenues `×2500`) or web fallbacks that
+  fake success (fake invoices, fake "upgrade sent"). Show only real backend data; on failure show the error.
 - `docs/API.md` — backend endpoints we use. Do NOT open the web repo to find endpoints; ask the owner to add missing ones here.
 
 ## Token rules (Pro plan — keep usage low)

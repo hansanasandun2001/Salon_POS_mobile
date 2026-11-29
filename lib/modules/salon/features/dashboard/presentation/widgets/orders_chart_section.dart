@@ -36,7 +36,7 @@ class OrdersChartSection extends ConsumerWidget {
       title: title,
       trailing: PeriodSelector(
         provider: period,
-        options: const [DashboardPeriod.thisWeek, DashboardPeriod.thisMonth],
+        options: const [DashboardPeriod.last7Days, DashboardPeriod.last30Days],
       ),
       child: SectionAsync<List<OrdersPoint>>(
         value: ref.watch(data),

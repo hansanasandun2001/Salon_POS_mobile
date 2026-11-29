@@ -78,7 +78,16 @@ Hi team, thanks for fixing login. Mobile app (Flutter) still needs these answers
    - Are payment-types "type" values fixed keys (cash, card, ...) or free text? We need the list to translate them.
    - The web dashboard cards show a % ring (Revenue 30%, Customers 45%, Sold products 10%) and "Total Count". The summary API only gives `appointment_rate`. Where do the other % and "Total Count" come from? Can the summary return them (e.g. `revenue_percent`, `total_count`)? Until then the app shows no ring except on Appointments.
    - The web has "Orders Based on Products" (charts/product-orders) with a 7-day range and Top lists with a 30-day range: do `period` values `last_7_days` / `last_30_days` exist? (spec lists only today, this_week, this_month)
+   - The app sends `from`/`to` (YYYY-MM-DD) for This year / Last 7 days / Last 30 days (same as the web). Please confirm all dashboard endpoints accept `from`/`to`, and that `to` is inclusive.
    - We need an "upcoming appointments" list for the home screen: use GET /salon/appointments with a date filter? Please document its query params and response.
+
+10. Owner role (from the web analysis): the web treats `admin, owner, salon_admin, salon_manager, superuser` as full access, but the exact role value for the salon OWNER is not visible. What does login return for the owner (`owner`? `admin`?). Is `is_superuser` also sent?
+
+11. Tax: the web always sends `tax: 0` and ignores the "tax rate" setting (default 2.5). Does the backend apply tax on checkout? Should the app send tax or leave it 0?
+
+12. Settings stored only in the browser (web localStorage): staff policies, invoice layout / receipt header-footer, notification settings. Will these get backend endpoints? Until then the mobile app cannot read them and will not show them.
+
+13. Server-side filtering / pagination: the web loads whole lists and filters in the browser (customers are capped at 100). For mobile please confirm query params for appointments, customers, services, products, staff, ledger (`search`, `status`, `from_date`/`to_date`, `page`, and `page_size` vs `pageSize`) and the response shape (`{items,total}` or array).
 
 Thanks!
 ```

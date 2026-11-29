@@ -28,16 +28,15 @@ final dashboardPeriodProvider =
       () => DashboardPeriodNotifier(DashboardPeriod.today),
     );
 
-/// Each bar chart has its own chip. The backend only knows today / this week /
-/// this month, so the charts offer this week / this month (default this week).
+/// Each bar chart has its own chip: Last 7 days (default) / Last 30 days.
 final serviceChartPeriodProvider =
     NotifierProvider<DashboardPeriodNotifier, DashboardPeriod>(
-      () => DashboardPeriodNotifier(DashboardPeriod.thisWeek),
+      () => DashboardPeriodNotifier(DashboardPeriod.last7Days),
     );
 
 final productChartPeriodProvider =
     NotifierProvider<DashboardPeriodNotifier, DashboardPeriod>(
-      () => DashboardPeriodNotifier(DashboardPeriod.thisWeek),
+      () => DashboardPeriodNotifier(DashboardPeriod.last7Days),
     );
 
 /// What this user may see on the dashboard (owner = everything).

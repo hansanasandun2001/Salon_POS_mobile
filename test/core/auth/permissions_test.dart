@@ -34,6 +34,29 @@ void main() {
     expect(p.redirectIfDenied('checkout.create', '/no-access'), isNull);
   });
 
+  test('full-access roles match exactly; look-alikes are staff', () {
+    for (final r in [
+      'admin',
+      'Owner',
+      ' salon_admin ',
+      'Salon Manager',
+      'superuser',
+    ]) {
+      expect(
+        Session.fromLoginResponse({'role': r}).role,
+        UserRole.owner,
+        reason: r,
+      );
+    }
+    for (final r in ['receptionist', 'admin_assistant', 'owner_friend', '']) {
+      expect(
+        Session.fromLoginResponse({'role': r}).role,
+        UserRole.staff,
+        reason: r,
+      );
+    }
+  });
+
   test('unknown role from backend is treated as staff', () {
     final s = Session.fromLoginResponse({'role': 'cashier'});
     expect(s.role, UserRole.staff);

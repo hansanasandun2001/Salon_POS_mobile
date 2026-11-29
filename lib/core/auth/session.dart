@@ -76,14 +76,19 @@ abstract class Session with _$Session {
     );
   }
 
-  /// Same rule as the web app: admin / owner / salon manager / superuser
-  /// have every permission. Anything else is staff (safest).
-  static bool _isOwnerRole(String role, bool isSuperuser) {
-    final r = role.toLowerCase();
-    return isSuperuser ||
-        r.contains('admin') ||
-        r.contains('owner') ||
-        r.contains('salon_manager') ||
-        r.contains('salon manager');
-  }
+  /// Roles with full access (exact match, same list as the web app).
+  static const _fullAccessRoles = {
+    'admin',
+    'owner',
+    'salon_admin',
+    'salon admin',
+    'salon_manager',
+    'salon manager',
+    'superuser',
+  };
+
+  /// Full access for those roles (or the backend `is_superuser` flag).
+  /// Every other role is staff and uses the login `permissions` map.
+  static bool _isOwnerRole(String role, bool isSuperuser) =>
+      isSuperuser || _fullAccessRoles.contains(role.trim().toLowerCase());
 }

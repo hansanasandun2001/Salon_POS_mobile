@@ -69,5 +69,8 @@
   "dashProductOrdersChart": "භාණ්ඩ ඇණවුම්",
   "dashChoosePeriod": "කාල සීමාව තෝරන්න",
   "dashSectionEmpty": "මෙම කාලයට දත්ත නැත",
-  "dashSectionError": "මෙම කොටස පූරණය කළ නොහැක"
+  "dashSectionError": "මෙම කොටස පූරණය කළ නොහැක",
+  "dashThisYear": "මෙම වසර",
+  "dashLast7Days": "පසුගිය දින 7",
+  "dashLast30Days": "පසුගිය දින 30"
 }

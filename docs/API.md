@@ -68,7 +68,8 @@ No token → `401 {"detail":"Authentication required"}`.
 ## DASHBOARD
 **Verified 2026-11-29** against the live `/openapi.json`. All are `GET`, Bearer token, same query params:
 `period` = `today` | `this_week` | `this_month` (documented values), or `from` / `to` as `YYYY-MM-DD`.
-The mobile app only sends `period`. Top lists also accept `limit` (default 5).
+The mobile app sends `period` for Today / This week / This month, and `from`/`to` for This year (Jan 1 → today),
+Last 7 days (today−6 → today) and Last 30 days (today−29 → today), like the web (WEB_REFERENCE.md §1.2). `from`/`to` not yet tested on the live API. Top lists also accept `limit` (default 5).
 The OpenAPI file has NO real example values and does not say which permission the dashboard needs
 (asked in BACKEND_QUESTIONS → TO SEND).
 

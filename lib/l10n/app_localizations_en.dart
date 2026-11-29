@@ -230,4 +230,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashSectionError => 'Could not load this section';
+
+  @override
+  String get dashThisYear => 'This year';
+
+  @override
+  String get dashLast7Days => 'Last 7 days';
+
+  @override
+  String get dashLast30Days => 'Last 30 days';
 }

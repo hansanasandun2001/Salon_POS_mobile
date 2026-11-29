@@ -11,6 +11,9 @@ String dashboardPeriodLabel(AppLocalizations t, DashboardPeriod p) =>
       DashboardPeriod.today => t.dashToday,
       DashboardPeriod.thisWeek => t.dashThisWeek,
       DashboardPeriod.thisMonth => t.dashThisMonth,
+      DashboardPeriod.thisYear => t.dashThisYear,
+      DashboardPeriod.last7Days => t.dashLast7Days,
+      DashboardPeriod.last30Days => t.dashLast30Days,
     };
 
 /// "Today ▾" chip that writes the choice into [provider].
@@ -18,7 +21,12 @@ class PeriodSelector extends ConsumerWidget {
   const PeriodSelector({
     super.key,
     required this.provider,
-    this.options = DashboardPeriod.values,
+    this.options = const [
+      DashboardPeriod.today,
+      DashboardPeriod.thisWeek,
+      DashboardPeriod.thisMonth,
+      DashboardPeriod.thisYear,
+    ],
   });
 
   final NotifierProvider<DashboardPeriodNotifier, DashboardPeriod> provider;

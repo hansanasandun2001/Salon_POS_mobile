@@ -519,6 +519,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load this section'**
   String get dashSectionError;
+
+  /// No description provided for @dashThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'This year'**
+  String get dashThisYear;
+
+  /// No description provided for @dashLast7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get dashLast7Days;
+
+  /// No description provided for @dashLast30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get dashLast30Days;
 }
 
 class _AppLocalizationsDelegate

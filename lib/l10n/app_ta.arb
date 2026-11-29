@@ -69,5 +69,8 @@
   "dashProductOrdersChart": "பொருள் ஆர்டர்கள்",
   "dashChoosePeriod": "காலத்தைத் தேர்ந்தெடுக்கவும்",
   "dashSectionEmpty": "இந்தக் காலத்திற்கு தரவு இல்லை",
-  "dashSectionError": "இந்தப் பகுதியை ஏற்ற முடியவில்லை"
+  "dashSectionError": "இந்தப் பகுதியை ஏற்ற முடியவில்லை",
+  "dashThisYear": "இந்த ஆண்டு",
+  "dashLast7Days": "கடந்த 7 நாட்கள்",
+  "dashLast30Days": "கடந்த 30 நாட்கள்"
 }

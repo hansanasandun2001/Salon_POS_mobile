@@ -1,11 +1,42 @@
-/// Time range of the dashboard. [apiValue] is sent as `?period=`.
+/// Time range of the dashboard. The backend knows `?period=today|this_week|
+/// this_month`; other ranges are sent as `?from=&to=` (YYYY-MM-DD), exactly
+/// like the web app does (docs/WEB_REFERENCE.md §1.2).
 enum DashboardPeriod {
   today('today'),
   thisWeek('this_week'),
-  thisMonth('this_month');
+  thisMonth('this_month'),
 
-  const DashboardPeriod(this.apiValue);
-  final String apiValue;
+  /// Jan 1 of the current year -> today.
+  thisYear(null),
+
+  /// Today and the 6 days before.
+  last7Days(null, daysBack: 6),
+
+  /// Today and the 29 days before.
+  last30Days(null, daysBack: 29);
+
+  const DashboardPeriod(this.apiValue, {this.daysBack});
+
+  /// Value for `?period=`, or null when the range uses from/to.
+  final String? apiValue;
+  final int? daysBack;
+
+  /// Query parameters for this range. [now] is the device's local date.
+  Map<String, String> query([DateTime? now]) {
+    final api = apiValue;
+    if (api != null) return {'period': api};
+    final n = now ?? DateTime.now();
+    final end = DateTime(n.year, n.month, n.day);
+    final start = this == thisYear
+        ? DateTime(n.year, 1, 1)
+        : DateTime(n.year, n.month, n.day - daysBack!);
+    return {'from': _iso(start), 'to': _iso(end)};
+  }
+
+  static String _iso(DateTime d) =>
+      '${d.year.toString().padLeft(4, '0')}-'
+      '${d.month.toString().padLeft(2, '0')}-'
+      '${d.day.toString().padLeft(2, '0')}';
 }
 
 num _num(Object? v) => v is num ? v : (num.tryParse('${v ?? ''}') ?? 0);

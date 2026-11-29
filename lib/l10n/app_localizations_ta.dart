@@ -230,4 +230,13 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get dashSectionError => 'இந்தப் பகுதியை ஏற்ற முடியவில்லை';
+
+  @override
+  String get dashThisYear => 'இந்த ஆண்டு';
+
+  @override
+  String get dashLast7Days => 'கடந்த 7 நாட்கள்';
+
+  @override
+  String get dashLast30Days => 'கடந்த 30 நாட்கள்';
 }

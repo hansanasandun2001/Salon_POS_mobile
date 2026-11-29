@@ -38,7 +38,7 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 ## Phase 3 — Salon MVP (the money path)
 - [x] [S] Salon dashboard: summary cards (+ 1 chart). (Today/week/month tabs, role-based cards, chart, top lists. "Upcoming appointments" list comes with the Appointments task.)
 - [x] [S] Dashboard redesign 1/3: colour tokens (blue/orange/green/red gradients) + shared widget kit in `lib/core/widgets/dashboard/` (GradientStatCard, ChartCard, BarChartView, RankedProgressList, PeriodChip, PeriodPickerSheet) + add to widget gallery + DESIGN.md.
-- [x] [S] Dashboard redesign 2/3: rebuild dashboard screen to match web (header + "Today ▾" chip, 2×2 gradient cards, Services + Products bar charts each with own "Last 7 days ▾" chip, Top products/services progress lists, Payment types). Section-wise providers; real backend data only (ring % only on Appointments card = `appointment_rate`). Check si/ta.
+- [x] [S] Dashboard redesign 2/3 (+ This year / Last 7 / Last 30 days via `from`/`to`, like the web): rebuild dashboard screen to match web (header + "Today ▾" chip, 2×2 gradient cards, Services + Products bar charts each with own "Last 7 days ▾" chip, Top products/services progress lists, Payment types). Section-wise providers; real backend data only (ring % only on Appointments card = `appointment_rate`). Check si/ta.
 - [ ] [S] Dashboard redesign 3/3: nicer placeholder tabs (no email dump), one AppBar style on every tab.
 - [ ] [S] Appointments list (by date, status filter, pull-to-refresh).
 - [ ] [S] Appointment details + change status / cancel.
@@ -65,7 +65,7 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 
 ## Phase 6 — Later
 - [ ] Staff management screens (add staff, set roles)
-- [ ] Ledger (income / expenses)
+- [ ] Ledger (permission `viewFinancialLedger`): Income (read-only), Expenses (add/edit/delete + categories), Transactions (read-only). There is NO separate "Reports" module in the web, so the app has none either. Totals come from the `/ledger/*/stats` or `/summary` endpoints if they work, else from the server-filtered list.
 - [ ] Bluetooth thermal printer
 - [ ] iOS build
 - [ ] POS type #2 module (when backend is ready) — start with [O]

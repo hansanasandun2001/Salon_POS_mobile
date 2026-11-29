@@ -76,5 +76,8 @@
   "dashProductOrdersChart": "Product orders",
   "dashChoosePeriod": "Choose period",
   "dashSectionEmpty": "No data for this period",
-  "dashSectionError": "Could not load this section"
+  "dashSectionError": "Could not load this section",
+  "dashThisYear": "This year",
+  "dashLast7Days": "Last 7 days",
+  "dashLast30Days": "Last 30 days"
 }

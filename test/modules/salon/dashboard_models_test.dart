@@ -21,6 +21,23 @@ void main() {
     expect(RankedItem.fromJson({'name': 'Gel', 'quantity': 7}).count, 7);
   });
 
+  test('period query: period= for named ranges, from/to for the others', () {
+    final now = DateTime(2026, 11, 30);
+    expect(DashboardPeriod.today.query(now), {'period': 'today'});
+    expect(DashboardPeriod.thisYear.query(now), {
+      'from': '2026-01-01',
+      'to': '2026-11-30',
+    });
+    expect(DashboardPeriod.last7Days.query(now), {
+      'from': '2026-11-24',
+      'to': '2026-11-30',
+    });
+    expect(DashboardPeriod.last30Days.query(DateTime(2026, 3, 5)), {
+      'from': '2026-02-04',
+      'to': '2026-03-05',
+    });
+  });
+
   test('access.any is false when nothing is allowed', () {
     expect(const DashboardAccess().any, isFalse);
     expect(const DashboardAccess(customers: true).any, isTrue);

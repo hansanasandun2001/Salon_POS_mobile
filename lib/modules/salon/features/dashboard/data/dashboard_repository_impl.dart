@@ -8,7 +8,7 @@ class DashboardRepositoryImpl implements DashboardRepository {
 
   @override
   Future<DashboardSummary> summary(DashboardPeriod period) async =>
-      DashboardSummary.fromJson(await _api.summary(period.apiValue));
+      DashboardSummary.fromJson(await _api.summary(period.query()));
 
   @override
   Future<List<OrdersPoint>> orders(
@@ -18,7 +18,7 @@ class DashboardRepositoryImpl implements DashboardRepository {
     final name = products ? 'product-orders' : 'service-orders';
     return (await _api.chart(
       name,
-      period.apiValue,
+      period.query(),
     )).map(OrdersPoint.fromJson).toList();
   }
 
@@ -26,20 +26,20 @@ class DashboardRepositoryImpl implements DashboardRepository {
   Future<List<RankedItem>> topServices(DashboardPeriod period) async =>
       (await _api.chart(
         'top-services',
-        period.apiValue,
+        period.query(),
       )).map(RankedItem.fromJson).toList();
 
   @override
   Future<List<RankedItem>> topProducts(DashboardPeriod period) async =>
       (await _api.chart(
         'top-products',
-        period.apiValue,
+        period.query(),
       )).map(RankedItem.fromJson).toList();
 
   @override
   Future<List<PaymentSlice>> paymentTypes(DashboardPeriod period) async =>
       (await _api.chart(
         'payment-types',
-        period.apiValue,
+        period.query(),
       )).map(PaymentSlice.fromJson).toList();
 }
