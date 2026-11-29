@@ -4,8 +4,8 @@ import 'package:intl/intl.dart';
 import 'package:pos/core/auth/session_provider.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
-import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/core/utils/money.dart';
+import 'package:pos/core/widgets/app_header_bar.dart';
 import 'package:pos/core/widgets/empty_view.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/salon/features/dashboard/domain/dashboard_models.dart';
@@ -29,27 +29,11 @@ class DashboardScreen extends ConsumerWidget {
     final today = DateFormat.MMMMEEEEd(locale).format(DateTime.now());
 
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: 72,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              session?.businessName.isNotEmpty == true
-                  ? session!.businessName
-                  : t.navDashboard,
-              style: AppTextStyles.title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-            Text(
-              today,
-              style: AppTextStyles.bodySmall.copyWith(
-                color: AppColors.inkMuted,
-              ),
-            ),
-          ],
-        ),
+      appBar: AppHeaderBar(
+        title: session?.businessName.isNotEmpty == true
+            ? session!.businessName
+            : t.navDashboard,
+        subtitle: today,
         actions: access.any
             ? [
                 PeriodSelector(provider: dashboardPeriodProvider),

@@ -79,5 +79,6 @@
   "dashSectionError": "Could not load this section",
   "dashThisYear": "This year",
   "dashLast7Days": "Last 7 days",
-  "dashLast30Days": "Last 30 days"
+  "dashLast30Days": "Last 30 days",
+  "comingSoonMessage": "We are building this screen. It will arrive in an update soon."
 }

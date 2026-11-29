@@ -73,7 +73,10 @@ class SalonModule extends PosModule {
       GoRoute(
         path: item.path,
         pageBuilder: (context, state) => NoTransitionPage(
-          child: SalonTabPlaceholder(title: item.label(context)),
+          child: SalonTabPlaceholder(
+            title: item.label(context),
+            icon: item.selectedIcon,
+          ),
         ),
       ),
   ];

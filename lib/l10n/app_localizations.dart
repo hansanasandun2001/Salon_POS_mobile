@@ -537,6 +537,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last 30 days'**
   String get dashLast30Days;
+
+  /// No description provided for @comingSoonMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We are building this screen. It will arrive in an update soon.'**
+  String get comingSoonMessage;
 }
 
 class _AppLocalizationsDelegate

@@ -239,4 +239,8 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get dashLast30Days => 'கடந்த 30 நாட்கள்';
+
+  @override
+  String get comingSoonMessage =>
+      'இந்தத் திரை உருவாக்கப்பட்டு வருகிறது. விரைவில் புதுப்பிப்பில் வரும்.';
 }

@@ -9,6 +9,7 @@ import 'package:pos/core/l10n/language_switcher.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/core/widgets/app_button.dart';
+import 'package:pos/core/widgets/app_header_bar.dart';
 import 'package:pos/core/widgets/display_row.dart';
 import 'package:pos/l10n/app_localizations.dart';
 
@@ -22,7 +23,10 @@ class MoreScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final session = ref.watch(sessionProvider).value;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navMore)),
+      appBar: AppHeaderBar(
+        title: l10n.navMore,
+        subtitle: session?.businessName,
+      ),
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.screenPadding),
         children: [

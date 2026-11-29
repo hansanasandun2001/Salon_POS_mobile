@@ -239,4 +239,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashLast30Days => 'Last 30 days';
+
+  @override
+  String get comingSoonMessage =>
+      'We are building this screen. It will arrive in an update soon.';
 }

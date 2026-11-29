@@ -239,4 +239,8 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get dashLast30Days => 'පසුගිය දින 30';
+
+  @override
+  String get comingSoonMessage =>
+      'මෙම තිරය සකස් කරමින් පවතී. ඉක්මනින් යාවත්කාලීනයකින් ලැබෙනු ඇත.';
 }
