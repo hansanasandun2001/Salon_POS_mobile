@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/auth/session_provider.dart';
+import 'package:pos/core/config/env.dart';
 import 'package:pos/core/router/app_redirect.dart';
 import 'package:pos/core/widgets/gallery/widget_gallery_screen.dart';
 import 'package:pos/core/widgets/no_access_view.dart';
@@ -28,18 +29,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       location: state.uri.path,
       module: ref.read(activeModuleProvider),
       perms: ref.read(permissionsProvider),
-      debugScreens: kDebugMode,
+      debugScreens: kDebugMode && Env.devTools,
     ),
     routes: [
-      GoRoute(
-        path: AppPaths.splash,
-        builder: (_, _) => const SplashScreen(),
-      ),
-      GoRoute(
-        path: AppPaths.login,
-        builder: (_, _) => const LoginScreen(),
-      ),
-      if (kDebugMode)
+      GoRoute(path: AppPaths.splash, builder: (_, _) => const SplashScreen()),
+      GoRoute(path: AppPaths.login, builder: (_, _) => const LoginScreen()),
+      if (kDebugMode && Env.devTools)
         GoRoute(
           path: AppPaths.devGallery,
           builder: (_, _) => const WidgetGalleryScreen(),
@@ -55,9 +50,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: AppPaths.noAccess,
-            pageBuilder: (_, _) => const NoTransitionPage(
-              child: Scaffold(body: NoAccessView()),
-            ),
+            pageBuilder: (_, _) =>
+                const NoTransitionPage(child: Scaffold(body: NoAccessView())),
           ),
         ],
       ),

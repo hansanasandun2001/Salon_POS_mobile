@@ -29,5 +29,20 @@
   "loginTitle": "உள்நுழைக",
   "logout": "வெளியேறு",
   "profileName": "பெயர்",
-  "profileBusiness": "வணிகம்"
+  "profileBusiness": "வணிகம்",
+  "loginEmail": "மின்னஞ்சல்",
+  "loginPassword": "கடவுச்சொல்",
+  "loginButton": "உள்நுழைக",
+  "loginFieldRequired": "இது தேவை",
+  "loginInvalidCredentials": "மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு",
+  "loginOffline": "இணைய இணைப்பு இல்லை. மீண்டும் முயற்சிக்கவும்.",
+  "loginFailed": "உள்நுழைய முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+  "loginWelcome": "மீண்டும் வருக",
+  "loginSubtitle": "உங்கள் சலூன் பணியிடத்தில் உள்நுழையுங்கள்.",
+  "loginShow": "காட்டு",
+  "loginHide": "மறை",
+  "loginForgot": "கடவுச்சொல் மறந்துவிட்டதா?",
+  "loginCreateAccount": "சலூன் கணக்கை உருவாக்கு",
+  "loginServerError": "சேவையக சிக்கல். பின்னர் முயற்சிக்கவும்.",
+  "brandTagline": "சலூன் விற்பனை முனையம்"
 }

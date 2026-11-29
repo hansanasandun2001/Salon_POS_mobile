@@ -1,80 +1,154 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import 'package:pos/core/auth/session.dart';
-import 'package:pos/core/auth/session_provider.dart';
+import 'package:pos/core/config/env.dart';
 import 'package:pos/core/l10n/language_switcher.dart';
-import 'package:pos/core/router/app_redirect.dart';
+import 'package:pos/core/network/api_exception.dart';
+import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/core/widgets/app_button.dart';
+import 'package:pos/core/widgets/app_text_field.dart';
 import 'package:pos/l10n/app_localizations.dart';
+import 'package:pos/platform/auth/presentation/login_controller.dart';
+import 'package:pos/platform/auth/presentation/widgets/login_brand_card.dart';
+import 'package:pos/platform/auth/presentation/widgets/login_dev_tools.dart';
 
-/// PLACEHOLDER. The real login form comes in Phase 2.
-/// In debug builds it has two dev buttons so the shell can be tested.
-class LoginScreen extends ConsumerWidget {
+/// Email + password login (owner and staff use the same form).
+/// Layout follows docs/design/01-account-access.png.
+class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends ConsumerState<LoginScreen> {
+  final _email = TextEditingController();
+  final _password = TextEditingController();
+  bool _showErrors = false;
+  bool _hidePassword = true;
+
+  @override
+  void dispose() {
+    _email.dispose();
+    _password.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    setState(() => _showErrors = true);
+    if (_email.text.trim().isEmpty || _password.text.isEmpty) return;
+    FocusScope.of(context).unfocus();
+    ref
+        .read(loginControllerProvider.notifier)
+        .submit(_email.text, _password.text);
+  }
+
+  // Register and Forgot password screens are separate roadmap tasks.
+  void _comingSoon() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context).comingSoon)),
+    );
+  }
+
+  String? _requiredError(String text, AppLocalizations l10n) =>
+      _showErrors && text.trim().isEmpty ? l10n.loginFieldRequired : null;
+
+  String _errorText(Object error, AppLocalizations l10n) {
+    if (error is ApiException) {
+      if (error.isOffline) return l10n.loginOffline;
+      if (error.type == ApiErrorType.server) return l10n.loginServerError;
+      if (error.type == ApiErrorType.unauthorized ||
+          error.type == ApiErrorType.validation) {
+        return l10n.loginInvalidCredentials;
+      }
+    }
+    return l10n.loginFailed;
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final login = ref.watch(loginControllerProvider);
     return Scaffold(
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.screenPadding),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              const LoginBrandCard(),
+              const SizedBox(height: AppSpacing.xl),
+              Text(l10n.loginWelcome, style: AppTextStyles.display),
+              const SizedBox(height: AppSpacing.xs),
               Text(
-                l10n.loginTitle,
-                style: AppTextStyles.title,
-                textAlign: TextAlign.center,
+                l10n.loginSubtitle,
+                style: AppTextStyles.bodySmall.copyWith(
+                  color: AppColors.inkMuted,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              AppTextField(
+                label: l10n.loginEmail,
+                controller: _email,
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
+                enabled: !login.isLoading,
+                errorText: _requiredError(_email.text, l10n),
+                onChanged: (_) => setState(() {}),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              AppTextField(
+                label: l10n.loginPassword,
+                controller: _password,
+                obscureText: _hidePassword,
+                textInputAction: TextInputAction.done,
+                enabled: !login.isLoading,
+                errorText: _requiredError(_password.text, l10n),
+                onChanged: (_) => setState(() {}),
+                suffixIcon: TextButton(
+                  onPressed: () =>
+                      setState(() => _hidePassword = !_hidePassword),
+                  child: Text(_hidePassword ? l10n.loginShow : l10n.loginHide),
+                ),
+              ),
+              Align(
+                alignment: Alignment.centerRight,
+                child: AppButton(
+                  label: l10n.loginForgot,
+                  variant: AppButtonVariant.text,
+                  onPressed: _comingSoon,
+                ),
+              ),
+              if (login.hasError) ...[
+                Text(
+                  _errorText(login.error!, l10n),
+                  style: AppTextStyles.label.copyWith(color: AppColors.error),
+                ),
+                const SizedBox(height: AppSpacing.md),
+              ],
+              AppButton(
+                label: l10n.loginButton,
+                isLoading: login.isLoading,
+                onPressed: _submit,
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              AppButton(
+                label: l10n.loginCreateAccount,
+                variant: AppButtonVariant.secondary,
+                onPressed: _comingSoon,
               ),
               const SizedBox(height: AppSpacing.xl),
               const LanguageSwitcher(),
-              if (kDebugMode) ...[
-                const SizedBox(height: AppSpacing.xxl),
-                // Dev-only helpers (not shown in release builds).
-                AppButton(
-                  label: 'DEV: sign in as owner',
-                  onPressed: () => _devSignIn(ref, UserRole.owner),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                AppButton(
-                  label: 'DEV: sign in as staff (checkout only)',
-                  variant: AppButtonVariant.secondary,
-                  onPressed: () => _devSignIn(ref, UserRole.staff),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                AppButton(
-                  label: 'DEV: widget gallery',
-                  variant: AppButtonVariant.text,
-                  onPressed: () => context.push(AppPaths.devGallery),
-                ),
+              if (kDebugMode && Env.devTools) ...[
+                const SizedBox(height: AppSpacing.xl),
+                const LoginDevTools(),
               ],
             ],
           ),
         ),
       ),
     );
-  }
-
-  Future<void> _devSignIn(WidgetRef ref, UserRole role) {
-    return ref.read(sessionProvider.notifier).signIn(
-          session: Session(
-            role: role,
-            userId: 'dev',
-            userName: 'Dev ${role.name}',
-            businessId: 'dev-biz',
-            businessName: 'Dev Salon',
-            permissions: role == UserRole.staff
-                ? const {'checkout.create': true}
-                : const {},
-          ),
-          accessToken: 'dev',
-          refreshToken: 'dev',
-        );
   }
 }

@@ -29,5 +29,20 @@
   "loginTitle": "පිවිසෙන්න",
   "logout": "ඉවත් වන්න",
   "profileName": "නම",
-  "profileBusiness": "ව්‍යාපාරය"
+  "profileBusiness": "ව්‍යාපාරය",
+  "loginEmail": "ඊමේල්",
+  "loginPassword": "මුරපදය",
+  "loginButton": "පිවිසෙන්න",
+  "loginFieldRequired": "මෙය අනිවාර්යයි",
+  "loginInvalidCredentials": "ඊමේල් හෝ මුරපදය වැරදියි",
+  "loginOffline": "අන්තර්ජාල සම්බන්ධතාවයක් නැත. නැවත උත්සාහ කරන්න.",
+  "loginFailed": "පිවිසීමට නොහැකි විය. නැවත උත්සාහ කරන්න.",
+  "loginWelcome": "නැවත සාදරයෙන් පිළිගනිමු",
+  "loginSubtitle": "ඔබේ සැලෝන් වැඩබිමට පිවිසෙන්න.",
+  "loginShow": "පෙන්වන්න",
+  "loginHide": "සඟවන්න",
+  "loginForgot": "මුරපදය අමතකද?",
+  "loginCreateAccount": "සැලෝන් ගිණුමක් සාදන්න",
+  "loginServerError": "සේවාදායකයේ ගැටලුවකි. පසුව නැවත උත්සාහ කරන්න.",
+  "brandTagline": "සැලෝන් විකුණුම් පද්ධතිය"
 }
