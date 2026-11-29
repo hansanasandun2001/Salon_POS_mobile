@@ -1,0 +1,161 @@
+import 'package:flutter/material.dart';
+import 'package:pos/core/theme/app_colors.dart';
+import 'package:pos/core/theme/app_spacing.dart';
+import 'package:pos/core/theme/app_text_styles.dart';
+import 'package:pos/core/utils/money.dart';
+import 'package:pos/core/widgets/app_button.dart';
+import 'package:pos/core/widgets/app_header_bar.dart';
+import 'package:pos/core/widgets/status_chip.dart';
+import 'package:pos/l10n/app_localizations.dart';
+import 'package:pos/modules/salon/features/checkout/domain/checkout_models.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+/// Receipt shown after a sale: items, totals, share / WhatsApp.
+class ReceiptPage extends StatelessWidget {
+  const ReceiptPage({super.key, required this.invoice, this.change = 0});
+
+  final Invoice invoice;
+
+  /// Overpayment the cashier must hand back (known only on this phone).
+  final num change;
+
+  /// Plain-text receipt for sharing (built on the phone like the web does).
+  String text(AppLocalizations t) {
+    final b = StringBuffer()
+      ..writeln('${t.coInvoiceNumber} ${invoice.number}')
+      ..writeln();
+    for (final i in invoice.items) {
+      b.writeln('${i.name} x${i.quantity}  ${Money.format(i.total)}');
+    }
+    b
+      ..writeln()
+      ..writeln('${t.coSubtotal}: ${Money.format(invoice.subtotal)}');
+    if (invoice.discount > 0) {
+      b.writeln(
+        '${t.coDiscount.replaceAll(' (Rs.)', '')}: ${Money.format(invoice.discount)}',
+      );
+    }
+    b.writeln('${t.apptTotal}: ${Money.format(invoice.total)}');
+    return b.toString();
+  }
+
+  /// Sri Lanka: strip non-digits, leading 0 → 94 (docs/WEB_REFERENCE.md §0).
+  static String? whatsappNumber(String phone) {
+    var d = phone.replaceAll(RegExp(r'\D'), '');
+    if (d.isEmpty) return null;
+    if (d.startsWith('0')) d = '94${d.substring(1)}';
+    if (!d.startsWith('94')) d = '94$d';
+    return d;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final status = invoice.paymentStatus.toLowerCase();
+    final wa = whatsappNumber(invoice.customerPhone);
+    return Scaffold(
+      appBar: AppHeaderBar(title: t.coReceipt),
+      body: ListView(
+        padding: const EdgeInsets.all(AppSpacing.screenPadding),
+        children: [
+          Center(
+            child: Column(
+              children: [
+                const Icon(
+                  Icons.check_circle_rounded,
+                  size: 56,
+                  color: AppColors.success,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  '${t.coInvoiceNumber} ${invoice.number}',
+                  style: AppTextStyles.section,
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                StatusChip(
+                  label: status == 'partial'
+                      ? t.coPartialStatus
+                      : (status == 'unpaid'
+                            ? t.coUnpaidStatus
+                            : t.coPaidStatus),
+                  kind: status == 'paid' || status.isEmpty
+                      ? StatusKind.success
+                      : StatusKind.warning,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xl),
+          for (final i in invoice.items)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      '${i.name} × ${i.quantity}',
+                      style: AppTextStyles.body,
+                    ),
+                  ),
+                  Text(Money.format(i.total)),
+                ],
+              ),
+            ),
+          const Divider(),
+          _row(t.coSubtotal, Money.format(invoice.subtotal)),
+          if (invoice.discount > 0)
+            _row(
+              t.coDiscount.replaceAll(' (Rs.)', ''),
+              '-${Money.format(invoice.discount)}',
+            ),
+          _row(t.apptTotal, Money.format(invoice.total), bold: true),
+          _row(t.coPaidAmount, Money.format(invoice.paid)),
+          if (invoice.outstanding > 0)
+            _row(t.coBalance, Money.format(invoice.outstanding)),
+          if (change > 0) _row(t.coChange, Money.format(change), bold: true),
+          const SizedBox(height: AppSpacing.xl),
+          AppButton(
+            label: t.coShare,
+            variant: AppButtonVariant.secondary,
+            onPressed: () =>
+                SharePlus.instance.share(ShareParams(text: text(t))),
+          ),
+          if (wa != null) ...[
+            const SizedBox(height: AppSpacing.sm),
+            AppButton(
+              label: t.coWhatsApp,
+              variant: AppButtonVariant.secondary,
+              onPressed: () => launchUrl(
+                Uri.parse(
+                  'https://wa.me/$wa?text=${Uri.encodeComponent(text(t))}',
+                ),
+                mode: LaunchMode.externalApplication,
+              ),
+            ),
+          ],
+          const SizedBox(height: AppSpacing.sm),
+          AppButton(
+            label: t.coDone,
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _row(String label, String value, {bool bold = false}) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(
+            label,
+            style: bold ? AppTextStyles.section : AppTextStyles.body,
+          ),
+        ),
+        Text(value, style: bold ? AppTextStyles.section : AppTextStyles.body),
+      ],
+    ),
+  );
+}

@@ -744,4 +744,195 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get typeProduct => 'නිෂ්පාදන';
+
+  @override
+  String get apptAdd => 'නව හමුවීමක්';
+
+  @override
+  String get apptEdit => 'හමුවීම සංස්කරණය';
+
+  @override
+  String get apptSearch => 'සේවාලාභියා, දුරකථනය හෝ අංකයෙන් සොයන්න';
+
+  @override
+  String get apptNone => 'හමුවීම් නැත';
+
+  @override
+  String get apptNoneMessage =>
+      'වෙනත් දිනයක් හෝ තත්ත්වයක් උත්සාහ කරන්න, නැතහොත් නව එකක් වෙන් කරන්න.';
+
+  @override
+  String get apptStatusOpen => 'බලාපොරොත්තුවෙන්';
+
+  @override
+  String get apptStatusApproved => 'තහවුරු කළ';
+
+  @override
+  String get apptStatusInProgress => 'සිදුවෙමින්';
+
+  @override
+  String get apptStatusDone => 'සම්පූර්ණයි';
+
+  @override
+  String get apptStatusCancelled => 'අවලංගුයි';
+
+  @override
+  String get apptApprove => 'අනුමත කරන්න';
+
+  @override
+  String get apptStart => 'සේවාව ආරම්භ කරන්න';
+
+  @override
+  String get apptComplete => 'සම්පූර්ණ ලෙස සලකුණු කරන්න';
+
+  @override
+  String get apptNeedsPayment => 'මුලින් Checkout හරහා ගෙවීම ලබා ගන්න.';
+
+  @override
+  String get apptCancel => 'හමුවීම අවලංගු කරන්න';
+
+  @override
+  String get apptCancelReason => 'හේතුව (විකල්ප)';
+
+  @override
+  String get apptCancelConfirm => 'මෙම හමුවීම අවලංගු කරන්නද?';
+
+  @override
+  String get apptKeep => 'තබා ගන්න';
+
+  @override
+  String get apptCheckout => 'Checkout';
+
+  @override
+  String get apptServices => 'සේවා';
+
+  @override
+  String get apptSelectServices => 'සේවා තෝරන්න';
+
+  @override
+  String get apptNeedService => 'අවම වශයෙන් එක් සේවාවක් තෝරන්න.';
+
+  @override
+  String get apptStaff => 'කාර්ය මණ්ඩලය';
+
+  @override
+  String get apptAnyStaff => 'ඕනෑම කෙනෙක්';
+
+  @override
+  String get apptDuration => 'කාලය';
+
+  @override
+  String get apptTotal => 'එකතුව';
+
+  @override
+  String get apptAnyDay => 'සියලු දින';
+
+  @override
+  String get apptPickDay => 'දිනයක් තෝරන්න';
+
+  @override
+  String get apptListLoadFailed =>
+      'සේවා හෝ කාර්ය මණ්ඩල ලැයිස්තුව පූරණය කළ නොහැක.';
+
+  @override
+  String get apptCannotEdit => 'සම්පූර්ණ හෝ ගෙවූ හමුවීම් සංස්කරණය කළ නොහැක.';
+
+  @override
+  String get apptInvoice => 'ඉන්වොයිසිය';
+
+  @override
+  String get coAddService => 'සේවාවක් එක් කරන්න';
+
+  @override
+  String get coAddProduct => 'නිෂ්පාදනයක් එක් කරන්න';
+
+  @override
+  String get coItems => 'අයිතම';
+
+  @override
+  String get coEmptyCart => 'අවම වශයෙන් සේවාවක් හෝ නිෂ්පාදනයක් එක් කරන්න.';
+
+  @override
+  String get coIncludeAppt => 'හමුවීමේ සේවා ඇතුළත් කරන්න';
+
+  @override
+  String get coSubtotal => 'උප එකතුව';
+
+  @override
+  String get coDiscount => 'වට්ටම (රු.)';
+
+  @override
+  String get coDiscountTooBig => 'වට්ටම උප එකතුවට වඩා වැඩි විය නොහැක.';
+
+  @override
+  String get coGrandTotal => 'ගෙවිය යුතු මුළු මුදල';
+
+  @override
+  String get coPayment => 'ගෙවීම';
+
+  @override
+  String get coPaidAmount => 'ගෙවූ මුදල';
+
+  @override
+  String get coFullAmount => 'සම්පූර්ණ මුදල';
+
+  @override
+  String get coBalance => 'ගෙවීමට ඉතිරි';
+
+  @override
+  String get coChange => 'ආපසු දිය යුතු ඉතිරිය';
+
+  @override
+  String get coComplete => 'විකුණුම සම්පූර්ණ කරන්න';
+
+  @override
+  String get coFullRequired => 'සම්පූර්ණ කිරීමට සම්පූර්ණ ගෙවීම අවශ්‍යයි.';
+
+  @override
+  String get coOnlineOnly =>
+      'Checkout සඳහා අන්තර්ජාලය අවශ්‍යයි. Offline බිල්පත් තවම සූදානම් නැත.';
+
+  @override
+  String get coOutOfStock => 'තොග අවසන්';
+
+  @override
+  String coOnlyUnits(String n) {
+    return 'ඒකක $nක් පමණක් ඇත';
+  }
+
+  @override
+  String get coCustomerOptional => 'සේවාලාභියාගේ නම (විකල්ප)';
+
+  @override
+  String get coReceipt => 'රිසිට්පත';
+
+  @override
+  String get coInvoiceNumber => 'ඉන්වොයිසිය';
+
+  @override
+  String get coPaidStatus => 'ගෙවා ඇත';
+
+  @override
+  String get coPartialStatus => 'කොටසක් ගෙවා ඇත';
+
+  @override
+  String get coUnpaidStatus => 'ගෙවා නැත';
+
+  @override
+  String get coShare => 'බෙදාගන්න';
+
+  @override
+  String get coWhatsApp => 'WhatsApp වෙත යවන්න';
+
+  @override
+  String get coNewSale => 'නව විකුණුමක්';
+
+  @override
+  String get coDone => 'අවසන්';
+
+  @override
+  String get coPickEmpty => 'තෝරා ගැනීමට කිසිවක් නැත.';
+
+  @override
+  String get coPickFailed => 'ලැයිස්තුව පූරණය කළ නොහැක.';
 }

@@ -748,4 +748,197 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get typeProduct => 'Product';
+
+  @override
+  String get apptAdd => 'New appointment';
+
+  @override
+  String get apptEdit => 'Edit appointment';
+
+  @override
+  String get apptSearch => 'Search by client, phone or number';
+
+  @override
+  String get apptNone => 'No appointments';
+
+  @override
+  String get apptNoneMessage =>
+      'Try another day or status, or tap New to book one.';
+
+  @override
+  String get apptStatusOpen => 'Pending';
+
+  @override
+  String get apptStatusApproved => 'Confirmed';
+
+  @override
+  String get apptStatusInProgress => 'In progress';
+
+  @override
+  String get apptStatusDone => 'Completed';
+
+  @override
+  String get apptStatusCancelled => 'Cancelled';
+
+  @override
+  String get apptApprove => 'Approve';
+
+  @override
+  String get apptStart => 'Start service';
+
+  @override
+  String get apptComplete => 'Mark completed';
+
+  @override
+  String get apptNeedsPayment =>
+      'Take payment with Checkout first, then it can be completed.';
+
+  @override
+  String get apptCancel => 'Cancel appointment';
+
+  @override
+  String get apptCancelReason => 'Reason (optional)';
+
+  @override
+  String get apptCancelConfirm => 'Cancel this appointment?';
+
+  @override
+  String get apptKeep => 'Keep it';
+
+  @override
+  String get apptCheckout => 'Checkout';
+
+  @override
+  String get apptServices => 'Services';
+
+  @override
+  String get apptSelectServices => 'Select services';
+
+  @override
+  String get apptNeedService => 'Select at least one service.';
+
+  @override
+  String get apptStaff => 'Staff';
+
+  @override
+  String get apptAnyStaff => 'Any staff';
+
+  @override
+  String get apptDuration => 'Duration';
+
+  @override
+  String get apptTotal => 'Total';
+
+  @override
+  String get apptAnyDay => 'All days';
+
+  @override
+  String get apptPickDay => 'Pick a day';
+
+  @override
+  String get apptListLoadFailed =>
+      'Could not load the list of services or staff.';
+
+  @override
+  String get apptCannotEdit =>
+      'Completed or paid appointments cannot be edited.';
+
+  @override
+  String get apptInvoice => 'Invoice';
+
+  @override
+  String get coAddService => 'Add service';
+
+  @override
+  String get coAddProduct => 'Add product';
+
+  @override
+  String get coItems => 'Items';
+
+  @override
+  String get coEmptyCart => 'Add at least one service or product.';
+
+  @override
+  String get coIncludeAppt => 'Include the appointment services';
+
+  @override
+  String get coSubtotal => 'Subtotal';
+
+  @override
+  String get coDiscount => 'Discount (Rs.)';
+
+  @override
+  String get coDiscountTooBig => 'Discount cannot be more than the subtotal.';
+
+  @override
+  String get coGrandTotal => 'Total to pay';
+
+  @override
+  String get coPayment => 'Payment';
+
+  @override
+  String get coPaidAmount => 'Amount paid';
+
+  @override
+  String get coFullAmount => 'Full amount';
+
+  @override
+  String get coBalance => 'Balance due';
+
+  @override
+  String get coChange => 'Change to return';
+
+  @override
+  String get coComplete => 'Complete sale';
+
+  @override
+  String get coFullRequired => 'Full payment is required to complete.';
+
+  @override
+  String get coOnlineOnly =>
+      'Checkout needs internet. Offline billing is not ready yet.';
+
+  @override
+  String get coOutOfStock => 'Out of stock';
+
+  @override
+  String coOnlyUnits(String n) {
+    return 'Only $n units available';
+  }
+
+  @override
+  String get coCustomerOptional => 'Client name (optional)';
+
+  @override
+  String get coReceipt => 'Receipt';
+
+  @override
+  String get coInvoiceNumber => 'Invoice';
+
+  @override
+  String get coPaidStatus => 'Paid';
+
+  @override
+  String get coPartialStatus => 'Partly paid';
+
+  @override
+  String get coUnpaidStatus => 'Unpaid';
+
+  @override
+  String get coShare => 'Share';
+
+  @override
+  String get coWhatsApp => 'Send on WhatsApp';
+
+  @override
+  String get coNewSale => 'New sale';
+
+  @override
+  String get coDone => 'Done';
+
+  @override
+  String get coPickEmpty => 'Nothing to pick.';
+
+  @override
+  String get coPickFailed => 'Could not load the list.';
 }

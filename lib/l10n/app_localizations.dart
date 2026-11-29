@@ -1497,6 +1497,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Product'**
   String get typeProduct;
+
+  /// No description provided for @apptAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'New appointment'**
+  String get apptAdd;
+
+  /// No description provided for @apptEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit appointment'**
+  String get apptEdit;
+
+  /// No description provided for @apptSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by client, phone or number'**
+  String get apptSearch;
+
+  /// No description provided for @apptNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No appointments'**
+  String get apptNone;
+
+  /// No description provided for @apptNoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another day or status, or tap New to book one.'**
+  String get apptNoneMessage;
+
+  /// No description provided for @apptStatusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get apptStatusOpen;
+
+  /// No description provided for @apptStatusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get apptStatusApproved;
+
+  /// No description provided for @apptStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get apptStatusInProgress;
+
+  /// No description provided for @apptStatusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get apptStatusDone;
+
+  /// No description provided for @apptStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get apptStatusCancelled;
+
+  /// No description provided for @apptApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get apptApprove;
+
+  /// No description provided for @apptStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start service'**
+  String get apptStart;
+
+  /// No description provided for @apptComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark completed'**
+  String get apptComplete;
+
+  /// No description provided for @apptNeedsPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Take payment with Checkout first, then it can be completed.'**
+  String get apptNeedsPayment;
+
+  /// No description provided for @apptCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel appointment'**
+  String get apptCancel;
+
+  /// No description provided for @apptCancelReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get apptCancelReason;
+
+  /// No description provided for @apptCancelConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this appointment?'**
+  String get apptCancelConfirm;
+
+  /// No description provided for @apptKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get apptKeep;
+
+  /// No description provided for @apptCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout'**
+  String get apptCheckout;
+
+  /// No description provided for @apptServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get apptServices;
+
+  /// No description provided for @apptSelectServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Select services'**
+  String get apptSelectServices;
+
+  /// No description provided for @apptNeedService.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one service.'**
+  String get apptNeedService;
+
+  /// No description provided for @apptStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get apptStaff;
+
+  /// No description provided for @apptAnyStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Any staff'**
+  String get apptAnyStaff;
+
+  /// No description provided for @apptDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get apptDuration;
+
+  /// No description provided for @apptTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get apptTotal;
+
+  /// No description provided for @apptAnyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'All days'**
+  String get apptAnyDay;
+
+  /// No description provided for @apptPickDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a day'**
+  String get apptPickDay;
+
+  /// No description provided for @apptListLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the list of services or staff.'**
+  String get apptListLoadFailed;
+
+  /// No description provided for @apptCannotEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed or paid appointments cannot be edited.'**
+  String get apptCannotEdit;
+
+  /// No description provided for @apptInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get apptInvoice;
+
+  /// No description provided for @coAddService.
+  ///
+  /// In en, this message translates to:
+  /// **'Add service'**
+  String get coAddService;
+
+  /// No description provided for @coAddProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Add product'**
+  String get coAddProduct;
+
+  /// No description provided for @coItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get coItems;
+
+  /// No description provided for @coEmptyCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one service or product.'**
+  String get coEmptyCart;
+
+  /// No description provided for @coIncludeAppt.
+  ///
+  /// In en, this message translates to:
+  /// **'Include the appointment services'**
+  String get coIncludeAppt;
+
+  /// No description provided for @coSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get coSubtotal;
+
+  /// No description provided for @coDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount (Rs.)'**
+  String get coDiscount;
+
+  /// No description provided for @coDiscountTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount cannot be more than the subtotal.'**
+  String get coDiscountTooBig;
+
+  /// No description provided for @coGrandTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total to pay'**
+  String get coGrandTotal;
+
+  /// No description provided for @coPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get coPayment;
+
+  /// No description provided for @coPaidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount paid'**
+  String get coPaidAmount;
+
+  /// No description provided for @coFullAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Full amount'**
+  String get coFullAmount;
+
+  /// No description provided for @coBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance due'**
+  String get coBalance;
+
+  /// No description provided for @coChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change to return'**
+  String get coChange;
+
+  /// No description provided for @coComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete sale'**
+  String get coComplete;
+
+  /// No description provided for @coFullRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Full payment is required to complete.'**
+  String get coFullRequired;
+
+  /// No description provided for @coOnlineOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout needs internet. Offline billing is not ready yet.'**
+  String get coOnlineOnly;
+
+  /// No description provided for @coOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get coOutOfStock;
+
+  /// No description provided for @coOnlyUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {n} units available'**
+  String coOnlyUnits(String n);
+
+  /// No description provided for @coCustomerOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Client name (optional)'**
+  String get coCustomerOptional;
+
+  /// No description provided for @coReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get coReceipt;
+
+  /// No description provided for @coInvoiceNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get coInvoiceNumber;
+
+  /// No description provided for @coPaidStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get coPaidStatus;
+
+  /// No description provided for @coPartialStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly paid'**
+  String get coPartialStatus;
+
+  /// No description provided for @coUnpaidStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid'**
+  String get coUnpaidStatus;
+
+  /// No description provided for @coShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get coShare;
+
+  /// No description provided for @coWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send on WhatsApp'**
+  String get coWhatsApp;
+
+  /// No description provided for @coNewSale.
+  ///
+  /// In en, this message translates to:
+  /// **'New sale'**
+  String get coNewSale;
+
+  /// No description provided for @coDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get coDone;
+
+  /// No description provided for @coPickEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pick.'**
+  String get coPickEmpty;
+
+  /// No description provided for @coPickFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the list.'**
+  String get coPickFailed;
 }
 
 class _AppLocalizationsDelegate

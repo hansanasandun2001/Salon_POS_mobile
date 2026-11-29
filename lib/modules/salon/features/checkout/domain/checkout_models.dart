@@ -1,0 +1,131 @@
+import 'package:pos/core/data/json_read.dart';
+
+/// Payment methods the POS Terminal offers (docs/WEB_REFERENCE.md §3.2).
+const checkoutMethods = ['cash', 'card', 'bank', 'digital'];
+
+/// One cart row: a service or a product with a quantity.
+class CartLine {
+  const CartLine({
+    required this.id,
+    required this.name,
+    required this.unitPrice,
+    required this.isProduct,
+    this.quantity = 1,
+    this.maxQuantity,
+  });
+
+  final String id;
+  final String name;
+  final num unitPrice;
+  final bool isProduct;
+  final int quantity;
+
+  /// Products: current stock. `null` = no limit (services).
+  final int? maxQuantity;
+
+  num get total => unitPrice * quantity;
+
+  CartLine withQuantity(int q) => CartLine(
+    id: id,
+    name: name,
+    unitPrice: unitPrice,
+    isProduct: isProduct,
+    quantity: q,
+    maxQuantity: maxQuantity,
+  );
+}
+
+/// Pure maths of the POS cart (unit tested). Same rules as the web.
+class CartTotals {
+  const CartTotals({
+    required this.subtotal,
+    required this.discount,
+    required this.paid,
+  });
+
+  /// Services (appointment + added) + products.
+  final num subtotal;
+  final num discount;
+  final num paid;
+
+  num get grandTotal => (subtotal - discount) < 0 ? 0 : subtotal - discount;
+  num get balanceDue => (grandTotal - paid) < 0 ? 0 : grandTotal - paid;
+  num get change => paid > grandTotal ? paid - grandTotal : 0;
+
+  /// Discount may not be negative or bigger than the subtotal.
+  bool get discountOk => discount >= 0 && discount <= subtotal;
+
+  /// Full payment is mandatory (web rule).
+  bool get canComplete => subtotal > 0 && discountOk && balanceDue <= 0;
+}
+
+class InvoiceItem {
+  const InvoiceItem({
+    required this.name,
+    required this.quantity,
+    required this.unitPrice,
+    required this.total,
+  });
+
+  final String name;
+  final int quantity;
+  final num unitPrice;
+  final num total;
+}
+
+/// What the backend answers after checkout (docs/WEB_REFERENCE.md §3.2).
+class Invoice {
+  const Invoice({
+    required this.id,
+    this.number = '',
+    this.subtotal = 0,
+    this.discount = 0,
+    this.total = 0,
+    this.paid = 0,
+    this.outstanding = 0,
+    this.paymentStatus = '',
+    this.customerName = '',
+    this.customerPhone = '',
+    this.createdAt = '',
+    this.items = const [],
+  });
+
+  final String id;
+  final String number;
+  final num subtotal;
+  final num discount;
+  final num total;
+  final num paid;
+  final num outstanding;
+  final String paymentStatus;
+  final String customerName;
+  final String customerPhone;
+  final String createdAt;
+  final List<InvoiceItem> items;
+
+  factory Invoice.fromJson(Map<String, dynamic> j) {
+    final customer = J.map(j, ['customer']);
+    return Invoice(
+      id: J.str(j, ['id', 'invoice_id']),
+      number: J.str(j, ['invoice_number', 'invoiceNumber']),
+      subtotal: J.number(j, ['subtotal']),
+      discount: J.number(j, ['discount']),
+      total: J.number(j, ['total']),
+      paid: J.number(j, ['paid']),
+      outstanding: J.number(j, ['outstanding']),
+      paymentStatus: J.str(j, ['payment_status', 'paymentStatus']),
+      customerName: J.str(customer, ['name']),
+      customerPhone: J.str(customer, ['phone']),
+      createdAt: J.str(j, ['created_at', 'createdAt']),
+      items: [
+        for (final i in J.list(j, ['items']))
+          InvoiceItem(
+            name: J.str(i, ['description', 'name']),
+            quantity: J.integer(i, ['quantity'], 1),
+            unitPrice: J.number(i, ['unit_price', 'unitPrice']),
+            total: J.number(i, ['line_total', 'lineTotal', 'total']),
+          ),
+      ],
+    );
+  }
+}

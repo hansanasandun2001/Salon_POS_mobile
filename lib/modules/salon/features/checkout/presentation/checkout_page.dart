@@ -1,0 +1,360 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/auth/permissions.dart';
+import 'package:pos/core/network/api_client.dart';
+import 'package:pos/core/theme/app_colors.dart';
+import 'package:pos/core/theme/app_spacing.dart';
+import 'package:pos/core/theme/app_text_styles.dart';
+import 'package:pos/core/utils/money.dart';
+import 'package:pos/core/widgets/app_button.dart';
+import 'package:pos/core/widgets/app_header_bar.dart';
+import 'package:pos/core/widgets/app_text_field.dart';
+import 'package:pos/core/widgets/info_banner.dart';
+import 'package:pos/core/widgets/lists/app_snack.dart';
+import 'package:pos/core/widgets/lists/push_page.dart';
+import 'package:pos/l10n/app_localizations.dart';
+import 'package:pos/modules/salon/features/appointments/domain/appointment.dart';
+import 'package:pos/modules/salon/features/checkout/data/checkout_repository.dart';
+import 'package:pos/modules/salon/features/checkout/domain/checkout_models.dart';
+import 'package:pos/modules/salon/features/checkout/presentation/catalog_picker_sheet.dart';
+import 'package:pos/modules/salon/features/checkout/presentation/receipt_page.dart';
+import 'package:pos/modules/salon/features/ledger/presentation/ledger_screens.dart';
+import 'package:pos/modules/salon/salon_permissions.dart';
+import 'package:pos/platform/shell/shell_header_bar.dart';
+
+final checkoutRepositoryProvider = Provider<CheckoutRepository>(
+  (ref) => CheckoutRepository(ref.watch(apiClientProvider)),
+);
+
+/// POS Terminal. As a tab ([embedded]) it is a walk-in sale; pushed from an
+/// appointment it checks that booking out. Online only for now.
+class CheckoutPage extends ConsumerStatefulWidget {
+  const CheckoutPage({super.key, this.appointment, this.embedded = false});
+
+  final Appointment? appointment;
+  final bool embedded;
+
+  @override
+  ConsumerState<CheckoutPage> createState() => _CheckoutPageState();
+}
+
+class _CheckoutPageState extends ConsumerState<CheckoutPage> {
+  final _name = TextEditingController();
+  final _phone = TextEditingController();
+  final _discount = TextEditingController();
+  final _paid = TextEditingController();
+  List<CartLine> _lines = [];
+  bool _includeAppointment = true;
+  String _method = 'cash';
+  bool _submitting = false;
+
+  Appointment? get _appt => widget.appointment;
+
+  @override
+  void initState() {
+    super.initState();
+    final a = _appt;
+    if (a != null) {
+      _name.text = a.customerName;
+      _phone.text = a.customerPhone;
+    }
+  }
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _phone.dispose();
+    _discount.dispose();
+    _paid.dispose();
+    super.dispose();
+  }
+
+  num _parse(TextEditingController c) =>
+      num.tryParse(c.text.replaceAll(',', '').trim()) ?? 0;
+
+  num get _apptSubtotal =>
+      (_appt != null && _includeAppointment) ? _appt!.total : 0;
+
+  CartTotals get _totals => CartTotals(
+    subtotal: _apptSubtotal + _lines.fold<num>(0, (a, l) => a + l.total),
+    discount: _parse(_discount),
+    paid: _parse(_paid),
+  );
+
+  Future<void> _add(bool products) async {
+    final line = await pickCartLine(context, products: products);
+    if (line == null || !mounted) return;
+    final i = _lines.indexWhere(
+      (l) => l.id == line.id && l.isProduct == line.isProduct,
+    );
+    setState(() {
+      if (i < 0) {
+        _lines = [..._lines, line];
+      } else {
+        _setQty(i, _lines[i].quantity + 1);
+      }
+    });
+  }
+
+  void _setQty(int i, int q) {
+    final l = _lines[i];
+    if (q <= 0) {
+      _lines = [..._lines]..removeAt(i);
+      return;
+    }
+    final max = l.maxQuantity;
+    if (max != null && q > max) {
+      AppSnack.success(
+        context,
+        AppLocalizations.of(context).coOnlyUnits('$max'),
+      );
+      return;
+    }
+    _lines = [..._lines]..[i] = l.withQuantity(q);
+  }
+
+  Future<void> _submit() async {
+    final totals = _totals;
+    if (!totals.canComplete) return;
+    setState(() => _submitting = true);
+    try {
+      final invoice = await ref
+          .read(checkoutRepositoryProvider)
+          .submit(
+            appointmentId: _appt?.id,
+            customerName: _name.text.trim(),
+            customerPhone: _phone.text.trim(),
+            includeAppointmentServices: _appt != null && _includeAppointment,
+            services: _lines.where((l) => !l.isProduct).toList(),
+            products: _lines.where((l) => l.isProduct).toList(),
+            discount: totals.discount,
+            method: _method,
+            paid: totals.paid,
+          );
+      if (!mounted) return;
+      final change = totals.change;
+      await pushPage<void>(
+        context,
+        ReceiptPage(invoice: invoice, change: change),
+      );
+      if (!mounted) return;
+      if (_appt != null) {
+        Navigator.of(context).pop(true);
+      } else {
+        setState(() {
+          _lines = [];
+          _submitting = false;
+          _discount.clear();
+          _paid.clear();
+          _name.clear();
+          _phone.clear();
+        });
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _submitting = false);
+      AppSnack.error(context, e);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final canDiscount = ref
+        .watch(permissionsProvider)
+        .can(SalonPermissions.discountsApply);
+    final totals = _totals;
+    final a = _appt;
+    final appBar = widget.embedded
+        ? ShellHeaderBar(title: t.navCheckout) as PreferredSizeWidget
+        : AppHeaderBar(
+            title: t.apptCheckout,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back_rounded),
+              onPressed: () => Navigator.of(context).maybePop(),
+            ),
+          );
+
+    return Scaffold(
+      appBar: appBar,
+      body: ListView(
+        padding: const EdgeInsets.all(AppSpacing.screenPadding),
+        children: [
+          InfoBanner(message: t.coOnlineOnly, kind: BannerKind.warning),
+          const SizedBox(height: AppSpacing.md),
+          AppTextField(
+            label: t.coCustomerOptional,
+            controller: _name,
+            enabled: a == null && !_submitting,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          AppTextField(
+            label: '${t.commonPhone} (${t.commonOptional})',
+            controller: _phone,
+            keyboardType: TextInputType.phone,
+            enabled: a == null && !_submitting,
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          Text(t.coItems, style: AppTextStyles.section),
+          if (a != null)
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text('${t.coIncludeAppt} (${Money.format(a.total)})'),
+              value: _includeAppointment,
+              onChanged: _submitting
+                  ? null
+                  : (v) => setState(() => _includeAppointment = v),
+            ),
+          for (var i = 0; i < _lines.length; i++) _lineRow(i),
+          const SizedBox(height: AppSpacing.sm),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: _submitting ? null : () => _add(false),
+                  icon: const Icon(Icons.content_cut_rounded),
+                  label: Text(t.coAddService),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: _submitting ? null : () => _add(true),
+                  icon: const Icon(Icons.inventory_2_outlined),
+                  label: Text(t.coAddProduct),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.xl),
+          if (canDiscount) ...[
+            AppTextField(
+              label: t.coDiscount,
+              controller: _discount,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              enabled: !_submitting,
+              errorText: totals.discountOk ? null : t.coDiscountTooBig,
+              onChanged: (_) => setState(() {}),
+            ),
+            const SizedBox(height: AppSpacing.md),
+          ],
+          Text(t.coPayment, style: AppTextStyles.section),
+          const SizedBox(height: AppSpacing.sm),
+          DropdownButtonFormField<String>(
+            initialValue: _method,
+            items: [
+              for (final m in checkoutMethods)
+                DropdownMenuItem(value: m, child: Text(paymentLabel(t, m))),
+            ],
+            onChanged: _submitting
+                ? null
+                : (v) => setState(() => _method = v ?? _method),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          AppTextField(
+            label: t.coPaidAmount,
+            controller: _paid,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            enabled: !_submitting,
+            onChanged: (_) => setState(() {}),
+            suffixIcon: TextButton(
+              onPressed: _submitting
+                  ? null
+                  : () => setState(() => _paid.text = '${totals.grandTotal}'),
+              child: Text(t.coFullAmount),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          _total(t.coSubtotal, totals.subtotal),
+          if (totals.discount > 0)
+            _total(t.coDiscount.replaceAll(' (Rs.)', ''), -totals.discount),
+          _total(t.coGrandTotal, totals.grandTotal, bold: true),
+          if (totals.balanceDue > 0 && totals.subtotal > 0)
+            _total(t.coBalance, totals.balanceDue, color: AppColors.error),
+          if (totals.change > 0) _total(t.coChange, totals.change),
+          const SizedBox(height: AppSpacing.lg),
+          if (totals.subtotal <= 0)
+            Text(
+              t.coEmptyCart,
+              style: AppTextStyles.bodySmall.copyWith(
+                color: AppColors.inkMuted,
+              ),
+            )
+          else if (totals.balanceDue > 0)
+            Text(
+              t.coFullRequired,
+              style: AppTextStyles.bodySmall.copyWith(color: AppColors.error),
+            ),
+          const SizedBox(height: AppSpacing.sm),
+          AppButton(
+            label: t.coComplete,
+            isLoading: _submitting,
+            onPressed: totals.canComplete && !_submitting ? _submit : null,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _lineRow(int i) {
+    final l = _lines[i];
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.name, style: AppTextStyles.body),
+                Text(
+                  Money.format(l.unitPrice),
+                  style: AppTextStyles.label.copyWith(
+                    color: AppColors.inkMuted,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.remove_circle_outline),
+            onPressed: _submitting
+                ? null
+                : () => setState(() => _setQty(i, l.quantity - 1)),
+          ),
+          Text('${l.quantity}', style: AppTextStyles.body),
+          IconButton(
+            icon: const Icon(Icons.add_circle_outline),
+            onPressed: _submitting
+                ? null
+                : () => setState(() => _setQty(i, l.quantity + 1)),
+          ),
+          SizedBox(
+            width: 92,
+            child: Text(Money.format(l.total), textAlign: TextAlign.right),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _total(String label, num value, {bool bold = false, Color? color}) {
+    final style = (bold ? AppTextStyles.section : AppTextStyles.body).copyWith(
+      color: color,
+    );
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+      child: Row(
+        children: [
+          Expanded(child: Text(label, style: style)),
+          Text(
+            value < 0 ? '-${Money.format(-value)}' : Money.format(value),
+            style: style,
+          ),
+        ],
+      ),
+    );
+  }
+}

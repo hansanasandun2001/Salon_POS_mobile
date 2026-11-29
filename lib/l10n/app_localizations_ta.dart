@@ -751,4 +751,197 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get typeProduct => 'பொருள்';
+
+  @override
+  String get apptAdd => 'புதிய நியமனம்';
+
+  @override
+  String get apptEdit => 'நியமனத்தைத் திருத்து';
+
+  @override
+  String get apptSearch => 'வாடிக்கையாளர், தொலைபேசி அல்லது எண்ணால் தேடு';
+
+  @override
+  String get apptNone => 'நியமனங்கள் இல்லை';
+
+  @override
+  String get apptNoneMessage =>
+      'வேறு நாள் அல்லது நிலையை முயற்சிக்கவும், அல்லது புதியதை பதிவு செய்யவும்.';
+
+  @override
+  String get apptStatusOpen => 'நிலுவையில்';
+
+  @override
+  String get apptStatusApproved => 'உறுதிப்படுத்தப்பட்டது';
+
+  @override
+  String get apptStatusInProgress => 'நடைபெறுகிறது';
+
+  @override
+  String get apptStatusDone => 'முடிந்தது';
+
+  @override
+  String get apptStatusCancelled => 'ரத்து செய்யப்பட்டது';
+
+  @override
+  String get apptApprove => 'ஒப்புதல்';
+
+  @override
+  String get apptStart => 'சேவையைத் தொடங்கு';
+
+  @override
+  String get apptComplete => 'முடிந்ததாகக் குறி';
+
+  @override
+  String get apptNeedsPayment => 'முதலில் Checkout மூலம் பணம் பெறவும்.';
+
+  @override
+  String get apptCancel => 'நியமனத்தை ரத்து செய்';
+
+  @override
+  String get apptCancelReason => 'காரணம் (விருப்பம்)';
+
+  @override
+  String get apptCancelConfirm => 'இந்த நியமனத்தை ரத்து செய்யவா?';
+
+  @override
+  String get apptKeep => 'வைத்திரு';
+
+  @override
+  String get apptCheckout => 'Checkout';
+
+  @override
+  String get apptServices => 'சேவைகள்';
+
+  @override
+  String get apptSelectServices => 'சேவைகளைத் தேர்ந்தெடு';
+
+  @override
+  String get apptNeedService => 'குறைந்தது ஒரு சேவையைத் தேர்ந்தெடுக்கவும்.';
+
+  @override
+  String get apptStaff => 'பணியாளர்';
+
+  @override
+  String get apptAnyStaff => 'யாரும்';
+
+  @override
+  String get apptDuration => 'கால அளவு';
+
+  @override
+  String get apptTotal => 'மொத்தம்';
+
+  @override
+  String get apptAnyDay => 'அனைத்து நாட்கள்';
+
+  @override
+  String get apptPickDay => 'நாளைத் தேர்ந்தெடு';
+
+  @override
+  String get apptListLoadFailed =>
+      'சேவை அல்லது பணியாளர் பட்டியலை ஏற்ற முடியவில்லை.';
+
+  @override
+  String get apptCannotEdit =>
+      'முடிந்த அல்லது பணம் செலுத்திய நியமனங்களைத் திருத்த முடியாது.';
+
+  @override
+  String get apptInvoice => 'விலைப்பட்டியல்';
+
+  @override
+  String get coAddService => 'சேவையைச் சேர்';
+
+  @override
+  String get coAddProduct => 'பொருளைச் சேர்';
+
+  @override
+  String get coItems => 'பொருட்கள்';
+
+  @override
+  String get coEmptyCart => 'குறைந்தது ஒரு சேவை அல்லது பொருளைச் சேர்க்கவும்.';
+
+  @override
+  String get coIncludeAppt => 'நியமன சேவைகளைச் சேர்';
+
+  @override
+  String get coSubtotal => 'கூட்டுத்தொகை';
+
+  @override
+  String get coDiscount => 'தள்ளுபடி (ரூ.)';
+
+  @override
+  String get coDiscountTooBig =>
+      'தள்ளுபடி கூட்டுத்தொகையை விட அதிகமாக இருக்கக்கூடாது.';
+
+  @override
+  String get coGrandTotal => 'செலுத்த வேண்டிய மொத்தம்';
+
+  @override
+  String get coPayment => 'கட்டணம்';
+
+  @override
+  String get coPaidAmount => 'செலுத்திய தொகை';
+
+  @override
+  String get coFullAmount => 'முழுத் தொகை';
+
+  @override
+  String get coBalance => 'நிலுவைத் தொகை';
+
+  @override
+  String get coChange => 'திருப்பித் தர வேண்டிய மீதி';
+
+  @override
+  String get coComplete => 'விற்பனையை முடி';
+
+  @override
+  String get coFullRequired => 'முடிக்க முழு கட்டணம் தேவை.';
+
+  @override
+  String get coOnlineOnly =>
+      'Checkout க்கு இணையம் தேவை. ஆஃப்லைன் பில் இன்னும் தயாரில்லை.';
+
+  @override
+  String get coOutOfStock => 'இருப்பு இல்லை';
+
+  @override
+  String coOnlyUnits(String n) {
+    return '$n அலகுகள் மட்டுமே உள்ளன';
+  }
+
+  @override
+  String get coCustomerOptional => 'வாடிக்கையாளர் பெயர் (விருப்பம்)';
+
+  @override
+  String get coReceipt => 'ரசீது';
+
+  @override
+  String get coInvoiceNumber => 'விலைப்பட்டியல்';
+
+  @override
+  String get coPaidStatus => 'செலுத்தப்பட்டது';
+
+  @override
+  String get coPartialStatus => 'பகுதி செலுத்தப்பட்டது';
+
+  @override
+  String get coUnpaidStatus => 'செலுத்தப்படவில்லை';
+
+  @override
+  String get coShare => 'பகிர்';
+
+  @override
+  String get coWhatsApp => 'WhatsApp இல் அனுப்பு';
+
+  @override
+  String get coNewSale => 'புதிய விற்பனை';
+
+  @override
+  String get coDone => 'முடிந்தது';
+
+  @override
+  String get coPickEmpty => 'தேர்ந்தெடுக்க எதுவும் இல்லை.';
+
+  @override
+  String get coPickFailed => 'பட்டியலை ஏற்ற முடியவில்லை.';
 }

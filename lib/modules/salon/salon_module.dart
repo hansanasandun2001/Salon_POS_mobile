@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/pos_module.dart';
+import 'package:pos/modules/salon/features/appointments/presentation/appointments_screen.dart';
+import 'package:pos/modules/salon/features/checkout/presentation/checkout_page.dart';
 import 'package:pos/modules/salon/features/customers/presentation/customers_screen.dart';
 import 'package:pos/modules/salon/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:pos/modules/salon/features/services/presentation/services_screen.dart';
@@ -191,6 +193,8 @@ class SalonModule extends PosModule {
   static final Map<String, Widget Function()> _screens = {
     dashboardPath: () => const DashboardScreen(),
     customersPath: () => const CustomersScreen(),
+    appointmentsPath: () => const AppointmentsScreen(),
+    checkoutPath: () => const CheckoutPage(embedded: true),
     ledgerPath: () => const IncomeScreen(),
     incomePath: () => const IncomeScreen(),
     expensesPath: () => const ExpensesScreen(),
