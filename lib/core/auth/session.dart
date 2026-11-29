@@ -20,6 +20,9 @@ abstract class Session with _$Session {
     @Default('') String userId,
     @Default('') String userName,
     @Default('') String userEmail,
+
+    /// Raw backend role text (e.g. 'salon_manager'), for display only.
+    @Default('') String roleName,
     @Default('') String businessId,
     @Default('') String businessName,
 
@@ -50,6 +53,7 @@ abstract class Session with _$Session {
           ? UserRole.owner
           : UserRole.staff,
       permissions: perms,
+      roleName: (json['role'] ?? '').toString(),
       userId: (json['user_id'] ?? '').toString(),
       businessId: (json['salon_id'] ?? '').toString(),
       businessName: (json['salon_name'] ?? '').toString(),
@@ -70,6 +74,7 @@ abstract class Session with _$Session {
           : (_isOwnerRole(roleText, me['is_superuser'] == true)
                 ? UserRole.owner
                 : UserRole.staff),
+      roleName: roleText.isEmpty ? roleName : roleText,
       permissions: rawPerms is Map ? perms : permissions,
       userName: (me['full_name'] ?? '').toString(),
       userEmail: (me['email'] ?? '').toString(),

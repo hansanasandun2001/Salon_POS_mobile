@@ -12,6 +12,7 @@ class SalonPermissions {
   static const checkoutCreate = 'accessPosCheckout';
   static const customersView = 'viewCustomers';
   static const productsView = 'viewProducts';
+  static const staffManage = 'manageStaff';
   static const servicesManage = 'manageServices';
   static const ledgerView = 'viewFinancialLedger';
 }

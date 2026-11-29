@@ -11,11 +11,19 @@ class AppHeaderBar extends StatelessWidget implements PreferredSizeWidget {
     required this.title,
     this.subtitle,
     this.actions,
+    this.leading,
+    this.compact = false,
   });
 
   final String title;
   final String? subtitle;
   final List<Widget>? actions;
+
+  /// e.g. the menu button that opens the drawer.
+  final Widget? leading;
+
+  /// Smaller title (phones with many action icons).
+  final bool compact;
 
   @override
   Size get preferredSize => const Size.fromHeight(72);
@@ -24,12 +32,14 @@ class AppHeaderBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       toolbarHeight: 72,
+      leading: leading,
+      titleSpacing: leading == null ? null : 0,
       title: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             title,
-            style: AppTextStyles.title,
+            style: compact ? AppTextStyles.section : AppTextStyles.title,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),

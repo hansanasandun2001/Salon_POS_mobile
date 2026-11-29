@@ -14,6 +14,14 @@ class SalonModule extends PosModule {
   static const appointmentsPath = '/salon/appointments';
   static const checkoutPath = '/salon/checkout';
   static const customersPath = '/salon/customers';
+  static const servicesPath = '/salon/services';
+  static const staffPath = '/salon/staff';
+  static const productsPath = '/salon/products';
+  static const ledgerPath = '/salon/ledger';
+  static const incomePath = '/salon/ledger/income';
+  static const expensesPath = '/salon/ledger/expenses';
+  static const settingsPath = '/salon/settings';
+  static const packagesPath = '/salon/packages';
 
   @override
   String get id => 'salon';
@@ -63,19 +71,124 @@ class SalonModule extends PosModule {
   ];
 
   @override
+  String? get posTerminalPath => checkoutPath;
+
+  @override
+  String? get posTerminalPermission => SalonPermissions.checkoutCreate;
+
+  /// Same order and words as the web sidebar. Screens that are not built
+  /// yet open the "Coming soon" page.
+  @override
+  List<DrawerItem> get drawerItems => [
+    DrawerItem(
+      path: dashboardPath,
+      icon: Icons.dashboard_outlined,
+      label: (c) => AppLocalizations.of(c).navDashboard,
+      permission: SalonPermissions.dashboardView,
+    ),
+    DrawerItem(
+      path: appointmentsPath,
+      icon: Icons.event_outlined,
+      label: (c) => AppLocalizations.of(c).navAppointments,
+      permission: SalonPermissions.appointmentsView,
+    ),
+    DrawerItem(
+      path: servicesPath,
+      icon: Icons.content_cut_rounded,
+      label: (c) => AppLocalizations.of(c).navServices,
+      permission: SalonPermissions.servicesManage,
+    ),
+    DrawerItem(
+      path: customersPath,
+      icon: Icons.people_outline_rounded,
+      label: (c) => AppLocalizations.of(c).navCustomers,
+      permission: SalonPermissions.customersView,
+    ),
+    DrawerItem(
+      path: staffPath,
+      icon: Icons.badge_outlined,
+      label: (c) => AppLocalizations.of(c).navStaff,
+      permission: SalonPermissions.staffManage,
+    ),
+    DrawerItem(
+      path: productsPath,
+      icon: Icons.inventory_2_outlined,
+      label: (c) => AppLocalizations.of(c).navProducts,
+      permission: SalonPermissions.productsView,
+    ),
+    DrawerItem(
+      path: ledgerPath,
+      icon: Icons.menu_book_outlined,
+      label: (c) => AppLocalizations.of(c).navLedger,
+      permission: SalonPermissions.ledgerView,
+      children: [
+        DrawerItem(
+          path: incomePath,
+          icon: Icons.trending_up_rounded,
+          label: (c) => AppLocalizations.of(c).navIncome,
+          permission: SalonPermissions.ledgerView,
+        ),
+        DrawerItem(
+          path: expensesPath,
+          icon: Icons.trending_down_rounded,
+          label: (c) => AppLocalizations.of(c).navExpenses,
+          permission: SalonPermissions.ledgerView,
+        ),
+      ],
+    ),
+  ];
+
+  @override
+  List<DrawerItem> get drawerFooterItems => [
+    DrawerItem(
+      path: settingsPath,
+      icon: Icons.settings_outlined,
+      label: (c) => AppLocalizations.of(c).navSettings,
+      permission: SalonPermissions.staffManage,
+    ),
+    DrawerItem(
+      path: packagesPath,
+      icon: Icons.auto_awesome_outlined,
+      label: (c) => AppLocalizations.of(c).navPackages,
+    ),
+  ];
+
+  /// Every page that has no real screen yet.
+  Iterable<DrawerItem> get _comingSoonPages sync* {
+    Iterable<DrawerItem> flat(List<DrawerItem> items) sync* {
+      for (final i in items) {
+        yield i;
+        yield* flat(i.children);
+      }
+    }
+
+    final seen = <String>{dashboardPath};
+    final all = [...flat(drawerItems), ...flat(drawerFooterItems)];
+    for (final i in all) {
+      if (seen.add(i.path)) yield i;
+    }
+    // Bottom-nav tabs that are not in the drawer (POS Terminal).
+    for (final n in bottomNav) {
+      if (seen.add(n.path)) {
+        yield DrawerItem(path: n.path, icon: n.icon, label: n.label);
+      }
+    }
+  }
+
+  @override
   List<RouteBase> get routes => [
     GoRoute(
       path: dashboardPath,
       pageBuilder: (context, state) =>
           const NoTransitionPage(child: DashboardScreen()),
     ),
-    for (final item in bottomNav.where((i) => i.path != dashboardPath))
+    for (final item in _comingSoonPages)
       GoRoute(
         path: item.path,
         pageBuilder: (context, state) => NoTransitionPage(
           child: SalonTabPlaceholder(
             title: item.label(context),
-            icon: item.selectedIcon,
+            icon: item.icon,
           ),
         ),
       ),

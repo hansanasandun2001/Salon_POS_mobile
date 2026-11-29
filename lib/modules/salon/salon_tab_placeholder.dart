@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/auth/session_provider.dart';
-import 'package:pos/core/widgets/app_header_bar.dart';
 import 'package:pos/core/widgets/empty_view.dart';
 import 'package:pos/l10n/app_localizations.dart';
+import 'package:pos/platform/shell/shell_header_bar.dart';
 
 /// Temporary tab screen until the real feature is built (Phase 3).
 class SalonTabPlaceholder extends ConsumerWidget {
@@ -17,7 +17,7 @@ class SalonTabPlaceholder extends ConsumerWidget {
     final t = AppLocalizations.of(context);
     final business = ref.watch(sessionProvider).value?.businessName;
     return Scaffold(
-      appBar: AppHeaderBar(title: title, subtitle: business),
+      appBar: ShellHeaderBar(title: title, subtitle: business),
       body: EmptyView(
         icon: icon ?? Icons.construction_rounded,
         title: t.comingSoon,
