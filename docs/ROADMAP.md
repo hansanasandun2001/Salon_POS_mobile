@@ -40,6 +40,7 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 - [x] [S] Dashboard redesign 1/3: colour tokens (blue/orange/green/red gradients) + shared widget kit in `lib/core/widgets/dashboard/` (GradientStatCard, ChartCard, BarChartView, RankedProgressList, PeriodChip, PeriodPickerSheet) + add to widget gallery + DESIGN.md.
 - [x] [S] Dashboard redesign 2/3 (+ This year / Last 7 / Last 30 days via `from`/`to`, like the web): rebuild dashboard screen to match web (header + "Today ▾" chip, 2×2 gradient cards, Services + Products bar charts each with own "Last 7 days ▾" chip, Top products/services progress lists, Payment types). Section-wise providers; real backend data only (ring % only on Appointments card = `appointment_rate`). Check si/ta.
 - [x] [S] Dashboard redesign 3/3: nicer placeholder tabs (no email dump), one AppBar style on every tab.
+- [x] [S] Web wording everywhere (Appointments, POS Terminal, Revenues ...), header bar (search, bell, POS Terminal, avatar), side drawer by permission, dashboard matched to the web screenshot (4 cards + honest % rings, Summary chip, "Orders Based on ..." charts, top lists). Bottom nav = 4 main screens.
 - [ ] [S] Appointments list (by date, status filter, pull-to-refresh).
 - [ ] [S] Appointment details + change status / cancel.
 - [ ] [S] Create appointment (customer, services, staff, time).

@@ -25,18 +25,53 @@ enum DashboardPeriod {
   Map<String, String> query([DateTime? now]) {
     final api = apiValue;
     if (api != null) return {'period': api};
+    final r = range(now);
+    return {'from': _iso(r.start), 'to': _iso(r.end)};
+  }
+
+  /// First and last day of this range (device local date, [end] = today).
+  /// "This week" starts on Monday (assumption, see BACKEND_QUESTIONS).
+  ({DateTime start, DateTime end}) range([DateTime? now]) {
     final n = now ?? DateTime.now();
     final end = DateTime(n.year, n.month, n.day);
-    final start = this == thisYear
-        ? DateTime(n.year, 1, 1)
-        : DateTime(n.year, n.month, n.day - daysBack!);
-    return {'from': _iso(start), 'to': _iso(end)};
+    final start = switch (this) {
+      today => end,
+      thisWeek => DateTime(end.year, end.month, end.day - (end.weekday - 1)),
+      thisMonth => DateTime(end.year, end.month, 1),
+      thisYear => DateTime(end.year, 1, 1),
+      _ => DateTime(end.year, end.month, end.day - daysBack!),
+    };
+    return (start: start, end: end);
+  }
+
+  /// The range of the SAME number of days right before this one
+  /// (today -> yesterday, this month so far -> the same count of days before
+  /// the 1st ...). Always sent as from/to. Used to calculate the % rings.
+  Map<String, String> previousQuery([DateTime? now]) {
+    final r = range(now);
+    final days = r.end.difference(r.start).inDays + 1;
+    final prevEnd = DateTime(r.start.year, r.start.month, r.start.day - 1);
+    final prevStart = DateTime(
+      prevEnd.year,
+      prevEnd.month,
+      prevEnd.day - (days - 1),
+    );
+    return {'from': _iso(prevStart), 'to': _iso(prevEnd)};
   }
 
   static String _iso(DateTime d) =>
       '${d.year.toString().padLeft(4, '0')}-'
       '${d.month.toString().padLeft(2, '0')}-'
       '${d.day.toString().padLeft(2, '0')}';
+}
+
+/// Ring % for a summary card: how much of the previous period's value this
+/// period reached, capped at 100 (100 = same or higher). `null` (= hide the
+/// ring) when both values are 0. Formula is in docs/DECISIONS.md.
+int? changeRing(num current, num previous) {
+  if (current <= 0 && previous <= 0) return null;
+  if (previous <= 0) return 100;
+  return (current / previous * 100).round().clamp(0, 100);
 }
 
 num _num(Object? v) => v is num ? v : (num.tryParse('${v ?? ''}') ?? 0);

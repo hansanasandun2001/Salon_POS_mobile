@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/utils/money.dart';
@@ -18,11 +19,20 @@ class SummaryCards extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
+    final count = NumberFormat.decimalPattern(
+      Localizations.localeOf(context).toString(),
+    );
+    // Previous period (null while loading / if it failed -> no rings).
+    final prev = ref.watch(previousSummaryProvider).value;
+    int? ring(num now, num? before) =>
+        before == null ? null : changeRing(now, before);
+
     return SectionAsync<DashboardSummary>(
       value: ref.watch(dashboardSummaryProvider),
       onRetry: () => ref.invalidate(dashboardSummaryProvider),
       loadingHeight: 200,
       builder: (s) {
+        final vsPrevious = t.dashRingVsPrevious;
         final cards = <Widget>[
           if (access.money)
             GradientStatCard(
@@ -30,35 +40,40 @@ class SummaryCards extends ConsumerWidget {
               icon: Icons.payments_outlined,
               label: t.dashRevenue,
               value: Money.format(s.revenue),
+              totalCountText: t.dashTotalCount(count.format(s.payments)),
+              ringPercent: ring(s.revenue, prev?.revenue),
+              ringHint: vsPrevious,
             ),
-          if (access.appointments) ...[
+          if (access.appointments)
             GradientStatCard(
               gradient: AppColors.gradientOrange,
               icon: Icons.event_available_outlined,
               label: t.dashAppointments,
-              value: '${s.appointments}',
+              value: count.format(s.appointments),
+              totalCountText: t.dashTotalCount(count.format(s.appointments)),
+              // Real backend value.
               ringPercent: s.appointmentRate,
+              ringHint: t.dashRingRate,
             ),
-            GradientStatCard(
-              gradient: AppColors.gradientRed,
-              icon: Icons.event_busy_outlined,
-              label: t.dashCancelled,
-              value: '${s.cancelledAppointments}',
-            ),
-          ],
           if (access.customers)
             GradientStatCard(
               gradient: AppColors.gradientGreen,
               icon: Icons.people_outline_rounded,
               label: t.dashCustomers,
-              value: '${s.customers}',
+              value: count.format(s.customers),
+              totalCountText: t.dashTotalCount(count.format(s.customers)),
+              ringPercent: ring(s.customers, prev?.customers),
+              ringHint: vsPrevious,
             ),
           if (access.products)
             GradientStatCard(
-              gradient: AppColors.gradientBlue,
+              gradient: AppColors.gradientRed,
               icon: Icons.shopping_bag_outlined,
               label: t.dashSoldProducts,
-              value: '${s.soldProducts}',
+              value: count.format(s.soldProducts),
+              totalCountText: t.dashTotalCount(count.format(s.soldProducts)),
+              ringPercent: ring(s.soldProducts, prev?.soldProducts),
+              ringHint: vsPrevious,
             ),
         ];
         return _TwoColumns(children: cards);

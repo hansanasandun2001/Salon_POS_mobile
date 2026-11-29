@@ -27,13 +27,22 @@ Format: `- YYYY-MM-DD — decision. Why: reason.`
 
 ## Data and API
 - 2026-11-30 — Show ONLY real backend data. Never copy web fake or hardcoded values (fake "+100%", gauge targets 50000 / 20, invented revenue ×2500 / ×3500, payment count 1) or web fallbacks that fake success (fake invoices, fake "upgrade sent"). On failure show the error. Why: wrong numbers in a POS destroy trust.
-- 2026-11-30 — The ring % appears only on the Bookings card, from the backend `appointment_rate`. Why: it is the only real percentage the API sends.
+- 2026-11-30 — ~~Ring only on Bookings~~ — REPLACED by the honest ring formulas below (same day).
+- 2026-11-30 — Summary ring % (never the web's fake targets 50000 / 20): **Appointments** = backend `appointment_rate`. **Revenues, Customers, Sold Products** = `round(current / previous * 100)` capped at 100, where `previous` = the same summary field for the SAME number of days right before the chosen range (Today → yesterday; This Week/Month/Year so far → same count of days before the start; Last 7/30 Days → the 7/30 days before). The previous range is read with `from`/`to`. If both are 0 → no ring; if previous is 0 and current > 0 → 100. 100% = same or higher than before. Long-press on the ring explains it. If the previous call fails the rings are hidden, the cards still show. Why: only real backend data, but still the % ring the web design has.
+- 2026-11-30 — "This Week" is assumed to start on Monday when we calculate the previous range. Why: the backend does not say; asked in BACKEND_QUESTIONS.
+- 2026-11-30 — "Total Count" on Revenues = backend `payments` (same as the web); on the other cards = the card's own number (same as the web). Why: match the web; `payments` may really be money, asked in BACKEND_QUESTIONS.
+- 2026-11-30 — Dashboard cards are exactly 4 (Revenues blue, Appointments orange, Customers green, Sold Products red) like the web; the old "Cancelled" card was removed. Chart cards show "Total: N bookings / sales" (sum of the real chart points).
 - 2026-11-30 — `docs/WEB_REFERENCE.md` is the reference for features and API (facts from the web app). Do not open the web repo. Why: saves tokens, keeps one source of truth.
 - 2026-11-30 — Dashboard filters: summary chip = Today / This week / This month / This year; chart chips = Last 7 days (default) / Last 30 days. Ranges the backend has no name for are sent as `from`/`to` (YYYY-MM-DD) like the web. Not yet tested on the live API. Why: matches the web; backend confirmation asked in BACKEND_QUESTIONS.
 - 2026-11-30 — Each dashboard section has its own provider and its own loading / empty / error state. Why: one failing chart must not break the screen.
 - 2026-11-30 — Payment type names shown from the raw backend key, capitalised, until the backend lists the keys. Why: no translation list exists yet.
 - 2026-11-30 — Tax is always 0 at checkout (same as the web) until the backend answers. Why: the web ignores the tax setting; unknown if the backend applies tax.
 - 2026-11-30 — Ledger = Income, Expenses, Transactions under `viewFinancialLedger`; there is NO "Reports" module. Why: the web has none.
+
+- 2026-11-30 — Header (`ShellHeaderBar`) on every main page: menu button, title, search, notification bell, POS Terminal button, profile avatar with initials (name + role next to it only on wide screens; tap = profile page). Search and bell show "Coming soon" until built. Why: same header as the web, adapted for phones.
+- 2026-11-30 — Side drawer like the web sidebar (logo, Dashboard, Appointments, Services, Customers, Staff, Products, Ledger > Income/Expenses, date + live time, Settings, Packages, Logout). Rows come from `PosModule.drawerItems` / `drawerFooterItems` and are hidden by permission; unbuilt pages open "Coming soon". Why: new POS types bring their own menu; staff never see pages they cannot open.
+- 2026-11-30 — Bottom nav has the 4 main screens only (Dashboard, Appointments, POS Terminal, Customers); the "More" tab is gone (profile = avatar, language/logout stay on the profile page, everything else = drawer). On drawer-only pages no tab looks selected. Why: 5 tabs made "Appointments" wrap; fixed by layout, not by renaming.
+- 2026-11-30 — `Session.roleName` keeps the raw backend role text for display only; permissions still come from the permissions map. Why: show "Admin / Salon manager" like the web without role checks in screens.
 
 ## Roles and permissions
 - 2026-11-29 — Users are owner OR staff; every nav item, route and sensitive button is gated by `can('<permission>')`. Why: staff must never see owner-only data.

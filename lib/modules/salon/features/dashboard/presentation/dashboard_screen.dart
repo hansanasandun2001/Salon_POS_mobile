@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:pos/core/auth/session_provider.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
+import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/core/utils/money.dart';
-import 'package:pos/core/widgets/app_header_bar.dart';
 import 'package:pos/core/widgets/empty_view.dart';
 import 'package:pos/l10n/app_localizations.dart';
+import 'package:pos/platform/shell/shell_header_bar.dart';
 import 'package:pos/modules/salon/features/dashboard/domain/dashboard_models.dart';
 import 'package:pos/modules/salon/features/dashboard/presentation/dashboard_providers.dart';
 import 'package:pos/modules/salon/features/dashboard/presentation/widgets/orders_chart_section.dart';
@@ -23,24 +23,12 @@ class DashboardScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
-    final session = ref.watch(sessionProvider).value;
     final access = ref.watch(dashboardAccessProvider);
     final locale = Localizations.localeOf(context).toString();
     final today = DateFormat.MMMMEEEEd(locale).format(DateTime.now());
 
     return Scaffold(
-      appBar: AppHeaderBar(
-        title: session?.businessName.isNotEmpty == true
-            ? session!.businessName
-            : t.navDashboard,
-        subtitle: today,
-        actions: access.any
-            ? [
-                PeriodSelector(provider: dashboardPeriodProvider),
-                const SizedBox(width: AppSpacing.screenPadding),
-              ]
-            : null,
-      ),
+      appBar: ShellHeaderBar(title: t.navDashboard, subtitle: today),
       body: access.any
           ? _Sections(access: access)
           : EmptyView(
@@ -65,6 +53,7 @@ class _Sections extends ConsumerWidget {
     return RefreshIndicator(
       onRefresh: () async {
         ref.invalidate(dashboardSummaryProvider);
+        ref.invalidate(previousSummaryProvider);
         ref.invalidate(serviceOrdersProvider);
         ref.invalidate(productOrdersProvider);
         ref.invalidate(topServicesProvider);
@@ -79,6 +68,15 @@ class _Sections extends ConsumerWidget {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.all(AppSpacing.screenPadding),
         children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(t.dashSummary, style: AppTextStyles.section),
+              ),
+              PeriodSelector(provider: dashboardPeriodProvider),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
           SummaryCards(access: access),
           if (access.appointments) ...[
             gap,
@@ -86,7 +84,8 @@ class _Sections extends ConsumerWidget {
               title: t.dashOrdersChart,
               data: serviceOrdersProvider,
               period: serviceChartPeriodProvider,
-              color: AppColors.gradientOrange.last,
+              color: AppColors.rose,
+              totalText: t.dashTotalBookings,
             ),
           ],
           if (access.products) ...[
@@ -96,6 +95,7 @@ class _Sections extends ConsumerWidget {
               data: productOrdersProvider,
               period: productChartPeriodProvider,
               color: AppColors.gradientBlue.last,
+              totalText: t.dashTotalSales,
             ),
           ],
           if (access.appointments) ...[

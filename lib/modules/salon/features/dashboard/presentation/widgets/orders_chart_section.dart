@@ -16,12 +16,16 @@ class OrdersChartSection extends ConsumerWidget {
     required this.data,
     required this.period,
     required this.color,
+    required this.totalText,
   });
 
   final String title;
   final FutureProvider<List<OrdersPoint>> data;
   final NotifierProvider<DashboardPeriodNotifier, DashboardPeriod> period;
   final Color color;
+
+  /// "Total: 12 bookings" from the sum of the chart (text from ARB).
+  final String Function(int total) totalText;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -32,8 +36,12 @@ class OrdersChartSection extends ConsumerWidget {
       return d == null ? raw : fmt.format(d);
     }
 
+    final points = ref.watch(data).value;
     return ChartCard(
       title: title,
+      subtitle: points == null
+          ? null
+          : totalText(points.fold<int>(0, (sum, p) => sum + p.orders)),
       trailing: PeriodSelector(
         provider: period,
         options: const [DashboardPeriod.last7Days, DashboardPeriod.last30Days],

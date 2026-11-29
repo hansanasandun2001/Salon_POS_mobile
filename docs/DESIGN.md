@@ -24,7 +24,7 @@ Status always = color + text (never color alone).
 
 Dashboard gradients (`AppColors.gradientBlue/Orange/Green/Red`, start → end, white text on top):
 blue #3B82F6→#1D4ED8 (revenue), orange #FB923C→#EA580C (appointments), green #34D399→#047857 (customers / sold),
-red #F87171→#B91C1C (cancelled / alerts).
+red #F87171→#B91C1C (sold products, like the web; also alerts).
 
 ### Typography (sp) — Inter + fallback `Noto Sans Sinhala`, `Noto Sans Tamil` (Inter has NO Sinhala/Tamil glyphs)
 | Style | Size / weight / line height |
@@ -52,8 +52,7 @@ ItemCard (name, meta, price, Add+ / qty stepper), StatusChip, SegmentedTabs (Tod
 SearchBar, HeroAmountCard (plum), InfoBanner (success/warning/error), **DisplayRow** (read-only label+value — NOT a text field),
 EmptyView, ErrorView, LoadingSkeleton, OfflineBanner, PendingSyncBadge, PermissionGate, ConfirmSheet (bottom sheet).
 
-Dashboard kit (`lib/core/widgets/dashboard/`): GradientStatCard (icon, value, label, optional % ring — only with real
-backend %), ChartCard (title + trailing chip), BarChartView (fl_chart bars, ~5 x labels), RankedProgressList (name, value,
+Dashboard kit (`lib/core/widgets/dashboard/`): GradientStatCard (icon, label, value, "Total Count" pill, optional % ring — real or honestly calculated %, see DECISIONS), ChartCard (title + trailing chip), BarChartView (fl_chart bars, ~5 x labels), RankedProgressList (name, value,
 thin progress bar), PeriodChip ("Today ▾" pill), PeriodPickerSheet (bottom sheet, returns chosen value). All texts are
 passed in by the caller (ARB), the kit has none.
 

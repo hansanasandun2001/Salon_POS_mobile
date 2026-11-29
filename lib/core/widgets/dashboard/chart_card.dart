@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 import '../app_card.dart';
@@ -11,10 +12,14 @@ class ChartCard extends StatelessWidget {
     required this.title,
     required this.child,
     this.trailing,
+    this.subtitle,
   });
 
   final String title;
   final Widget? trailing;
+
+  /// Small muted line under the title, e.g. "Total: 12 bookings".
+  final String? subtitle;
   final Widget child;
 
   @override
@@ -26,11 +31,23 @@ class ChartCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(
-                  title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.section,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.section,
+                    ),
+                    if (subtitle != null)
+                      Text(
+                        subtitle!,
+                        style: AppTextStyles.bodySmall.copyWith(
+                          color: AppColors.inkMuted,
+                        ),
+                      ),
+                  ],
                 ),
               ),
               if (trailing != null) ...[

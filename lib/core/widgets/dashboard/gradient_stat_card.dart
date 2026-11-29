@@ -13,6 +13,8 @@ class GradientStatCard extends StatelessWidget {
     required this.label,
     required this.value,
     this.ringPercent,
+    this.ringHint,
+    this.totalCountText,
     this.caption,
     this.onTap,
   });
@@ -22,6 +24,12 @@ class GradientStatCard extends StatelessWidget {
   final String label;
   final String value;
   final int? ringPercent;
+
+  /// Explains what the ring means (long-press / screen reader).
+  final String? ringHint;
+
+  /// Pill under the value, e.g. "Total Count : 7" (text from the caller).
+  final String? totalCountText;
   final String? caption;
   final VoidCallback? onTap;
 
@@ -50,13 +58,32 @@ class GradientStatCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(icon, size: AppSizes.icon, color: Colors.white),
-                    if (ringPercent != null) _Ring(percent: ringPercent!),
+                    Icon(icon, size: AppSizes.iconInRow, color: Colors.white),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        label,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.bodySmall.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    if (ringPercent != null) ...[
+                      const SizedBox(width: AppSpacing.xs),
+                      Tooltip(
+                        message: ringHint ?? '',
+                        triggerMode: TooltipTriggerMode.longPress,
+                        child: _Ring(percent: ringPercent!),
+                      ),
+                    ],
                   ],
                 ),
-                const SizedBox(height: AppSpacing.md),
+                const SizedBox(height: AppSpacing.sm),
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
@@ -65,11 +92,25 @@ class GradientStatCard extends StatelessWidget {
                     style: AppTextStyles.title.copyWith(color: Colors.white),
                   ),
                 ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  label,
-                  style: AppTextStyles.bodySmall.copyWith(color: Colors.white),
-                ),
+                if (totalCountText != null) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.sm,
+                      vertical: AppSpacing.xs,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                    ),
+                    child: Text(
+                      totalCountText!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.label.copyWith(color: Colors.white),
+                    ),
+                  ),
+                ],
                 if (caption != null)
                   Text(
                     caption!,
@@ -94,14 +135,14 @@ class _Ring extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = percent.clamp(0, 100);
     return SizedBox(
-      width: 44,
-      height: 44,
+      width: 40,
+      height: 40,
       child: Stack(
         alignment: Alignment.center,
         children: [
           SizedBox(
-            width: 44,
-            height: 44,
+            width: 40,
+            height: 40,
             child: CircularProgressIndicator(
               value: p / 100,
               strokeWidth: 4,
