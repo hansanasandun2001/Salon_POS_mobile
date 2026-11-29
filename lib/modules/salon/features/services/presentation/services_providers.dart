@@ -1,0 +1,74 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/data/option_item.dart';
+import 'package:pos/core/data/paged.dart';
+import 'package:pos/core/network/api_client.dart';
+import 'package:pos/modules/salon/features/services/data/services_repository.dart';
+import 'package:pos/modules/salon/features/services/domain/service_item.dart';
+
+final servicesRepositoryProvider = Provider<ServicesRepository>(
+  (ref) => ServicesRepository(ref.watch(apiClientProvider)),
+);
+
+/// Search text + status filter (0 = all, 1 = active, 2 = inactive).
+class ServiceFilters {
+  const ServiceFilters({this.search = '', this.status = 0});
+  final String search;
+  final int status;
+
+  bool? get active => switch (status) {
+    1 => true,
+    2 => false,
+    _ => null,
+  };
+
+  ServiceFilters copyWith({String? search, int? status}) => ServiceFilters(
+    search: search ?? this.search,
+    status: status ?? this.status,
+  );
+}
+
+class ServiceFiltersNotifier extends Notifier<ServiceFilters> {
+  @override
+  ServiceFilters build() => const ServiceFilters();
+  void setSearch(String v) => state = state.copyWith(search: v);
+  void setStatus(int v) => state = state.copyWith(status: v);
+}
+
+final serviceFiltersProvider =
+    NotifierProvider<ServiceFiltersNotifier, ServiceFilters>(
+      ServiceFiltersNotifier.new,
+    );
+
+class ServicesNotifier extends PagedNotifier<ServiceItem> {
+  @override
+  Future<PagedState<ServiceItem>> build() {
+    ref.watch(serviceFiltersProvider);
+    return super.build();
+  }
+
+  @override
+  Future<PageData<ServiceItem>> fetch(int page) {
+    final f = ref.read(serviceFiltersProvider);
+    return ref
+        .read(servicesRepositoryProvider)
+        .list(
+          page: page,
+          pageSize: pageSize,
+          search: f.search,
+          active: f.active,
+        );
+  }
+
+  @override
+  String idOf(ServiceItem item) => item.id;
+}
+
+final servicesProvider =
+    AsyncNotifierProvider.autoDispose<
+      ServicesNotifier,
+      PagedState<ServiceItem>
+    >(ServicesNotifier.new);
+
+final serviceCategoriesProvider = FutureProvider.autoDispose<List<OptionItem>>(
+  (ref) => ref.watch(servicesRepositoryProvider).categories(),
+);

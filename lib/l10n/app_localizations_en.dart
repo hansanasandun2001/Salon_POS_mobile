@@ -482,4 +482,49 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get customerDeleteMessage =>
       'Are you sure you want to delete this customer record? This cannot be undone.';
+
+  @override
+  String get serviceAdd => 'Add service';
+
+  @override
+  String get serviceEdit => 'Edit service';
+
+  @override
+  String get serviceSearch => 'Search services';
+
+  @override
+  String get serviceDuration => 'Duration (minutes)';
+
+  @override
+  String get servicePrice => 'Price';
+
+  @override
+  String get serviceNone => 'No services yet';
+
+  @override
+  String get serviceNoneMessage => 'Tap Add to create your first service.';
+
+  @override
+  String get serviceDeleteMessage =>
+      'Delete this service? Past appointments keep their records.';
+
+  @override
+  String serviceMinutes(String n) {
+    return '$n min';
+  }
+
+  @override
+  String get serviceStatTotal => 'Services';
+
+  @override
+  String get serviceStatCategories => 'Categories';
+
+  @override
+  String get serviceStatActive => 'Active';
+
+  @override
+  String get serviceStatInactive => 'Inactive';
+
+  @override
+  String get categoryNone => 'No category';
 }

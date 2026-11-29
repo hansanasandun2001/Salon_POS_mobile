@@ -481,4 +481,48 @@ class AppLocalizationsSi extends AppLocalizations {
   @override
   String get customerDeleteMessage =>
       'මෙම පාරිභෝගික වාර්තාව මකන්නද? මෙය ආපසු හැරවිය නොහැක.';
+
+  @override
+  String get serviceAdd => 'සේවාවක් එක් කරන්න';
+
+  @override
+  String get serviceEdit => 'සේවාව සංස්කරණය';
+
+  @override
+  String get serviceSearch => 'සේවා සොයන්න';
+
+  @override
+  String get serviceDuration => 'කාලය (මිනිත්තු)';
+
+  @override
+  String get servicePrice => 'මිල';
+
+  @override
+  String get serviceNone => 'තවම සේවා නැත';
+
+  @override
+  String get serviceNoneMessage => 'ඔබේ පළමු සේවාව සෑදීමට එක් කරන්න ඔබන්න.';
+
+  @override
+  String get serviceDeleteMessage => 'මෙම සේවාව මකන්නද?';
+
+  @override
+  String serviceMinutes(String n) {
+    return 'මිනි. $n';
+  }
+
+  @override
+  String get serviceStatTotal => 'සේවා';
+
+  @override
+  String get serviceStatCategories => 'කාණ්ඩ';
+
+  @override
+  String get serviceStatActive => 'සක්‍රීය';
+
+  @override
+  String get serviceStatInactive => 'අක්‍රීය';
+
+  @override
+  String get categoryNone => 'කාණ්ඩයක් නැත';
 }

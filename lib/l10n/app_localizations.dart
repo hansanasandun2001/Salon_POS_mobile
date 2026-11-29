@@ -981,6 +981,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Are you sure you want to delete this customer record? This cannot be undone.'**
   String get customerDeleteMessage;
+
+  /// No description provided for @serviceAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add service'**
+  String get serviceAdd;
+
+  /// No description provided for @serviceEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit service'**
+  String get serviceEdit;
+
+  /// No description provided for @serviceSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search services'**
+  String get serviceSearch;
+
+  /// No description provided for @serviceDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration (minutes)'**
+  String get serviceDuration;
+
+  /// No description provided for @servicePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get servicePrice;
+
+  /// No description provided for @serviceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No services yet'**
+  String get serviceNone;
+
+  /// No description provided for @serviceNoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Add to create your first service.'**
+  String get serviceNoneMessage;
+
+  /// No description provided for @serviceDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this service? Past appointments keep their records.'**
+  String get serviceDeleteMessage;
+
+  /// No description provided for @serviceMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String serviceMinutes(String n);
+
+  /// No description provided for @serviceStatTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get serviceStatTotal;
+
+  /// No description provided for @serviceStatCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get serviceStatCategories;
+
+  /// No description provided for @serviceStatActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get serviceStatActive;
+
+  /// No description provided for @serviceStatInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get serviceStatInactive;
+
+  /// No description provided for @categoryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get categoryNone;
 }
 
 class _AppLocalizationsDelegate

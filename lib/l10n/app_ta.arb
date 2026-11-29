@@ -146,5 +146,19 @@
   "customerStatVisits": "மொத்த வருகைகள்",
   "customerStatRevenue": "வருவாய்",
   "customerStatAvg": "சராசரி செலவு",
-  "customerDeleteMessage": "இந்த வாடிக்கையாளர் பதிவை நீக்கவா? இதை மீட்க முடியாது."
+  "customerDeleteMessage": "இந்த வாடிக்கையாளர் பதிவை நீக்கவா? இதை மீட்க முடியாது.",
+  "serviceAdd": "சேவையைச் சேர்",
+  "serviceEdit": "சேவையைத் திருத்து",
+  "serviceSearch": "சேவைகளைத் தேடு",
+  "serviceDuration": "கால அளவு (நிமிடங்கள்)",
+  "servicePrice": "விலை",
+  "serviceNone": "இன்னும் சேவைகள் இல்லை",
+  "serviceNoneMessage": "உங்கள் முதல் சேவையை உருவாக்க சேர் என்பதை தட்டவும்.",
+  "serviceDeleteMessage": "இந்த சேவையை நீக்கவா?",
+  "serviceMinutes": "{n} நிமி",
+  "serviceStatTotal": "சேவைகள்",
+  "serviceStatCategories": "வகைகள்",
+  "serviceStatActive": "செயலில்",
+  "serviceStatInactive": "செயலற்றவை",
+  "categoryNone": "வகை இல்லை"
 }

@@ -485,4 +485,49 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get customerDeleteMessage =>
       'இந்த வாடிக்கையாளர் பதிவை நீக்கவா? இதை மீட்க முடியாது.';
+
+  @override
+  String get serviceAdd => 'சேவையைச் சேர்';
+
+  @override
+  String get serviceEdit => 'சேவையைத் திருத்து';
+
+  @override
+  String get serviceSearch => 'சேவைகளைத் தேடு';
+
+  @override
+  String get serviceDuration => 'கால அளவு (நிமிடங்கள்)';
+
+  @override
+  String get servicePrice => 'விலை';
+
+  @override
+  String get serviceNone => 'இன்னும் சேவைகள் இல்லை';
+
+  @override
+  String get serviceNoneMessage =>
+      'உங்கள் முதல் சேவையை உருவாக்க சேர் என்பதை தட்டவும்.';
+
+  @override
+  String get serviceDeleteMessage => 'இந்த சேவையை நீக்கவா?';
+
+  @override
+  String serviceMinutes(String n) {
+    return '$n நிமி';
+  }
+
+  @override
+  String get serviceStatTotal => 'சேவைகள்';
+
+  @override
+  String get serviceStatCategories => 'வகைகள்';
+
+  @override
+  String get serviceStatActive => 'செயலில்';
+
+  @override
+  String get serviceStatInactive => 'செயலற்றவை';
+
+  @override
+  String get categoryNone => 'வகை இல்லை';
 }

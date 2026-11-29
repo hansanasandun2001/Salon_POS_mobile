@@ -1,0 +1,142 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/theme/app_spacing.dart';
+import 'package:pos/core/utils/money.dart';
+import 'package:pos/core/widgets/list_row_card.dart';
+import 'package:pos/core/widgets/lists/app_snack.dart';
+import 'package:pos/core/widgets/lists/confirm_dialog.dart';
+import 'package:pos/core/widgets/lists/debounced_search.dart';
+import 'package:pos/core/widgets/lists/filter_chips.dart';
+import 'package:pos/core/widgets/lists/paged_list_view.dart';
+import 'package:pos/core/widgets/lists/push_page.dart';
+import 'package:pos/core/widgets/status_chip.dart';
+import 'package:pos/l10n/app_localizations.dart';
+import 'package:pos/modules/salon/features/services/domain/service_item.dart';
+import 'package:pos/modules/salon/features/services/presentation/service_form_page.dart';
+import 'package:pos/modules/salon/features/services/presentation/services_providers.dart';
+import 'package:pos/platform/shell/shell_header_bar.dart';
+
+/// Services page (needs `manageServices`, so every button here is allowed).
+class ServicesScreen extends ConsumerWidget {
+  const ServicesScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context);
+    final list = ref.watch(servicesProvider);
+    final notifier = ref.read(servicesProvider.notifier);
+    final filters = ref.watch(serviceFiltersProvider);
+
+    Future<void> open([ServiceItem? s]) async {
+      if (await pushPage<bool>(context, ServiceFormPage(service: s)) == true) {
+        notifier.refresh();
+      }
+    }
+
+    Future<void> remove(ServiceItem s) async {
+      if (!await confirmDialog(context, message: t.serviceDeleteMessage))
+        return;
+      try {
+        await ref.read(servicesRepositoryProvider).delete(s.id);
+        if (context.mounted) AppSnack.success(context, t.commonDeleted);
+        notifier.refresh();
+      } catch (e) {
+        if (context.mounted) AppSnack.error(context, e);
+      }
+    }
+
+    Future<void> toggle(ServiceItem s) async {
+      try {
+        await ref.read(servicesRepositoryProvider).toggle(s.id);
+        notifier.refresh();
+      } catch (e) {
+        if (context.mounted) AppSnack.error(context, e);
+      }
+    }
+
+    return Scaffold(
+      appBar: ShellHeaderBar(title: t.navServices),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: open,
+        icon: const Icon(Icons.add_rounded),
+        label: Text(t.commonAdd),
+      ),
+      body: PagedListView(
+        value: list,
+        onRefresh: notifier.refresh,
+        onLoadMore: notifier.loadMore,
+        emptyIcon: Icons.content_cut_rounded,
+        emptyTitle: t.serviceNone,
+        emptyMessage: t.serviceNoneMessage,
+        header: Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+          child: Column(
+            children: [
+              DebouncedSearch(
+                hint: t.serviceSearch,
+                onChanged: ref.read(serviceFiltersProvider.notifier).setSearch,
+              ),
+              const SizedBox(height: AppSpacing.md),
+              FilterChips(
+                labels: [t.commonAll, t.commonActive, t.commonInactive],
+                selected: filters.status,
+                onChanged: ref.read(serviceFiltersProvider.notifier).setStatus,
+              ),
+            ],
+          ),
+        ),
+        itemBuilder: (context, s) => ListRowCard(
+          title: s.name,
+          subtitle: [
+            if (s.category.isNotEmpty) s.category,
+            t.serviceMinutes('${s.durationMinutes}'),
+            Money.format(s.price),
+          ].join(' · '),
+          trailing: StatusChip(
+            label: s.isActive ? t.commonActive : t.commonInactive,
+            kind: s.isActive ? StatusKind.success : StatusKind.neutral,
+          ),
+          onTap: () => showModalBottomSheet<void>(
+            context: context,
+            showDragHandle: true,
+            builder: (ctx) => SafeArea(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.edit_outlined),
+                    title: Text(t.commonEdit),
+                    onTap: () {
+                      Navigator.pop(ctx);
+                      open(s);
+                    },
+                  ),
+                  ListTile(
+                    leading: Icon(
+                      s.isActive
+                          ? Icons.toggle_off_outlined
+                          : Icons.toggle_on_outlined,
+                    ),
+                    title: Text(s.isActive ? t.commonInactive : t.commonActive),
+                    onTap: () {
+                      Navigator.pop(ctx);
+                      toggle(s);
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.delete_outline_rounded),
+                    title: Text(t.commonDelete),
+                    onTap: () {
+                      Navigator.pop(ctx);
+                      remove(s);
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

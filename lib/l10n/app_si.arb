@@ -146,5 +146,19 @@
   "customerStatVisits": "මුළු පැමිණීම්",
   "customerStatRevenue": "ආදායම",
   "customerStatAvg": "සාමාන්‍ය වියදම",
-  "customerDeleteMessage": "මෙම පාරිභෝගික වාර්තාව මකන්නද? මෙය ආපසු හැරවිය නොහැක."
+  "customerDeleteMessage": "මෙම පාරිභෝගික වාර්තාව මකන්නද? මෙය ආපසු හැරවිය නොහැක.",
+  "serviceAdd": "සේවාවක් එක් කරන්න",
+  "serviceEdit": "සේවාව සංස්කරණය",
+  "serviceSearch": "සේවා සොයන්න",
+  "serviceDuration": "කාලය (මිනිත්තු)",
+  "servicePrice": "මිල",
+  "serviceNone": "තවම සේවා නැත",
+  "serviceNoneMessage": "ඔබේ පළමු සේවාව සෑදීමට එක් කරන්න ඔබන්න.",
+  "serviceDeleteMessage": "මෙම සේවාව මකන්නද?",
+  "serviceMinutes": "මිනි. {n}",
+  "serviceStatTotal": "සේවා",
+  "serviceStatCategories": "කාණ්ඩ",
+  "serviceStatActive": "සක්‍රීය",
+  "serviceStatInactive": "අක්‍රීය",
+  "categoryNone": "කාණ්ඩයක් නැත"
 }

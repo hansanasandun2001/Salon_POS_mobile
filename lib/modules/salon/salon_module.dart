@@ -4,6 +4,7 @@ import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/pos_module.dart';
 import 'package:pos/modules/salon/features/customers/presentation/customers_screen.dart';
 import 'package:pos/modules/salon/features/dashboard/presentation/dashboard_screen.dart';
+import 'package:pos/modules/salon/features/services/presentation/services_screen.dart';
 import 'package:pos/modules/salon/salon_permissions.dart';
 import 'package:pos/modules/salon/salon_tab_placeholder.dart';
 
@@ -180,6 +181,7 @@ class SalonModule extends PosModule {
   static final Map<String, Widget Function()> _screens = {
     dashboardPath: () => const DashboardScreen(),
     customersPath: () => const CustomersScreen(),
+    servicesPath: () => const ServicesScreen(),
   };
 
   @override
