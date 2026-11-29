@@ -44,3 +44,8 @@ app correctly AND to make sure Hansana understands every step.
   recommendation marked.
 - When Hansana shares an error, explain the cause in one Sinhala sentence, then fix it.
 - Keep answers short. No long theory unless he asks.
+
+## Delivery goal (from Hansana, 2026-11-29)
+- Sir needs the APK soon: the app must be ~85-90% done before the first APK is handed over. Work faster, do bigger chunks per task.
+- Use agents/parallel work where it helps. After each chunk: update the .md docs (ROADMAP ticks), keep code in clean folders, commit and push final code when Hansana says OK.
+- Fix reported bugs/issues in the same chunk. Build UI to a high level, following the Figma screens in docs/design/.

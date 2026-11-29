@@ -68,6 +68,14 @@ dev_dependencies:
   freezed: ^4.0.3
   json_serializable: ^6.15.2
   drift_dev: ^2.35.3
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/images/app_icon.png
+  adaptive_icon_background: "#59083C"
+  adaptive_icon_foreground: assets/images/app_icon_foreground.png
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

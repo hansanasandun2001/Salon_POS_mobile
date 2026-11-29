@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/config/env.dart';
-import 'package:pos/core/l10n/language_switcher.dart';
 import 'package:pos/core/network/api_exception.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
@@ -139,8 +138,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 variant: AppButtonVariant.secondary,
                 onPressed: _comingSoon,
               ),
-              const SizedBox(height: AppSpacing.xl),
-              const LanguageSwitcher(),
               if (kDebugMode && Env.devTools) ...[
                 const SizedBox(height: AppSpacing.xl),
                 const LoginDevTools(),
