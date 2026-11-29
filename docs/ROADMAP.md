@@ -37,7 +37,7 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 
 ## Phase 3 — Salon MVP (the money path)
 - [x] [S] Salon dashboard: summary cards (+ 1 chart). (Today/week/month tabs, role-based cards, chart, top lists. "Upcoming appointments" list comes with the Appointments task.)
-- [ ] [S] Dashboard redesign 1/3: colour tokens (blue/orange/green/red gradients) + shared widget kit in `lib/core/widgets/dashboard/` (GradientStatCard, ChartCard, BarChartView, RankedProgressList, PeriodChip, PeriodPickerSheet) + add to widget gallery + DESIGN.md.
+- [x] [S] Dashboard redesign 1/3: colour tokens (blue/orange/green/red gradients) + shared widget kit in `lib/core/widgets/dashboard/` (GradientStatCard, ChartCard, BarChartView, RankedProgressList, PeriodChip, PeriodPickerSheet) + add to widget gallery + DESIGN.md.
 - [ ] [S] Dashboard redesign 2/3: rebuild dashboard screen to match web (header + "Today ▾" chip, 2×2 gradient cards, Services + Products bar charts each with own "Last 7 days ▾" chip, Top products/services progress lists, Payment types). Section-wise providers; real backend data only (ring % only on Appointments card = `appointment_rate`). Check si/ta.
 - [ ] [S] Dashboard redesign 3/3: nicer placeholder tabs (no email dump), one AppBar style on every tab.
 - [ ] [S] Appointments list (by date, status filter, pull-to-refresh).

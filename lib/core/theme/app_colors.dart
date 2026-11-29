@@ -22,4 +22,19 @@ class AppColors {
   static const Color warningBg = Color(0xFFFFF1D6);
   static const Color error = Color(0xFFB42318);
   static const Color errorBg = Color(0xFFFEE4E2);
+
+  /// Dashboard gradient pairs (start -> end) for GradientStatCard.
+  static const List<Color> gradientBlue = [
+    Color(0xFF3B82F6),
+    Color(0xFF1D4ED8),
+  ];
+  static const List<Color> gradientOrange = [
+    Color(0xFFFB923C),
+    Color(0xFFEA580C),
+  ];
+  static const List<Color> gradientGreen = [
+    Color(0xFF34D399),
+    Color(0xFF047857),
+  ];
+  static const List<Color> gradientRed = [Color(0xFFF87171), Color(0xFFB91C1C)];
 }

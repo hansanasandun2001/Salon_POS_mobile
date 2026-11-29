@@ -10,6 +10,12 @@ import '../app_button.dart';
 import '../app_card.dart';
 import '../app_search_bar.dart';
 import '../app_text_field.dart';
+import '../dashboard/bar_chart_view.dart';
+import '../dashboard/chart_card.dart';
+import '../dashboard/gradient_stat_card.dart';
+import '../dashboard/period_chip.dart';
+import '../dashboard/period_picker_sheet.dart';
+import '../dashboard/ranked_progress_list.dart';
 import '../display_row.dart';
 import '../empty_view.dart';
 import '../error_view.dart';
@@ -32,6 +38,7 @@ class WidgetGalleryScreen extends StatefulWidget {
 
 class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
   int _tab = 0;
+  String _period = 'This week';
 
   Widget _section(String title, Widget child) {
     return Padding(
@@ -153,8 +160,10 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
                 const ListRowCard(
                   title: 'Facial',
                   subtitle: 'No chevron (not tappable)',
-                  trailing:
-                      StatusChip(label: 'Pending', kind: StatusKind.warning),
+                  trailing: StatusChip(
+                    label: 'Pending',
+                    kind: StatusKind.warning,
+                  ),
                 ),
                 const Wrap(
                   spacing: AppSpacing.sm,
@@ -186,6 +195,81 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
               label: "Today's sales",
               amount: 'LKR 45,000.00',
               caption: '12 bills',
+            ),
+          ),
+          _section(
+            'Dashboard kit',
+            Column(
+              spacing: AppSpacing.md,
+              children: [
+                GridView.count(
+                  crossAxisCount: 2,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  mainAxisSpacing: AppSpacing.md,
+                  crossAxisSpacing: AppSpacing.md,
+                  childAspectRatio: 1.15,
+                  children: const [
+                    GradientStatCard(
+                      gradient: AppColors.gradientBlue,
+                      icon: Icons.payments_rounded,
+                      label: 'Revenue',
+                      value: 'LKR 45,000',
+                    ),
+                    GradientStatCard(
+                      gradient: AppColors.gradientOrange,
+                      icon: Icons.event_rounded,
+                      label: 'Appointments',
+                      value: '12',
+                      ringPercent: 75,
+                    ),
+                    GradientStatCard(
+                      gradient: AppColors.gradientGreen,
+                      icon: Icons.people_rounded,
+                      label: 'Customers',
+                      value: '8',
+                    ),
+                    GradientStatCard(
+                      gradient: AppColors.gradientRed,
+                      icon: Icons.event_busy_rounded,
+                      label: 'Cancelled',
+                      value: '2',
+                    ),
+                  ],
+                ),
+                ChartCard(
+                  title: 'Services',
+                  trailing: PeriodChip(
+                    label: _period,
+                    onTap: () async {
+                      final r = await PeriodPickerSheet.show<String>(
+                        context,
+                        title: 'Period',
+                        options: const [
+                          ('This week', 'This week'),
+                          ('This month', 'This month'),
+                        ],
+                        selected: _period,
+                      );
+                      if (r != null) setState(() => _period = r);
+                    },
+                  ),
+                  child: const BarChartView(
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    values: [3, 5, 2, 8, 6, 9, 4],
+                  ),
+                ),
+                ChartCard(
+                  title: 'Top services',
+                  child: RankedProgressList(
+                    items: RankedProgressList.fromCounts(const [
+                      ('Hair cut', 24),
+                      ('Facial', 15),
+                      ('සිංහල දිග නමක් ඇති සේවාවක්', 6),
+                    ]),
+                  ),
+                ),
+              ],
             ),
           ),
           _section(
