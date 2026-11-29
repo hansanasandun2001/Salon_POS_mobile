@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/pos_module.dart';
+import 'package:pos/modules/salon/features/customers/presentation/customers_screen.dart';
 import 'package:pos/modules/salon/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:pos/modules/salon/salon_permissions.dart';
 import 'package:pos/modules/salon/salon_tab_placeholder.dart';
@@ -162,7 +163,7 @@ class SalonModule extends PosModule {
       }
     }
 
-    final seen = <String>{dashboardPath};
+    final seen = <String>{..._screens.keys};
     final all = [...flat(drawerItems), ...flat(drawerFooterItems)];
     for (final i in all) {
       if (seen.add(i.path)) yield i;
@@ -175,13 +176,19 @@ class SalonModule extends PosModule {
     }
   }
 
+  /// Pages that have a real screen. Add one line per finished feature.
+  static final Map<String, Widget Function()> _screens = {
+    dashboardPath: () => const DashboardScreen(),
+    customersPath: () => const CustomersScreen(),
+  };
+
   @override
   List<RouteBase> get routes => [
-    GoRoute(
-      path: dashboardPath,
-      pageBuilder: (context, state) =>
-          const NoTransitionPage(child: DashboardScreen()),
-    ),
+    for (final e in _screens.entries)
+      GoRoute(
+        path: e.key,
+        pageBuilder: (context, state) => NoTransitionPage(child: e.value()),
+      ),
     for (final item in _comingSoonPages)
       GoRoute(
         path: item.path,

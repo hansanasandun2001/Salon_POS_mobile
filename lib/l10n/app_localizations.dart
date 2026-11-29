@@ -651,6 +651,336 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Appointment rate'**
   String get dashRingRate;
+
+  /// No description provided for @commonAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get commonAdd;
+
+  /// No description provided for @commonEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get commonEdit;
+
+  /// No description provided for @commonDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get commonDelete;
+
+  /// No description provided for @commonClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commonClose;
+
+  /// No description provided for @commonSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get commonSaved;
+
+  /// No description provided for @commonDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get commonDeleted;
+
+  /// No description provided for @commonActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get commonActive;
+
+  /// No description provided for @commonInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get commonInactive;
+
+  /// No description provided for @commonAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get commonAll;
+
+  /// No description provided for @commonName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get commonName;
+
+  /// No description provided for @commonPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get commonPhone;
+
+  /// No description provided for @commonEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get commonEmail;
+
+  /// No description provided for @commonNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get commonNotes;
+
+  /// No description provided for @commonDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get commonDate;
+
+  /// No description provided for @commonTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get commonTime;
+
+  /// No description provided for @commonAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get commonAmount;
+
+  /// No description provided for @commonTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get commonTotal;
+
+  /// No description provided for @commonStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get commonStatus;
+
+  /// No description provided for @commonCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get commonCategory;
+
+  /// No description provided for @commonDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get commonDescription;
+
+  /// No description provided for @commonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get commonRequired;
+
+  /// No description provided for @commonInvalidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number'**
+  String get commonInvalidNumber;
+
+  /// No description provided for @commonInvalidPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid phone number'**
+  String get commonInvalidPhone;
+
+  /// No description provided for @commonNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results'**
+  String get commonNoResults;
+
+  /// No description provided for @commonNoResultsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search or filter.'**
+  String get commonNoResultsMessage;
+
+  /// No description provided for @commonLoadMoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load more. Tap to retry.'**
+  String get commonLoadMoreFailed;
+
+  /// No description provided for @errorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission for this.'**
+  String get errorForbidden;
+
+  /// No description provided for @errorSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save. Please try again.'**
+  String get errorSaveFailed;
+
+  /// No description provided for @needsInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'You need internet for this.'**
+  String get needsInternet;
+
+  /// No description provided for @notAvailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available yet'**
+  String get notAvailableTitle;
+
+  /// No description provided for @notAvailableMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The server does not support this yet. The backend team has been told.'**
+  String get notAvailableMessage;
+
+  /// No description provided for @confirmDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this item?'**
+  String get confirmDeleteTitle;
+
+  /// No description provided for @confirmDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get confirmDeleteMessage;
+
+  /// No description provided for @commonYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get commonYes;
+
+  /// No description provided for @commonOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get commonOptional;
+
+  /// No description provided for @customerAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add customer'**
+  String get customerAdd;
+
+  /// No description provided for @customerEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit customer'**
+  String get customerEdit;
+
+  /// No description provided for @customerSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or phone'**
+  String get customerSearch;
+
+  /// No description provided for @customerGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get customerGender;
+
+  /// No description provided for @genderFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get genderFemale;
+
+  /// No description provided for @genderMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get genderMale;
+
+  /// No description provided for @genderOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get genderOther;
+
+  /// No description provided for @genderPreferNot.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer not to say'**
+  String get genderPreferNot;
+
+  /// No description provided for @customerVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits'**
+  String get customerVisits;
+
+  /// No description provided for @customerSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Total spent'**
+  String get customerSpent;
+
+  /// No description provided for @customerLastVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Last visit'**
+  String get customerLastVisit;
+
+  /// No description provided for @customerHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit history'**
+  String get customerHistory;
+
+  /// No description provided for @customerNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No visits yet'**
+  String get customerNoHistory;
+
+  /// No description provided for @customerNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No customers yet'**
+  String get customerNone;
+
+  /// No description provided for @customerNoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Add to create the first customer.'**
+  String get customerNoneMessage;
+
+  /// No description provided for @customerStatTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers'**
+  String get customerStatTotal;
+
+  /// No description provided for @customerStatVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'Total visits'**
+  String get customerStatVisits;
+
+  /// No description provided for @customerStatRevenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Revenue'**
+  String get customerStatRevenue;
+
+  /// No description provided for @customerStatAvg.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg. spend'**
+  String get customerStatAvg;
+
+  /// No description provided for @customerDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this customer record? This cannot be undone.'**
+  String get customerDeleteMessage;
 }
 
 class _AppLocalizationsDelegate

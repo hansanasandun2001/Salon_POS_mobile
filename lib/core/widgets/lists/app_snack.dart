@@ -1,0 +1,34 @@
+import 'package:flutter/material.dart';
+import 'package:pos/core/network/api_exception.dart';
+import 'package:pos/l10n/app_localizations.dart';
+
+/// Snackbar helpers + one place that turns any error into a friendly text.
+class AppSnack {
+  const AppSnack._();
+
+  static void success(BuildContext context, String message) =>
+      _show(context, message);
+
+  static void error(BuildContext context, Object error) =>
+      _show(context, errorText(context, error));
+
+  static void _show(BuildContext context, String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+}
+
+/// Localized text for an error. Backend messages are shown for 4xx (they say
+/// what is wrong); network / permission / server errors use our own words.
+String errorText(BuildContext context, Object error) {
+  final t = AppLocalizations.of(context);
+  if (error is ApiException) {
+    if (error.isOffline) return t.errorNetwork;
+    if (error.type == ApiErrorType.forbidden) return t.errorForbidden;
+    if (error.type == ApiErrorType.validation && error.message.isNotEmpty) {
+      return error.message;
+    }
+  }
+  return t.errorGeneric;
+}

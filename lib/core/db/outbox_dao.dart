@@ -41,14 +41,16 @@ class OutboxDao {
 
   Selectable<OutboxRow> _byStatus(String businessId, List<String> statuses) =>
       (_db.select(_t)
-        ..where((t) => t.businessId.equals(businessId) & t.status.isIn(statuses))
+        ..where(
+          (t) => t.businessId.equals(businessId) & t.status.isIn(statuses),
+        )
         ..orderBy([(t) => OrderingTerm.asc(t.createdAt)]));
 
   /// Number of bills not yet synced (pending + syncing). For the badge.
-  Stream<int> watchPendingCount(String businessId) =>
-      _byStatus(businessId, [OutboxStatus.pending, OutboxStatus.syncing])
-          .watch()
-          .map((rows) => rows.length);
+  Stream<int> watchPendingCount(String businessId) => _byStatus(businessId, [
+    OutboxStatus.pending,
+    OutboxStatus.syncing,
+  ]).watch().map((rows) => rows.length);
 
   /// Failed rows, for the "Sync problems" screen.
   Stream<List<OutboxRow>> watchFailed(String businessId) =>
@@ -85,34 +87,37 @@ class OutboxDao {
 
   /// Business error from the backend: the owner must fix or delete the bill.
   Future<void> markFailed(String id, String error) => _update(
-        id,
-        OutboxCompanion(
-          status: const Value(OutboxStatus.failed),
-          lastError: Value(error),
-        ),
-      );
+    id,
+    OutboxCompanion(
+      status: const Value(OutboxStatus.failed),
+      lastError: Value(error),
+    ),
+  );
 
   /// Network problem: try again later.
-  Future<void> reschedule(String id, {required int attempts, required DateTime at}) =>
-      _update(
-        id,
-        OutboxCompanion(
-          status: const Value(OutboxStatus.pending),
-          attempts: Value(attempts),
-          nextAttemptAt: Value(at),
-        ),
-      );
+  Future<void> reschedule(
+    String id, {
+    required int attempts,
+    required DateTime at,
+  }) => _update(
+    id,
+    OutboxCompanion(
+      status: const Value(OutboxStatus.pending),
+      attempts: Value(attempts),
+      nextAttemptAt: Value(at),
+    ),
+  );
 
   /// Owner pressed Retry on a failed bill.
   Future<void> retry(String id) => _update(
-        id,
-        const OutboxCompanion(
-          status: Value(OutboxStatus.pending),
-          attempts: Value(0),
-          lastError: Value(null),
-          nextAttemptAt: Value(null),
-        ),
-      );
+    id,
+    const OutboxCompanion(
+      status: Value(OutboxStatus.pending),
+      attempts: Value(0),
+      lastError: Value(null),
+      nextAttemptAt: Value(null),
+    ),
+  );
 
   Future<void> updatePayload(String id, String payloadJson) =>
       _update(id, OutboxCompanion(payloadJson: Value(payloadJson)));
@@ -128,10 +133,11 @@ class OutboxDao {
   /// Removes old finished rows.
   Future<int> purgeDone({Duration olderThan = const Duration(days: 7)}) {
     final limit = DateTime.now().subtract(olderThan);
-    return (_db.delete(_t)
-          ..where((t) =>
+    return (_db.delete(_t)..where(
+          (t) =>
               t.status.equals(OutboxStatus.done) &
-              t.updatedAt.isSmallerThanValue(limit)))
+              t.updatedAt.isSmallerThanValue(limit),
+        ))
         .go();
   }
 }

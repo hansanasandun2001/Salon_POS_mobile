@@ -102,8 +102,11 @@ class _Tab extends StatelessWidget {
             Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(selected ? item.selectedIcon : item.icon,
-                    size: 24, color: color),
+                Icon(
+                  selected ? item.selectedIcon : item.icon,
+                  size: 24,
+                  color: color,
+                ),
                 const SizedBox(height: 2),
                 Text(
                   item.label,

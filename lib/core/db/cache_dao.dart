@@ -32,10 +32,11 @@ class CacheDao {
   ) {
     return _db.transaction(() async {
       final t = _db.cacheEntries;
-      await (_db.delete(t)
-            ..where((r) =>
+      await (_db.delete(t)..where(
+            (r) =>
                 r.businessId.equals(businessId) &
-                r.collection.equals(collection)))
+                r.collection.equals(collection),
+          ))
           .go();
       final now = DateTime.now();
       await _db.batch((b) {
@@ -82,11 +83,12 @@ class CacheDao {
     String collection,
     String itemId,
   ) =>
-      (_db.select(_db.cacheEntries)
-            ..where((r) =>
+      (_db.select(_db.cacheEntries)..where(
+            (r) =>
                 r.businessId.equals(businessId) &
                 r.collection.equals(collection) &
-                r.itemId.equals(itemId)))
+                r.itemId.equals(itemId),
+          ))
           .getSingleOrNull();
 
   /// When this collection was last refreshed (for "Updated 10 min ago").

@@ -9,7 +9,7 @@ import 'package:pos/core/utils/logger.dart';
 /// Encrypted phone storage for tokens and the session (who + permissions).
 class SecureStore implements TokenStore {
   SecureStore([FlutterSecureStorage? storage])
-      : _storage = storage ?? const FlutterSecureStorage();
+    : _storage = storage ?? const FlutterSecureStorage();
 
   final FlutterSecureStorage _storage;
 

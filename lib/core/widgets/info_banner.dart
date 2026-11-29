@@ -17,20 +17,20 @@ class InfoBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final (Color fg, Color bg, IconData icon) = switch (kind) {
       BannerKind.success => (
-          AppColors.success,
-          AppColors.successBg,
-          Icons.check_circle_rounded
-        ),
+        AppColors.success,
+        AppColors.successBg,
+        Icons.check_circle_rounded,
+      ),
       BannerKind.warning => (
-          AppColors.warning,
-          AppColors.warningBg,
-          Icons.info_rounded
-        ),
+        AppColors.warning,
+        AppColors.warningBg,
+        Icons.info_rounded,
+      ),
       BannerKind.error => (
-          AppColors.error,
-          AppColors.errorBg,
-          Icons.error_rounded
-        ),
+        AppColors.error,
+        AppColors.errorBg,
+        Icons.error_rounded,
+      ),
     };
     return Container(
       width: double.infinity,

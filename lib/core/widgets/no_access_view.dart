@@ -17,16 +17,24 @@ class NoAccessView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.lock_outline_rounded,
-                size: 48, color: AppColors.inkMuted),
+            const Icon(
+              Icons.lock_outline_rounded,
+              size: 48,
+              color: AppColors.inkMuted,
+            ),
             const SizedBox(height: AppSpacing.lg),
-            Text(l10n.noAccessTitle,
-                style: AppTextStyles.section, textAlign: TextAlign.center),
+            Text(
+              l10n.noAccessTitle,
+              style: AppTextStyles.section,
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(height: AppSpacing.sm),
             Text(
               l10n.noAccessMessage,
               textAlign: TextAlign.center,
-              style: AppTextStyles.bodySmall.copyWith(color: AppColors.inkMuted),
+              style: AppTextStyles.bodySmall.copyWith(
+                color: AppColors.inkMuted,
+              ),
             ),
           ],
         ),

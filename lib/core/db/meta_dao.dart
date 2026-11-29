@@ -8,8 +8,9 @@ class MetaDao {
   final AppDatabase _db;
 
   Future<String?> get(String key) async {
-    final row = await (_db.select(_db.meta)..where((t) => t.key.equals(key)))
-        .getSingleOrNull();
+    final row = await (_db.select(
+      _db.meta,
+    )..where((t) => t.key.equals(key))).getSingleOrNull();
     return row?.value;
   }
 

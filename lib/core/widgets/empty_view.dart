@@ -32,14 +32,19 @@ class EmptyView extends StatelessWidget {
           children: [
             Icon(icon, size: 48, color: AppColors.inkMuted),
             const SizedBox(height: AppSpacing.lg),
-            Text(title, style: AppTextStyles.section, textAlign: TextAlign.center),
+            Text(
+              title,
+              style: AppTextStyles.section,
+              textAlign: TextAlign.center,
+            ),
             if (message != null) ...[
               const SizedBox(height: AppSpacing.sm),
               Text(
                 message!,
                 textAlign: TextAlign.center,
-                style:
-                    AppTextStyles.bodySmall.copyWith(color: AppColors.inkMuted),
+                style: AppTextStyles.bodySmall.copyWith(
+                  color: AppColors.inkMuted,
+                ),
               ),
             ],
             if (actionLabel != null && onAction != null) ...[

@@ -313,4 +313,172 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get dashRingRate => 'හමුවීම් අනුපාතය';
+
+  @override
+  String get commonAdd => 'එක් කරන්න';
+
+  @override
+  String get commonEdit => 'සංස්කරණය';
+
+  @override
+  String get commonDelete => 'මකන්න';
+
+  @override
+  String get commonClose => 'වසන්න';
+
+  @override
+  String get commonSaved => 'සුරකින ලදී';
+
+  @override
+  String get commonDeleted => 'මකා දමන ලදී';
+
+  @override
+  String get commonActive => 'සක්‍රීයයි';
+
+  @override
+  String get commonInactive => 'අක්‍රීයයි';
+
+  @override
+  String get commonAll => 'සියල්ල';
+
+  @override
+  String get commonName => 'නම';
+
+  @override
+  String get commonPhone => 'දුරකථන';
+
+  @override
+  String get commonEmail => 'ඊමේල්';
+
+  @override
+  String get commonNotes => 'සටහන්';
+
+  @override
+  String get commonDate => 'දිනය';
+
+  @override
+  String get commonTime => 'වේලාව';
+
+  @override
+  String get commonAmount => 'මුදල';
+
+  @override
+  String get commonTotal => 'එකතුව';
+
+  @override
+  String get commonStatus => 'තත්ත්වය';
+
+  @override
+  String get commonCategory => 'කාණ්ඩය';
+
+  @override
+  String get commonDescription => 'විස්තරය';
+
+  @override
+  String get commonRequired => 'මෙය අනිවාර්යයි';
+
+  @override
+  String get commonInvalidNumber => 'වලංගු අංකයක් ඇතුළත් කරන්න';
+
+  @override
+  String get commonInvalidPhone => 'වලංගු දුරකථන අංකයක් ඇතුළත් කරන්න';
+
+  @override
+  String get commonNoResults => 'ප්‍රතිඵල නැත';
+
+  @override
+  String get commonNoResultsMessage => 'වෙනත් සෙවුමක් හෝ පෙරහනක් උත්සාහ කරන්න.';
+
+  @override
+  String get commonLoadMoreFailed =>
+      'තව පූරණය කළ නොහැකි විය. නැවත උත්සාහ කිරීමට ස්පර්ශ කරන්න.';
+
+  @override
+  String get errorForbidden => 'මේ සඳහා ඔබට අවසර නැත.';
+
+  @override
+  String get errorSaveFailed => 'සුරැකිය නොහැකි විය. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get needsInternet => 'මේ සඳහා අන්තර්ජාලය අවශ්‍යයි.';
+
+  @override
+  String get notAvailableTitle => 'තවම ලබා ගත නොහැක';
+
+  @override
+  String get notAvailableMessage =>
+      'සේවාදායකය තවම මෙයට සහාය නොදක්වයි. Backend කණ්ඩායමට දැනුම් දී ඇත.';
+
+  @override
+  String get confirmDeleteTitle => 'මෙය මකන්නද?';
+
+  @override
+  String get confirmDeleteMessage => 'මෙය ආපසු හැරවිය නොහැක.';
+
+  @override
+  String get commonYes => 'ඔව්';
+
+  @override
+  String get commonOptional => 'විකල්ප';
+
+  @override
+  String get customerAdd => 'පාරිභෝගිකයෙක් එක් කරන්න';
+
+  @override
+  String get customerEdit => 'පාරිභෝගිකයා සංස්කරණය';
+
+  @override
+  String get customerSearch => 'නම හෝ දුරකථනයෙන් සොයන්න';
+
+  @override
+  String get customerGender => 'ස්ත්‍රී/පුරුෂ භාවය';
+
+  @override
+  String get genderFemale => 'ගැහැනු';
+
+  @override
+  String get genderMale => 'පිරිමි';
+
+  @override
+  String get genderOther => 'වෙනත්';
+
+  @override
+  String get genderPreferNot => 'කීමට අකමැතියි';
+
+  @override
+  String get customerVisits => 'පැමිණීම්';
+
+  @override
+  String get customerSpent => 'මුළු වියදම';
+
+  @override
+  String get customerLastVisit => 'අවසන් පැමිණීම';
+
+  @override
+  String get customerHistory => 'පැමිණීම් ඉතිහාසය';
+
+  @override
+  String get customerNoHistory => 'තවම පැමිණීම් නැත';
+
+  @override
+  String get customerNone => 'තවම පාරිභෝගිකයන් නැත';
+
+  @override
+  String get customerNoneMessage => 'පළමු පාරිභෝගිකයා සෑදීමට එක් කරන්න ඔබන්න.';
+
+  @override
+  String get customerStatTotal => 'පාරිභෝගිකයන්';
+
+  @override
+  String get customerStatVisits => 'මුළු පැමිණීම්';
+
+  @override
+  String get customerStatRevenue => 'ආදායම';
+
+  @override
+  String get customerStatAvg => 'සාමාන්‍ය වියදම';
+
+  @override
+  String get customerDeleteMessage =>
+      'මෙම පාරිභෝගික වාර්තාව මකන්නද? මෙය ආපසු හැරවිය නොහැක.';
 }

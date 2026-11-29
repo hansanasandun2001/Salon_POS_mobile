@@ -15,4 +15,13 @@ class SalonPermissions {
   static const staffManage = 'manageStaff';
   static const servicesManage = 'manageServices';
   static const ledgerView = 'viewFinancialLedger';
+
+  // Finer keys from the web permission editor (docs/WEB_REFERENCE.md 2.2).
+  // The web never checks them; the app does, so staff cannot see buttons the
+  // owner did not allow. Owner always passes.
+  static const appointmentsCreate = 'createAppointments';
+  static const appointmentsEdit = 'editCancelAppointments';
+  static const customersManage = 'manageCustomers';
+  static const inventoryManage = 'manageInventory';
+  static const discountsApply = 'applyDiscounts';
 }

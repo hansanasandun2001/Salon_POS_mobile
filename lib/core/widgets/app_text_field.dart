@@ -35,9 +35,9 @@ class AppTextField extends StatelessWidget {
   final int maxLines;
 
   OutlineInputBorder _border(Color color) => OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppRadius.field),
-        borderSide: BorderSide(color: color),
-      );
+    borderRadius: BorderRadius.circular(AppRadius.field),
+    borderSide: BorderSide(color: color),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -55,8 +55,9 @@ class AppTextField extends StatelessWidget {
       decoration: InputDecoration(
         labelText: label,
         labelStyle: AppTextStyles.bodySmall.copyWith(color: AppColors.inkMuted),
-        floatingLabelStyle:
-            AppTextStyles.label.copyWith(color: AppColors.inkMuted),
+        floatingLabelStyle: AppTextStyles.label.copyWith(
+          color: AppColors.inkMuted,
+        ),
         errorText: errorText,
         errorStyle: AppTextStyles.label.copyWith(color: AppColors.error),
         errorMaxLines: 2,

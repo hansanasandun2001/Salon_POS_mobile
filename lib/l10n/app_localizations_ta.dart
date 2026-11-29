@@ -315,4 +315,174 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get dashRingRate => 'முன்பதிவு விகிதம்';
+
+  @override
+  String get commonAdd => 'சேர்';
+
+  @override
+  String get commonEdit => 'திருத்து';
+
+  @override
+  String get commonDelete => 'நீக்கு';
+
+  @override
+  String get commonClose => 'மூடு';
+
+  @override
+  String get commonSaved => 'சேமிக்கப்பட்டது';
+
+  @override
+  String get commonDeleted => 'நீக்கப்பட்டது';
+
+  @override
+  String get commonActive => 'செயலில்';
+
+  @override
+  String get commonInactive => 'செயலற்றது';
+
+  @override
+  String get commonAll => 'அனைத்தும்';
+
+  @override
+  String get commonName => 'பெயர்';
+
+  @override
+  String get commonPhone => 'தொலைபேசி';
+
+  @override
+  String get commonEmail => 'மின்னஞ்சல்';
+
+  @override
+  String get commonNotes => 'குறிப்புகள்';
+
+  @override
+  String get commonDate => 'தேதி';
+
+  @override
+  String get commonTime => 'நேரம்';
+
+  @override
+  String get commonAmount => 'தொகை';
+
+  @override
+  String get commonTotal => 'மொத்தம்';
+
+  @override
+  String get commonStatus => 'நிலை';
+
+  @override
+  String get commonCategory => 'வகை';
+
+  @override
+  String get commonDescription => 'விவரம்';
+
+  @override
+  String get commonRequired => 'இது தேவை';
+
+  @override
+  String get commonInvalidNumber => 'சரியான எண்ணை உள்ளிடவும்';
+
+  @override
+  String get commonInvalidPhone => 'சரியான தொலைபேசி எண்ணை உள்ளிடவும்';
+
+  @override
+  String get commonNoResults => 'முடிவுகள் இல்லை';
+
+  @override
+  String get commonNoResultsMessage =>
+      'வேறு தேடல் அல்லது வடிகட்டியை முயற்சிக்கவும்.';
+
+  @override
+  String get commonLoadMoreFailed =>
+      'மேலும் ஏற்ற முடியவில்லை. மீண்டும் முயல தட்டவும்.';
+
+  @override
+  String get errorForbidden => 'இதற்கு உங்களுக்கு அனுமதி இல்லை.';
+
+  @override
+  String get errorSaveFailed => 'சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get needsInternet => 'இதற்கு இணையம் தேவை.';
+
+  @override
+  String get notAvailableTitle => 'இன்னும் கிடைக்கவில்லை';
+
+  @override
+  String get notAvailableMessage =>
+      'சேவையகம் இதை இன்னும் ஆதரிக்கவில்லை. Backend குழுவுக்கு தெரிவிக்கப்பட்டுள்ளது.';
+
+  @override
+  String get confirmDeleteTitle => 'இதை நீக்கவா?';
+
+  @override
+  String get confirmDeleteMessage => 'இதை மீட்க முடியாது.';
+
+  @override
+  String get commonYes => 'ஆம்';
+
+  @override
+  String get commonOptional => 'விருப்பம்';
+
+  @override
+  String get customerAdd => 'வாடிக்கையாளரைச் சேர்';
+
+  @override
+  String get customerEdit => 'வாடிக்கையாளரைத் திருத்து';
+
+  @override
+  String get customerSearch => 'பெயர் அல்லது தொலைபேசியால் தேடு';
+
+  @override
+  String get customerGender => 'பாலினம்';
+
+  @override
+  String get genderFemale => 'பெண்';
+
+  @override
+  String get genderMale => 'ஆண்';
+
+  @override
+  String get genderOther => 'மற்றவை';
+
+  @override
+  String get genderPreferNot => 'சொல்ல விரும்பவில்லை';
+
+  @override
+  String get customerVisits => 'வருகைகள்';
+
+  @override
+  String get customerSpent => 'மொத்த செலவு';
+
+  @override
+  String get customerLastVisit => 'கடைசி வருகை';
+
+  @override
+  String get customerHistory => 'வருகை வரலாறு';
+
+  @override
+  String get customerNoHistory => 'இன்னும் வருகைகள் இல்லை';
+
+  @override
+  String get customerNone => 'இன்னும் வாடிக்கையாளர்கள் இல்லை';
+
+  @override
+  String get customerNoneMessage =>
+      'முதல் வாடிக்கையாளரை உருவாக்க சேர் என்பதை தட்டவும்.';
+
+  @override
+  String get customerStatTotal => 'வாடிக்கையாளர்கள்';
+
+  @override
+  String get customerStatVisits => 'மொத்த வருகைகள்';
+
+  @override
+  String get customerStatRevenue => 'வருவாய்';
+
+  @override
+  String get customerStatAvg => 'சராசரி செலவு';
+
+  @override
+  String get customerDeleteMessage =>
+      'இந்த வாடிக்கையாளர் பதிவை நீக்கவா? இதை மீட்க முடியாது.';
 }

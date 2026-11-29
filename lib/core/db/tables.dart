@@ -13,7 +13,10 @@ class OutboxStatus {
 /// Pending offline writes. One row = one action (e.g. one bill).
 /// `id` is the client UUID and is sent as the Idempotency-Key.
 @DataClassName('OutboxRow')
-@TableIndex(name: 'outbox_biz_status', columns: {#businessId, #status, #createdAt})
+@TableIndex(
+  name: 'outbox_biz_status',
+  columns: {#businessId, #status, #createdAt},
+)
 class Outbox extends Table {
   TextColumn get id => text()();
   TextColumn get businessId => text()();

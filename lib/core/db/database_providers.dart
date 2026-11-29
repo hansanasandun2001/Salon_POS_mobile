@@ -10,11 +10,13 @@ final appDatabaseProvider = Provider<AppDatabase>((ref) {
   return db;
 });
 
-final metaDaoProvider =
-    Provider<MetaDao>((ref) => MetaDao(ref.watch(appDatabaseProvider)));
+final metaDaoProvider = Provider<MetaDao>(
+  (ref) => MetaDao(ref.watch(appDatabaseProvider)),
+);
 
 final outboxDaoProvider = Provider<OutboxDao>(
-  (ref) => OutboxDao(ref.watch(appDatabaseProvider), ref.watch(metaDaoProvider)),
+  (ref) =>
+      OutboxDao(ref.watch(appDatabaseProvider), ref.watch(metaDaoProvider)),
 );
 
 final cacheDaoProvider = Provider<CacheDao>(

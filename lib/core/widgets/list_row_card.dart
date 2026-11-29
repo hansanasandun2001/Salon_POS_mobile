@@ -51,8 +51,9 @@ class ListRowCard extends StatelessWidget {
                   if (subtitle != null)
                     Text(
                       subtitle!,
-                      style: AppTextStyles.bodySmall
-                          .copyWith(color: AppColors.inkMuted),
+                      style: AppTextStyles.bodySmall.copyWith(
+                        color: AppColors.inkMuted,
+                      ),
                     ),
                 ],
               ),

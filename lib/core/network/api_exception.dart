@@ -97,7 +97,8 @@ class ApiException implements Exception {
     return ApiException(
       type: type,
       statusCode: code,
-      message: parsed.message ?? 'Request failed${code == null ? '' : ' ($code)'}.',
+      message:
+          parsed.message ?? 'Request failed${code == null ? '' : ' ($code)'}.',
       fieldErrors: parsed.fields,
     );
   }

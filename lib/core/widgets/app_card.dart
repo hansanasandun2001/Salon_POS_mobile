@@ -23,9 +23,7 @@ class AppCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(AppRadius.card);
     return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: radius,
-      ),
+      decoration: BoxDecoration(borderRadius: radius),
       child: Material(
         color: color,
         shape: RoundedRectangleBorder(

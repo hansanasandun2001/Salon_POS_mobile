@@ -315,4 +315,171 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashRingRate => 'Appointment rate';
+
+  @override
+  String get commonAdd => 'Add';
+
+  @override
+  String get commonEdit => 'Edit';
+
+  @override
+  String get commonDelete => 'Delete';
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get commonSaved => 'Saved';
+
+  @override
+  String get commonDeleted => 'Deleted';
+
+  @override
+  String get commonActive => 'Active';
+
+  @override
+  String get commonInactive => 'Inactive';
+
+  @override
+  String get commonAll => 'All';
+
+  @override
+  String get commonName => 'Name';
+
+  @override
+  String get commonPhone => 'Phone';
+
+  @override
+  String get commonEmail => 'Email';
+
+  @override
+  String get commonNotes => 'Notes';
+
+  @override
+  String get commonDate => 'Date';
+
+  @override
+  String get commonTime => 'Time';
+
+  @override
+  String get commonAmount => 'Amount';
+
+  @override
+  String get commonTotal => 'Total';
+
+  @override
+  String get commonStatus => 'Status';
+
+  @override
+  String get commonCategory => 'Category';
+
+  @override
+  String get commonDescription => 'Description';
+
+  @override
+  String get commonRequired => 'This field is required';
+
+  @override
+  String get commonInvalidNumber => 'Enter a valid number';
+
+  @override
+  String get commonInvalidPhone => 'Enter a valid phone number';
+
+  @override
+  String get commonNoResults => 'No results';
+
+  @override
+  String get commonNoResultsMessage => 'Try a different search or filter.';
+
+  @override
+  String get commonLoadMoreFailed => 'Could not load more. Tap to retry.';
+
+  @override
+  String get errorForbidden => 'You do not have permission for this.';
+
+  @override
+  String get errorSaveFailed => 'Could not save. Please try again.';
+
+  @override
+  String get needsInternet => 'You need internet for this.';
+
+  @override
+  String get notAvailableTitle => 'Not available yet';
+
+  @override
+  String get notAvailableMessage =>
+      'The server does not support this yet. The backend team has been told.';
+
+  @override
+  String get confirmDeleteTitle => 'Delete this item?';
+
+  @override
+  String get confirmDeleteMessage => 'This cannot be undone.';
+
+  @override
+  String get commonYes => 'Yes';
+
+  @override
+  String get commonOptional => 'Optional';
+
+  @override
+  String get customerAdd => 'Add customer';
+
+  @override
+  String get customerEdit => 'Edit customer';
+
+  @override
+  String get customerSearch => 'Search by name or phone';
+
+  @override
+  String get customerGender => 'Gender';
+
+  @override
+  String get genderFemale => 'Female';
+
+  @override
+  String get genderMale => 'Male';
+
+  @override
+  String get genderOther => 'Other';
+
+  @override
+  String get genderPreferNot => 'Prefer not to say';
+
+  @override
+  String get customerVisits => 'Visits';
+
+  @override
+  String get customerSpent => 'Total spent';
+
+  @override
+  String get customerLastVisit => 'Last visit';
+
+  @override
+  String get customerHistory => 'Visit history';
+
+  @override
+  String get customerNoHistory => 'No visits yet';
+
+  @override
+  String get customerNone => 'No customers yet';
+
+  @override
+  String get customerNoneMessage => 'Tap Add to create the first customer.';
+
+  @override
+  String get customerStatTotal => 'Customers';
+
+  @override
+  String get customerStatVisits => 'Total visits';
+
+  @override
+  String get customerStatRevenue => 'Revenue';
+
+  @override
+  String get customerStatAvg => 'Avg. spend';
+
+  @override
+  String get customerDeleteMessage =>
+      'Are you sure you want to delete this customer record? This cannot be undone.';
 }

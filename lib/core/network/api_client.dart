@@ -51,19 +51,21 @@ class ApiClient {
     String path, {
     Map<String, dynamic>? query,
     CancelToken? cancelToken,
-  }) =>
-      _send<T>(
-        () => _dio.get<T>(path, queryParameters: query, cancelToken: cancelToken),
-      );
+  }) => _send<T>(
+    () => _dio.get<T>(path, queryParameters: query, cancelToken: cancelToken),
+  );
 
   Future<T> post<T>(
     String path, {
     Object? data,
     Map<String, dynamic>? headers,
-  }) =>
-      _send<T>(
-        () => _dio.post<T>(path, data: data, options: Options(headers: headers)),
-      );
+  }) => _send<T>(
+    () => _dio.post<T>(
+      path,
+      data: data,
+      options: Options(headers: headers),
+    ),
+  );
 
   Future<T> put<T>(String path, {Object? data}) =>
       _send<T>(() => _dio.put<T>(path, data: data));
@@ -98,12 +100,10 @@ class ApiClient {
     handler.next(options);
   }
 
-  Future<void> _onError(
-    DioException e,
-    ErrorInterceptorHandler handler,
-  ) async {
+  Future<void> _onError(DioException e, ErrorInterceptorHandler handler) async {
     final path = e.requestOptions.path;
-    final canRefresh = e.response?.statusCode == 401 &&
+    final canRefresh =
+        e.response?.statusCode == 401 &&
         e.requestOptions.extra['retried'] != true &&
         !_noRefreshPaths.any(path.startsWith);
     if (!canRefresh) return handler.next(e);
@@ -147,14 +147,17 @@ class ApiClient {
       );
     }
     try {
-      final res = await Dio(BaseOptions(
-        baseUrl: _dio.options.baseUrl,
-        connectTimeout: _dio.options.connectTimeout,
-        receiveTimeout: _dio.options.receiveTimeout,
-      )).post<Map<String, dynamic>>(
-        _refreshPath,
-        data: {'refresh_token': refreshToken},
-      );
+      final res =
+          await Dio(
+            BaseOptions(
+              baseUrl: _dio.options.baseUrl,
+              connectTimeout: _dio.options.connectTimeout,
+              receiveTimeout: _dio.options.receiveTimeout,
+            ),
+          ).post<Map<String, dynamic>>(
+            _refreshPath,
+            data: {'refresh_token': refreshToken},
+          );
       final data = res.data ?? const {};
       final access = data['access_token'] as String?;
       if (access == null) throw const FormatException('no access_token');
@@ -188,8 +191,9 @@ class ApiClient {
   }
 }
 
-final tokenStoreProvider =
-    Provider<TokenStore>((ref) => ref.watch(secureStoreProvider));
+final tokenStoreProvider = Provider<TokenStore>(
+  (ref) => ref.watch(secureStoreProvider),
+);
 
 final apiClientProvider = Provider<ApiClient>(
   (ref) => ApiClient(
