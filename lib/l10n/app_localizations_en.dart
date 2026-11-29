@@ -312,8 +312,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashRingRate => 'Appointment rate';
-
-  @override
-  String get dashRingVsPrevious =>
-      'Compared with the previous period (100% = same or higher)';
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -21,16 +22,27 @@ class AppCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(AppRadius.card);
-    return Material(
-      color: color,
-      shape: RoundedRectangleBorder(
+    return DecoratedBox(
+      decoration: BoxDecoration(
         borderRadius: radius,
-        side: const BorderSide(color: AppColors.border),
+        boxShadow: AppShadows.card,
       ),
-      child: InkWell(
-        borderRadius: radius,
-        onTap: onTap,
-        child: Padding(padding: padding, child: child),
+      child: Material(
+        color: color,
+        shape: RoundedRectangleBorder(
+          borderRadius: radius,
+          side: const BorderSide(color: AppColors.border),
+        ),
+        child: InkWell(
+          borderRadius: radius,
+          onTap: onTap == null
+              ? null
+              : () {
+                  HapticFeedback.selectionClick();
+                  onTap!();
+                },
+          child: Padding(padding: padding, child: child),
+        ),
       ),
     );
   }

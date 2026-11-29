@@ -645,12 +645,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Appointment rate'**
   String get dashRingRate;
-
-  /// No description provided for @dashRingVsPrevious.
-  ///
-  /// In en, this message translates to:
-  /// **'Compared with the previous period (100% = same or higher)'**
-  String get dashRingVsPrevious;
 }
 
 class _AppLocalizationsDelegate

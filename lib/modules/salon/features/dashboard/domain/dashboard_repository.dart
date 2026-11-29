@@ -6,7 +6,6 @@ abstract class DashboardRepository {
   Future<DashboardSummary> summary(DashboardPeriod period);
 
   /// Summary of the same number of days before [period] (for the % rings).
-  Future<DashboardSummary> previousSummary(DashboardPeriod period);
 
   /// Orders per day. [products] false = services, true = products.
   Future<List<OrdersPoint>> orders(

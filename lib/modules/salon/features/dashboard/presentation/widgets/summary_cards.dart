@@ -22,17 +22,11 @@ class SummaryCards extends ConsumerWidget {
     final count = NumberFormat.decimalPattern(
       Localizations.localeOf(context).toString(),
     );
-    // Previous period (null while loading / if it failed -> no rings).
-    final prev = ref.watch(previousSummaryProvider).value;
-    int? ring(num now, num? before) =>
-        before == null ? null : changeRing(now, before);
-
     return SectionAsync<DashboardSummary>(
       value: ref.watch(dashboardSummaryProvider),
       onRetry: () => ref.invalidate(dashboardSummaryProvider),
       loadingHeight: 200,
       builder: (s) {
-        final vsPrevious = t.dashRingVsPrevious;
         final cards = <Widget>[
           if (access.money)
             GradientStatCard(
@@ -41,8 +35,6 @@ class SummaryCards extends ConsumerWidget {
               label: t.dashRevenue,
               value: Money.format(s.revenue),
               totalCountText: t.dashTotalCount(count.format(s.payments)),
-              ringPercent: ring(s.revenue, prev?.revenue),
-              ringHint: vsPrevious,
             ),
           if (access.appointments)
             GradientStatCard(
@@ -62,8 +54,6 @@ class SummaryCards extends ConsumerWidget {
               label: t.dashCustomers,
               value: count.format(s.customers),
               totalCountText: t.dashTotalCount(count.format(s.customers)),
-              ringPercent: ring(s.customers, prev?.customers),
-              ringHint: vsPrevious,
             ),
           if (access.products)
             GradientStatCard(
@@ -72,8 +62,6 @@ class SummaryCards extends ConsumerWidget {
               label: t.dashSoldProducts,
               value: count.format(s.soldProducts),
               totalCountText: t.dashTotalCount(count.format(s.soldProducts)),
-              ringPercent: ring(s.soldProducts, prev?.soldProducts),
-              ringHint: vsPrevious,
             ),
         ];
         return _TwoColumns(children: cards);

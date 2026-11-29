@@ -310,7 +310,4 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get dashRingRate => 'හමුවීම් අනුපාතය';
-
-  @override
-  String get dashRingVsPrevious => 'පෙර කාලය සමග සැසඳීම (100% = සමාන හෝ වැඩි)';
 }

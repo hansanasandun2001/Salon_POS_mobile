@@ -58,20 +58,6 @@ final dashboardSummaryProvider = FutureProvider.autoDispose<DashboardSummary>(
       .summary(ref.watch(dashboardPeriodProvider)),
 );
 
-/// Summary of the previous period, only to calculate the % rings.
-/// If it fails the rings are hidden (null); the cards still show.
-final previousSummaryProvider = FutureProvider.autoDispose<DashboardSummary?>((
-  ref,
-) async {
-  try {
-    return await ref
-        .watch(dashboardRepositoryProvider)
-        .previousSummary(ref.watch(dashboardPeriodProvider));
-  } catch (_) {
-    return null;
-  }
-});
-
 final serviceOrdersProvider = FutureProvider.autoDispose<List<OrdersPoint>>(
   (ref) => ref
       .watch(dashboardRepositoryProvider)

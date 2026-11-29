@@ -312,8 +312,4 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get dashRingRate => 'முன்பதிவு விகிதம்';
-
-  @override
-  String get dashRingVsPrevious =>
-      'முந்தைய காலத்துடன் ஒப்பீடு (100% = சமம் அல்லது அதிகம்)';
 }

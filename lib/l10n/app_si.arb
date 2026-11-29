@@ -90,6 +90,5 @@
   "dashTotalCount": "මුළු ගණන : {count}",
   "dashTotalBookings": "මුළු: {count, plural, other{හමුවීම් {count}}}",
   "dashTotalSales": "මුළු: {count, plural, other{විකුණුම් {count}}}",
-  "dashRingRate": "හමුවීම් අනුපාතය",
-  "dashRingVsPrevious": "පෙර කාලය සමග සැසඳීම (100% = සමාන හෝ වැඩි)"
+  "dashRingRate": "හමුවීම් අනුපාතය"
 }

@@ -70,3 +70,18 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 - [ ] Bluetooth thermal printer
 - [ ] iOS build
 - [ ] POS type #2 module (when backend is ready) — start with [O]
+
+## Phase 7 — Finish the whole app (plan 2026-11-30, built chunk by chunk, push after each)
+Every chunk: real backend only, web wording, permission-aware, skeleton / empty / error+retry / pull-to-refresh / offline message, validation, confirm-before-delete, success snackbar, session-expired -> login, si/ta fit, haptics, a11y labels, tests, `flutter analyze` clean.
+- [x] A1. % rings only when exact (only Appointments `appointment_rate`); removed the made-up rings.
+- [x] A2. Premium UI: floating nav bar, gradient/raised header, soft-shadow cards, glow primary button, dialogs/sheets/snackbars, page transitions. DESIGN.md updated.
+- [ ] C0. Shared list kit: `PagedListView` (skeleton, empty, error+retry, pull-to-refresh, load-more), `ConfirmDialog`, success/error snackbar helper, shared list/ paging models.
+- [ ] B1. Appointments: list (search/status/date, server filter), calendar day strip, details, create/edit, status change, cancel.
+- [ ] B2. Customers: list + search, profile, history, add/edit.
+- [ ] B3. Services: list + add/edit/toggle (+ categories).
+- [ ] B4. Staff: list, add/edit, toggle, roles.
+- [ ] B5. Products: list, add/edit, stock in / adjustment, movements.
+- [ ] B6. POS Terminal / Checkout: cart (services + products), discount, payment, receipt (+ offline outbox, see Phase 3 tasks).
+- [ ] B7. Ledger: Income, Expenses (add/edit/delete + categories), Transactions.
+- [ ] B8. Packages, Notifications, Settings, Profile (edit name/phone, switch business, language, logout).
+- [ ] B9. Final QA pass: small phones, si/ta overflow, accessibility, offline.

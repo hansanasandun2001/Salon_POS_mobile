@@ -53,7 +53,6 @@ class _Sections extends ConsumerWidget {
     return RefreshIndicator(
       onRefresh: () async {
         ref.invalidate(dashboardSummaryProvider);
-        ref.invalidate(previousSummaryProvider);
         ref.invalidate(serviceOrdersProvider);
         ref.invalidate(productOrdersProvider);
         ref.invalidate(topServicesProvider);

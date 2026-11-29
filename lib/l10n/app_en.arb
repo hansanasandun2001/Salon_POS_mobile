@@ -118,6 +118,5 @@
       }
     }
   },
-  "dashRingRate": "Appointment rate",
-  "dashRingVsPrevious": "Compared with the previous period (100% = same or higher)"
+  "dashRingRate": "Appointment rate"
 }

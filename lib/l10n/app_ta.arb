@@ -90,6 +90,5 @@
   "dashTotalCount": "மொத்த எண்ணிக்கை : {count}",
   "dashTotalBookings": "மொத்தம்: {count, plural, =1{1 முன்பதிவு} other{{count} முன்பதிவுகள்}}",
   "dashTotalSales": "மொத்தம்: {count, plural, =1{1 விற்பனை} other{{count} விற்பனைகள்}}",
-  "dashRingRate": "முன்பதிவு விகிதம்",
-  "dashRingVsPrevious": "முந்தைய காலத்துடன் ஒப்பீடு (100% = சமம் அல்லது அதிகம்)"
+  "dashRingRate": "முன்பதிவு விகிதம்"
 }

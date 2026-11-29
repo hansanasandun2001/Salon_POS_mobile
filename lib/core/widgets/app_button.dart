@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -61,12 +62,13 @@ class AppButton extends StatelessWidget {
       backgroundColor: WidgetStatePropertyAll(
         disabled
             ? (variant == AppButtonVariant.text
-                ? Colors.transparent
-                : AppColors.disabledBg)
+                  ? Colors.transparent
+                  : AppColors.disabledBg)
             : bg,
       ),
-      foregroundColor:
-          WidgetStatePropertyAll(disabled ? AppColors.disabledText : fg),
+      foregroundColor: WidgetStatePropertyAll(
+        disabled ? AppColors.disabledText : fg,
+      ),
     );
 
     final child = isLoading
@@ -87,13 +89,41 @@ class AppButton extends StatelessWidget {
             ],
           );
 
+    // Primary: rose gradient + glow. The gradient sits behind a transparent
+    // TextButton so ripple and shape stay normal.
+    final raised = isPrimary && !disabled;
+    final button = TextButton(
+      onPressed: disabled
+          ? null
+          : (isLoading
+                ? () {}
+                : () {
+                    HapticFeedback.lightImpact();
+                    onPressed!();
+                  }),
+      style: raised
+          ? style.copyWith(
+              backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
+            )
+          : style,
+      child: child,
+    );
     return SizedBox(
       width: variant == AppButtonVariant.text ? null : double.infinity,
-      child: TextButton(
-        onPressed: disabled ? null : (isLoading ? () {} : onPressed),
-        style: style,
-        child: child,
-      ),
+      child: raised
+          ? DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(AppRadius.button),
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: AppColors.gradientRose,
+                ),
+                boxShadow: AppShadows.button,
+              ),
+              child: button,
+            )
+          : button,
     );
   }
 }

@@ -45,14 +45,20 @@ Sinhala/Tamil text runs ~15–20% wider/taller: never fix heights on text; allow
 - Sticky bottom action bar: 16 padding, above system gesture bar (use SafeArea).
 - Icons: Material Symbols Rounded 24 (20 inside rows).
 
+### Depth & motion (premium look, added 2026-11-30)
+- Shadows (`AppShadows`): `card` (soft, resting cards), `raised` (header bar, floating nav), `button` (rose glow). Always plum-tinted, never grey/black.
+- Gradients: `gradientHeader` (white → blush, header bar), `gradientRose` (primary button, selected nav pill), `gradientPlum`.
+- Header bar: gradient, bottom corners radius 24, `raised` shadow. Bottom nav = `FloatingNavBar`: floats 16 dp from the sides, radius 28, selected tab = rose pill with label (260 ms ease-out), other tabs icon-only with a screen-reader label, light haptic on change.
+- Dialogs radius 24, bottom sheets radius 24 + drag handle, snackbars floating plum. Buttons/cards give a light haptic on tap. Page transition = FadeForwards.
+
 ## 2. Components (`lib/core/widgets/`)
-AppButton (primary / secondary / text / disabled / loading), AppTextField (label inside, error text below),
+FloatingNavBar, AppButton (primary / secondary / text / disabled / loading), AppTextField (label inside, error text below),
 AppCard, ListRowCard (title, subtitle, trailing, chevron), AppointmentCard (time, client, service·staff, status),
 ItemCard (name, meta, price, Add+ / qty stepper), StatusChip, SegmentedTabs (Today/Upcoming/All, Walk-in/Load appointment),
 SearchBar, HeroAmountCard (plum), InfoBanner (success/warning/error), **DisplayRow** (read-only label+value — NOT a text field),
 EmptyView, ErrorView, LoadingSkeleton, OfflineBanner, PendingSyncBadge, PermissionGate, ConfirmSheet (bottom sheet).
 
-Dashboard kit (`lib/core/widgets/dashboard/`): GradientStatCard (icon, label, value, "Total Count" pill, optional % ring — real or honestly calculated %, see DECISIONS), ChartCard (title + trailing chip), BarChartView (fl_chart bars, ~5 x labels), RankedProgressList (name, value,
+Dashboard kit (`lib/core/widgets/dashboard/`): GradientStatCard (icon, label, value, "Total Count" pill, optional % ring — ONLY a real backend percent, see DECISIONS), ChartCard (title + trailing chip), BarChartView (fl_chart bars, ~5 x labels), RankedProgressList (name, value,
 thin progress bar), PeriodChip ("Today ▾" pill), PeriodPickerSheet (bottom sheet, returns chosen value). All texts are
 passed in by the caller (ARB), the kit has none.
 
