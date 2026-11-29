@@ -160,5 +160,19 @@
   "serviceStatCategories": "කාණ්ඩ",
   "serviceStatActive": "සක්‍රීය",
   "serviceStatInactive": "අක්‍රීය",
-  "categoryNone": "කාණ්ඩයක් නැත"
+  "categoryNone": "කාණ්ඩයක් නැත",
+  "staffAdd": "කාර්ය මණ්ඩල සාමාජිකයෙකු එක් කරන්න",
+  "staffEdit": "කාර්ය මණ්ඩල සාමාජිකයා සංස්කරණය",
+  "staffSearch": "කාර්ය මණ්ඩලය සොයන්න",
+  "staffRole": "භූමිකාව",
+  "staffCommission": "කොමිස් (%)",
+  "staffCanPos": "POS Terminal භාවිතා කළ හැක",
+  "staffPassword": "මුරපදය (කාර්ය මණ්ඩල පිවිසුම)",
+  "staffPasswordShort": "අවම වශයෙන් අකුරු 8ක්",
+  "staffNone": "තවම කාර්ය මණ්ඩලය නැත",
+  "staffNoneMessage": "පළමු සාමාජිකයා සෑදීමට එක් කරන්න ඔබන්න.",
+  "staffDeleteMessage": "ඔවුන්ගේ POS ප්‍රවේශය සහ හමුවීම් කාලසටහන් ස්ථිරවම ඉවත් වේ.",
+  "staffStatusOnLeave": "නිවාඩු",
+  "staffStatusBreak": "විවේකයේ",
+  "staffBio": "හැඳින්වීම"
 }

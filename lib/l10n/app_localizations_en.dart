@@ -527,4 +527,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get categoryNone => 'No category';
+
+  @override
+  String get staffAdd => 'Add staff';
+
+  @override
+  String get staffEdit => 'Edit staff';
+
+  @override
+  String get staffSearch => 'Search staff';
+
+  @override
+  String get staffRole => 'Role';
+
+  @override
+  String get staffCommission => 'Commission (%)';
+
+  @override
+  String get staffCanPos => 'Can use POS Terminal';
+
+  @override
+  String get staffPassword => 'Password (for staff login)';
+
+  @override
+  String get staffPasswordShort => 'At least 8 characters';
+
+  @override
+  String get staffNone => 'No staff yet';
+
+  @override
+  String get staffNoneMessage => 'Tap Add to create the first staff member.';
+
+  @override
+  String get staffDeleteMessage =>
+      'Their POS access and appointment schedules will be permanently revoked.';
+
+  @override
+  String get staffStatusOnLeave => 'On leave';
+
+  @override
+  String get staffStatusBreak => 'On break';
+
+  @override
+  String get staffBio => 'Bio';
 }

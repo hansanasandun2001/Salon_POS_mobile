@@ -525,4 +525,47 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get categoryNone => 'කාණ්ඩයක් නැත';
+
+  @override
+  String get staffAdd => 'කාර්ය මණ්ඩල සාමාජිකයෙකු එක් කරන්න';
+
+  @override
+  String get staffEdit => 'කාර්ය මණ්ඩල සාමාජිකයා සංස්කරණය';
+
+  @override
+  String get staffSearch => 'කාර්ය මණ්ඩලය සොයන්න';
+
+  @override
+  String get staffRole => 'භූමිකාව';
+
+  @override
+  String get staffCommission => 'කොමිස් (%)';
+
+  @override
+  String get staffCanPos => 'POS Terminal භාවිතා කළ හැක';
+
+  @override
+  String get staffPassword => 'මුරපදය (කාර්ය මණ්ඩල පිවිසුම)';
+
+  @override
+  String get staffPasswordShort => 'අවම වශයෙන් අකුරු 8ක්';
+
+  @override
+  String get staffNone => 'තවම කාර්ය මණ්ඩලය නැත';
+
+  @override
+  String get staffNoneMessage => 'පළමු සාමාජිකයා සෑදීමට එක් කරන්න ඔබන්න.';
+
+  @override
+  String get staffDeleteMessage =>
+      'ඔවුන්ගේ POS ප්‍රවේශය සහ හමුවීම් කාලසටහන් ස්ථිරවම ඉවත් වේ.';
+
+  @override
+  String get staffStatusOnLeave => 'නිවාඩු';
+
+  @override
+  String get staffStatusBreak => 'විවේකයේ';
+
+  @override
+  String get staffBio => 'හැඳින්වීම';
 }

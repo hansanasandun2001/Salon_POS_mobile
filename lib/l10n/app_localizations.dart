@@ -1065,6 +1065,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No category'**
   String get categoryNone;
+
+  /// No description provided for @staffAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add staff'**
+  String get staffAdd;
+
+  /// No description provided for @staffEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit staff'**
+  String get staffEdit;
+
+  /// No description provided for @staffSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search staff'**
+  String get staffSearch;
+
+  /// No description provided for @staffRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get staffRole;
+
+  /// No description provided for @staffCommission.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission (%)'**
+  String get staffCommission;
+
+  /// No description provided for @staffCanPos.
+  ///
+  /// In en, this message translates to:
+  /// **'Can use POS Terminal'**
+  String get staffCanPos;
+
+  /// No description provided for @staffPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password (for staff login)'**
+  String get staffPassword;
+
+  /// No description provided for @staffPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get staffPasswordShort;
+
+  /// No description provided for @staffNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No staff yet'**
+  String get staffNone;
+
+  /// No description provided for @staffNoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Add to create the first staff member.'**
+  String get staffNoneMessage;
+
+  /// No description provided for @staffDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Their POS access and appointment schedules will be permanently revoked.'**
+  String get staffDeleteMessage;
+
+  /// No description provided for @staffStatusOnLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'On leave'**
+  String get staffStatusOnLeave;
+
+  /// No description provided for @staffStatusBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'On break'**
+  String get staffStatusBreak;
+
+  /// No description provided for @staffBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio'**
+  String get staffBio;
 }
 
 class _AppLocalizationsDelegate

@@ -34,8 +34,8 @@ class ServicesScreen extends ConsumerWidget {
     }
 
     Future<void> remove(ServiceItem s) async {
-      if (!await confirmDialog(context, message: t.serviceDeleteMessage))
-        return;
+      final ok = await confirmDialog(context, message: t.serviceDeleteMessage);
+      if (!ok) return;
       try {
         await ref.read(servicesRepositoryProvider).delete(s.id);
         if (context.mounted) AppSnack.success(context, t.commonDeleted);

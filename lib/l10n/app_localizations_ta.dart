@@ -530,4 +530,48 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get categoryNone => 'வகை இல்லை';
+
+  @override
+  String get staffAdd => 'பணியாளரைச் சேர்';
+
+  @override
+  String get staffEdit => 'பணியாளரைத் திருத்து';
+
+  @override
+  String get staffSearch => 'பணியாளர்களைத் தேடு';
+
+  @override
+  String get staffRole => 'பங்கு';
+
+  @override
+  String get staffCommission => 'கமிஷன் (%)';
+
+  @override
+  String get staffCanPos => 'POS முனையத்தைப் பயன்படுத்தலாம்';
+
+  @override
+  String get staffPassword => 'கடவுச்சொல் (பணியாளர் உள்நுழைவு)';
+
+  @override
+  String get staffPasswordShort => 'குறைந்தது 8 எழுத்துகள்';
+
+  @override
+  String get staffNone => 'இன்னும் பணியாளர்கள் இல்லை';
+
+  @override
+  String get staffNoneMessage =>
+      'முதல் பணியாளரை உருவாக்க சேர் என்பதை தட்டவும்.';
+
+  @override
+  String get staffDeleteMessage =>
+      'அவர்களின் POS அணுகலும் நியமன அட்டவணையும் நிரந்தரமாக நீக்கப்படும்.';
+
+  @override
+  String get staffStatusOnLeave => 'விடுப்பில்';
+
+  @override
+  String get staffStatusBreak => 'இடைவேளையில்';
+
+  @override
+  String get staffBio => 'சுயவிவரம்';
 }

@@ -160,5 +160,19 @@
   "serviceStatCategories": "வகைகள்",
   "serviceStatActive": "செயலில்",
   "serviceStatInactive": "செயலற்றவை",
-  "categoryNone": "வகை இல்லை"
+  "categoryNone": "வகை இல்லை",
+  "staffAdd": "பணியாளரைச் சேர்",
+  "staffEdit": "பணியாளரைத் திருத்து",
+  "staffSearch": "பணியாளர்களைத் தேடு",
+  "staffRole": "பங்கு",
+  "staffCommission": "கமிஷன் (%)",
+  "staffCanPos": "POS முனையத்தைப் பயன்படுத்தலாம்",
+  "staffPassword": "கடவுச்சொல் (பணியாளர் உள்நுழைவு)",
+  "staffPasswordShort": "குறைந்தது 8 எழுத்துகள்",
+  "staffNone": "இன்னும் பணியாளர்கள் இல்லை",
+  "staffNoneMessage": "முதல் பணியாளரை உருவாக்க சேர் என்பதை தட்டவும்.",
+  "staffDeleteMessage": "அவர்களின் POS அணுகலும் நியமன அட்டவணையும் நிரந்தரமாக நீக்கப்படும்.",
+  "staffStatusOnLeave": "விடுப்பில்",
+  "staffStatusBreak": "இடைவேளையில்",
+  "staffBio": "சுயவிவரம்"
 }

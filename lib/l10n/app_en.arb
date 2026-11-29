@@ -195,5 +195,19 @@
   "serviceStatCategories": "Categories",
   "serviceStatActive": "Active",
   "serviceStatInactive": "Inactive",
-  "categoryNone": "No category"
+  "categoryNone": "No category",
+  "staffAdd": "Add staff",
+  "staffEdit": "Edit staff",
+  "staffSearch": "Search staff",
+  "staffRole": "Role",
+  "staffCommission": "Commission (%)",
+  "staffCanPos": "Can use POS Terminal",
+  "staffPassword": "Password (for staff login)",
+  "staffPasswordShort": "At least 8 characters",
+  "staffNone": "No staff yet",
+  "staffNoneMessage": "Tap Add to create the first staff member.",
+  "staffDeleteMessage": "Their POS access and appointment schedules will be permanently revoked.",
+  "staffStatusOnLeave": "On leave",
+  "staffStatusBreak": "On break",
+  "staffBio": "Bio"
 }
