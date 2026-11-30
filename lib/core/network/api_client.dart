@@ -55,6 +55,19 @@ class ApiClient {
     () => _dio.get<T>(path, queryParameters: query, cancelToken: cancelToken),
   );
 
+  /// Downloads a file (PDF ...) as bytes, e.g. an invoice PDF.
+  Future<List<int>> getBytes(String path, {Map<String, dynamic>? query}) =>
+      _send<List<int>>(
+        () => _dio.get<List<int>>(
+          path,
+          queryParameters: query,
+          options: Options(
+            responseType: ResponseType.bytes,
+            headers: {'Accept': 'application/pdf'},
+          ),
+        ),
+      );
+
   Future<T> post<T>(
     String path, {
     Object? data,

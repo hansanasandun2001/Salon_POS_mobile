@@ -2487,6 +2487,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use password instead'**
   String get unlockUsePassword;
+
+  /// No description provided for @coSharePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Share PDF'**
+  String get coSharePdf;
 }
 
 class _AppLocalizationsDelegate

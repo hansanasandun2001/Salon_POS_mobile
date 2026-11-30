@@ -397,5 +397,6 @@
   "unlockSubtitle": "ඉදිරියට යාමට ඇඟිලි සලකුණ හෝ මුහුණ භාවිතා කරන්න",
   "unlockFailed": "තහවුරු කළ නොහැකි විය. නැවත උත්සාහ කරන්න.",
   "unlockButton": "අගුළු හරින්න",
-  "unlockUsePassword": "මුරපදය භාවිතා කරන්න"
+  "unlockUsePassword": "මුරපදය භාවිතා කරන්න",
+  "coSharePdf": "PDF බෙදාගන්න"
 }

@@ -397,5 +397,6 @@
   "unlockSubtitle": "தொடர கைரேகை அல்லது முகத்தைப் பயன்படுத்தவும்",
   "unlockFailed": "சரிபார்க்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
   "unlockButton": "திற",
-  "unlockUsePassword": "கடவுச்சொல்லைப் பயன்படுத்து"
+  "unlockUsePassword": "கடவுச்சொல்லைப் பயன்படுத்து",
+  "coSharePdf": "PDF பகிர்"
 }

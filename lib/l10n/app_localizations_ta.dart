@@ -1269,4 +1269,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get unlockUsePassword => 'கடவுச்சொல்லைப் பயன்படுத்து';
+
+  @override
+  String get coSharePdf => 'PDF பகிர்';
 }

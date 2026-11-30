@@ -491,5 +491,6 @@
   "unlockSubtitle": "Use your fingerprint or face to continue",
   "unlockFailed": "Could not verify. Try again.",
   "unlockButton": "Unlock",
-  "unlockUsePassword": "Use password instead"
+  "unlockUsePassword": "Use password instead",
+  "coSharePdf": "Share PDF"
 }

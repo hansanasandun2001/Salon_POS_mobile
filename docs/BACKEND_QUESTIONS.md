@@ -205,3 +205,17 @@ Hi team. We tested the live API with a real login. Everything we need works. The
 0f. GET /salon/ledger/expenses/summary returns expenseCategoriesCount 0 but there are 4 expenses (the web shows 1 category). Please compute it correctly.
 7. POST /salon/invoices/checkout works (INV-2026-0001). Please confirm the app should send customer_name + customer_phone for walk-ins, and that stock is reduced for products.
 ```
+
+### Part 4 - new (2026-11-30, biometric + parity pass)
+```
+Hi team. A few more things for the mobile app:
+
+1. Refresh token: the app now offers fingerprint / face unlock. It keeps the refresh token in the phone's secure storage and uses it after unlock. Please confirm how long a refresh token lives and that it is rotated safely. (And fix the 500 on POST /auth/refresh - see Part 3, item 0.)
+2. Plan features: please list the exact strings in packages `features[]` (the web matches keywords like "appointment", "pos", "inventory", "shared web"). We want to lock pages the plan does not include.
+3. Customers list: which `sort_by` values and which `gender` filter values does GET /salon/customers accept? Same for GET /salon/staff (`role`, `status`, `sort_by`).
+4. GET /salon/invoices/{id}/pdf: does it need `template` and `download`? Is a thermal (80mm) template available? We now call ?download=true&template=modern and show the real error if it fails.
+5. Push notifications: is there a device-token endpoint (FCM)? The app polls every 45 s for now.
+6. Refund rules (Part 2, item 6) are still open: full/partial, stock back, permission key.
+7. Logo upload: max file size and allowed types.
+```
+

@@ -1270,4 +1270,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unlockUsePassword => 'Use password instead';
+
+  @override
+  String get coSharePdf => 'Share PDF';
 }

@@ -95,3 +95,36 @@ Every chunk: real backend only, web wording, permission-aware, skeleton / empty 
 - [ ] Offline checkout (drift outbox + SyncEngine) and cached lists.
 - [ ] Refund screen, logo upload, staff roles/permission editor, invoice PDF.
 - [ ] B9 QA pass: small phones, si/ta overflow, accessibility, offline.
+
+## Phase 9 - Biometric, web parity, extras (2026-11-30)
+- [x] Login / app start always lands on the Dashboard; Profile is never first.
+- [x] Biometric login (`local_auth`): offer once after first password login, switch in Profile, lock screen with "Use password" fallback, flag cleared on logout, hidden on phones without biometrics. SECURITY.md updated.
+- [x] Notification bell polls every 45 s (web parity).
+- [x] Invoice PDF: "Share PDF" on the receipt (`GET invoices/{id}/pdf`); real error shown if the server fails.
+
+### Web parity check (WEB_REFERENCE.md vs app) - what is still different
+Built and matching: dashboard (4 cards, charts, top lists, period chips), appointments (list/filters/stats/create/edit/status/cancel), POS checkout (cart, discount, full payment, receipt, WhatsApp), customers, services (+categories), staff, products (+stock in/adjust), ledger (income, expenses CRUD, transactions), settings (business profile + hours, categories, referrals, shared web), packages, notifications, profile/switch business.
+Still missing or different (needs owner OK, a new package or a backend answer):
+- [ ] Plan-feature page locking ("PackageLockedView" by `features[]` keywords). Needs the exact feature strings from the backend (asked).
+- [ ] Staff roles / permission matrix editor (`salon/staff/roles` POST/PUT/DELETE). Big screen; list + dropdown exist.
+- [ ] Logo upload (`POST settings/logo`). Needs an image picker package (ask owner).
+- [ ] Customers: gender filter + sort (recent / visits / spent / name) and staff list sort. Server `sort_by` values not confirmed (asked).
+- [ ] Appointments: search-by field modes, staff filter, client-side time-conflict warning (web only; backend answer asked).
+- [ ] Refund screen (`POST invoices/{id}/refund`, permission `processRefunds`). The web has NO refund screen; rules asked.
+- [ ] Services "Share" public catalog link. Needs the public web URL (asked).
+- [ ] Web-only settings (staff policies, invoice layout, notification settings) live in the browser only: nothing to show.
+- [ ] Offline checkout + outbox (Phase 3 tasks above).
+
+### Extra features a salon POS app needs (suggested, not asked)
+Added now: pull-to-refresh on every list + dashboard (already there), offline banner (already there), app lock with biometrics, receipt PDF share, notification polling, low-stock info (products stat boxes + stock-status filter).
+Suggested next (ordered):
+1. [ ] Offline checkout + sync (biggest: salons lose internet).
+2. [ ] Bluetooth thermal printer (receipt print) - needs a new package.
+3. [ ] PIN app lock for phones without biometrics (same lock screen).
+4. [ ] Push notifications (FCM) for new bookings / low stock - needs backend device-token endpoint.
+5. [ ] Dark mode (all colours are tokens, but screens use light-only surfaces; do after QA).
+6. [ ] Low-stock alert card on the Dashboard (uses `products/stats` low count).
+7. [ ] Daily closing report (cash drawer count) - needs backend.
+8. [ ] Customer birthday / "inactive customer" reminders - needs backend.
+9. [ ] Calendar view per staff (day timeline) for appointments.
+10. [ ] Barcode / SKU scan in POS (camera package).

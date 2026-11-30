@@ -8,6 +8,7 @@ import 'package:pos/core/widgets/app_header_bar.dart';
 import 'package:pos/core/widgets/status_chip.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/salon/features/checkout/domain/checkout_models.dart';
+import 'package:pos/modules/salon/features/checkout/presentation/receipt_pdf_button.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -121,6 +122,10 @@ class ReceiptPage extends StatelessWidget {
             onPressed: () =>
                 SharePlus.instance.share(ShareParams(text: text(t))),
           ),
+          if (invoice.id.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.sm),
+            ReceiptPdfButton(invoice: invoice),
+          ],
           if (wa != null) ...[
             const SizedBox(height: AppSpacing.sm),
             AppButton(

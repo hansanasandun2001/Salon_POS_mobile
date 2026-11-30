@@ -1258,4 +1258,7 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get unlockUsePassword => 'මුරපදය භාවිතා කරන්න';
+
+  @override
+  String get coSharePdf => 'PDF බෙදාගන්න';
 }

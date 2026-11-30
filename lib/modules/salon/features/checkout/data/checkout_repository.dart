@@ -8,6 +8,12 @@ class CheckoutRepository {
   const CheckoutRepository(this._client);
   final ApiClient _client;
 
+  /// The invoice as a PDF (template `modern`, like the web default).
+  Future<List<int>> invoicePdf(String invoiceId) => _client.getBytes(
+    '/api/v1/salon/invoices/$invoiceId/pdf',
+    query: {'download': true, 'template': 'modern'},
+  );
+
   /// Sells the cart. With [appointmentId] it checks that booking out.
   Future<Invoice> submit({
     String? appointmentId,
