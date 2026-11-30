@@ -2235,6 +2235,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Time zone'**
   String get settingsTimeZone;
+
+  /// No description provided for @servicePopular.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular'**
+  String get servicePopular;
+
+  /// No description provided for @customerVisitCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 visit} other{{n} visits}}'**
+  String customerVisitCount(int n);
+
+  /// No description provided for @apptStatToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get apptStatToday;
+
+  /// No description provided for @apptStatTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get apptStatTotal;
+
+  /// No description provided for @apptStatUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get apptStatUpcoming;
+
+  /// No description provided for @apptStatCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get apptStatCancelled;
 }
 
 class _AppLocalizationsDelegate

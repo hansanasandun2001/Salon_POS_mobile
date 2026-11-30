@@ -91,6 +91,7 @@ class CustomersScreen extends ConsumerWidget {
           subtitle: [
             c.phone,
             if (c.email != null) c.email!,
+            if (c.lastVisit != null) '${t.customerLastVisit}: ${c.lastVisit}',
           ].where((e) => e.isNotEmpty).join(' · '),
           trailing: Column(
             mainAxisSize: MainAxisSize.min,
@@ -98,7 +99,7 @@ class CustomersScreen extends ConsumerWidget {
             children: [
               if (c.totalSpent > 0) Text(Money.format(c.totalSpent)),
               Text(
-                '${c.totalVisits} ${t.customerVisits}',
+                t.customerVisitCount(c.totalVisits),
                 style: AppTextStyles.bodySmall.copyWith(
                   color: AppColors.inkMuted,
                 ),

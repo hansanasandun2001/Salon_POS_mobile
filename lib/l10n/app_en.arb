@@ -428,5 +428,18 @@
   "settingsBusinessHours": "Business hours",
   "settingsClosed": "Closed",
   "settingsCurrency": "Currency",
-  "settingsTimeZone": "Time zone"
+  "settingsTimeZone": "Time zone",
+  "servicePopular": "Popular",
+  "customerVisitCount": "{n, plural, =1{1 visit} other{{n} visits}}",
+  "@customerVisitCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "apptStatToday": "Today",
+  "apptStatTotal": "Total",
+  "apptStatUpcoming": "Upcoming",
+  "apptStatCancelled": "Cancelled"
 }

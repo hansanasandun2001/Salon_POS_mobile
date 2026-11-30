@@ -355,5 +355,11 @@
   "settingsBusinessHours": "வணிக நேரம்",
   "settingsClosed": "மூடப்பட்டுள்ளது",
   "settingsCurrency": "நாணயம்",
-  "settingsTimeZone": "நேர மண்டலம்"
+  "settingsTimeZone": "நேர மண்டலம்",
+  "servicePopular": "பிரபலமான",
+  "customerVisitCount": "{n} வருகைகள்",
+  "apptStatToday": "இன்று",
+  "apptStatTotal": "மொத்தம்",
+  "apptStatUpcoming": "வரவிருக்கும்",
+  "apptStatCancelled": "ரத்து"
 }

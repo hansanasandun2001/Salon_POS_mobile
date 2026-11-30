@@ -81,6 +81,11 @@ final notificationsProvider = FutureProvider.autoDispose<NotificationBox>(
   (ref) => ref.watch(notificationsRepositoryProvider).list(),
 );
 
+/// Unread count for the header bell badge (0 while loading / on error).
+final unreadNotificationsProvider = Provider<int>(
+  (ref) => ref.watch(notificationsProvider).value?.unread ?? 0,
+);
+
 /// Header bell page. Tap a row to mark it read; "Mark all" in the app bar.
 /// (Remove / clear are local-only in the web; the backend has no delete.)
 class NotificationsScreen extends ConsumerWidget {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/utils/money.dart';
+import 'package:pos/core/utils/text_format.dart';
 import 'package:pos/core/widgets/list_row_card.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
 import 'package:pos/core/widgets/lists/confirm_dialog.dart';
@@ -57,6 +58,8 @@ class IncomeScreen extends ConsumerWidget {
         itemBuilder: (_, r) => ListRowCard(
           title: r.customerName.isEmpty ? t.navIncome : r.customerName,
           subtitle: [
+            r.saleId,
+            r.description,
             r.date,
             r.type == 'product' ? t.typeProduct : t.typeService,
             paymentLabel(t, r.paymentMethod),
@@ -184,7 +187,7 @@ class ExpensesScreen extends ConsumerWidget {
           title: e.title,
           subtitle: [
             e.date,
-            e.category,
+            titleCase(e.category),
             paymentLabel(t, e.paymentMethod),
           ].where((x) => x.isNotEmpty).join(' · '),
           trailing: Text(Money.format(e.amount)),

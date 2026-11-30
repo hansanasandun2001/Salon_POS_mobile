@@ -6,6 +6,7 @@ const ledgerPaymentMethods = ['cash', 'card', 'bank'];
 class IncomeRecord {
   const IncomeRecord({
     required this.id,
+    this.saleId = '',
     this.customerName = '',
     this.type = 'service',
     this.amount = 0,
@@ -15,6 +16,7 @@ class IncomeRecord {
   });
 
   final String id;
+  final String saleId;
   final String customerName;
   final String type;
   final num amount;
@@ -24,6 +26,7 @@ class IncomeRecord {
 
   factory IncomeRecord.fromJson(Map<String, dynamic> j) => IncomeRecord(
     id: J.str(j, ['id']),
+    saleId: J.str(j, ['saleId', 'sale_id']),
     customerName: J.str(j, ['customerName', 'customer_name']),
     type: J.str(j, ['incomeType', 'income_type'], 'service'),
     amount: J.number(j, ['amount']),

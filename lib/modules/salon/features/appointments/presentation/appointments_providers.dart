@@ -8,6 +8,35 @@ final appointmentsRepositoryProvider = Provider<AppointmentsRepository>(
   (ref) => AppointmentsRepository(ref.watch(apiClientProvider)),
 );
 
+/// Header numbers: today, total, upcoming (from tomorrow, not cancelled
+/// or done) and cancelled. Each is a cheap `page_size=1` count call.
+final appointmentStatsProvider = FutureProvider.autoDispose<List<int>>((
+  ref,
+) async {
+  final repo = ref.watch(appointmentsRepositoryProvider);
+  String iso(DateTime d) =>
+      '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+  final now = DateTime.now();
+  final today = iso(now);
+  final tomorrow = iso(now.add(const Duration(days: 1)));
+  Future<int> count({String? status, String? date, String? from}) async =>
+      (await repo.list(
+        page: 1,
+        pageSize: 1,
+        status: status,
+        date: date,
+        dateFrom: from,
+      )).total ??
+      0;
+  final r = await Future.wait([
+    count(date: today),
+    count(),
+    count(from: tomorrow),
+    count(status: AppointmentStatus.cancelled),
+  ]);
+  return r;
+});
+
 /// Search, status (index into [AppointmentStatus.all] + 1, 0 = all) and one
 /// optional day (`YYYY-MM-DD`).
 class AppointmentFilters {

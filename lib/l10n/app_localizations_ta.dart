@@ -1136,4 +1136,24 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get settingsTimeZone => 'நேர மண்டலம்';
+
+  @override
+  String get servicePopular => 'பிரபலமான';
+
+  @override
+  String customerVisitCount(int n) {
+    return '$n வருகைகள்';
+  }
+
+  @override
+  String get apptStatToday => 'இன்று';
+
+  @override
+  String get apptStatTotal => 'மொத்தம்';
+
+  @override
+  String get apptStatUpcoming => 'வரவிருக்கும்';
+
+  @override
+  String get apptStatCancelled => 'ரத்து';
 }

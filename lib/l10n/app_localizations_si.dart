@@ -1125,4 +1125,24 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get settingsTimeZone => 'වේලා කලාපය';
+
+  @override
+  String get servicePopular => 'ජනප්‍රිය';
+
+  @override
+  String customerVisitCount(int n) {
+    return '$n වතාවක්';
+  }
+
+  @override
+  String get apptStatToday => 'අද';
+
+  @override
+  String get apptStatTotal => 'මුළු';
+
+  @override
+  String get apptStatUpcoming => 'ඉදිරියට';
+
+  @override
+  String get apptStatCancelled => 'අවලංගු';
 }

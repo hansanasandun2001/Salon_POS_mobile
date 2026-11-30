@@ -9,6 +9,7 @@ class ServiceItem {
     this.price = 0,
     this.description = '',
     this.isActive = true,
+    this.popular = false,
   });
 
   final String id;
@@ -18,6 +19,7 @@ class ServiceItem {
   final num price;
   final String description;
   final bool isActive;
+  final bool popular;
 
   factory ServiceItem.fromJson(Map<String, dynamic> j) => ServiceItem(
     id: J.str(j, ['id']),
@@ -27,6 +29,7 @@ class ServiceItem {
     price: J.number(j, ['price']),
     description: J.str(j, ['description']),
     isActive: J.boolean(j, ['isActive', 'is_active'], true),
+    popular: J.boolean(j, ['popular']),
   );
 }
 

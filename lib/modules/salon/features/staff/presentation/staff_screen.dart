@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pos/core/utils/text_format.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/widgets/list_row_card.dart';
@@ -93,7 +94,11 @@ class StaffScreen extends ConsumerWidget {
         ),
         itemBuilder: (context, m) => ListRowCard(
           title: m.name,
-          subtitle: [m.role, m.phone].where((s) => s.isNotEmpty).join(' · '),
+          subtitle: [
+            titleCase(m.role),
+            m.phone,
+            m.email,
+          ].where((s) => s.isNotEmpty).join(' · '),
           trailing: StatusChip(
             label: statusLabel(m.status),
             kind: m.isActive ? StatusKind.success : StatusKind.neutral,

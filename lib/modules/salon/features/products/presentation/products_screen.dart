@@ -4,6 +4,7 @@ import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/core/utils/money.dart';
+import 'package:pos/core/utils/text_format.dart';
 import 'package:pos/core/widgets/display_row.dart';
 import 'package:pos/core/widgets/list_row_card.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
@@ -36,6 +37,11 @@ class ProductsScreen extends ConsumerWidget {
         .watch(permissionsProvider)
         .can(SalonPermissions.inventoryManage);
     final repo = ref.read(productsRepositoryProvider);
+    final labels = {
+      for (final c in ref.watch(productCategoriesProvider).value ?? const [])
+        c.value: c.label,
+    };
+    String categoryName(String v) => labels[v] ?? titleCase(v);
 
     Future<void> open([Product? p]) async {
       if (await pushPage<bool>(context, ProductFormPage(product: p)) == true) {
@@ -125,6 +131,7 @@ class ProductsScreen extends ConsumerWidget {
           title: p.name,
           subtitle: [
             if (p.sku.isNotEmpty) p.sku,
+            if (p.category.isNotEmpty) categoryName(p.category),
             t.productStockUnits('${p.stock}'),
             Money.format(p.sellingPrice),
           ].join(' · '),
@@ -148,7 +155,7 @@ class ProductsScreen extends ConsumerWidget {
                     if (p.sku.isNotEmpty)
                       DisplayRow(label: t.productSku, value: p.sku),
                     if (p.category.isNotEmpty)
-                      DisplayRow(label: t.commonCategory, value: p.category),
+                      DisplayRow(label: t.commonCategory, value: categoryName(p.category)),
                     if (p.brand.isNotEmpty)
                       DisplayRow(label: t.productBrand, value: p.brand),
                     DisplayRow(

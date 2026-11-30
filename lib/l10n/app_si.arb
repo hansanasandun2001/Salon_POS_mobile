@@ -355,5 +355,11 @@
   "settingsBusinessHours": "වැඩ කරන වේලාවන්",
   "settingsClosed": "වසා ඇත",
   "settingsCurrency": "මුදල් ඒකකය",
-  "settingsTimeZone": "වේලා කලාපය"
+  "settingsTimeZone": "වේලා කලාපය",
+  "servicePopular": "ජනප්‍රිය",
+  "customerVisitCount": "{n} වතාවක්",
+  "apptStatToday": "අද",
+  "apptStatTotal": "මුළු",
+  "apptStatUpcoming": "ඉදිරියට",
+  "apptStatCancelled": "අවලංගු"
 }

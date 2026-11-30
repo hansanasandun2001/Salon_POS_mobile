@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pos/core/utils/text_format.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/utils/money.dart';
@@ -25,6 +26,11 @@ class ServicesScreen extends ConsumerWidget {
     final t = AppLocalizations.of(context);
     final list = ref.watch(servicesProvider);
     final notifier = ref.read(servicesProvider.notifier);
+    final labels = {
+      for (final c in ref.watch(serviceCategoriesProvider).value ?? const [])
+        c.value: c.label,
+    };
+    String categoryName(String v) => labels[v] ?? titleCase(v);
     final filters = ref.watch(serviceFiltersProvider);
 
     Future<void> open([ServiceItem? s]) async {
@@ -88,13 +94,24 @@ class ServicesScreen extends ConsumerWidget {
         itemBuilder: (context, s) => ListRowCard(
           title: s.name,
           subtitle: [
-            if (s.category.isNotEmpty) s.category,
+            if (s.category.isNotEmpty) categoryName(s.category),
             t.serviceMinutes('${s.durationMinutes}'),
             Money.format(s.price),
+            if (s.description.isNotEmpty) s.description,
           ].join(' · '),
-          trailing: StatusChip(
-            label: s.isActive ? t.commonActive : t.commonInactive,
-            kind: s.isActive ? StatusKind.success : StatusKind.neutral,
+          trailing: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              StatusChip(
+                label: s.isActive ? t.commonActive : t.commonInactive,
+                kind: s.isActive ? StatusKind.success : StatusKind.neutral,
+              ),
+              if (s.popular) ...[
+                const SizedBox(height: AppSpacing.xs),
+                StatusChip(label: t.servicePopular, kind: StatusKind.warning),
+              ],
+            ],
           ),
           onTap: () => showModalBottomSheet<void>(
             context: context,

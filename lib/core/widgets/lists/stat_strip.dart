@@ -11,46 +11,61 @@ class StatBox {
   final String value;
 }
 
-/// Row of [StatBox]es that scrolls sideways on small phones.
-/// Pass `null` for [boxes] while loading (shows grey placeholders).
+/// Summary boxes that always fit the screen: up to 3 in one row, 4 as a
+/// 2 x 2 grid (nothing is cut off or hidden behind a sideways scroll).
+/// Pass `null` for [boxes] while loading.
 class StatStrip extends StatelessWidget {
   const StatStrip({super.key, required this.boxes});
 
   final List<StatBox>? boxes;
 
+  Widget _box(StatBox b) => AppCard(
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.md,
+      vertical: AppSpacing.md,
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(b.value, style: AppTextStyles.section),
+        ),
+        Text(
+          b.label,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: AppTextStyles.label.copyWith(color: AppColors.inkMuted),
+        ),
+      ],
+    ),
+  );
+
+  Widget _row(List<StatBox> items) => IntrinsicHeight(
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < items.length; i++) ...[
+          if (i > 0) const SizedBox(width: AppSpacing.sm),
+          Expanded(child: _box(items[i])),
+        ],
+      ],
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final b = boxes;
     if (b == null || b.isEmpty) return const SizedBox.shrink();
-    return SizedBox(
-      height: 76,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: b.length,
-        separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.sm),
-        itemBuilder: (_, i) => ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 112),
-          child: AppCard(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.lg,
-              vertical: AppSpacing.md,
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(b[i].value, style: AppTextStyles.section),
-                Text(
-                  b[i].label,
-                  style: AppTextStyles.label.copyWith(
-                    color: AppColors.inkMuted,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
+    if (b.length <= 3) return _row(b);
+    return Column(
+      children: [
+        for (var i = 0; i < b.length; i += 2) ...[
+          if (i > 0) const SizedBox(height: AppSpacing.sm),
+          _row(b.sublist(i, i + 2 > b.length ? b.length : i + 2)),
+        ],
+      ],
     );
   }
 }

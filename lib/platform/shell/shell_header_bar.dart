@@ -31,6 +31,7 @@ class ShellHeaderBar extends ConsumerWidget implements PreferredSizeWidget {
     final session = ref.watch(sessionProvider).value;
     final module = ref.watch(activeModuleProvider);
     final perms = ref.watch(permissionsProvider);
+    final unread = ref.watch(module.unreadBadge);
     final width = MediaQuery.sizeOf(context).width;
     final posPath = module.posTerminalPath;
     final showPos = posPath != null && perms.can(module.posTerminalPermission);
@@ -49,7 +50,11 @@ class ShellHeaderBar extends ConsumerWidget implements PreferredSizeWidget {
           IconButton(
             tooltip: t.navNotifications,
             visualDensity: VisualDensity.compact,
-            icon: const Icon(Icons.notifications_none_rounded),
+            icon: Badge(
+              isLabelVisible: unread > 0,
+              label: Text(unread > 99 ? '99+' : '$unread'),
+              child: const Icon(Icons.notifications_none_rounded),
+            ),
             onPressed: () => context.go(module.notificationsPath!),
           ),
         if (showPos)

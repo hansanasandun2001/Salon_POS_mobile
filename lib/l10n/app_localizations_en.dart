@@ -1131,4 +1131,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsTimeZone => 'Time zone';
+
+  @override
+  String get servicePopular => 'Popular';
+
+  @override
+  String customerVisitCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n visits',
+      one: '1 visit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get apptStatToday => 'Today';
+
+  @override
+  String get apptStatTotal => 'Total';
+
+  @override
+  String get apptStatUpcoming => 'Upcoming';
+
+  @override
+  String get apptStatCancelled => 'Cancelled';
 }

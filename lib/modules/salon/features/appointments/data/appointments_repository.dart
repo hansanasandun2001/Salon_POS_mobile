@@ -17,6 +17,7 @@ class AppointmentsRepository {
     String search = '',
     String? status,
     String? date,
+    String? dateFrom,
   }) async {
     final raw = await _client.get<dynamic>(
       _base,
@@ -26,6 +27,7 @@ class AppointmentsRepository {
         if (search.isNotEmpty) 'search': search,
         'status': ?status,
         if (date != null) ...{'date_from': date, 'date_to': date},
+        'date_from': ?dateFrom,
       },
     );
     return parsePage(raw, Appointment.fromJson);

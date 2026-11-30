@@ -10,6 +10,7 @@ import 'package:pos/core/widgets/lists/debounced_search.dart';
 import 'package:pos/core/widgets/lists/filter_chips.dart';
 import 'package:pos/core/widgets/lists/paged_list_view.dart';
 import 'package:pos/core/widgets/lists/push_page.dart';
+import 'package:pos/core/widgets/lists/stat_strip.dart';
 import 'package:pos/core/widgets/status_chip.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/salon/features/appointments/domain/appointment.dart';
@@ -29,6 +30,7 @@ class AppointmentsScreen extends ConsumerWidget {
     final t = AppLocalizations.of(context);
     final list = ref.watch(appointmentsProvider);
     final notifier = ref.read(appointmentsProvider.notifier);
+    final stats = ref.watch(appointmentStatsProvider).value;
     final filters = ref.watch(appointmentFiltersProvider);
     final filtersNotifier = ref.read(appointmentFiltersProvider.notifier);
     final canCreate = ref
@@ -67,7 +69,10 @@ class AppointmentsScreen extends ConsumerWidget {
           : null,
       body: PagedListView(
         value: list,
-        onRefresh: notifier.refresh,
+        onRefresh: () async {
+          ref.invalidate(appointmentStatsProvider);
+          await notifier.refresh();
+        },
         onLoadMore: notifier.loadMore,
         emptyIcon: Icons.event_busy_outlined,
         emptyTitle: t.apptNone,
@@ -76,6 +81,17 @@ class AppointmentsScreen extends ConsumerWidget {
           padding: const EdgeInsets.only(bottom: AppSpacing.sm),
           child: Column(
             children: [
+              StatStrip(
+                boxes: stats == null
+                    ? null
+                    : [
+                        StatBox(t.apptStatToday, '${stats[0]}'),
+                        StatBox(t.apptStatTotal, '${stats[1]}'),
+                        StatBox(t.apptStatUpcoming, '${stats[2]}'),
+                        StatBox(t.apptStatCancelled, '${stats[3]}'),
+                      ],
+              ),
+              const SizedBox(height: AppSpacing.md),
               Row(
                 children: [
                   Expanded(
@@ -125,6 +141,7 @@ class AppointmentsScreen extends ConsumerWidget {
           title: a.customerName.isEmpty ? a.number : a.customerName,
           subtitle: [
             a.number,
+            a.customerPhone,
             '${a.date} ${formatApiTime(a.startTime)}'.trim(),
             a.services.map((s) => s.name).join(', '),
             a.staffName,

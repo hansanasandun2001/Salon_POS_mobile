@@ -1,3 +1,5 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pos/core/sync/outbox_handler.dart';
@@ -105,6 +107,9 @@ abstract class PosModule {
   /// Page of the header bell (notifications). `null` = no bell.
   String? get notificationsPath => null;
 
+  /// Number shown on the bell (unread notifications). Default: none.
+  ProviderListenable<int> get unreadBadge => _noBadge;
+
   /// go_router routes of this module (tab roots + their sub-pages).
   /// The router puts them inside the home shell.
   List<RouteBase> get routes => const [];
@@ -141,3 +146,5 @@ abstract class PosModule {
     return bestPermission;
   }
 }
+
+final _noBadge = Provider<int>((ref) => 0);

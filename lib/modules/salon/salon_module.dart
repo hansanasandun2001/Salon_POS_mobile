@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pos/l10n/app_localizations.dart';
@@ -84,6 +85,9 @@ class SalonModule extends PosModule {
 
   @override
   String? get notificationsPath => notificationsRoute;
+
+  @override
+  ProviderListenable<int> get unreadBadge => unreadNotificationsProvider;
 
   @override
   String? get posTerminalPath => checkoutPath;

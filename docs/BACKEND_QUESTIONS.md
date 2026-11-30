@@ -202,5 +202,6 @@ Hi team. We tested the live API with a real login. Everything we need works. The
 0c. Dashboard "today" looks like UTC: an invoice made at 22:03 UTC on 29 Nov (03:33 on 30 Nov in Sri Lanka) is not in "today" payment-types for 30 Nov. Please use the salon time_zone (Asia/Colombo) for today/week/month.
 0d. Dashboard top-services counts appointments, not invoiced services (our walk-in sale of "Aromatherapy Full Body Massage" does not show). Is that intended?
 0e. Notifications: only one item exists (payment, read:true). We could not test unread/mark-read because booking notifications could not be created (see 0b). Please confirm POST /notifications/{id}/read is saved per user.
+0f. GET /salon/ledger/expenses/summary returns expenseCategoriesCount 0 but there are 4 expenses (the web shows 1 category). Please compute it correctly.
 7. POST /salon/invoices/checkout works (INV-2026-0001). Please confirm the app should send customer_name + customer_phone for walk-ins, and that stock is reduced for products.
 ```
