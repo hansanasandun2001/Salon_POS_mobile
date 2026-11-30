@@ -384,5 +384,18 @@
   "coTabProducts": "නිෂ්පාදන",
   "coTabServices": "සේවා",
   "coSearchCatalog": "නමින් සොයන්න",
-  "packagesSwitch": "මේ package එකට මාරු වන්න"
+  "packagesSwitch": "මේ package එකට මාරු වන්න",
+  "bioOfferTitle": "ජෛවමිතික පිවිසුම සක්‍රිය කරන්නද?",
+  "bioOfferMessage": "ඊළඟ වතාවේ ඇඟිලි සලකුණ හෝ මුහුණ මගින් යෙදුම විවෘත කරන්න. ඔබගේ මුරපදය මෙම දුරකථනයේ කිසිවිටක ගබඩා නොවේ.",
+  "bioEnable": "සක්‍රිය කරන්න",
+  "bioNotNow": "දැන් නොවේ",
+  "bioSwitchTitle": "ජෛවමිතික පිවිසුම",
+  "bioSwitchSub": "ඇඟිලි සලකුණ හෝ මුහුණින් අගුළු හරින්න",
+  "bioReasonEnable": "ජෛවමිතික පිවිසුම සක්‍රිය කිරීමට තහවුරු කරන්න",
+  "bioReasonUnlock": "Salora POS අගුළු හරින්න",
+  "unlockTitle": "යෙදුම අගුළු දමා ඇත",
+  "unlockSubtitle": "ඉදිරියට යාමට ඇඟිලි සලකුණ හෝ මුහුණ භාවිතා කරන්න",
+  "unlockFailed": "තහවුරු කළ නොහැකි විය. නැවත උත්සාහ කරන්න.",
+  "unlockButton": "අගුළු හරින්න",
+  "unlockUsePassword": "මුරපදය භාවිතා කරන්න"
 }

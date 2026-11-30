@@ -2,9 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/auth/app_lock.dart';
 import 'package:pos/core/auth/session_provider.dart';
 
-/// Signs the user out after this long without a touch (or after the app was
+/// Locks (biometric on) or signs the user out after this long without a touch (or after the app was
 /// in the background this long). Same idea as the web auto logout.
 const Duration idleLogoutAfter = Duration(minutes: 15);
 
@@ -44,10 +45,12 @@ class _IdleLogoutState extends ConsumerState<IdleLogout>
     _timer = Timer(idleLogoutAfter, _expire);
   }
 
-  void _expire() {
-    if (ref.read(sessionProvider).value != null) {
-      ref.read(sessionProvider.notifier).signOut();
-    }
+  Future<void> _expire() async {
+    if (ref.read(sessionProvider).value == null) return;
+    // Biometric login on: only lock (unlock with finger / face, the stored
+    // refresh token keeps the session). Off: full logout as before.
+    if (await ref.read(appLockProvider.notifier).lockIfEnabled()) return;
+    await ref.read(sessionProvider.notifier).signOut();
   }
 
   @override

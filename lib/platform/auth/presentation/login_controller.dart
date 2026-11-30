@@ -14,9 +14,11 @@ class LoginController extends Notifier<AsyncValue<void>> {
       await ref
           .read(authRepositoryProvider)
           .login(email: email.trim(), password: password);
-      state = const AsyncData(null);
+      // After a successful login the router leaves this screen, which
+      // disposes this controller: do not touch `state` then.
+      if (ref.mounted) state = const AsyncData(null);
     } on ApiException catch (e, st) {
-      state = AsyncError(e, st);
+      if (ref.mounted) state = AsyncError(e, st);
     }
   }
 }

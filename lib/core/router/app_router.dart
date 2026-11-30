@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:pos/core/auth/app_lock.dart';
 import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/auth/session_provider.dart';
 import 'package:pos/core/config/env.dart';
@@ -12,6 +13,7 @@ import 'package:pos/modules/module_registry.dart';
 import 'package:pos/platform/auth/language_picker_screen.dart';
 import 'package:pos/platform/auth/login_screen.dart';
 import 'package:pos/platform/auth/splash_screen.dart';
+import 'package:pos/platform/auth/unlock_screen.dart';
 import 'package:pos/platform/profile/more_screen.dart';
 import 'package:pos/platform/shell/home_shell.dart';
 
@@ -28,6 +30,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   });
   ref.listen(localeProvider, (_, _) => refresh.value++);
   ref.listen(splashDoneProvider, (_, _) => refresh.value++);
+  ref.listen(appLockProvider, (_, _) => refresh.value++);
   ref.onDispose(refresh.dispose);
 
   final router = GoRouter(
@@ -40,7 +43,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       perms: ref.read(permissionsProvider),
       debugScreens: Env.devTools,
       languageChosen: ref.read(localeProvider) != null,
-      splashDone: ref.read(splashDoneProvider).hasValue,
+      // Stay on the splash until we know whether the app starts locked.
+      splashDone:
+          ref.read(splashDoneProvider).hasValue &&
+          ref.read(appLockProvider).hasValue,
+      locked: ref.read(appLockProvider).value ?? false,
     ),
     routes: [
       GoRoute(path: AppPaths.splash, builder: (_, _) => const SplashScreen()),
@@ -49,6 +56,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const LanguagePickerScreen(),
       ),
       GoRoute(path: AppPaths.login, builder: (_, _) => const LoginScreen()),
+      GoRoute(path: AppPaths.unlock, builder: (_, _) => const UnlockScreen()),
       if (Env.devTools)
         GoRoute(
           path: AppPaths.devGallery,

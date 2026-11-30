@@ -5,19 +5,34 @@ import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/widgets/app_nav_bar.dart';
 import 'package:pos/modules/module_registry.dart';
 import 'package:pos/platform/shell/app_drawer.dart';
+import 'package:pos/platform/shell/biometric_offer.dart';
 import 'package:pos/platform/shell/shell_nav.dart';
 import 'package:pos/platform/shell/shell_scaffold_key.dart';
 
 /// Home scaffold: the current page + side drawer + bottom nav of the main
 /// screens (from the active module, hidden by permission). Used as the
 /// go_router ShellRoute. Everything else is reached from the drawer.
-class HomeShell extends ConsumerWidget {
+class HomeShell extends ConsumerStatefulWidget {
   const HomeShell({super.key, required this.child});
 
   final Widget child;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends ConsumerState<HomeShell> {
+  @override
+  void initState() {
+    super.initState();
+    // First login on this phone: offer fingerprint / face login (once).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) offerBiometricLogin(context, ref);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final module = ref.watch(activeModuleProvider);
     // "More" is not a tab any more: profile = avatar, the rest = drawer.
     final items = visibleNavItems(
@@ -50,7 +65,7 @@ class HomeShell extends ConsumerWidget {
     return Scaffold(
       key: shellScaffoldKey,
       drawer: const AppDrawer(),
-      body: child,
+      body: widget.child,
       bottomNavigationBar: bar,
     );
   }

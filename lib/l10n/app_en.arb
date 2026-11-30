@@ -478,5 +478,18 @@
   "coTabProducts": "Retail Products",
   "coTabServices": "Extra Services",
   "coSearchCatalog": "Search by name",
-  "packagesSwitch": "Switch to this plan"
+  "packagesSwitch": "Switch to this plan",
+  "bioOfferTitle": "Enable biometric login?",
+  "bioOfferMessage": "Open the app with your fingerprint or face next time. Your password is never saved on this phone.",
+  "bioEnable": "Enable",
+  "bioNotNow": "Not now",
+  "bioSwitchTitle": "Biometric login",
+  "bioSwitchSub": "Unlock with fingerprint or face",
+  "bioReasonEnable": "Confirm to turn on biometric login",
+  "bioReasonUnlock": "Unlock Salora POS",
+  "unlockTitle": "App locked",
+  "unlockSubtitle": "Use your fingerprint or face to continue",
+  "unlockFailed": "Could not verify. Try again.",
+  "unlockButton": "Unlock",
+  "unlockUsePassword": "Use password instead"
 }

@@ -1230,4 +1230,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get packagesSwitch => 'Switch to this plan';
+
+  @override
+  String get bioOfferTitle => 'Enable biometric login?';
+
+  @override
+  String get bioOfferMessage =>
+      'Open the app with your fingerprint or face next time. Your password is never saved on this phone.';
+
+  @override
+  String get bioEnable => 'Enable';
+
+  @override
+  String get bioNotNow => 'Not now';
+
+  @override
+  String get bioSwitchTitle => 'Biometric login';
+
+  @override
+  String get bioSwitchSub => 'Unlock with fingerprint or face';
+
+  @override
+  String get bioReasonEnable => 'Confirm to turn on biometric login';
+
+  @override
+  String get bioReasonUnlock => 'Unlock Salora POS';
+
+  @override
+  String get unlockTitle => 'App locked';
+
+  @override
+  String get unlockSubtitle => 'Use your fingerprint or face to continue';
+
+  @override
+  String get unlockFailed => 'Could not verify. Try again.';
+
+  @override
+  String get unlockButton => 'Unlock';
+
+  @override
+  String get unlockUsePassword => 'Use password instead';
 }

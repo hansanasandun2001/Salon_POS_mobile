@@ -17,6 +17,7 @@ import 'package:pos/core/widgets/status_chip.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/platform/auth/data/auth_api.dart';
 import 'package:pos/platform/auth/data/auth_repository.dart';
+import 'package:pos/platform/profile/biometric_tile.dart';
 import 'package:pos/platform/shell/role_label.dart';
 import 'package:pos/platform/shell/shell_header_bar.dart';
 
@@ -114,6 +115,8 @@ class MoreScreen extends ConsumerWidget {
           Text(t.language, style: AppTextStyles.section),
           const SizedBox(height: AppSpacing.md),
           const LanguageSwitcher(),
+          const SizedBox(height: AppSpacing.md),
+          const BiometricTile(),
           const SizedBox(height: AppSpacing.sectionGap),
           if (Env.devTools) ...[
             AppButton(

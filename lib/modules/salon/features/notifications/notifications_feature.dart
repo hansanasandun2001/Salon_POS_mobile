@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -77,9 +79,20 @@ final notificationsRepositoryProvider = Provider<NotificationsRepository>(
   (ref) => NotificationsRepository(ref.watch(apiClientProvider)),
 );
 
-final notificationsProvider = FutureProvider.autoDispose<NotificationBox>(
-  (ref) => ref.watch(notificationsRepositoryProvider).list(),
-);
+/// How often the bell checks for new notifications (same as the web: 45 s).
+const Duration notificationPollEvery = Duration(seconds: 45);
+
+final notificationsProvider = FutureProvider.autoDispose<NotificationBox>((
+  ref,
+) {
+  // Refresh quietly: the old list stays on screen while the new one loads.
+  final timer = Timer.periodic(
+    notificationPollEvery,
+    (_) => ref.invalidateSelf(),
+  );
+  ref.onDispose(timer.cancel);
+  return ref.watch(notificationsRepositoryProvider).list();
+});
 
 /// Unread count for the header bell badge (0 while loading / on error).
 final unreadNotificationsProvider = Provider<int>(

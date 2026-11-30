@@ -2409,6 +2409,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Switch to this plan'**
   String get packagesSwitch;
+
+  /// No description provided for @bioOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable biometric login?'**
+  String get bioOfferTitle;
+
+  /// No description provided for @bioOfferMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the app with your fingerprint or face next time. Your password is never saved on this phone.'**
+  String get bioOfferMessage;
+
+  /// No description provided for @bioEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get bioEnable;
+
+  /// No description provided for @bioNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get bioNotNow;
+
+  /// No description provided for @bioSwitchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric login'**
+  String get bioSwitchTitle;
+
+  /// No description provided for @bioSwitchSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock with fingerprint or face'**
+  String get bioSwitchSub;
+
+  /// No description provided for @bioReasonEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm to turn on biometric login'**
+  String get bioReasonEnable;
+
+  /// No description provided for @bioReasonUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Salora POS'**
+  String get bioReasonUnlock;
+
+  /// No description provided for @unlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App locked'**
+  String get unlockTitle;
+
+  /// No description provided for @unlockSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your fingerprint or face to continue'**
+  String get unlockSubtitle;
+
+  /// No description provided for @unlockFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not verify. Try again.'**
+  String get unlockFailed;
+
+  /// No description provided for @unlockButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get unlockButton;
+
+  /// No description provided for @unlockUsePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Use password instead'**
+  String get unlockUsePassword;
 }
 
 class _AppLocalizationsDelegate

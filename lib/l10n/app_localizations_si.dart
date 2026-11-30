@@ -1218,4 +1218,44 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get packagesSwitch => 'මේ package එකට මාරු වන්න';
+
+  @override
+  String get bioOfferTitle => 'ජෛවමිතික පිවිසුම සක්‍රිය කරන්නද?';
+
+  @override
+  String get bioOfferMessage =>
+      'ඊළඟ වතාවේ ඇඟිලි සලකුණ හෝ මුහුණ මගින් යෙදුම විවෘත කරන්න. ඔබගේ මුරපදය මෙම දුරකථනයේ කිසිවිටක ගබඩා නොවේ.';
+
+  @override
+  String get bioEnable => 'සක්‍රිය කරන්න';
+
+  @override
+  String get bioNotNow => 'දැන් නොවේ';
+
+  @override
+  String get bioSwitchTitle => 'ජෛවමිතික පිවිසුම';
+
+  @override
+  String get bioSwitchSub => 'ඇඟිලි සලකුණ හෝ මුහුණින් අගුළු හරින්න';
+
+  @override
+  String get bioReasonEnable => 'ජෛවමිතික පිවිසුම සක්‍රිය කිරීමට තහවුරු කරන්න';
+
+  @override
+  String get bioReasonUnlock => 'Salora POS අගුළු හරින්න';
+
+  @override
+  String get unlockTitle => 'යෙදුම අගුළු දමා ඇත';
+
+  @override
+  String get unlockSubtitle => 'ඉදිරියට යාමට ඇඟිලි සලකුණ හෝ මුහුණ භාවිතා කරන්න';
+
+  @override
+  String get unlockFailed => 'තහවුරු කළ නොහැකි විය. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get unlockButton => 'අගුළු හරින්න';
+
+  @override
+  String get unlockUsePassword => 'මුරපදය භාවිතා කරන්න';
 }

@@ -12,6 +12,7 @@ class AppPaths {
   static const splash = '/splash';
   static const language = '/language';
   static const login = '/login';
+  static const unlock = '/unlock';
   static const noAccess = '/no-access';
   static const more = morePath;
 
@@ -29,6 +30,7 @@ class AppPaths {
 /// 2. Logged out → login (only login + debug screens are open).
 /// 3. Logged in on splash / login / "/" → first allowed tab.
 /// 4. Pages of another POS type → home.
+/// 3b. Logged in but the app is locked (biometric) → unlock screen only.
 /// 5. Page needs a permission the user lacks → no-access.
 String? computeRedirect({
   required AsyncValue<Session?> session,
@@ -38,6 +40,7 @@ String? computeRedirect({
   bool debugScreens = false,
   bool languageChosen = true,
   bool splashDone = true,
+  bool locked = false,
 }) {
   if (!splashDone && location == AppPaths.splash) return null;
 
@@ -59,10 +62,13 @@ String? computeRedirect({
 
   if (isDev) return null;
 
+  if (locked) return location == AppPaths.unlock ? null : AppPaths.unlock;
+
   final home = homePath(module, perms);
   if (location == AppPaths.splash ||
       location == AppPaths.login ||
       location == AppPaths.language ||
+      location == AppPaths.unlock ||
       location == '/') {
     return home;
   }

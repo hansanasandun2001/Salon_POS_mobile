@@ -1229,4 +1229,44 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get packagesSwitch => 'இந்த திட்டத்திற்கு மாறு';
+
+  @override
+  String get bioOfferTitle => 'பயோமெட்ரிக் உள்நுழைவை இயக்கவா?';
+
+  @override
+  String get bioOfferMessage =>
+      'அடுத்த முறை கைரேகை அல்லது முகம் மூலம் செயலியைத் திறக்கலாம். உங்கள் கடவுச்சொல் இந்த ஃபோனில் சேமிக்கப்படாது.';
+
+  @override
+  String get bioEnable => 'இயக்கு';
+
+  @override
+  String get bioNotNow => 'இப்போது வேண்டாம்';
+
+  @override
+  String get bioSwitchTitle => 'பயோமெட்ரிக் உள்நுழைவு';
+
+  @override
+  String get bioSwitchSub => 'கைரேகை அல்லது முகம் மூலம் திறக்கவும்';
+
+  @override
+  String get bioReasonEnable => 'பயோமெட்ரிக் உள்நுழைவை இயக்க உறுதிப்படுத்தவும்';
+
+  @override
+  String get bioReasonUnlock => 'Salora POS ஐத் திறக்கவும்';
+
+  @override
+  String get unlockTitle => 'செயலி பூட்டப்பட்டுள்ளது';
+
+  @override
+  String get unlockSubtitle => 'தொடர கைரேகை அல்லது முகத்தைப் பயன்படுத்தவும்';
+
+  @override
+  String get unlockFailed => 'சரிபார்க்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get unlockButton => 'திற';
+
+  @override
+  String get unlockUsePassword => 'கடவுச்சொல்லைப் பயன்படுத்து';
 }

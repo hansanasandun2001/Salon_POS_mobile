@@ -17,6 +17,9 @@ class SecureStore implements TokenStore {
   static const _kRefresh = 'refresh_token';
   static const _kSession = 'session';
   static const _kLocale = 'locale';
+  // 'on' / 'off'. Missing = the user was never asked. Only a flag: the
+  // password is never stored, the refresh token is the credential.
+  static const _kBiometric = 'biometric_login';
 
   @override
   Future<String?> readAccessToken() => _storage.read(key: _kAccess);
@@ -53,12 +56,22 @@ class SecureStore implements TokenStore {
   Future<void> saveLocaleCode(String code) =>
       _storage.write(key: _kLocale, value: code);
 
-  /// Logout: removes tokens + session. Keeps the language choice.
+  /// `true` = on, `false` = the user said no, `null` = never asked.
+  Future<bool?> readBiometricChoice() async {
+    final v = await _storage.read(key: _kBiometric);
+    return v == null ? null : v == 'on';
+  }
+
+  Future<void> saveBiometricChoice(bool on) =>
+      _storage.write(key: _kBiometric, value: on ? 'on' : 'off');
+
+  /// Logout: removes tokens + session + biometric choice. Keeps the language.
   @override
   Future<void> clear() async {
     await _storage.delete(key: _kAccess);
     await _storage.delete(key: _kRefresh);
     await _storage.delete(key: _kSession);
+    await _storage.delete(key: _kBiometric);
   }
 }
 

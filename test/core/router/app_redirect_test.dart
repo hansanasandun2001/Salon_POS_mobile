@@ -85,4 +85,19 @@ void main() {
     expect(go(o, SalonModule.customersPath), isNull);
     expect(go(o, '/retail/home'), SalonModule.dashboardPath);
   });
+
+  test('locked app (biometric) only shows the unlock screen', () {
+    const s = AsyncData<Session?>(owner);
+    String? run(String loc, {required bool locked}) => computeRedirect(
+      session: s,
+      location: loc,
+      module: salon,
+      perms: Permissions(owner),
+      locked: locked,
+    );
+    expect(run(SalonModule.dashboardPath, locked: true), AppPaths.unlock);
+    expect(run(AppPaths.unlock, locked: true), isNull);
+    // Unlocked: leaving the unlock screen goes home.
+    expect(run(AppPaths.unlock, locked: false), SalonModule.dashboardPath);
+  });
 }
