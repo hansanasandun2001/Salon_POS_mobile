@@ -291,7 +291,7 @@ class _PlanCard extends StatelessWidget {
           if (!current) ...[
             const SizedBox(height: AppSpacing.md),
             AppButton(
-              label: t.packagesRequest,
+              label: t.packagesSwitch,
               isLoading: sending,
               onPressed: sending ? null : onRequest,
             ),

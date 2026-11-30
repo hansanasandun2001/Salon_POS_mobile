@@ -17,8 +17,8 @@ class AppNavItem {
   final String label;
 }
 
-/// Flat bottom bar: white surface, thin top divider, every tab = icon + label.
-/// The selected tab is plum with a short rose line on top. No animation, no glow.
+/// Flat bottom bar: plum (same as the app bar), every tab = icon + label.
+/// The selected tab is white with a short rose line on top. No animation, no glow.
 /// [selectedIndex] null = no tab looks selected (drawer-only pages).
 class AppNavBar extends StatelessWidget {
   const AppNavBar({
@@ -35,10 +35,7 @@ class AppNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
-        border: Border(top: BorderSide(color: AppColors.border)),
-      ),
+      decoration: const BoxDecoration(color: AppColors.plum),
       child: SafeArea(
         top: false,
         child: SizedBox(
@@ -75,7 +72,7 @@ class _Tab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? AppColors.plum : AppColors.inkMuted;
+    final color = selected ? Colors.white : Colors.white60;
     return Semantics(
       button: true,
       selected: selected,

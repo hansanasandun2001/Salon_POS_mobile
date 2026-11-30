@@ -1218,4 +1218,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharedWebDescription => 'Description';
+
+  @override
+  String get coTabProducts => 'Retail Products';
+
+  @override
+  String get coTabServices => 'Extra Services';
+
+  @override
+  String get coSearchCatalog => 'Search by name';
+
+  @override
+  String get packagesSwitch => 'Switch to this plan';
 }

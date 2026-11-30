@@ -1206,4 +1206,16 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get sharedWebDescription => 'විස්තරය';
+
+  @override
+  String get coTabProducts => 'නිෂ්පාදන';
+
+  @override
+  String get coTabServices => 'සේවා';
+
+  @override
+  String get coSearchCatalog => 'නමින් සොයන්න';
+
+  @override
+  String get packagesSwitch => 'මේ package එකට මාරු වන්න';
 }

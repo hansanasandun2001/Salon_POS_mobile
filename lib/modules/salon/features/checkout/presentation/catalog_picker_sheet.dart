@@ -24,7 +24,7 @@ Future<CartLine?> pickCartLine(
 );
 
 /// Services as cart lines.
-final _serviceLinesProvider = FutureProvider.autoDispose<List<CartLine>>((
+final serviceLinesProvider = FutureProvider.autoDispose<List<CartLine>>((
   ref,
 ) async {
   final items = await ref.watch(activeServicesProvider.future);
@@ -35,7 +35,7 @@ final _serviceLinesProvider = FutureProvider.autoDispose<List<CartLine>>((
 });
 
 /// Products as cart lines (limited by stock).
-final _productLinesProvider = FutureProvider.autoDispose<List<CartLine>>((
+final productLinesProvider = FutureProvider.autoDispose<List<CartLine>>((
   ref,
 ) async {
   final items = await ref.watch(sellableProductsProvider.future);
@@ -59,7 +59,7 @@ class _Sheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
-    final provider = products ? _productLinesProvider : _serviceLinesProvider;
+    final provider = products ? productLinesProvider : serviceLinesProvider;
     return ref
         .watch(provider)
         .when(

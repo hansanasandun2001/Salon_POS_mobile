@@ -380,5 +380,9 @@
   "sharedWebShowPrices": "මිල පෙන්වන්න",
   "sharedWebOnlineBooking": "ඔන්ලයින් වෙන්කිරීම් ඉඩ දෙන්න",
   "sharedWebNeedsApproval": "වෙන්කිරීම් අනුමත කළ යුතුයි",
-  "sharedWebDescription": "විස්තරය"
+  "sharedWebDescription": "විස්තරය",
+  "coTabProducts": "නිෂ්පාදන",
+  "coTabServices": "සේවා",
+  "coSearchCatalog": "නමින් සොයන්න",
+  "packagesSwitch": "මේ package එකට මාරු වන්න"
 }

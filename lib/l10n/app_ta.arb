@@ -380,5 +380,9 @@
   "sharedWebShowPrices": "விலைகளை காட்டு",
   "sharedWebOnlineBooking": "ஆன்லைன் முன்பதிவு அனுமதி",
   "sharedWebNeedsApproval": "முன்பதிவுக்கு ஒப்புதல் தேவை",
-  "sharedWebDescription": "விளக்கம்"
+  "sharedWebDescription": "விளக்கம்",
+  "coTabProducts": "பொருட்கள்",
+  "coTabServices": "சேவைகள்",
+  "coSearchCatalog": "பெயரால் தேடு",
+  "packagesSwitch": "இந்த திட்டத்திற்கு மாறு"
 }

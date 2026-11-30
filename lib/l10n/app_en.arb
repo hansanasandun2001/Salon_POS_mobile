@@ -474,5 +474,9 @@
   "sharedWebShowPrices": "Show prices",
   "sharedWebOnlineBooking": "Allow online booking",
   "sharedWebNeedsApproval": "Bookings need approval",
-  "sharedWebDescription": "Description"
+  "sharedWebDescription": "Description",
+  "coTabProducts": "Retail Products",
+  "coTabServices": "Extra Services",
+  "coSearchCatalog": "Search by name",
+  "packagesSwitch": "Switch to this plan"
 }

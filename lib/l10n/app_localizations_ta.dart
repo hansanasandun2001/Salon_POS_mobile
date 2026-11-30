@@ -1217,4 +1217,16 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get sharedWebDescription => 'விளக்கம்';
+
+  @override
+  String get coTabProducts => 'பொருட்கள்';
+
+  @override
+  String get coTabServices => 'சேவைகள்';
+
+  @override
+  String get coSearchCatalog => 'பெயரால் தேடு';
+
+  @override
+  String get packagesSwitch => 'இந்த திட்டத்திற்கு மாறு';
 }

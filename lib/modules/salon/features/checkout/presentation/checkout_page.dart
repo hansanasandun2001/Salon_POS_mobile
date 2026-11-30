@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/network/api_client.dart';
 import 'package:pos/core/sync/connectivity.dart';
+import 'package:pos/modules/salon/features/checkout/presentation/catalog_inline.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
@@ -20,7 +21,6 @@ import 'package:pos/modules/salon/features/appointments/domain/appointment.dart'
 import 'package:pos/modules/salon/features/appointments/presentation/appointments_providers.dart';
 import 'package:pos/modules/salon/features/checkout/data/checkout_repository.dart';
 import 'package:pos/modules/salon/features/checkout/domain/checkout_models.dart';
-import 'package:pos/modules/salon/features/checkout/presentation/catalog_picker_sheet.dart';
 import 'package:pos/modules/salon/features/checkout/presentation/receipt_page.dart';
 import 'package:pos/modules/salon/features/ledger/presentation/ledger_screens.dart';
 import 'package:pos/modules/salon/salon_permissions.dart';
@@ -86,9 +86,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
     paid: _parse(_paid),
   );
 
-  Future<void> _add(bool products) async {
-    final line = await pickCartLine(context, products: products);
-    if (line == null || !mounted) return;
+  void _addLine(CartLine line) {
     final i = _lines.indexWhere(
       (l) => l.id == line.id && l.isProduct == line.isProduct,
     );
@@ -256,25 +254,8 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
             ),
           for (var i = 0; i < _lines.length; i++) _lineRow(i),
           const SizedBox(height: AppSpacing.sm),
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: _submitting ? null : () => _add(false),
-                  icon: const Icon(Icons.content_cut_rounded),
-                  label: Text(t.coAddService),
-                ),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: _submitting ? null : () => _add(true),
-                  icon: const Icon(Icons.inventory_2_outlined),
-                  label: Text(t.coAddProduct),
-                ),
-              ),
-            ],
-          ),
+          const SizedBox(height: AppSpacing.md),
+          CatalogInline(enabled: !_submitting, onAdd: _addLine),
           const SizedBox(height: AppSpacing.xl),
           if (canDiscount) ...[
             AppTextField(
@@ -423,21 +404,21 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
   }
 }
 
-
 /// Bookings that can still be paid (Approved / In Progress, no invoice).
-final _openAppointmentsProvider =
-    FutureProvider.autoDispose<List<Appointment>>((ref) async {
-      final repo = ref.watch(appointmentsRepositoryProvider);
-      final pages = await Future.wait([
-        repo.list(page: 1, pageSize: 50, status: AppointmentStatus.approved),
-        repo.list(page: 1, pageSize: 50, status: AppointmentStatus.inProgress),
-      ]);
-      return [
-        for (final p in pages)
-          for (final a in p.items)
-            if (a.canCheckout) a,
-      ];
-    });
+final _openAppointmentsProvider = FutureProvider.autoDispose<List<Appointment>>(
+  (ref) async {
+    final repo = ref.watch(appointmentsRepositoryProvider);
+    final pages = await Future.wait([
+      repo.list(page: 1, pageSize: 50, status: AppointmentStatus.approved),
+      repo.list(page: 1, pageSize: 50, status: AppointmentStatus.inProgress),
+    ]);
+    return [
+      for (final p in pages)
+        for (final a in p.items)
+          if (a.canCheckout) a,
+    ];
+  },
+);
 
 class _OpenAppointmentsSheet extends ConsumerWidget {
   const _OpenAppointmentsSheet();

@@ -2385,6 +2385,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Description'**
   String get sharedWebDescription;
+
+  /// No description provided for @coTabProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Retail Products'**
+  String get coTabProducts;
+
+  /// No description provided for @coTabServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra Services'**
+  String get coTabServices;
+
+  /// No description provided for @coSearchCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get coSearchCatalog;
+
+  /// No description provided for @packagesSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to this plan'**
+  String get packagesSwitch;
 }
 
 class _AppLocalizationsDelegate

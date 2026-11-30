@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
@@ -32,12 +33,13 @@ class AppHeaderBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       toolbarHeight: 72,
-      backgroundColor: AppColors.surface,
+      backgroundColor: AppColors.plum,
+      foregroundColor: Colors.white,
+      systemOverlayStyle: SystemUiOverlayStyle.light,
       surfaceTintColor: Colors.transparent,
       shadowColor: Colors.transparent,
       elevation: 0,
       scrolledUnderElevation: 0,
-      shape: const Border(bottom: BorderSide(color: AppColors.border)),
       leading: leading,
       titleSpacing: leading == null ? null : 0,
       title: Column(
@@ -45,7 +47,8 @@ class AppHeaderBar extends StatelessWidget implements PreferredSizeWidget {
         children: [
           Text(
             title,
-            style: compact ? AppTextStyles.section : AppTextStyles.title,
+            style: (compact ? AppTextStyles.section : AppTextStyles.title)
+                .copyWith(color: Colors.white),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -54,9 +57,7 @@ class AppHeaderBar extends StatelessWidget implements PreferredSizeWidget {
               subtitle!,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.bodySmall.copyWith(
-                color: AppColors.inkMuted,
-              ),
+              style: AppTextStyles.bodySmall.copyWith(color: Colors.white70),
             ),
         ],
       ),
