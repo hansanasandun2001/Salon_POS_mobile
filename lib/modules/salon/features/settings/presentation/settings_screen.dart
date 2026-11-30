@@ -8,6 +8,7 @@ import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/salon/features/settings/presentation/categories_page.dart';
 import 'package:pos/modules/salon/features/settings/presentation/general_settings_page.dart';
 import 'package:pos/modules/salon/features/settings/presentation/referrals_page.dart';
+import 'package:pos/modules/salon/features/settings/presentation/shared_web_page.dart';
 import 'package:pos/platform/shell/shell_header_bar.dart';
 
 /// Settings hub (needs `manageStaff`, like the web). Staff policies, layout
@@ -72,6 +73,12 @@ class SettingsScreen extends StatelessWidget {
             t.settingsReferrals,
             t.settingsReferralsSub,
             const ReferralsPage(),
+          ),
+          row(
+            Icons.public_rounded,
+            t.settingsSharedWeb,
+            t.settingsSharedWebSub,
+            const SharedWebPage(),
           ),
           const SizedBox(height: AppSpacing.lg),
           Text(t.language, style: AppTextStyles.section),

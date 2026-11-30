@@ -512,10 +512,10 @@ class AppLocalizationsSi extends AppLocalizations {
   }
 
   @override
-  String get serviceStatTotal => 'සේවා';
+  String get serviceStatTotal => 'සේවා ගණන';
 
   @override
-  String get serviceStatCategories => 'කාණ්ඩ';
+  String get serviceStatCategories => 'ප්‍රවර්ග';
 
   @override
   String get serviceStatActive => 'සක්‍රීය';
@@ -1145,4 +1145,65 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get apptStatCancelled => 'අවලංගු';
+
+  @override
+  String get productStatTotal => 'මුළු නිෂ්පාදන';
+
+  @override
+  String get productStatActive => 'සක්‍රිය';
+
+  @override
+  String get productStatLow => 'අඩු තොග';
+
+  @override
+  String get productStatOut => 'තොග නැත';
+
+  @override
+  String notifTabAll(String n) {
+    return 'සියල්ල ($n)';
+  }
+
+  @override
+  String notifTabUnread(String n) {
+    return 'නොකියවූ ($n)';
+  }
+
+  @override
+  String get notifNoUnread => 'නොකියවූ දැනුම්දීම් නැත';
+
+  @override
+  String get settingsSharedWeb => 'පොදු වෙබ් පිටුව';
+
+  @override
+  String get settingsSharedWebSub => 'ගනුදෙනුකරුවන්ට පොදු වෙබ් පිටුව';
+
+  @override
+  String get sharedWebPublished => 'පල කර ඇත';
+
+  @override
+  String get sharedWebDraft => 'පල කර නැත';
+
+  @override
+  String get sharedWebLinkCopied => 'සබැඳිය පිටපත් කළා';
+
+  @override
+  String get sharedWebPublish => 'පල කරන්න';
+
+  @override
+  String get sharedWebUnpublish => 'පල කිරීම නවත්වන්න';
+
+  @override
+  String get sharedWebShow => 'පිටුවේ පෙන්වන්න';
+
+  @override
+  String get sharedWebShowPrices => 'මිල පෙන්වන්න';
+
+  @override
+  String get sharedWebOnlineBooking => 'ඔන්ලයින් වෙන්කිරීම් ඉඩ දෙන්න';
+
+  @override
+  String get sharedWebNeedsApproval => 'වෙන්කිරීම් අනුමත කළ යුතුයි';
+
+  @override
+  String get sharedWebDescription => 'විස්තරය';
 }

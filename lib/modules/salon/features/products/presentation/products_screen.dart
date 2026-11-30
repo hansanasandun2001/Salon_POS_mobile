@@ -13,6 +13,7 @@ import 'package:pos/core/widgets/lists/debounced_search.dart';
 import 'package:pos/core/widgets/lists/filter_chips.dart';
 import 'package:pos/core/widgets/lists/paged_list_view.dart';
 import 'package:pos/core/widgets/lists/push_page.dart';
+import 'package:pos/core/widgets/lists/stat_strip.dart';
 import 'package:pos/core/widgets/status_chip.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/salon/features/products/domain/product.dart';
@@ -33,6 +34,7 @@ class ProductsScreen extends ConsumerWidget {
     final list = ref.watch(productsProvider);
     final notifier = ref.read(productsProvider.notifier);
     final filters = ref.watch(productFiltersProvider);
+    final stats = ref.watch(productStatsProvider).value;
     final canManage = ref
         .watch(permissionsProvider)
         .can(SalonPermissions.inventoryManage);
@@ -100,7 +102,10 @@ class ProductsScreen extends ConsumerWidget {
           : null,
       body: PagedListView(
         value: list,
-        onRefresh: notifier.refresh,
+        onRefresh: () async {
+          ref.invalidate(productStatsProvider);
+          await notifier.refresh();
+        },
         onLoadMore: notifier.loadMore,
         emptyIcon: Icons.inventory_2_outlined,
         emptyTitle: t.productNone,
@@ -109,6 +114,17 @@ class ProductsScreen extends ConsumerWidget {
           padding: const EdgeInsets.only(bottom: AppSpacing.sm),
           child: Column(
             children: [
+              StatStrip(
+                boxes: stats == null
+                    ? null
+                    : [
+                        StatBox(t.productStatTotal, '${stats[0]}'),
+                        StatBox(t.productStatActive, '${stats[1]}'),
+                        StatBox(t.productStatLow, '${stats[2]}'),
+                        StatBox(t.productStatOut, '${stats[3]}'),
+                      ],
+              ),
+              const SizedBox(height: AppSpacing.md),
               DebouncedSearch(
                 hint: t.productSearch,
                 onChanged: ref.read(productFiltersProvider.notifier).setSearch,

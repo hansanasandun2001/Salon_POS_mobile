@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/data/json_read.dart';
 import 'package:pos/core/data/option_item.dart';
 import 'package:pos/core/data/paged.dart';
 import 'package:pos/core/network/api_client.dart';
@@ -8,6 +9,17 @@ import 'package:pos/modules/salon/features/products/domain/product.dart';
 final productsRepositoryProvider = Provider<ProductsRepository>(
   (ref) => ProductsRepository(ref.watch(apiClientProvider)),
 );
+
+/// Total / active / low stock / out of stock (server `products/stats`).
+final productStatsProvider = FutureProvider.autoDispose<List<int>>((ref) async {
+  final j = await ref.watch(productsRepositoryProvider).stats();
+  return [
+    J.integer(j, ['totalProducts']),
+    J.integer(j, ['activeProducts']),
+    J.integer(j, ['lowStockCount']),
+    J.integer(j, ['outOfStockCount']),
+  ];
+});
 
 /// Search + stock filter (0 all, 1 in stock, 2 low, 3 out).
 class ProductFilters {

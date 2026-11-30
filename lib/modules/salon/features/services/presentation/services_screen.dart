@@ -10,6 +10,7 @@ import 'package:pos/core/widgets/lists/debounced_search.dart';
 import 'package:pos/core/widgets/lists/filter_chips.dart';
 import 'package:pos/core/widgets/lists/paged_list_view.dart';
 import 'package:pos/core/widgets/lists/push_page.dart';
+import 'package:pos/core/widgets/lists/stat_strip.dart';
 import 'package:pos/core/widgets/status_chip.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/salon/features/services/domain/service_item.dart';
@@ -32,6 +33,7 @@ class ServicesScreen extends ConsumerWidget {
     };
     String categoryName(String v) => labels[v] ?? titleCase(v);
     final filters = ref.watch(serviceFiltersProvider);
+    final stats = ref.watch(serviceStatsProvider).value;
 
     Future<void> open([ServiceItem? s]) async {
       if (await pushPage<bool>(context, ServiceFormPage(service: s)) == true) {
@@ -69,7 +71,10 @@ class ServicesScreen extends ConsumerWidget {
       ),
       body: PagedListView(
         value: list,
-        onRefresh: notifier.refresh,
+        onRefresh: () async {
+          ref.invalidate(serviceStatsProvider);
+          await notifier.refresh();
+        },
         onLoadMore: notifier.loadMore,
         emptyIcon: Icons.content_cut_rounded,
         emptyTitle: t.serviceNone,
@@ -78,6 +83,17 @@ class ServicesScreen extends ConsumerWidget {
           padding: const EdgeInsets.only(bottom: AppSpacing.sm),
           child: Column(
             children: [
+              StatStrip(
+                boxes: stats == null
+                    ? null
+                    : [
+                        StatBox(t.serviceStatTotal, '${stats[0]}'),
+                        StatBox(t.serviceStatCategories, '${stats[1]}'),
+                        StatBox(t.commonActive, '${stats[2]}'),
+                        StatBox(t.commonInactive, '${stats[3]}'),
+                      ],
+              ),
+              const SizedBox(height: AppSpacing.md),
               DebouncedSearch(
                 hint: t.serviceSearch,
                 onChanged: ref.read(serviceFiltersProvider.notifier).setSearch,

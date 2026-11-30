@@ -1039,7 +1039,7 @@ abstract class AppLocalizations {
   /// No description provided for @serviceStatTotal.
   ///
   /// In en, this message translates to:
-  /// **'Services'**
+  /// **'Total services'**
   String get serviceStatTotal;
 
   /// No description provided for @serviceStatCategories.
@@ -2271,6 +2271,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancelled'**
   String get apptStatCancelled;
+
+  /// No description provided for @productStatTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total products'**
+  String get productStatTotal;
+
+  /// No description provided for @productStatActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get productStatActive;
+
+  /// No description provided for @productStatLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get productStatLow;
+
+  /// No description provided for @productStatOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get productStatOut;
+
+  /// No description provided for @notifTabAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All ({n})'**
+  String notifTabAll(String n);
+
+  /// No description provided for @notifTabUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread ({n})'**
+  String notifTabUnread(String n);
+
+  /// No description provided for @notifNoUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'No unread notifications'**
+  String get notifNoUnread;
+
+  /// No description provided for @settingsSharedWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared web page'**
+  String get settingsSharedWeb;
+
+  /// No description provided for @settingsSharedWebSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Public booking page for customers'**
+  String get settingsSharedWebSub;
+
+  /// No description provided for @sharedWebPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Published'**
+  String get sharedWebPublished;
+
+  /// No description provided for @sharedWebDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Not published'**
+  String get sharedWebDraft;
+
+  /// No description provided for @sharedWebLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get sharedWebLinkCopied;
+
+  /// No description provided for @sharedWebPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish'**
+  String get sharedWebPublish;
+
+  /// No description provided for @sharedWebUnpublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpublish'**
+  String get sharedWebUnpublish;
+
+  /// No description provided for @sharedWebShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on the page'**
+  String get sharedWebShow;
+
+  /// No description provided for @sharedWebShowPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Show prices'**
+  String get sharedWebShowPrices;
+
+  /// No description provided for @sharedWebOnlineBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow online booking'**
+  String get sharedWebOnlineBooking;
+
+  /// No description provided for @sharedWebNeedsApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings need approval'**
+  String get sharedWebNeedsApproval;
+
+  /// No description provided for @sharedWebDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get sharedWebDescription;
 }
 
 class _AppLocalizationsDelegate

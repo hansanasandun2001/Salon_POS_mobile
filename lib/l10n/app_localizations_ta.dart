@@ -517,7 +517,7 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get serviceStatTotal => 'சேவைகள்';
+  String get serviceStatTotal => 'மொத்த சேவைகள்';
 
   @override
   String get serviceStatCategories => 'வகைகள்';
@@ -1156,4 +1156,65 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get apptStatCancelled => 'ரத்து';
+
+  @override
+  String get productStatTotal => 'மொத்த பொருட்கள்';
+
+  @override
+  String get productStatActive => 'செயலில்';
+
+  @override
+  String get productStatLow => 'குறைந்த இருப்பு';
+
+  @override
+  String get productStatOut => 'இருப்பு இல்லை';
+
+  @override
+  String notifTabAll(String n) {
+    return 'அனைத்தும் ($n)';
+  }
+
+  @override
+  String notifTabUnread(String n) {
+    return 'படிக்காதவை ($n)';
+  }
+
+  @override
+  String get notifNoUnread => 'படிக்காத அறிவிப்புகள் இல்லை';
+
+  @override
+  String get settingsSharedWeb => 'பகிரப்பட்ட வலைப்பக்கம்';
+
+  @override
+  String get settingsSharedWebSub => 'வாடிக்கையாளர்களுக்கான பொது பக்கம்';
+
+  @override
+  String get sharedWebPublished => 'வெளியிடப்பட்டது';
+
+  @override
+  String get sharedWebDraft => 'வெளியிடவில்லை';
+
+  @override
+  String get sharedWebLinkCopied => 'இணைப்பு நகலெடுக்கப்பட்டது';
+
+  @override
+  String get sharedWebPublish => 'வெளியிடு';
+
+  @override
+  String get sharedWebUnpublish => 'வெளியீட்டை நிறுத்து';
+
+  @override
+  String get sharedWebShow => 'பக்கத்தில் காட்டு';
+
+  @override
+  String get sharedWebShowPrices => 'விலைகளை காட்டு';
+
+  @override
+  String get sharedWebOnlineBooking => 'ஆன்லைன் முன்பதிவு அனுமதி';
+
+  @override
+  String get sharedWebNeedsApproval => 'முன்பதிவுக்கு ஒப்புதல் தேவை';
+
+  @override
+  String get sharedWebDescription => 'விளக்கம்';
 }

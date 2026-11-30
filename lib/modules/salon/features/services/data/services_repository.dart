@@ -29,6 +29,10 @@ class ServicesRepository {
     return parsePage(raw, ServiceItem.fromJson);
   }
 
+  /// `{totalServices, categoriesCount, activeServices, inactiveServices}`.
+  Future<Map<String, dynamic>> stats() =>
+      _client.get<Map<String, dynamic>>('$_base/stats');
+
   Future<List<OptionItem>> categories() async {
     final raw = await _client.get<dynamic>('$_base/categories');
     return parsePage(raw, OptionItem.fromJson).items;

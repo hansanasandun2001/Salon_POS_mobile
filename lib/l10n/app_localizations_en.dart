@@ -514,7 +514,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get serviceStatTotal => 'Services';
+  String get serviceStatTotal => 'Total services';
 
   @override
   String get serviceStatCategories => 'Categories';
@@ -1157,4 +1157,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get apptStatCancelled => 'Cancelled';
+
+  @override
+  String get productStatTotal => 'Total products';
+
+  @override
+  String get productStatActive => 'Active';
+
+  @override
+  String get productStatLow => 'Low stock';
+
+  @override
+  String get productStatOut => 'Out of stock';
+
+  @override
+  String notifTabAll(String n) {
+    return 'All ($n)';
+  }
+
+  @override
+  String notifTabUnread(String n) {
+    return 'Unread ($n)';
+  }
+
+  @override
+  String get notifNoUnread => 'No unread notifications';
+
+  @override
+  String get settingsSharedWeb => 'Shared web page';
+
+  @override
+  String get settingsSharedWebSub => 'Public booking page for customers';
+
+  @override
+  String get sharedWebPublished => 'Published';
+
+  @override
+  String get sharedWebDraft => 'Not published';
+
+  @override
+  String get sharedWebLinkCopied => 'Link copied';
+
+  @override
+  String get sharedWebPublish => 'Publish';
+
+  @override
+  String get sharedWebUnpublish => 'Unpublish';
+
+  @override
+  String get sharedWebShow => 'Show on the page';
+
+  @override
+  String get sharedWebShowPrices => 'Show prices';
+
+  @override
+  String get sharedWebOnlineBooking => 'Allow online booking';
+
+  @override
+  String get sharedWebNeedsApproval => 'Bookings need approval';
+
+  @override
+  String get sharedWebDescription => 'Description';
 }

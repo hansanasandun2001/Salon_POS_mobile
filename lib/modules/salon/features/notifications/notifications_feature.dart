@@ -88,11 +88,19 @@ final unreadNotificationsProvider = Provider<int>(
 
 /// Header bell page. Tap a row to mark it read; "Mark all" in the app bar.
 /// (Remove / clear are local-only in the web; the backend has no delete.)
-class NotificationsScreen extends ConsumerWidget {
+class NotificationsScreen extends ConsumerStatefulWidget {
   const NotificationsScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<NotificationsScreen> createState() =>
+      _NotificationsScreenState();
+}
+
+class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
+  bool _unreadOnly = false;
+
+  @override
+  Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final async = ref.watch(notificationsProvider);
     final repo = ref.read(notificationsRepositoryProvider);
@@ -128,65 +136,107 @@ class NotificationsScreen extends ConsumerWidget {
           retryLabel: t.retry,
           onRetry: () => ref.invalidate(notificationsProvider),
         ),
-        data: (box) => box.items.isEmpty
-            ? EmptyView(
-                icon: Icons.notifications_none_rounded,
-                title: t.notifNone,
-                message: t.notifNoneMessage,
-              )
-            : RefreshIndicator(
-                onRefresh: () async =>
-                    ref.refresh(notificationsProvider.future),
-                child: ListView.separated(
-                  padding: const EdgeInsets.all(AppSpacing.screenPadding),
-                  itemCount: box.items.length,
-                  separatorBuilder: (_, _) =>
-                      const SizedBox(height: AppSpacing.sm),
-                  itemBuilder: (_, i) {
-                    final n = box.items[i];
-                    return AppCard(
-                      onTap: n.read
-                          ? null
-                          : () => run(() => repo.markRead(n.id)),
-                      color: n.read ? AppColors.surface : AppColors.petal,
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(n.icon, color: AppColors.plum),
-                          const SizedBox(width: AppSpacing.md),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  n.title,
-                                  style: AppTextStyles.body.copyWith(
-                                    fontWeight: n.read
-                                        ? FontWeight.w400
-                                        : FontWeight.w700,
-                                  ),
-                                ),
-                                Text(n.message, style: AppTextStyles.bodySmall),
-                                Text(
-                                  n.timestamp.length >= 16
-                                      ? n.timestamp
-                                            .substring(0, 16)
-                                            .replaceAll('T', ' ')
-                                      : n.timestamp,
-                                  style: AppTextStyles.label.copyWith(
-                                    color: AppColors.inkMuted,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
+        data: (box) {
+          final shown = _unreadOnly
+              ? box.items.where((n) => !n.read).toList()
+              : box.items;
+          return Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.screenPadding,
+                  AppSpacing.sm,
+                  AppSpacing.screenPadding,
+                  0,
+                ),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: SegmentedButton<bool>(
+                    showSelectedIcon: false,
+                    segments: [
+                      ButtonSegment(
+                        value: false,
+                        label: Text(t.notifTabAll('${box.items.length}')),
                       ),
-                    );
-                  },
+                      ButtonSegment(
+                        value: true,
+                        label: Text(t.notifTabUnread('${box.unread}')),
+                      ),
+                    ],
+                    selected: {_unreadOnly},
+                    onSelectionChanged: (s) =>
+                        setState(() => _unreadOnly = s.first),
+                  ),
                 ),
               ),
+              Expanded(child: _list(t, box, shown, run, repo)),
+            ],
+          );
+        },
       ),
     );
+  }
+
+  Widget _list(
+    AppLocalizations t,
+    NotificationBox box,
+    List<AppNotification> shown,
+    Future<void> Function(Future<void> Function()) run,
+    NotificationsRepository repo,
+  ) {
+    return shown.isEmpty
+        ? EmptyView(
+            icon: Icons.notifications_none_rounded,
+            title: box.items.isEmpty ? t.notifNone : t.notifNoUnread,
+            message: box.items.isEmpty ? t.notifNoneMessage : null,
+          )
+        : RefreshIndicator(
+            onRefresh: () async => ref.refresh(notificationsProvider.future),
+            child: ListView.separated(
+              padding: const EdgeInsets.all(AppSpacing.screenPadding),
+              itemCount: shown.length,
+              separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm),
+              itemBuilder: (_, i) {
+                final n = shown[i];
+                return AppCard(
+                  onTap: n.read ? null : () => run(() => repo.markRead(n.id)),
+                  color: n.read ? AppColors.surface : AppColors.petal,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(n.icon, color: AppColors.plum),
+                      const SizedBox(width: AppSpacing.md),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              n.title,
+                              style: AppTextStyles.body.copyWith(
+                                fontWeight: n.read
+                                    ? FontWeight.w400
+                                    : FontWeight.w700,
+                              ),
+                            ),
+                            Text(n.message, style: AppTextStyles.bodySmall),
+                            Text(
+                              n.timestamp.length >= 16
+                                  ? n.timestamp
+                                        .substring(0, 16)
+                                        .replaceAll('T', ' ')
+                                  : n.timestamp,
+                              style: AppTextStyles.label.copyWith(
+                                color: AppColors.inkMuted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          );
   }
 }

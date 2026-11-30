@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/data/json_read.dart';
 import 'package:pos/core/data/option_item.dart';
 import 'package:pos/core/data/paged.dart';
 import 'package:pos/core/network/api_client.dart';
@@ -68,6 +69,17 @@ final servicesProvider =
       ServicesNotifier,
       PagedState<ServiceItem>
     >(ServicesNotifier.new);
+
+/// Total / categories / active / inactive (server `services/stats`).
+final serviceStatsProvider = FutureProvider.autoDispose<List<int>>((ref) async {
+  final j = await ref.watch(servicesRepositoryProvider).stats();
+  return [
+    J.integer(j, ['totalServices']),
+    J.integer(j, ['categoriesCount']),
+    J.integer(j, ['activeServices']),
+    J.integer(j, ['inactiveServices']),
+  ];
+});
 
 final serviceCategoriesProvider = FutureProvider.autoDispose<List<OptionItem>>(
   (ref) => ref.watch(servicesRepositoryProvider).categories(),

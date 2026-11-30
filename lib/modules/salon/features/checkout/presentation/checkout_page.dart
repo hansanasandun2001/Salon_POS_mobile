@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/network/api_client.dart';
+import 'package:pos/core/sync/connectivity.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
@@ -207,8 +208,10 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.screenPadding),
         children: [
-          InfoBanner(message: t.coOnlineOnly, kind: BannerKind.warning),
-          const SizedBox(height: AppSpacing.md),
+          if (!(ref.watch(isOnlineProvider).value ?? true)) ...[
+            InfoBanner(message: t.coOnlineOnly, kind: BannerKind.warning),
+            const SizedBox(height: AppSpacing.md),
+          ],
           if (widget.embedded && widget.appointment == null)
             _picked == null
                 ? OutlinedButton.icon(

@@ -211,7 +211,7 @@ Lists: query `page`, `page_size`, `search` + filters. Response `{items:[...], pa
 | Settings | `GET/PUT settings/general` `{salon_name,phone,email,address,tax_rate,opening_time,closing_time,...}`; `GET referrals/summary` | typed |
 | Profile | `GET /api/v1/auth/me` (memberships), `POST /api/v1/auth/switch-salon {salon_id}` | typed |
 
-Not in the app yet: logo upload, shared-web, refunds, staff roles/permission editor, invoice PDF download, `POST ledger/income|transactions`.
+Not in the app yet: logo upload, refunds, staff roles/permission editor, invoice PDF download, `POST ledger/income|transactions`.
 
 
 ---

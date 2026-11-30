@@ -191,7 +191,7 @@
       }
     }
   },
-  "serviceStatTotal": "Services",
+  "serviceStatTotal": "Total services",
   "serviceStatCategories": "Categories",
   "serviceStatActive": "Active",
   "serviceStatInactive": "Inactive",
@@ -441,5 +441,38 @@
   "apptStatToday": "Today",
   "apptStatTotal": "Total",
   "apptStatUpcoming": "Upcoming",
-  "apptStatCancelled": "Cancelled"
+  "apptStatCancelled": "Cancelled",
+  "productStatTotal": "Total products",
+  "productStatActive": "Active",
+  "productStatLow": "Low stock",
+  "productStatOut": "Out of stock",
+  "notifTabAll": "All ({n})",
+  "@notifTabAll": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTabUnread": "Unread ({n})",
+  "@notifTabUnread": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "notifNoUnread": "No unread notifications",
+  "settingsSharedWeb": "Shared web page",
+  "settingsSharedWebSub": "Public booking page for customers",
+  "sharedWebPublished": "Published",
+  "sharedWebDraft": "Not published",
+  "sharedWebLinkCopied": "Link copied",
+  "sharedWebPublish": "Publish",
+  "sharedWebUnpublish": "Unpublish",
+  "sharedWebShow": "Show on the page",
+  "sharedWebShowPrices": "Show prices",
+  "sharedWebOnlineBooking": "Allow online booking",
+  "sharedWebNeedsApproval": "Bookings need approval",
+  "sharedWebDescription": "Description"
 }
