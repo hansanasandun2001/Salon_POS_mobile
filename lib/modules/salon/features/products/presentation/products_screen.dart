@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/theme/app_spacing.dart';
+import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/core/utils/money.dart';
+import 'package:pos/core/widgets/display_row.dart';
 import 'package:pos/core/widgets/list_row_card.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
 import 'package:pos/core/widgets/lists/confirm_dialog.dart';
@@ -127,51 +129,85 @@ class ProductsScreen extends ConsumerWidget {
             Money.format(p.sellingPrice),
           ].join(' · '),
           trailing: status(p),
-          onTap: !canManage
-              ? null
-              : () => showModalBottomSheet<void>(
-                  context: context,
-                  showDragHandle: true,
-                  builder: (ctx) => SafeArea(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        _Action(
-                          ctx,
-                          Icons.edit_outlined,
-                          t.commonEdit,
-                          () => open(p),
-                        ),
-                        _Action(
-                          ctx,
-                          Icons.add_box_outlined,
-                          t.productStockIn,
-                          () => stock(p, adjust: false),
-                        ),
-                        _Action(
-                          ctx,
-                          Icons.tune_rounded,
-                          t.productAdjust,
-                          () => stock(p, adjust: true),
-                        ),
-                        _Action(
-                          ctx,
-                          p.isActive
-                              ? Icons.toggle_off_outlined
-                              : Icons.toggle_on_outlined,
-                          p.isActive ? t.commonInactive : t.commonActive,
-                          () => run(() => repo.toggle(p.id)),
-                        ),
-                        _Action(
-                          ctx,
-                          Icons.delete_outline_rounded,
-                          t.commonDelete,
-                          () => remove(p),
-                        ),
-                      ],
-                    ),
-                  ),
+          onTap: () => showModalBottomSheet<void>(
+            context: context,
+            showDragHandle: true,
+            isScrollControlled: true,
+            builder: (ctx) => SafeArea(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.screenPadding,
                 ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(p.name, style: AppTextStyles.section),
+                    const SizedBox(height: AppSpacing.sm),
+                    status(p),
+                    if (p.sku.isNotEmpty)
+                      DisplayRow(label: t.productSku, value: p.sku),
+                    if (p.category.isNotEmpty)
+                      DisplayRow(label: t.commonCategory, value: p.category),
+                    if (p.brand.isNotEmpty)
+                      DisplayRow(label: t.productBrand, value: p.brand),
+                    DisplayRow(
+                      label: t.productSelling,
+                      value: Money.format(p.sellingPrice),
+                    ),
+                    if (canManage)
+                      DisplayRow(
+                        label: t.productCost,
+                        value: Money.format(p.costPrice),
+                      ),
+                    DisplayRow(label: t.productStock, value: '${p.stock}'),
+                    DisplayRow(
+                      label: t.productLowLevel,
+                      value: '${p.lowStockLevel}',
+                    ),
+                    if (p.supplier.isNotEmpty)
+                      DisplayRow(label: t.productSupplier, value: p.supplier),
+                    if (canManage) ...[
+                      const Divider(),
+                      _Action(
+                        ctx,
+                        Icons.edit_outlined,
+                        t.commonEdit,
+                        () => open(p),
+                      ),
+                      _Action(
+                        ctx,
+                        Icons.add_box_outlined,
+                        t.productStockIn,
+                        () => stock(p, adjust: false),
+                      ),
+                      _Action(
+                        ctx,
+                        Icons.tune_rounded,
+                        t.productAdjust,
+                        () => stock(p, adjust: true),
+                      ),
+                      _Action(
+                        ctx,
+                        p.isActive
+                            ? Icons.toggle_off_outlined
+                            : Icons.toggle_on_outlined,
+                        p.isActive ? t.commonInactive : t.commonActive,
+                        () => run(() => repo.toggle(p.id)),
+                      ),
+                      _Action(
+                        ctx,
+                        Icons.delete_outline_rounded,
+                        t.commonDelete,
+                        () => remove(p),
+                      ),
+                    ],
+                    const SizedBox(height: AppSpacing.md),
+                  ],
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );

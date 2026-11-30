@@ -347,5 +347,13 @@
   "referralTotal": "பரிந்துரைகள்",
   "referralSuccessful": "வெற்றிகரமான",
   "referralFreeMonths": "பெற்ற இலவச மாதங்கள்",
-  "referralRecent": "சமீபத்திய பரிந்துரைகள்"
+  "referralRecent": "சமீபத்திய பரிந்துரைகள்",
+  "coPickAppt": "முன்பதிவைத் தேர்ந்தெடுக்கவும் (விருப்பம்)",
+  "coPickApptTitle": "திறந்த முன்பதிவுகள்",
+  "coNoOpenAppts": "பணம் செலுத்த காத்திருக்கும் முன்பதிவுகள் இல்லை.",
+  "coClearAppt": "முன்பதிவை நீக்கு",
+  "settingsBusinessHours": "வணிக நேரம்",
+  "settingsClosed": "மூடப்பட்டுள்ளது",
+  "settingsCurrency": "நாணயம்",
+  "settingsTimeZone": "நேர மண்டலம்"
 }

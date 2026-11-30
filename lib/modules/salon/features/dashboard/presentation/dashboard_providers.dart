@@ -39,6 +39,12 @@ final productChartPeriodProvider =
       () => DashboardPeriodNotifier(DashboardPeriod.last7Days),
     );
 
+/// Chip on Top Services / Top Products / Payment Types (web default: 30 days).
+final breakdownPeriodProvider =
+    NotifierProvider<DashboardPeriodNotifier, DashboardPeriod>(
+      () => DashboardPeriodNotifier(DashboardPeriod.last30Days),
+    );
+
 /// What this user may see on the dashboard (owner = everything).
 final dashboardAccessProvider = Provider<DashboardAccess>((ref) {
   final p = ref.watch(permissionsProvider);
@@ -73,17 +79,17 @@ final productOrdersProvider = FutureProvider.autoDispose<List<OrdersPoint>>(
 final topServicesProvider = FutureProvider.autoDispose<List<RankedItem>>(
   (ref) => ref
       .watch(dashboardRepositoryProvider)
-      .topServices(ref.watch(dashboardPeriodProvider)),
+      .topServices(ref.watch(breakdownPeriodProvider)),
 );
 
 final topProductsProvider = FutureProvider.autoDispose<List<RankedItem>>(
   (ref) => ref
       .watch(dashboardRepositoryProvider)
-      .topProducts(ref.watch(dashboardPeriodProvider)),
+      .topProducts(ref.watch(breakdownPeriodProvider)),
 );
 
 final paymentTypesProvider = FutureProvider.autoDispose<List<PaymentSlice>>(
   (ref) => ref
       .watch(dashboardRepositoryProvider)
-      .paymentTypes(ref.watch(dashboardPeriodProvider)),
+      .paymentTypes(ref.watch(breakdownPeriodProvider)),
 );

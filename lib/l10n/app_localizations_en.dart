@@ -1107,4 +1107,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get referralRecent => 'Recent referrals';
+
+  @override
+  String get coPickAppt => 'Select an appointment (optional)';
+
+  @override
+  String get coPickApptTitle => 'Open appointments';
+
+  @override
+  String get coNoOpenAppts => 'No appointments waiting for checkout.';
+
+  @override
+  String get coClearAppt => 'Remove appointment';
+
+  @override
+  String get settingsBusinessHours => 'Business hours';
+
+  @override
+  String get settingsClosed => 'Closed';
+
+  @override
+  String get settingsCurrency => 'Currency';
+
+  @override
+  String get settingsTimeZone => 'Time zone';
 }

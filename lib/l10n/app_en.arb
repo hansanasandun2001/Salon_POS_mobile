@@ -420,5 +420,13 @@
   "referralTotal": "Referrals",
   "referralSuccessful": "Successful",
   "referralFreeMonths": "Free months earned",
-  "referralRecent": "Recent referrals"
+  "referralRecent": "Recent referrals",
+  "coPickAppt": "Select an appointment (optional)",
+  "coPickApptTitle": "Open appointments",
+  "coNoOpenAppts": "No appointments waiting for checkout.",
+  "coClearAppt": "Remove appointment",
+  "settingsBusinessHours": "Business hours",
+  "settingsClosed": "Closed",
+  "settingsCurrency": "Currency",
+  "settingsTimeZone": "Time zone"
 }

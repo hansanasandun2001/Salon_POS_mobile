@@ -1101,4 +1101,28 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get referralRecent => 'මෑත නිර්දේශ';
+
+  @override
+  String get coPickAppt => 'වෙන්කිරීමක් තෝරන්න (අමතර)';
+
+  @override
+  String get coPickApptTitle => 'විවෘත වෙන්කිරීම්';
+
+  @override
+  String get coNoOpenAppts => 'ගෙවීමට ඉතිරි වෙන්කිරීම් නැත.';
+
+  @override
+  String get coClearAppt => 'වෙන්කිරීම ඉවත් කරන්න';
+
+  @override
+  String get settingsBusinessHours => 'වැඩ කරන වේලාවන්';
+
+  @override
+  String get settingsClosed => 'වසා ඇත';
+
+  @override
+  String get settingsCurrency => 'මුදල් ඒකකය';
+
+  @override
+  String get settingsTimeZone => 'වේලා කලාපය';
 }

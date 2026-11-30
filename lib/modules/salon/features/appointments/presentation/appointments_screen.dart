@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/theme/app_spacing.dart';
+import 'package:pos/core/theme/app_text_styles.dart';
+import 'package:pos/core/utils/money.dart';
 import 'package:pos/core/widgets/list_row_card.dart';
 import 'package:pos/core/widgets/lists/debounced_search.dart';
 import 'package:pos/core/widgets/lists/filter_chips.dart';
@@ -122,13 +124,24 @@ class AppointmentsScreen extends ConsumerWidget {
         itemBuilder: (context, a) => ListRowCard(
           title: a.customerName.isEmpty ? a.number : a.customerName,
           subtitle: [
+            a.number,
             '${a.date} ${formatApiTime(a.startTime)}'.trim(),
             a.services.map((s) => s.name).join(', '),
             a.staffName,
           ].where((e) => e.isNotEmpty).join(' · '),
-          trailing: StatusChip(
-            label: appointmentStatusLabel(t, a.status),
-            kind: appointmentStatusKind(a.status),
+          trailing: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              StatusChip(
+                label: appointmentStatusLabel(t, a.status),
+                kind: appointmentStatusKind(a.status),
+              ),
+              if (a.total > 0) ...[
+                const SizedBox(height: AppSpacing.xs),
+                Text(Money.format(a.total), style: AppTextStyles.bodySmall),
+              ],
+            ],
           ),
           onTap: () async {
             if (await pushPage<bool>(

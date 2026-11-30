@@ -5,6 +5,7 @@ import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/core/utils/validators.dart';
 import 'package:pos/core/widgets/app_header_bar.dart';
 import 'package:pos/core/widgets/app_text_field.dart';
+import 'package:pos/core/widgets/display_row.dart';
 import 'package:pos/core/widgets/error_view.dart';
 import 'package:pos/core/widgets/lists/app_form_page.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
@@ -57,6 +58,7 @@ class _FormState extends ConsumerState<_Form> {
   late final _close = TextEditingController(text: widget.initial.closing);
   bool _showErrors = false;
   bool _saving = false;
+  late List<BusinessDay> _hours = widget.initial.hours;
 
   @override
   void dispose() {
@@ -91,6 +93,7 @@ class _FormState extends ConsumerState<_Form> {
               taxRate: num.parse(_tax.text.trim()),
               opening: _open.text.trim(),
               closing: _close.text.trim(),
+              hours: _hours,
             ),
           );
       ref.invalidate(generalSettingsProvider);
@@ -117,6 +120,57 @@ class _FormState extends ConsumerState<_Form> {
             '${picked.hour.toString().padLeft(2, '0')}:${picked.minute.toString().padLeft(2, '0')}:00',
       );
     }
+  }
+
+  String _hhmm(String v) => v.length >= 5 ? v.substring(0, 5) : v;
+
+  Future<void> _pickDayTime(int i, {required bool open}) async {
+    final d = _hours[i];
+    final p = (open ? d.opening : d.closing).split(':');
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(
+        hour: int.tryParse(p.first) ?? 9,
+        minute: p.length > 1 ? int.tryParse(p[1]) ?? 0 : 0,
+      ),
+    );
+    if (picked == null) return;
+    final v =
+        '${picked.hour.toString().padLeft(2, '0')}:${picked.minute.toString().padLeft(2, '0')}';
+    setState(() {
+      _hours = [..._hours]
+        ..[i] = open ? d.copyWith(opening: v) : d.copyWith(closing: v);
+    });
+  }
+
+  Widget _dayRow(AppLocalizations t, int i) {
+    final d = _hours[i];
+    return Row(
+      children: [
+        Expanded(child: Text(d.dayName, style: AppTextStyles.body)),
+        if (d.isClosed)
+          Text(t.settingsClosed, style: AppTextStyles.bodySmall)
+        else ...[
+          TextButton(
+            onPressed: _saving ? null : () => _pickDayTime(i, open: true),
+            child: Text(_hhmm(d.opening)),
+          ),
+          const Text('-'),
+          TextButton(
+            onPressed: _saving ? null : () => _pickDayTime(i, open: false),
+            child: Text(_hhmm(d.closing)),
+          ),
+        ],
+        Switch(
+          value: !d.isClosed,
+          onChanged: _saving
+              ? null
+              : (open) => setState(() {
+                  _hours = [..._hours]..[i] = d.copyWith(isClosed: !open);
+                }),
+        ),
+      ],
+    );
   }
 
   @override
@@ -184,6 +238,20 @@ class _FormState extends ConsumerState<_Form> {
           trailing: const Icon(Icons.schedule_rounded),
           onTap: _saving ? null : () => _pickTime(_close),
         ),
+        if (_hours.isNotEmpty) ...[
+          Text(t.settingsBusinessHours, style: AppTextStyles.section),
+          for (var i = 0; i < _hours.length; i++) _dayRow(t, i),
+        ],
+        if (widget.initial.currency.isNotEmpty)
+          DisplayRow(
+            label: t.settingsCurrency,
+            value: widget.initial.currency,
+          ),
+        if (widget.initial.timeZone.isNotEmpty)
+          DisplayRow(
+            label: t.settingsTimeZone,
+            value: widget.initial.timeZone,
+          ),
       ],
     );
   }

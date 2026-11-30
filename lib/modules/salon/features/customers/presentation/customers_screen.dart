@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/auth/permissions.dart';
+import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
+import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/core/utils/money.dart';
 import 'package:pos/core/widgets/list_row_card.dart';
 import 'package:pos/core/widgets/lists/debounced_search.dart';
@@ -86,8 +88,23 @@ class CustomersScreen extends ConsumerWidget {
         ),
         itemBuilder: (context, c) => ListRowCard(
           title: c.name,
-          subtitle: c.phone,
-          trailing: c.totalSpent > 0 ? Text(Money.format(c.totalSpent)) : null,
+          subtitle: [
+            c.phone,
+            if (c.email != null) c.email!,
+          ].where((e) => e.isNotEmpty).join(' · '),
+          trailing: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              if (c.totalSpent > 0) Text(Money.format(c.totalSpent)),
+              Text(
+                '${c.totalVisits} ${t.customerVisits}',
+                style: AppTextStyles.bodySmall.copyWith(
+                  color: AppColors.inkMuted,
+                ),
+              ),
+            ],
+          ),
           onTap: () async {
             if (await pushPage<bool>(
                   context,

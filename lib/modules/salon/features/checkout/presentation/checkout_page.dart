@@ -9,11 +9,14 @@ import 'package:pos/core/utils/money.dart';
 import 'package:pos/core/widgets/app_button.dart';
 import 'package:pos/core/widgets/app_header_bar.dart';
 import 'package:pos/core/widgets/app_text_field.dart';
+import 'package:pos/core/widgets/error_view.dart';
 import 'package:pos/core/widgets/info_banner.dart';
+import 'package:pos/core/widgets/loading_view.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
 import 'package:pos/core/widgets/lists/push_page.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/salon/features/appointments/domain/appointment.dart';
+import 'package:pos/modules/salon/features/appointments/presentation/appointments_providers.dart';
 import 'package:pos/modules/salon/features/checkout/data/checkout_repository.dart';
 import 'package:pos/modules/salon/features/checkout/domain/checkout_models.dart';
 import 'package:pos/modules/salon/features/checkout/presentation/catalog_picker_sheet.dart';
@@ -47,8 +50,9 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
   bool _includeAppointment = true;
   String _method = 'cash';
   bool _submitting = false;
+  Appointment? _picked;
 
-  Appointment? get _appt => widget.appointment;
+  Appointment? get _appt => widget.appointment ?? _picked;
 
   @override
   void initState() {
@@ -113,6 +117,28 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
     _lines = [..._lines]..[i] = l.withQuantity(q);
   }
 
+  Future<void> _pickAppointment() async {
+    final a = await showModalBottomSheet<Appointment>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => const _OpenAppointmentsSheet(),
+    );
+    if (a == null || !mounted) return;
+    setState(() {
+      _picked = a;
+      _includeAppointment = true;
+      _name.text = a.customerName;
+      _phone.text = a.customerPhone;
+    });
+  }
+
+  void _clearAppointment() => setState(() {
+    _picked = null;
+    _name.clear();
+    _phone.clear();
+  });
+
   Future<void> _submit() async {
     final totals = _totals;
     if (!totals.canComplete) return;
@@ -138,10 +164,11 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
         ReceiptPage(invoice: invoice, change: change),
       );
       if (!mounted) return;
-      if (_appt != null) {
+      if (widget.appointment != null) {
         Navigator.of(context).pop(true);
       } else {
         setState(() {
+          _picked = null;
           _lines = [];
           _submitting = false;
           _discount.clear();
@@ -181,6 +208,25 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
         padding: const EdgeInsets.all(AppSpacing.screenPadding),
         children: [
           InfoBanner(message: t.coOnlineOnly, kind: BannerKind.warning),
+          const SizedBox(height: AppSpacing.md),
+          if (widget.embedded && widget.appointment == null)
+            _picked == null
+                ? OutlinedButton.icon(
+                    onPressed: _submitting ? null : _pickAppointment,
+                    icon: const Icon(Icons.event_available_outlined),
+                    label: Text(t.coPickAppt),
+                  )
+                : ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.event_available_outlined),
+                    title: Text(_picked!.number),
+                    subtitle: Text(_picked!.customerName),
+                    trailing: IconButton(
+                      tooltip: t.coClearAppt,
+                      icon: const Icon(Icons.close_rounded),
+                      onPressed: _submitting ? null : _clearAppointment,
+                    ),
+                  ),
           const SizedBox(height: AppSpacing.md),
           AppTextField(
             label: t.coCustomerOptional,
@@ -237,6 +283,21 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
               enabled: !_submitting,
               errorText: totals.discountOk ? null : t.coDiscountTooBig,
               onChanged: (_) => setState(() {}),
+            ),
+            Wrap(
+              spacing: AppSpacing.sm,
+              children: [
+                for (final pct in const [5, 10, 15])
+                  ActionChip(
+                    label: Text('$pct%'),
+                    onPressed: _submitting || totals.subtotal <= 0
+                        ? null
+                        : () => setState(
+                            () => _discount.text =
+                                '${(totals.subtotal * pct / 100).round()}',
+                          ),
+                  ),
+              ],
             ),
             const SizedBox(height: AppSpacing.md),
           ],
@@ -352,6 +413,73 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
           Text(
             value < 0 ? '-${Money.format(-value)}' : Money.format(value),
             style: style,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
+/// Bookings that can still be paid (Approved / In Progress, no invoice).
+final _openAppointmentsProvider =
+    FutureProvider.autoDispose<List<Appointment>>((ref) async {
+      final repo = ref.watch(appointmentsRepositoryProvider);
+      final pages = await Future.wait([
+        repo.list(page: 1, pageSize: 50, status: AppointmentStatus.approved),
+        repo.list(page: 1, pageSize: 50, status: AppointmentStatus.inProgress),
+      ]);
+      return [
+        for (final p in pages)
+          for (final a in p.items)
+            if (a.canCheckout) a,
+      ];
+    });
+
+class _OpenAppointmentsSheet extends ConsumerWidget {
+  const _OpenAppointmentsSheet();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context);
+    final async = ref.watch(_openAppointmentsProvider);
+    return SizedBox(
+      height: MediaQuery.sizeOf(context).height * 0.7,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.screenPadding),
+            child: Text(t.coPickApptTitle, style: AppTextStyles.section),
+          ),
+          Expanded(
+            child: async.when(
+              loading: () => const LoadingView(),
+              error: (e, _) => ErrorView(
+                message: errorText(context, e),
+                retryLabel: t.retry,
+                onRetry: () => ref.invalidate(_openAppointmentsProvider),
+              ),
+              data: (list) => list.isEmpty
+                  ? Center(child: Text(t.coNoOpenAppts))
+                  : ListView(
+                      children: [
+                        for (final a in list)
+                          ListTile(
+                            title: Text(a.customerName),
+                            subtitle: Text(
+                              [
+                                a.number,
+                                a.date,
+                                a.services.map((s) => s.name).join(', '),
+                              ].where((e) => e.isNotEmpty).join(' · '),
+                            ),
+                            trailing: Text(Money.format(a.total)),
+                            onTap: () => Navigator.of(context).pop(a),
+                          ),
+                      ],
+                    ),
+            ),
           ),
         ],
       ),

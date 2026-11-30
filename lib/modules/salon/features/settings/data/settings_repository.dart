@@ -4,6 +4,48 @@ import 'package:pos/core/data/option_item.dart';
 import 'package:pos/core/data/paged.dart';
 import 'package:pos/core/network/api_client.dart';
 
+/// One weekday of the opening hours (`day_of_week` 0 = Monday).
+class BusinessDay {
+  const BusinessDay({
+    required this.dayOfWeek,
+    required this.dayName,
+    this.opening = '09:00',
+    this.closing = '18:00',
+    this.isClosed = false,
+  });
+
+  final int dayOfWeek;
+  final String dayName;
+  final String opening;
+  final String closing;
+  final bool isClosed;
+
+  BusinessDay copyWith({String? opening, String? closing, bool? isClosed}) =>
+      BusinessDay(
+        dayOfWeek: dayOfWeek,
+        dayName: dayName,
+        opening: opening ?? this.opening,
+        closing: closing ?? this.closing,
+        isClosed: isClosed ?? this.isClosed,
+      );
+
+  factory BusinessDay.fromJson(Map<String, dynamic> j) => BusinessDay(
+    dayOfWeek: J.integer(j, ['day_of_week']),
+    dayName: J.str(j, ['day_name']),
+    opening: J.str(j, ['opening_time'], '09:00'),
+    closing: J.str(j, ['closing_time'], '18:00'),
+    isClosed: J.boolean(j, ['is_closed']),
+  );
+
+  Map<String, dynamic> toJson() => {
+    'day_of_week': dayOfWeek,
+    'day_name': dayName,
+    'opening_time': opening,
+    'closing_time': closing,
+    'is_closed': isClosed,
+  };
+}
+
 class GeneralSettings {
   const GeneralSettings({
     this.name = '',
@@ -13,6 +55,9 @@ class GeneralSettings {
     this.taxRate = 0,
     this.opening = '',
     this.closing = '',
+    this.currency = '',
+    this.timeZone = '',
+    this.hours = const [],
   });
 
   final String name;
@@ -22,6 +67,9 @@ class GeneralSettings {
   final num taxRate;
   final String opening;
   final String closing;
+  final String currency;
+  final String timeZone;
+  final List<BusinessDay> hours;
 
   factory GeneralSettings.fromJson(Map<String, dynamic> j) => GeneralSettings(
     name: J.str(j, ['salon_name']),
@@ -31,6 +79,9 @@ class GeneralSettings {
     taxRate: J.number(j, ['tax_rate']),
     opening: J.str(j, ['opening_time']),
     closing: J.str(j, ['closing_time']),
+    currency: J.str(j, ['currency']),
+    timeZone: J.str(j, ['time_zone']),
+    hours: J.list(j, ['business_hours']).map(BusinessDay.fromJson).toList(),
   );
 
   Map<String, dynamic> toJson() => {
@@ -41,6 +92,7 @@ class GeneralSettings {
     'tax_rate': taxRate,
     if (opening.isNotEmpty) 'opening_time': opening,
     if (closing.isNotEmpty) 'closing_time': closing,
+    if (hours.isNotEmpty) 'business_hours': [for (final h in hours) h.toJson()],
   };
 }
 

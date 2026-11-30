@@ -19,7 +19,13 @@ import 'package:pos/platform/shell/home_shell.dart';
 /// changes (login, logout, token refresh failed).
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
-  ref.listen(sessionProvider, (_, _) => refresh.value++);
+  GoRouter? routerRef;
+  ref.listen(sessionProvider, (prev, next) {
+    refresh.value++;
+    // Fresh sign-in always lands on the home tab (Dashboard), never on a
+    // page left over from the previous session (e.g. Profile).
+    if (prev?.value == null && next.value != null) routerRef?.go('/');
+  });
   ref.listen(localeProvider, (_, _) => refresh.value++);
   ref.listen(splashDoneProvider, (_, _) => refresh.value++);
   ref.onDispose(refresh.dispose);
@@ -66,6 +72,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
     ],
   );
+  routerRef = router;
   ref.onDispose(router.dispose);
   return router;
 });

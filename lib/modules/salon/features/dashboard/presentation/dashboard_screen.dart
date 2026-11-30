@@ -104,6 +104,7 @@ class _Sections extends ConsumerWidget {
               data: topServicesProvider,
               toRow: (r) => (r.name, r.count),
               color: AppColors.gradientOrange.last,
+              period: breakdownPeriodProvider,
             ),
           ],
           if (access.products) ...[
@@ -113,6 +114,7 @@ class _Sections extends ConsumerWidget {
               data: topProductsProvider,
               toRow: (r) => (r.name, r.count),
               color: AppColors.gradientBlue.last,
+              period: breakdownPeriodProvider,
             ),
           ],
           if (access.money) ...[
@@ -122,6 +124,7 @@ class _Sections extends ConsumerWidget {
               data: paymentTypesProvider,
               toRow: (r) => (_typeName(r.type), r.amount),
               color: AppColors.gradientGreen.last,
+              period: breakdownPeriodProvider,
               format: Money.format,
             ),
           ],

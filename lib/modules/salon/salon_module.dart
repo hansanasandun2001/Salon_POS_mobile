@@ -149,12 +149,6 @@ class SalonModule extends PosModule {
           label: (c) => AppLocalizations.of(c).navExpenses,
           permission: SalonPermissions.ledgerView,
         ),
-        DrawerItem(
-          path: transactionsPath,
-          icon: Icons.swap_horiz_rounded,
-          label: (c) => AppLocalizations.of(c).navTransactions,
-          permission: SalonPermissions.ledgerView,
-        ),
       ],
     ),
   ];

@@ -198,5 +198,9 @@ Hi team. We tested the live API with a real login. Everything we need works. The
 5. Staff "role" in GET /salon/staff is free text ("senior hair stylist") but GET /salon/staff/roles has values like "admin". Which value must POST/PUT staff send as role?
 6. Unknown query values: dashboard charts return 422 for period=week / last_7_days; we use from/to and it works. Please list the allowed period values.
 0. URGENT BUG: POST /api/v1/auth/refresh with a VALID refresh_token returns 500 Internal Server Error (a bad token gives 401, an empty body 422). Access tokens last 1 hour, so after 1 hour the app cannot renew and the user is kicked to login. Please fix.
+0b. URGENT BUG: POST /api/v1/salon/appointments returns 500 Internal Server Error for a valid body (customer_name, customer_phone, appointment_date, start_time "10:00:00", services[{service_id,name,unit_price,duration_minutes,quantity}], with or without assigned_staff_id). The app cannot create bookings until this is fixed.
+0c. Dashboard "today" looks like UTC: an invoice made at 22:03 UTC on 29 Nov (03:33 on 30 Nov in Sri Lanka) is not in "today" payment-types for 30 Nov. Please use the salon time_zone (Asia/Colombo) for today/week/month.
+0d. Dashboard top-services counts appointments, not invoiced services (our walk-in sale of "Aromatherapy Full Body Massage" does not show). Is that intended?
+0e. Notifications: only one item exists (payment, read:true). We could not test unread/mark-read because booking notifications could not be created (see 0b). Please confirm POST /notifications/{id}/read is saved per user.
 7. POST /salon/invoices/checkout works (INV-2026-0001). Please confirm the app should send customer_name + customer_phone for walk-ins, and that stock is reduced for products.
 ```

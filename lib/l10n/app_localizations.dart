@@ -2187,6 +2187,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recent referrals'**
   String get referralRecent;
+
+  /// No description provided for @coPickAppt.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an appointment (optional)'**
+  String get coPickAppt;
+
+  /// No description provided for @coPickApptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open appointments'**
+  String get coPickApptTitle;
+
+  /// No description provided for @coNoOpenAppts.
+  ///
+  /// In en, this message translates to:
+  /// **'No appointments waiting for checkout.'**
+  String get coNoOpenAppts;
+
+  /// No description provided for @coClearAppt.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove appointment'**
+  String get coClearAppt;
+
+  /// No description provided for @settingsBusinessHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Business hours'**
+  String get settingsBusinessHours;
+
+  /// No description provided for @settingsClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get settingsClosed;
+
+  /// No description provided for @settingsCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get settingsCurrency;
+
+  /// No description provided for @settingsTimeZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone'**
+  String get settingsTimeZone;
 }
 
 class _AppLocalizationsDelegate

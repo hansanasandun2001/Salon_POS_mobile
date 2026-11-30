@@ -347,5 +347,13 @@
   "referralTotal": "නිර්දේශ",
   "referralSuccessful": "සාර්ථක",
   "referralFreeMonths": "උපයාගත් නොමිලේ මාස",
-  "referralRecent": "මෑත නිර්දේශ"
+  "referralRecent": "මෑත නිර්දේශ",
+  "coPickAppt": "වෙන්කිරීමක් තෝරන්න (අමතර)",
+  "coPickApptTitle": "විවෘත වෙන්කිරීම්",
+  "coNoOpenAppts": "ගෙවීමට ඉතිරි වෙන්කිරීම් නැත.",
+  "coClearAppt": "වෙන්කිරීම ඉවත් කරන්න",
+  "settingsBusinessHours": "වැඩ කරන වේලාවන්",
+  "settingsClosed": "වසා ඇත",
+  "settingsCurrency": "මුදල් ඒකකය",
+  "settingsTimeZone": "වේලා කලාපය"
 }

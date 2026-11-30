@@ -1112,4 +1112,28 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get referralRecent => 'சமீபத்திய பரிந்துரைகள்';
+
+  @override
+  String get coPickAppt => 'முன்பதிவைத் தேர்ந்தெடுக்கவும் (விருப்பம்)';
+
+  @override
+  String get coPickApptTitle => 'திறந்த முன்பதிவுகள்';
+
+  @override
+  String get coNoOpenAppts => 'பணம் செலுத்த காத்திருக்கும் முன்பதிவுகள் இல்லை.';
+
+  @override
+  String get coClearAppt => 'முன்பதிவை நீக்கு';
+
+  @override
+  String get settingsBusinessHours => 'வணிக நேரம்';
+
+  @override
+  String get settingsClosed => 'மூடப்பட்டுள்ளது';
+
+  @override
+  String get settingsCurrency => 'நாணயம்';
+
+  @override
+  String get settingsTimeZone => 'நேர மண்டலம்';
 }
