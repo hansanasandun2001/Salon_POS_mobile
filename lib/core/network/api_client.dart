@@ -167,9 +167,12 @@ class ApiClient {
       );
     } on DioException catch (e) {
       final err = ApiException.fromDio(e);
-      // Only a real "refresh rejected" logs the user out; no internet does not.
+      // Only a real "refresh rejected" (or a broken refresh endpoint, 5xx: the
+      // live server returns 500 on a valid token) logs the user out so they can
+      // sign in again; no internet does not.
       if (err.type == ApiErrorType.unauthorized ||
           err.type == ApiErrorType.validation ||
+          err.type == ApiErrorType.server ||
           err.type == ApiErrorType.forbidden) {
         await _expire();
       }

@@ -197,5 +197,6 @@ Hi team. We tested the live API with a real login. Everything we need works. The
 4. GET /salon/customers/{id}/history returns camelCase while the appointment list is snake_case (see 2). Customer list returns serviceHistory: [] always - is it unused?
 5. Staff "role" in GET /salon/staff is free text ("senior hair stylist") but GET /salon/staff/roles has values like "admin". Which value must POST/PUT staff send as role?
 6. Unknown query values: dashboard charts return 422 for period=week / last_7_days; we use from/to and it works. Please list the allowed period values.
+0. URGENT BUG: POST /api/v1/auth/refresh with a VALID refresh_token returns 500 Internal Server Error (a bad token gives 401, an empty body 422). Access tokens last 1 hour, so after 1 hour the app cannot renew and the user is kicked to login. Please fix.
 7. POST /salon/invoices/checkout works (INV-2026-0001). Please confirm the app should send customer_name + customer_phone for walk-ins, and that stock is reduced for products.
 ```
