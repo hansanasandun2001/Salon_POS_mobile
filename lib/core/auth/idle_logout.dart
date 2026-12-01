@@ -38,6 +38,15 @@ class _IdleLogoutState extends ConsumerState<IdleLogout>
     _restart();
     // A new idle time applies straight away.
     ref.listenManual(idleMinutesProvider, (_, _) => _restart());
+    // Unlocked or signed in: the idle clock starts again. Without this the
+    // fingerprint prompt's pause/resume saw the OLD last touch and locked
+    // the app again right after unlocking (lock loop, found 2026-12-01).
+    ref.listenManual(appLockProvider, (prev, next) {
+      if (prev?.value == true && next.value == false) _restart();
+    });
+    ref.listenManual(sessionProvider, (prev, next) {
+      if (prev?.value == null && next.value != null) _restart();
+    });
   }
 
   @override
@@ -55,6 +64,8 @@ class _IdleLogoutState extends ConsumerState<IdleLogout>
 
   Future<void> _expire() async {
     if (ref.read(sessionProvider).value == null) return;
+    // Already locked (e.g. resume while the unlock prompt is open).
+    if (ref.read(appLockProvider).value == true) return;
     // Biometric login on: only lock (unlock with finger / face, the stored
     // refresh token keeps the session). Off: full logout as before.
     if (await ref.read(appLockProvider.notifier).lockIfEnabled()) return;

@@ -51,6 +51,23 @@ void main() {
     );
   });
 
+  test('start-up not finished: every page waits on the splash', () {
+    const o = AsyncData<Session?>(owner);
+    for (final loc in ['/', SalonModule.dashboardPath, AppPaths.login]) {
+      expect(
+        computeRedirect(
+          session: o,
+          location: loc,
+          module: salon,
+          perms: Permissions(owner),
+          splashDone: false,
+        ),
+        AppPaths.splash,
+        reason: loc,
+      );
+    }
+  });
+
   test('loading → splash', () {
     expect(go(const AsyncLoading(), '/login'), AppPaths.splash);
     expect(go(const AsyncLoading(), AppPaths.splash), isNull);
