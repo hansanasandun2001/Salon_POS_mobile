@@ -63,11 +63,7 @@ class _UnlockScreenState extends ConsumerState<UnlockScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Icon(
-                Icons.fingerprint_rounded,
-                size: 72,
-                color: AppColors.plum,
-              ),
+              Icon(Icons.fingerprint_rounded, size: 72, color: AppColors.rose),
               const SizedBox(height: AppSpacing.lg),
               Text(
                 t.unlockTitle,

@@ -26,9 +26,11 @@ String errorText(BuildContext context, Object error) {
   if (error is ApiException) {
     if (error.isOffline) return t.errorNetwork;
     if (error.type == ApiErrorType.forbidden) return t.errorForbidden;
-    if (error.type == ApiErrorType.validation && error.message.isNotEmpty) {
-      return error.message;
-    }
+    // 4xx with the backend's own reason (web shows detail too).
+    final code = error.statusCode ?? 0;
+    if (error.hasDetail && code >= 400 && code < 500) return error.message;
+    // 5xx: say it is the server, with the code, so it can be reported.
+    if (error.type == ApiErrorType.server) return t.errorServer('$code');
   }
   return t.errorGeneric;
 }

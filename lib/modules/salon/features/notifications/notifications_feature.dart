@@ -303,7 +303,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(n.icon, color: AppColors.plum),
+                      Icon(n.icon, color: AppColors.onPetal),
                       const SizedBox(width: AppSpacing.md),
                       Expanded(
                         child: Column(

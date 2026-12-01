@@ -62,14 +62,20 @@ class GradientStatCard extends StatelessWidget {
                   children: [
                     Icon(icon, size: AppSizes.iconInRow, color: Colors.white),
                     const SizedBox(width: AppSpacing.sm),
+                    // One line, shrunk to fit: a long single word
+                    // ("Appointments" next to the ring) must never break
+                    // in the middle ("Appointme / nts").
                     Expanded(
-                      child: Text(
-                        label,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.bodySmall.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          style: AppTextStyles.bodySmall.copyWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ),

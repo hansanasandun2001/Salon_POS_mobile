@@ -39,7 +39,7 @@ class AppButton extends StatelessWidget {
         fg = AppColors.surface;
       case AppButtonVariant.secondary:
         bg = AppColors.petal;
-        fg = AppColors.plum;
+        fg = AppColors.onPetal;
       case AppButtonVariant.text:
         bg = Colors.transparent;
         fg = AppColors.rose;

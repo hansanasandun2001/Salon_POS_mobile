@@ -159,6 +159,14 @@ class AppTheme {
           shape: buttonShape,
         ),
       ),
+      // Brand colours (Material's default would be lavender / purple).
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: AppColors.rose,
+        foregroundColor: AppColors.onBrand,
+      ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: AppColors.rose,
+      ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: AppColors.rose,

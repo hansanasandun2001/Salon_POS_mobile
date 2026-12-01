@@ -36,13 +36,15 @@ class PeriodChip extends StatelessWidget {
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.label.copyWith(color: AppColors.plum),
+                    style: AppTextStyles.label.copyWith(
+                      color: AppColors.onPetal,
+                    ),
                   ),
                 ),
-                const Icon(
+                Icon(
                   Icons.keyboard_arrow_down_rounded,
                   size: AppSizes.iconInRow,
-                  color: AppColors.plum,
+                  color: AppColors.onPetal,
                 ),
               ],
             ),
