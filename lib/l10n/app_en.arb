@@ -604,5 +604,12 @@
   "logoUpload": "Upload logo",
   "logoRemove": "Remove logo",
   "logoRemoveConfirm": "Remove the salon logo?",
-  "logoInvalid": "Use a PNG, JPG, WEBP, SVG or GIF image up to 5 MB."
+  "logoInvalid": "Use a PNG, JPG, WEBP, SVG or GIF image up to 5 MB.",
+  "notifClearAll": "Clear all",
+  "notifClearConfirm": "Remove all notifications?",
+  "notifView": "View",
+  "platformMaintenance": "Scheduled maintenance is in progress.",
+  "shareCatalog": "Share",
+  "shareCopied": "Link copied",
+  "shareNoSlug": "Set up Shared Web in Settings first."
 }

@@ -3081,6 +3081,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use a PNG, JPG, WEBP, SVG or GIF image up to 5 MB.'**
   String get logoInvalid;
+
+  /// No description provided for @notifClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get notifClearAll;
+
+  /// No description provided for @notifClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all notifications?'**
+  String get notifClearConfirm;
+
+  /// No description provided for @notifView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get notifView;
+
+  /// No description provided for @platformMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled maintenance is in progress.'**
+  String get platformMaintenance;
+
+  /// No description provided for @shareCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareCatalog;
+
+  /// No description provided for @shareCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get shareCopied;
+
+  /// No description provided for @shareNoSlug.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up Shared Web in Settings first.'**
+  String get shareNoSlug;
 }
 
 class _AppLocalizationsDelegate

@@ -1583,4 +1583,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get logoInvalid =>
       'Use a PNG, JPG, WEBP, SVG or GIF image up to 5 MB.';
+
+  @override
+  String get notifClearAll => 'Clear all';
+
+  @override
+  String get notifClearConfirm => 'Remove all notifications?';
+
+  @override
+  String get notifView => 'View';
+
+  @override
+  String get platformMaintenance => 'Scheduled maintenance is in progress.';
+
+  @override
+  String get shareCatalog => 'Share';
+
+  @override
+  String get shareCopied => 'Link copied';
+
+  @override
+  String get shareNoSlug => 'Set up Shared Web in Settings first.';
 }

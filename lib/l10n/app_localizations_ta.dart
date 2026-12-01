@@ -1584,4 +1584,25 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get logoInvalid =>
       '5 MB வரை PNG, JPG, WEBP, SVG அல்லது GIF படத்தைப் பயன்படுத்தவும்.';
+
+  @override
+  String get notifClearAll => 'அனைத்தையும் அழி';
+
+  @override
+  String get notifClearConfirm => 'அனைத்து அறிவிப்புகளையும் நீக்கவா?';
+
+  @override
+  String get notifView => 'பார்';
+
+  @override
+  String get platformMaintenance => 'திட்டமிடப்பட்ட பராமரிப்பு நடைபெறுகிறது.';
+
+  @override
+  String get shareCatalog => 'பகிர்';
+
+  @override
+  String get shareCopied => 'இணைப்பு நகலெடுக்கப்பட்டது';
+
+  @override
+  String get shareNoSlug => 'முதலில் அமைப்புகளில் Shared Web ஐ அமைக்கவும்.';
 }

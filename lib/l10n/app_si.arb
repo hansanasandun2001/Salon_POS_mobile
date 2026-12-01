@@ -496,5 +496,12 @@
   "logoUpload": "ලාංඡනය උඩුගත කරන්න",
   "logoRemove": "ලාංඡනය ඉවත් කරන්න",
   "logoRemoveConfirm": "සැලෝන් ලාංඡනය ඉවත් කරන්නද?",
-  "logoInvalid": "PNG, JPG, WEBP, SVG හෝ GIF රූපයක් (උපරිම 5 MB) භාවිතා කරන්න."
+  "logoInvalid": "PNG, JPG, WEBP, SVG හෝ GIF රූපයක් (උපරිම 5 MB) භාවිතා කරන්න.",
+  "notifClearAll": "සියල්ල මකන්න",
+  "notifClearConfirm": "සියලු දැනුම්දීම් ඉවත් කරන්නද?",
+  "notifView": "බලන්න",
+  "platformMaintenance": "සැලසුම් කළ නඩත්තුවක් සිදු වෙමින් පවතී.",
+  "shareCatalog": "බෙදාගන්න",
+  "shareCopied": "සබැඳිය පිටපත් කළා",
+  "shareNoSlug": "පළමුව සැකසුම් තුළ Shared Web සකසන්න."
 }

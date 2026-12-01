@@ -6,6 +6,7 @@ import 'package:pos/core/widgets/app_nav_bar.dart';
 import 'package:pos/modules/module_registry.dart';
 import 'package:pos/platform/shell/app_drawer.dart';
 import 'package:pos/platform/shell/biometric_offer.dart';
+import 'package:pos/platform/shell/platform_banner.dart';
 import 'package:pos/platform/shell/shell_nav.dart';
 import 'package:pos/platform/shell/shell_scaffold_key.dart';
 
@@ -65,7 +66,12 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     return Scaffold(
       key: shellScaffoldKey,
       drawer: const AppDrawer(),
-      body: widget.child,
+      body: Column(
+        children: [
+          const PlatformBanner(),
+          Expanded(child: widget.child),
+        ],
+      ),
       bottomNavigationBar: bar,
     );
   }

@@ -8,6 +8,13 @@ class Env {
   /// Backend base URL. No default on purpose: if it is missing we want to know.
   static const String apiBaseUrl = String.fromEnvironment('API_BASE_URL');
 
+  /// Public catalog / booking site that service and product links point to
+  /// (web default). Override with `--dart-define=SHARE_WEB_URL=...`.
+  static const String shareWebUrl = String.fromEnvironment(
+    'SHARE_WEB_URL',
+    defaultValue: 'https://salorashare.netlify.app',
+  );
+
   static const bool _devToolsFlag = bool.fromEnvironment('DEV_TOOLS');
 
   /// Dev-only buttons/screens (fake sign-in, widget gallery). Can never be

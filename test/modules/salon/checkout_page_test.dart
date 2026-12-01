@@ -58,7 +58,8 @@ void main() {
             ],
             supportedLocales: AppLocalizations.supportedLocales,
             builder: (c, child) => MediaQuery(
-              data: MediaQuery.of(c).copyWith(textScaler: const TextScaler.linear(1.4)),
+              data: MediaQuery.of(c)
+                  .copyWith(textScaler: const TextScaler.linear(1.4)),
               child: child!,
             ),
             home: const CheckoutPage(embedded: true),
@@ -92,8 +93,9 @@ void main() {
     expect(find.byType(Scaffold), findsWidgets);
   });
 
-  testWidgets('embedded POS Terminal shows an error card, not blank',
-      (tester) async {
+  testWidgets('embedded POS Terminal shows an error card, not blank', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       _app([
         serviceLinesProvider.overrideWith((ref) async => throw 'boom'),

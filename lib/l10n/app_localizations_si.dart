@@ -1569,4 +1569,25 @@ class AppLocalizationsSi extends AppLocalizations {
   @override
   String get logoInvalid =>
       'PNG, JPG, WEBP, SVG හෝ GIF රූපයක් (උපරිම 5 MB) භාවිතා කරන්න.';
+
+  @override
+  String get notifClearAll => 'සියල්ල මකන්න';
+
+  @override
+  String get notifClearConfirm => 'සියලු දැනුම්දීම් ඉවත් කරන්නද?';
+
+  @override
+  String get notifView => 'බලන්න';
+
+  @override
+  String get platformMaintenance => 'සැලසුම් කළ නඩත්තුවක් සිදු වෙමින් පවතී.';
+
+  @override
+  String get shareCatalog => 'බෙදාගන්න';
+
+  @override
+  String get shareCopied => 'සබැඳිය පිටපත් කළා';
+
+  @override
+  String get shareNoSlug => 'පළමුව සැකසුම් තුළ Shared Web සකසන්න.';
 }
