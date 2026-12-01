@@ -2029,13 +2029,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsGeneral.
   ///
   /// In en, this message translates to:
-  /// **'Business profile'**
+  /// **'General Settings'**
   String get settingsGeneral;
 
   /// No description provided for @settingsGeneralSub.
   ///
   /// In en, this message translates to:
-  /// **'Name, contact, hours'**
+  /// **'Salon profile, operating hours, currency, tax rates, and regional format.'**
   String get settingsGeneralSub;
 
   /// No description provided for @settingsCategories.
@@ -2053,37 +2053,37 @@ abstract class AppLocalizations {
   /// No description provided for @settingsReferrals.
   ///
   /// In en, this message translates to:
-  /// **'Referrals'**
+  /// **'Referrals & Rewards'**
   String get settingsReferrals;
 
   /// No description provided for @settingsReferralsSub.
   ///
   /// In en, this message translates to:
-  /// **'Invite other salons'**
+  /// **'Share your referral code, invite fellow salons, and earn free monthly subscriptions.'**
   String get settingsReferralsSub;
 
   /// No description provided for @settingsLanguageSub.
   ///
   /// In en, this message translates to:
-  /// **'App language'**
+  /// **'App language on this phone.'**
   String get settingsLanguageSub;
 
   /// No description provided for @settingsSalonName.
   ///
   /// In en, this message translates to:
-  /// **'Business name'**
+  /// **'Salon Business Name'**
   String get settingsSalonName;
 
   /// No description provided for @settingsAddress.
   ///
   /// In en, this message translates to:
-  /// **'Address'**
+  /// **'Physical Address / Branch'**
   String get settingsAddress;
 
   /// No description provided for @settingsTaxRate.
   ///
   /// In en, this message translates to:
-  /// **'Tax rate (%)'**
+  /// **'Default Service Tax (%)'**
   String get settingsTaxRate;
 
   /// No description provided for @settingsTaxNote.
@@ -2095,13 +2095,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsOpening.
   ///
   /// In en, this message translates to:
-  /// **'Opening time'**
+  /// **'Standard Opening Time'**
   String get settingsOpening;
 
   /// No description provided for @settingsClosing.
   ///
   /// In en, this message translates to:
-  /// **'Closing time'**
+  /// **'Standard Closing Time'**
   String get settingsClosing;
 
   /// No description provided for @settingsNotAllowed.
@@ -2317,13 +2317,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsSharedWeb.
   ///
   /// In en, this message translates to:
-  /// **'Shared web page'**
+  /// **'Shared Web'**
   String get settingsSharedWeb;
 
   /// No description provided for @settingsSharedWebSub.
   ///
   /// In en, this message translates to:
-  /// **'Public booking page for customers'**
+  /// **'Public salon booking website, custom slug, brand theme, booking rules, and social SEO.'**
   String get settingsSharedWebSub;
 
   /// No description provided for @sharedWebPublished.
@@ -2629,7 +2629,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsResetConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Reset these settings to the defaults?'**
+  /// **'Reset these settings to the defaults? Your current values will be replaced.'**
   String get settingsResetConfirm;
 
   /// No description provided for @layoutSave.
@@ -3079,7 +3079,7 @@ abstract class AppLocalizations {
   /// No description provided for @logoInvalid.
   ///
   /// In en, this message translates to:
-  /// **'Use a PNG, JPG, WEBP, SVG or GIF image up to 5 MB.'**
+  /// **'Use a PNG, JPG, WEBP or GIF image up to 5 MB.'**
   String get logoInvalid;
 
   /// No description provided for @notifClearAll.
@@ -3297,6 +3297,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Digital/QR'**
   String get coMethodDigital;
+
+  /// No description provided for @gsTabProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Salon Profile'**
+  String get gsTabProfile;
+
+  /// No description provided for @gsTabFinancial.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial & Regional'**
+  String get gsTabFinancial;
+
+  /// No description provided for @gsTabOperations.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Operations'**
+  String get gsTabOperations;
+
+  /// No description provided for @gsPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Official Phone Number'**
+  String get gsPhone;
+
+  /// No description provided for @gsEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Email'**
+  String get gsEmail;
+
+  /// No description provided for @settingsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings Saved!'**
+  String get settingsSaved;
+
+  /// No description provided for @gsLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Salon Logo'**
+  String get gsLogo;
+
+  /// No description provided for @logoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'PNG, JPG, WEBP or GIF, max 5 MB.'**
+  String get logoHint;
+
+  /// No description provided for @logoUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo uploaded'**
+  String get logoUploaded;
+
+  /// No description provided for @logoRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo removed'**
+  String get logoRemoved;
+
+  /// No description provided for @gsLanguageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Also changes the app language on this phone.'**
+  String get gsLanguageNote;
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// No description provided for @settingsAppearanceSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Light, dark, or follow the phone.'**
+  String get settingsAppearanceSub;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @settingsAppOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone'**
+  String get settingsAppOnly;
+
+  /// No description provided for @commonFixErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fix the marked fields.'**
+  String get commonFixErrors;
+
+  /// No description provided for @catTabProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get catTabProduct;
+
+  /// No description provided for @catTabService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get catTabService;
+
+  /// No description provided for @catTabExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get catTabExpense;
+
+  /// No description provided for @categoryItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} items'**
+  String categoryItems(Object n);
+
+  /// No description provided for @refShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Your Code'**
+  String get refShareTitle;
+
+  /// No description provided for @refCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Code'**
+  String get refCopy;
+
+  /// No description provided for @refCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get refCopied;
+
+  /// No description provided for @refWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite via WhatsApp'**
+  String get refWhatsApp;
+
+  /// No description provided for @refInviteText.
+  ///
+  /// In en, this message translates to:
+  /// **'Join Salora, the salon POS I use. Register with my referral code {code} and we both get rewarded. {link}'**
+  String refInviteText(Object code, Object link);
+
+  /// No description provided for @refTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Referrals'**
+  String get refTotal;
+
+  /// No description provided for @refSuccessful.
+  ///
+  /// In en, this message translates to:
+  /// **'Successful Activations'**
+  String get refSuccessful;
+
+  /// No description provided for @refRewards.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewards Earned'**
+  String get refRewards;
+
+  /// No description provided for @refHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How the Referral Program Works'**
+  String get refHowTitle;
+
+  /// No description provided for @refStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Your Code'**
+  String get refStep1;
+
+  /// No description provided for @refStep1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your referral code to other salon owners.'**
+  String get refStep1Body;
+
+  /// No description provided for @refStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'They Register'**
+  String get refStep2;
+
+  /// No description provided for @refStep2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'They sign up for Salora using your code.'**
+  String get refStep2Body;
+
+  /// No description provided for @refStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Both Get Rewarded'**
+  String get refStep3;
+
+  /// No description provided for @refStep3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'When their account is activated, you both earn free subscription time.'**
+  String get refStep3Body;
+
+  /// No description provided for @refHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Referred Salons History'**
+  String get refHistory;
+
+  /// No description provided for @refNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No Referrals Yet'**
+  String get refNoneYet;
+
+  /// No description provided for @sharedWebSeoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SEO title'**
+  String get sharedWebSeoTitle;
+
+  /// No description provided for @sharedWebSeoDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'SEO description'**
+  String get sharedWebSeoDesc;
+
+  /// No description provided for @errorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server had a problem (error {code}). Please try again later.'**
+  String errorServer(Object code);
+
+  /// No description provided for @roleStaffCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} staff'**
+  String roleStaffCount(Object n);
 }
 
 class _AppLocalizationsDelegate

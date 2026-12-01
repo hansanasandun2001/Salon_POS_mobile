@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/data/option_item.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/widgets/app_header_bar.dart';
 import 'package:pos/core/widgets/empty_view.dart';
@@ -8,11 +9,14 @@ import 'package:pos/core/widgets/list_row_card.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
 import 'package:pos/core/widgets/lists/confirm_dialog.dart';
 import 'package:pos/core/widgets/loading_view.dart';
+import 'package:pos/core/widgets/status_chip.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/salon/features/settings/data/settings_repository.dart';
+import 'package:pos/modules/salon/features/settings/presentation/widgets/category_form_dialog.dart';
 
-/// Add / rename / delete the categories of one kind. [path] is the endpoint
-/// under /api/v1/salon (docs/API.md), [title] the page title.
+/// Add / edit / delete the categories of one kind, like the web table:
+/// code `CAT-01`, name, description, item count, status. [path] is the
+/// endpoint under /api/v1/salon (docs/API.md), [title] the page title.
 class CategoriesPage extends ConsumerWidget {
   const CategoriesPage({
     super.key,
@@ -33,47 +37,69 @@ class CategoriesPage extends ConsumerWidget {
     final repo = ref.read(settingsRepositoryProvider);
     final async = ref.watch(categoriesProvider(path));
 
-    Future<void> run(Future<void> Function() a) async {
+    Future<void> run(Future<void> Function() a, String done) async {
       try {
         await a();
         ref.invalidate(categoriesProvider(path));
+        if (context.mounted) AppSnack.success(context, done);
       } catch (e) {
         if (context.mounted) AppSnack.error(context, e);
       }
     }
 
-    Future<void> edit([String? id, String? current]) async {
-      final c = TextEditingController(text: current);
-      final ok = await showDialog<bool>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text(id == null ? t.categoryAdd : t.categoryEdit),
-          content: TextField(
-            controller: c,
-            autofocus: true,
-            decoration: InputDecoration(labelText: t.categoryLabel),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text(t.cancel),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: Text(t.save),
-            ),
-          ],
-        ),
-      );
-      final label = c.text.trim();
-      c.dispose();
-      if (ok != true || label.isEmpty) return;
+    Future<void> edit([OptionItem? c]) async {
+      final f = await showCategoryForm(context, current: c);
+      if (f == null) return;
       await run(
-        () => id == null
-            ? repo.createCategory(path, label)
-            : repo.updateCategory(path, id, label),
+        () => c == null
+            ? repo.createCategory(
+                path,
+                f.label,
+                description: f.description,
+                active: f.active,
+              )
+            : repo.updateCategory(
+                path,
+                c.id,
+                f.label,
+                description: f.description,
+                active: f.active,
+              ),
+        t.commonSaved,
       );
     }
+
+    Widget tile(int i, OptionItem c) => ListRowCard(
+      title: c.label,
+      subtitle: [
+        'CAT-${(i + 1).toString().padLeft(2, '0')}',
+        if (c.itemCount != null) t.categoryItems('${c.itemCount}'),
+        if (c.description.isNotEmpty) c.description,
+      ].join(' · '),
+      showChevron: false,
+      onTap: () => edit(c),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          StatusChip(
+            label: c.active ? t.commonActive : t.commonInactive,
+            kind: c.active ? StatusKind.success : StatusKind.neutral,
+          ),
+          IconButton(
+            tooltip: t.commonDelete,
+            icon: const Icon(Icons.delete_outline_rounded),
+            onPressed: () async {
+              if (await confirmDialog(context)) {
+                await run(
+                  () => repo.deleteCategory(path, c.id),
+                  t.commonDeleted,
+                );
+              }
+            },
+          ),
+        ],
+      ),
+    );
 
     return Scaffold(
       backgroundColor: embedded ? Colors.transparent : null,
@@ -87,9 +113,10 @@ class CategoriesPage extends ConsumerWidget {
               ),
             ),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: path,
         onPressed: edit,
         icon: const Icon(Icons.add_rounded),
-        label: Text(t.commonAdd),
+        label: Text(t.categoryAdd),
       ),
       body: async.when(
         loading: () => const LoadingView(),
@@ -98,12 +125,18 @@ class CategoriesPage extends ConsumerWidget {
           retryLabel: t.retry,
           onRetry: () => ref.invalidate(categoriesProvider(path)),
         ),
-        data: (items) => items.isEmpty
-            ? EmptyView(icon: Icons.category_outlined, title: t.categoryNoneYet)
-            : RefreshIndicator(
-                onRefresh: () async =>
-                    ref.refresh(categoriesProvider(path).future),
-                child: ListView.separated(
+        data: (items) => RefreshIndicator(
+          onRefresh: () async => ref.refresh(categoriesProvider(path).future),
+          child: items.isEmpty
+              ? ListView(
+                  children: [
+                    EmptyView(
+                      icon: Icons.category_outlined,
+                      title: t.categoryNoneYet,
+                    ),
+                  ],
+                )
+              : ListView.separated(
                   padding: const EdgeInsets.fromLTRB(
                     AppSpacing.screenPadding,
                     AppSpacing.md,
@@ -113,36 +146,9 @@ class CategoriesPage extends ConsumerWidget {
                   itemCount: items.length,
                   separatorBuilder: (_, _) =>
                       const SizedBox(height: AppSpacing.sm),
-                  itemBuilder: (_, i) {
-                    final c = items[i];
-                    return ListRowCard(
-                      title: c.label,
-                      showChevron: false,
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          IconButton(
-                            tooltip: t.commonEdit,
-                            icon: const Icon(Icons.edit_outlined),
-                            onPressed: () => edit(c.id, c.label),
-                          ),
-                          IconButton(
-                            tooltip: t.commonDelete,
-                            icon: const Icon(Icons.delete_outline_rounded),
-                            onPressed: () async {
-                              if (await confirmDialog(context)) {
-                                await run(
-                                  () => repo.deleteCategory(path, c.id),
-                                );
-                              }
-                            },
-                          ),
-                        ],
-                      ),
-                    );
-                  },
+                  itemBuilder: (_, i) => tile(i, items[i]),
                 ),
-              ),
+        ),
       ),
     );
   }

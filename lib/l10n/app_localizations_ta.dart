@@ -1031,10 +1031,11 @@ class AppLocalizationsTa extends AppLocalizations {
   String get packagesNotes => 'எங்களுக்கான குறிப்பு (விருப்பம்)';
 
   @override
-  String get settingsGeneral => 'வணிக சுயவிவரம்';
+  String get settingsGeneral => 'பொது அமைப்புகள்';
 
   @override
-  String get settingsGeneralSub => 'பெயர், தொடர்பு, நேரம்';
+  String get settingsGeneralSub =>
+      'சலூன் சுயவிவரம், இயக்க நேரம், நாணயம், வரி விகிதம் மற்றும் பிராந்திய வடிவம்.';
 
   @override
   String get settingsCategories => 'வகை அமைப்புகள்';
@@ -1044,32 +1045,33 @@ class AppLocalizationsTa extends AppLocalizations {
       'பொருள் மற்றும் சேவை வகைகளை நிர்வகிக்கவும்.';
 
   @override
-  String get settingsReferrals => 'பரிந்துரைகள்';
+  String get settingsReferrals => 'பரிந்துரைகள் & வெகுமதிகள்';
 
   @override
-  String get settingsReferralsSub => 'மற்ற சலூன்களை அழை';
+  String get settingsReferralsSub =>
+      'உங்கள் பரிந்துரைக் குறியீட்டைப் பகிர்ந்து, மற்ற சலூன்களை அழைத்து இலவச மாதச் சந்தாக்களைப் பெறுங்கள்.';
 
   @override
-  String get settingsLanguageSub => 'பயன்பாட்டு மொழி';
+  String get settingsLanguageSub => 'இந்த தொலைபேசியில் app மொழி.';
 
   @override
-  String get settingsSalonName => 'வணிகப் பெயர்';
+  String get settingsSalonName => 'சலூன் வணிகப் பெயர்';
 
   @override
-  String get settingsAddress => 'முகவரி';
+  String get settingsAddress => 'முகவரி / கிளை';
 
   @override
-  String get settingsTaxRate => 'வரி விகிதம் (%)';
+  String get settingsTaxRate => 'சேவை வரி (%)';
 
   @override
   String get settingsTaxNote =>
       'சேமிக்கப்படும், ஆனால் POS Terminal இல் வரி சேர்க்கப்படாது (வலைத்தளம் போல).';
 
   @override
-  String get settingsOpening => 'திறக்கும் நேரம்';
+  String get settingsOpening => 'வழக்கமான திறக்கும் நேரம்';
 
   @override
-  String get settingsClosing => 'மூடும் நேரம்';
+  String get settingsClosing => 'வழக்கமான மூடும் நேரம்';
 
   @override
   String get settingsNotAllowed =>
@@ -1184,10 +1186,11 @@ class AppLocalizationsTa extends AppLocalizations {
   String get notifNoUnread => 'படிக்காத அறிவிப்புகள் இல்லை';
 
   @override
-  String get settingsSharedWeb => 'பகிரப்பட்ட வலைப்பக்கம்';
+  String get settingsSharedWeb => 'Shared Web';
 
   @override
-  String get settingsSharedWebSub => 'வாடிக்கையாளர்களுக்கான பொது பக்கம்';
+  String get settingsSharedWebSub =>
+      'பொது சலூன் முன்பதிவு இணையதளம், slug, தீம், முன்பதிவு விதிகள் மற்றும் SEO.';
 
   @override
   String get sharedWebPublished => 'வெளியிடப்பட்டது';
@@ -1340,14 +1343,14 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get settingsSecuritySub =>
-      'இந்த தொலைபேசியில் கைரேகை உள்நுழைவு மற்றும் தானியங்கு பூட்டு நேரம்.';
+      'இந்த தொலைபேசியில் biometric login மற்றும் தானியங்கி பூட்டு நேரம்.';
 
   @override
   String get settingsResetDefaults => 'இயல்புநிலைக்கு மீட்டமை';
 
   @override
   String get settingsResetConfirm =>
-      'இந்த அமைப்புகளை இயல்புநிலைக்கு மீட்டமைக்கவா?';
+      'இந்த அமைப்புகளை இயல்புநிலைக்கு மீட்டமைக்கவா? தற்போதைய மதிப்புகள் மாற்றப்படும்.';
 
   @override
   String get layoutSave => 'தளவமைப்பைச் சேமி';
@@ -1583,7 +1586,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get logoInvalid =>
-      '5 MB வரை PNG, JPG, WEBP, SVG அல்லது GIF படத்தைப் பயன்படுத்தவும்.';
+      '5 MB வரை PNG, JPG, WEBP அல்லது GIF படத்தைப் பயன்படுத்தவும்.';
 
   @override
   String get notifClearAll => 'அனைத்தையும் அழி';
@@ -1701,4 +1704,145 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get coMethodDigital => 'டிஜிட்டல்/QR';
+
+  @override
+  String get gsTabProfile => 'சலூன் சுயவிவரம்';
+
+  @override
+  String get gsTabFinancial => 'நிதி & பிராந்தியம்';
+
+  @override
+  String get gsTabOperations => 'தினசரி செயல்பாடுகள்';
+
+  @override
+  String get gsPhone => 'அதிகாரப்பூர்வ தொலைபேசி எண்';
+
+  @override
+  String get gsEmail => 'தொடர்பு மின்னஞ்சல்';
+
+  @override
+  String get settingsSaved => 'அமைப்புகள் சேமிக்கப்பட்டன!';
+
+  @override
+  String get gsLogo => 'சலூன் லோகோ';
+
+  @override
+  String get logoHint => 'PNG, JPG, WEBP அல்லது GIF, அதிகபட்சம் 5 MB.';
+
+  @override
+  String get logoUploaded => 'லோகோ பதிவேற்றப்பட்டது';
+
+  @override
+  String get logoRemoved => 'லோகோ நீக்கப்பட்டது';
+
+  @override
+  String get gsLanguageNote => 'இந்த தொலைபேசியில் app மொழியையும் மாற்றும்.';
+
+  @override
+  String get settingsAppearance => 'தோற்றம்';
+
+  @override
+  String get settingsAppearanceSub =>
+      'வெளிர், இருண்ட அல்லது தொலைபேசியைப் பின்பற்று.';
+
+  @override
+  String get themeLight => 'வெளிர்';
+
+  @override
+  String get themeDark => 'இருண்ட';
+
+  @override
+  String get themeSystem => 'கணினி';
+
+  @override
+  String get settingsAppOnly => 'இந்த தொலைபேசி';
+
+  @override
+  String get commonFixErrors => 'குறிக்கப்பட்ட புலங்களைச் சரிசெய்யவும்.';
+
+  @override
+  String get catTabProduct => 'பொருள்';
+
+  @override
+  String get catTabService => 'சேவை';
+
+  @override
+  String get catTabExpense => 'செலவு';
+
+  @override
+  String categoryItems(Object n) {
+    return '$n உருப்படிகள்';
+  }
+
+  @override
+  String get refShareTitle => 'உங்கள் குறியீட்டைப் பகிரவும்';
+
+  @override
+  String get refCopy => 'குறியீட்டை நகலெடு';
+
+  @override
+  String get refCopied => 'குறியீடு நகலெடுக்கப்பட்டது';
+
+  @override
+  String get refWhatsApp => 'WhatsApp மூலம் அழைக்கவும்';
+
+  @override
+  String refInviteText(Object code, Object link) {
+    return 'நான் பயன்படுத்தும் சலூன் POS ஆன Salora வில் சேருங்கள். எனது பரிந்துரைக் குறியீடு $code உடன் பதிவு செய்தால் இருவருக்கும் வெகுமதி. $link';
+  }
+
+  @override
+  String get refTotal => 'மொத்த பரிந்துரைகள்';
+
+  @override
+  String get refSuccessful => 'வெற்றிகரமான செயல்படுத்தல்கள்';
+
+  @override
+  String get refRewards => 'பெற்ற வெகுமதிகள்';
+
+  @override
+  String get refHowTitle => 'பரிந்துரைத் திட்டம் எப்படி செயல்படுகிறது';
+
+  @override
+  String get refStep1 => 'உங்கள் குறியீட்டைப் பகிரவும்';
+
+  @override
+  String get refStep1Body =>
+      'உங்கள் பரிந்துரைக் குறியீட்டை மற்ற சலூன் உரிமையாளர்களுக்கு அனுப்பவும்.';
+
+  @override
+  String get refStep2 => 'அவர்கள் பதிவு செய்கிறார்கள்';
+
+  @override
+  String get refStep2Body =>
+      'அவர்கள் உங்கள் குறியீட்டுடன் Salora வில் பதிவு செய்கிறார்கள்.';
+
+  @override
+  String get refStep3 => 'இருவருக்கும் வெகுமதி';
+
+  @override
+  String get refStep3Body =>
+      'அவர்களின் கணக்கு செயல்பட்டதும் இருவருக்கும் இலவச சந்தா நேரம் கிடைக்கும்.';
+
+  @override
+  String get refHistory => 'பரிந்துரைத்த சலூன்களின் வரலாறு';
+
+  @override
+  String get refNoneYet => 'இன்னும் பரிந்துரைகள் இல்லை';
+
+  @override
+  String get sharedWebSeoTitle => 'SEO தலைப்பு';
+
+  @override
+  String get sharedWebSeoDesc => 'SEO விளக்கம்';
+
+  @override
+  String errorServer(Object code) {
+    return 'சேவையகத்தில் சிக்கல் (பிழை $code). பின்னர் மீண்டும் முயற்சிக்கவும்.';
+  }
+
+  @override
+  String roleStaffCount(Object n) {
+    return '$n ஊழியர்கள்';
+  }
 }

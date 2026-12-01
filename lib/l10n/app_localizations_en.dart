@@ -1027,10 +1027,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get packagesNotes => 'Note for us (optional)';
 
   @override
-  String get settingsGeneral => 'Business profile';
+  String get settingsGeneral => 'General Settings';
 
   @override
-  String get settingsGeneralSub => 'Name, contact, hours';
+  String get settingsGeneralSub =>
+      'Salon profile, operating hours, currency, tax rates, and regional format.';
 
   @override
   String get settingsCategories => 'Category Settings';
@@ -1040,32 +1041,33 @@ class AppLocalizationsEn extends AppLocalizations {
       'Manage product categories and salon service categories, classifications, and active states.';
 
   @override
-  String get settingsReferrals => 'Referrals';
+  String get settingsReferrals => 'Referrals & Rewards';
 
   @override
-  String get settingsReferralsSub => 'Invite other salons';
+  String get settingsReferralsSub =>
+      'Share your referral code, invite fellow salons, and earn free monthly subscriptions.';
 
   @override
-  String get settingsLanguageSub => 'App language';
+  String get settingsLanguageSub => 'App language on this phone.';
 
   @override
-  String get settingsSalonName => 'Business name';
+  String get settingsSalonName => 'Salon Business Name';
 
   @override
-  String get settingsAddress => 'Address';
+  String get settingsAddress => 'Physical Address / Branch';
 
   @override
-  String get settingsTaxRate => 'Tax rate (%)';
+  String get settingsTaxRate => 'Default Service Tax (%)';
 
   @override
   String get settingsTaxNote =>
       'Saved, but POS Terminal does not add tax yet (same as the web).';
 
   @override
-  String get settingsOpening => 'Opening time';
+  String get settingsOpening => 'Standard Opening Time';
 
   @override
-  String get settingsClosing => 'Closing time';
+  String get settingsClosing => 'Standard Closing Time';
 
   @override
   String get settingsNotAllowed => 'Only the owner can open Settings.';
@@ -1185,10 +1187,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifNoUnread => 'No unread notifications';
 
   @override
-  String get settingsSharedWeb => 'Shared web page';
+  String get settingsSharedWeb => 'Shared Web';
 
   @override
-  String get settingsSharedWebSub => 'Public booking page for customers';
+  String get settingsSharedWebSub =>
+      'Public salon booking website, custom slug, brand theme, booking rules, and social SEO.';
 
   @override
   String get sharedWebPublished => 'Published';
@@ -1347,7 +1350,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsResetDefaults => 'Reset Defaults';
 
   @override
-  String get settingsResetConfirm => 'Reset these settings to the defaults?';
+  String get settingsResetConfirm =>
+      'Reset these settings to the defaults? Your current values will be replaced.';
 
   @override
   String get layoutSave => 'Save Layout Settings';
@@ -1581,8 +1585,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logoRemoveConfirm => 'Remove the salon logo?';
 
   @override
-  String get logoInvalid =>
-      'Use a PNG, JPG, WEBP, SVG or GIF image up to 5 MB.';
+  String get logoInvalid => 'Use a PNG, JPG, WEBP or GIF image up to 5 MB.';
 
   @override
   String get notifClearAll => 'Clear all';
@@ -1701,4 +1704,142 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coMethodDigital => 'Digital/QR';
+
+  @override
+  String get gsTabProfile => 'Salon Profile';
+
+  @override
+  String get gsTabFinancial => 'Financial & Regional';
+
+  @override
+  String get gsTabOperations => 'Daily Operations';
+
+  @override
+  String get gsPhone => 'Official Phone Number';
+
+  @override
+  String get gsEmail => 'Contact Email';
+
+  @override
+  String get settingsSaved => 'Settings Saved!';
+
+  @override
+  String get gsLogo => 'Salon Logo';
+
+  @override
+  String get logoHint => 'PNG, JPG, WEBP or GIF, max 5 MB.';
+
+  @override
+  String get logoUploaded => 'Logo uploaded';
+
+  @override
+  String get logoRemoved => 'Logo removed';
+
+  @override
+  String get gsLanguageNote => 'Also changes the app language on this phone.';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsAppearanceSub => 'Light, dark, or follow the phone.';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get settingsAppOnly => 'This phone';
+
+  @override
+  String get commonFixErrors => 'Please fix the marked fields.';
+
+  @override
+  String get catTabProduct => 'Product';
+
+  @override
+  String get catTabService => 'Service';
+
+  @override
+  String get catTabExpense => 'Expense';
+
+  @override
+  String categoryItems(Object n) {
+    return '$n items';
+  }
+
+  @override
+  String get refShareTitle => 'Share Your Code';
+
+  @override
+  String get refCopy => 'Copy Code';
+
+  @override
+  String get refCopied => 'Code copied';
+
+  @override
+  String get refWhatsApp => 'Invite via WhatsApp';
+
+  @override
+  String refInviteText(Object code, Object link) {
+    return 'Join Salora, the salon POS I use. Register with my referral code $code and we both get rewarded. $link';
+  }
+
+  @override
+  String get refTotal => 'Total Referrals';
+
+  @override
+  String get refSuccessful => 'Successful Activations';
+
+  @override
+  String get refRewards => 'Rewards Earned';
+
+  @override
+  String get refHowTitle => 'How the Referral Program Works';
+
+  @override
+  String get refStep1 => 'Share Your Code';
+
+  @override
+  String get refStep1Body => 'Send your referral code to other salon owners.';
+
+  @override
+  String get refStep2 => 'They Register';
+
+  @override
+  String get refStep2Body => 'They sign up for Salora using your code.';
+
+  @override
+  String get refStep3 => 'Both Get Rewarded';
+
+  @override
+  String get refStep3Body =>
+      'When their account is activated, you both earn free subscription time.';
+
+  @override
+  String get refHistory => 'Referred Salons History';
+
+  @override
+  String get refNoneYet => 'No Referrals Yet';
+
+  @override
+  String get sharedWebSeoTitle => 'SEO title';
+
+  @override
+  String get sharedWebSeoDesc => 'SEO description';
+
+  @override
+  String errorServer(Object code) {
+    return 'The server had a problem (error $code). Please try again later.';
+  }
+
+  @override
+  String roleStaffCount(Object n) {
+    return '$n staff';
+  }
 }

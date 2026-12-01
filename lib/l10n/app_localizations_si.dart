@@ -1021,10 +1021,11 @@ class AppLocalizationsSi extends AppLocalizations {
   String get packagesNotes => 'අපට සටහනක් (විකල්ප)';
 
   @override
-  String get settingsGeneral => 'ව්‍යාපාර පැතිකඩ';
+  String get settingsGeneral => 'සාමාන්‍ය සැකසුම්';
 
   @override
-  String get settingsGeneralSub => 'නම, සම්බන්ධතා, වේලාවන්';
+  String get settingsGeneralSub =>
+      'සැලෝන් පැතිකඩ, විවෘත වේලාවන්, මුදල් ඒකකය, බදු අනුපාත සහ කලාපීය ආකෘතිය.';
 
   @override
   String get settingsCategories => 'වර්ග සැකසුම්';
@@ -1033,32 +1034,33 @@ class AppLocalizationsSi extends AppLocalizations {
   String get settingsCategoriesSub => 'නිෂ්පාදන සහ සේවා වර්ග කළමනාකරණය කරන්න.';
 
   @override
-  String get settingsReferrals => 'නිර්දේශ';
+  String get settingsReferrals => 'යොමු කිරීම් සහ ත්‍යාග';
 
   @override
-  String get settingsReferralsSub => 'වෙනත් සැලූන් ආරාධනා කරන්න';
+  String get settingsReferralsSub =>
+      'ඔබේ යොමු කේතය බෙදාගෙන, වෙනත් සැලෝන් ආරාධනා කර නොමිලේ මාසික දායකත්ව ලබාගන්න.';
 
   @override
-  String get settingsLanguageSub => 'යෙදුමේ භාෂාව';
+  String get settingsLanguageSub => 'මෙම දුරකථනයේ app භාෂාව.';
 
   @override
-  String get settingsSalonName => 'ව්‍යාපාරයේ නම';
+  String get settingsSalonName => 'සැලෝන් ව්‍යාපාර නම';
 
   @override
-  String get settingsAddress => 'ලිපිනය';
+  String get settingsAddress => 'ලිපිනය / ශාඛාව';
 
   @override
-  String get settingsTaxRate => 'බදු අනුපාතය (%)';
+  String get settingsTaxRate => 'සේවා බද්ද (%)';
 
   @override
   String get settingsTaxNote =>
       'සුරැකේ, නමුත් POS Terminal බදු එකතු නොකරයි (වෙබ් එක මෙන්).';
 
   @override
-  String get settingsOpening => 'විවෘත වේලාව';
+  String get settingsOpening => 'සාමාන්‍ය විවෘත වේලාව';
 
   @override
-  String get settingsClosing => 'වසන වේලාව';
+  String get settingsClosing => 'සාමාන්‍ය වසන වේලාව';
 
   @override
   String get settingsNotAllowed => 'Settings විවෘත කළ හැක්කේ හිමිකරුට පමණි.';
@@ -1172,10 +1174,11 @@ class AppLocalizationsSi extends AppLocalizations {
   String get notifNoUnread => 'නොකියවූ දැනුම්දීම් නැත';
 
   @override
-  String get settingsSharedWeb => 'පොදු වෙබ් පිටුව';
+  String get settingsSharedWeb => 'Shared Web';
 
   @override
-  String get settingsSharedWebSub => 'ගනුදෙනුකරුවන්ට පොදු වෙබ් පිටුව';
+  String get settingsSharedWebSub =>
+      'පොදු සැලෝන් වෙන්කිරීම් වෙබ් අඩවිය, slug, තේමාව, වෙන්කිරීම් නීති සහ SEO.';
 
   @override
   String get sharedWebPublished => 'පල කර ඇත';
@@ -1328,13 +1331,14 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get settingsSecuritySub =>
-      'මෙම දුරකථනයේ ඇඟිලි සලකුණු පිවිසුම සහ ස්වයංක්‍රීය අගුළු කාලය.';
+      'මෙම දුරකථනයේ biometric login සහ ස්වයං-අගුලු වේලාව.';
 
   @override
   String get settingsResetDefaults => 'පෙරනිමි වෙත යළි සකසන්න';
 
   @override
-  String get settingsResetConfirm => 'මෙම සැකසුම් පෙරනිමි වෙත යළි සකසන්නද?';
+  String get settingsResetConfirm =>
+      'මෙම සැකසුම් මුල් අගයන්ට යළි සකසන්නද? දැනට ඇති අගයන් වෙනස් වේ.';
 
   @override
   String get layoutSave => 'පිරිසැලසුම සුරකින්න';
@@ -1568,7 +1572,7 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get logoInvalid =>
-      'PNG, JPG, WEBP, SVG හෝ GIF රූපයක් (උපරිම 5 MB) භාවිතා කරන්න.';
+      '5 MB දක්වා PNG, JPG, WEBP හෝ GIF රූපයක් භාවිත කරන්න.';
 
   @override
   String get notifClearAll => 'සියල්ල මකන්න';
@@ -1685,4 +1689,143 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get coMethodDigital => 'ඩිජිටල්/QR';
+
+  @override
+  String get gsTabProfile => 'සැලෝන් පැතිකඩ';
+
+  @override
+  String get gsTabFinancial => 'මූල්‍ය සහ කලාපීය';
+
+  @override
+  String get gsTabOperations => 'දෛනික මෙහෙයුම්';
+
+  @override
+  String get gsPhone => 'නිල දුරකථන අංකය';
+
+  @override
+  String get gsEmail => 'සම්බන්ධතා ඊමේල්';
+
+  @override
+  String get settingsSaved => 'සැකසුම් සුරැකුණා!';
+
+  @override
+  String get gsLogo => 'සැලෝන් ලාංඡනය';
+
+  @override
+  String get logoHint => 'PNG, JPG, WEBP හෝ GIF, උපරිම 5 MB.';
+
+  @override
+  String get logoUploaded => 'ලාංඡනය උඩුගත කළා';
+
+  @override
+  String get logoRemoved => 'ලාංඡනය ඉවත් කළා';
+
+  @override
+  String get gsLanguageNote => 'මෙම දුරකථනයේ app භාෂාවත් වෙනස් කරයි.';
+
+  @override
+  String get settingsAppearance => 'පෙනුම';
+
+  @override
+  String get settingsAppearanceSub => 'ආලෝක, අඳුරු හෝ දුරකථනය අනුව.';
+
+  @override
+  String get themeLight => 'ආලෝක';
+
+  @override
+  String get themeDark => 'අඳුරු';
+
+  @override
+  String get themeSystem => 'පද්ධතිය';
+
+  @override
+  String get settingsAppOnly => 'මෙම දුරකථනය';
+
+  @override
+  String get commonFixErrors => 'සලකුණු කළ ක්ෂේත්‍ර නිවැරදි කරන්න.';
+
+  @override
+  String get catTabProduct => 'භාණ්ඩ';
+
+  @override
+  String get catTabService => 'සේවා';
+
+  @override
+  String get catTabExpense => 'වියදම්';
+
+  @override
+  String categoryItems(Object n) {
+    return 'අයිතම $n';
+  }
+
+  @override
+  String get refShareTitle => 'ඔබේ කේතය බෙදාගන්න';
+
+  @override
+  String get refCopy => 'කේතය පිටපත් කරන්න';
+
+  @override
+  String get refCopied => 'කේතය පිටපත් කළා';
+
+  @override
+  String get refWhatsApp => 'WhatsApp හරහා ආරාධනා කරන්න';
+
+  @override
+  String refInviteText(Object code, Object link) {
+    return 'මම භාවිත කරන සැලෝන් POS එක Salora ට එක්වන්න. මගේ යොමු කේතය $code සමඟ ලියාපදිංචි වුණොත් අපි දෙදෙනාටම ත්‍යාග ලැබේ. $link';
+  }
+
+  @override
+  String get refTotal => 'මුළු යොමු කිරීම්';
+
+  @override
+  String get refSuccessful => 'සාර්ථක සක්‍රිය කිරීම්';
+
+  @override
+  String get refRewards => 'ලැබූ ත්‍යාග';
+
+  @override
+  String get refHowTitle => 'යොමු කිරීමේ වැඩසටහන ක්‍රියා කරන ආකාරය';
+
+  @override
+  String get refStep1 => 'ඔබේ කේතය බෙදාගන්න';
+
+  @override
+  String get refStep1Body => 'ඔබේ යොමු කේතය වෙනත් සැලෝන් හිමිකරුවන්ට යවන්න.';
+
+  @override
+  String get refStep2 => 'ඔවුන් ලියාපදිංචි වේ';
+
+  @override
+  String get refStep2Body =>
+      'ඔවුන් ඔබේ කේතය භාවිතයෙන් Salora වෙත ලියාපදිංචි වේ.';
+
+  @override
+  String get refStep3 => 'දෙදෙනාටම ත්‍යාග';
+
+  @override
+  String get refStep3Body =>
+      'ඔවුන්ගේ ගිණුම සක්‍රිය වූ විට ඔබ දෙදෙනාටම නොමිලේ දායක කාලය ලැබේ.';
+
+  @override
+  String get refHistory => 'යොමු කළ සැලෝන් ඉතිහාසය';
+
+  @override
+  String get refNoneYet => 'තවම යොමු කිරීම් නැත';
+
+  @override
+  String get sharedWebSeoTitle => 'SEO මාතෘකාව';
+
+  @override
+  String get sharedWebSeoDesc => 'SEO විස්තරය';
+
+  @override
+  String errorServer(Object code) {
+    return 'සේවාදායකයේ ගැටලුවක් (දෝෂය $code). කරුණාකර පසුව උත්සාහ කරන්න.';
+  }
+
+  @override
+  String roleStaffCount(Object n) {
+    return 'කාර්ය මණ්ඩලය $n';
+  }
 }

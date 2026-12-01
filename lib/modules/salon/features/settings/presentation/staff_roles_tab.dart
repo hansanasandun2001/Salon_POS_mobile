@@ -85,6 +85,7 @@ class StaffRolesTab extends ConsumerWidget {
     return Scaffold(
       backgroundColor: Colors.transparent,
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'staff_roles_add',
         onPressed: edit,
         icon: const Icon(Icons.add_rounded),
         label: Text(t.roleAdd),
@@ -115,6 +116,8 @@ class StaffRolesTab extends ConsumerWidget {
                           title: r.label,
                           subtitle: [
                             if (r.isBuiltIn) t.roleBuiltIn,
+                            t.roleStaffCount('${r.staffCount}'),
+                            if (!r.active) t.commonInactive,
                             if (r.description.isNotEmpty) r.description,
                           ].join(' · '),
                           trailing: Row(

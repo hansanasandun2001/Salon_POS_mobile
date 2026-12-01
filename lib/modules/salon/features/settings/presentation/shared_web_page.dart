@@ -8,11 +8,13 @@ import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/core/widgets/app_button.dart';
+import 'package:pos/core/widgets/app_header_bar.dart';
 import 'package:pos/core/widgets/error_view.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
 import 'package:pos/core/widgets/loading_view.dart';
 import 'package:pos/core/widgets/status_chip.dart';
 import 'package:pos/l10n/app_localizations.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 const _path = '/api/v1/salon/settings/shared-web';
 
@@ -34,6 +36,8 @@ class _SharedWebPageState extends ConsumerState<SharedWebPage> {
   final _whatsapp = TextEditingController();
   final _facebook = TextEditingController();
   final _instagram = TextEditingController();
+  final _seoTitle = TextEditingController();
+  final _seoDesc = TextEditingController();
   bool _filled = false;
   bool _busy = false;
 
@@ -43,6 +47,8 @@ class _SharedWebPageState extends ConsumerState<SharedWebPage> {
     _whatsapp.dispose();
     _facebook.dispose();
     _instagram.dispose();
+    _seoTitle.dispose();
+    _seoDesc.dispose();
     super.dispose();
   }
 
@@ -53,6 +59,8 @@ class _SharedWebPageState extends ConsumerState<SharedWebPage> {
     _whatsapp.text = J.str(j, ['whatsapp_number']);
     _facebook.text = J.str(j, ['facebook_url']);
     _instagram.text = J.str(j, ['instagram_url']);
+    _seoTitle.text = J.str(j, ['seo_title']);
+    _seoDesc.text = J.str(j, ['seo_description']);
   }
 
   Future<void> _run(Future<void> Function(ApiClient c) action) async {
@@ -77,6 +85,8 @@ class _SharedWebPageState extends ConsumerState<SharedWebPage> {
       'whatsapp_number': _whatsapp.text.trim(),
       'facebook_url': _facebook.text.trim(),
       'instagram_url': _instagram.text.trim(),
+      'seo_title': _seoTitle.text.trim(),
+      'seo_description': _seoDesc.text.trim(),
     });
     if (mounted) AppSnack.success(context, t.commonSaved);
   }
@@ -95,7 +105,13 @@ class _SharedWebPageState extends ConsumerState<SharedWebPage> {
         );
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.settingsSharedWeb)),
+      appBar: AppHeaderBar(
+        title: t.settingsSharedWeb,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_rounded),
+          onPressed: () => Navigator.of(context).maybePop(),
+        ),
+      ),
       body: async.when(
         loading: () => const LoadingView(),
         error: (e, _) => ErrorView(
@@ -106,7 +122,9 @@ class _SharedWebPageState extends ConsumerState<SharedWebPage> {
         data: (j) {
           _fill(j);
           final published = J.boolean(j, ['is_published']);
-          final url = '${Env.apiBaseUrl}${J.str(j, ['public_url'])}';
+          // Public site link like the web: SHARE_WEB_URL/salon/<slug>.
+          final slug = J.str(j, ['slug']);
+          final url = '${Env.shareWebUrl}/salon/$slug';
           return ListView(
             padding: const EdgeInsets.all(AppSpacing.screenPadding),
             children: [
@@ -124,7 +142,7 @@ class _SharedWebPageState extends ConsumerState<SharedWebPage> {
                   ),
                 ],
               ),
-              if (published && J.str(j, ['public_url']).isNotEmpty) ...[
+              if (published && slug.isNotEmpty) ...[
                 const SizedBox(height: AppSpacing.sm),
                 InkWell(
                   onTap: () async {
@@ -144,6 +162,14 @@ class _SharedWebPageState extends ConsumerState<SharedWebPage> {
                         ),
                       ),
                       const Icon(Icons.copy_rounded, size: 18),
+                      IconButton(
+                        tooltip: t.commonView,
+                        icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                        onPressed: () => launchUrl(
+                          Uri.parse(url),
+                          mode: LaunchMode.externalApplication,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -193,6 +219,17 @@ class _SharedWebPageState extends ConsumerState<SharedWebPage> {
                 controller: _instagram,
                 keyboardType: TextInputType.url,
                 decoration: const InputDecoration(labelText: 'Instagram'),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              TextField(
+                controller: _seoTitle,
+                decoration: InputDecoration(labelText: t.sharedWebSeoTitle),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              TextField(
+                controller: _seoDesc,
+                maxLines: 2,
+                decoration: InputDecoration(labelText: t.sharedWebSeoDesc),
               ),
               const SizedBox(height: AppSpacing.lg),
               AppButton(label: t.save, isLoading: _busy, onPressed: _save),

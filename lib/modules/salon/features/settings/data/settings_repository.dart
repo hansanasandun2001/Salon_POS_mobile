@@ -114,6 +114,7 @@ class ReferralInfo {
     this.total = 0,
     this.successful = 0,
     this.freeMonths = 0,
+    this.rewardBalance = '',
     this.recent = const [],
   });
 
@@ -122,7 +123,13 @@ class ReferralInfo {
   final int total;
   final int successful;
   final int freeMonths;
-  final List<({String name, String date, String status})> recent;
+
+  /// Backend text, e.g. "0 Months Free" ("Rewards Earned" on the web).
+  final String rewardBalance;
+  final List<
+    ({String name, String email, String date, String status, String reward})
+  >
+  recent;
 
   factory ReferralInfo.fromJson(Map<String, dynamic> j) => ReferralInfo(
     code: J.str(j, ['referral_code']),
@@ -130,12 +137,15 @@ class ReferralInfo {
     total: J.integer(j, ['total_referrals']),
     successful: J.integer(j, ['successful_referrals']),
     freeMonths: J.integer(j, ['free_months_earned']),
+    rewardBalance: J.str(j, ['reward_balance']),
     recent: [
       for (final r in J.list(j, ['recent_referrals']))
         (
           name: J.str(r, ['referee_salon_name']),
+          email: J.str(r, ['referee_email']),
           date: J.date(r, ['joined_date']),
           status: J.str(r, ['status']),
+          reward: J.str(r, ['reward_description', 'reward_type']),
         ),
     ],
   );
@@ -234,11 +244,28 @@ class SettingsRepository {
     OptionItem.fromJson,
   ).items;
 
-  Future<void> createCategory(String path, String label) =>
-      _client.post<dynamic>('$_base/$path', data: {'label': label});
+  /// Web form fields: name, description, active (the code is made by the
+  /// server from the name).
+  Future<void> createCategory(
+    String path,
+    String label, {
+    String description = '',
+    bool active = true,
+  }) => _client.post<dynamic>(
+    '$_base/$path',
+    data: {'label': label, 'description': description, 'active': active},
+  );
 
-  Future<void> updateCategory(String path, String id, String label) =>
-      _client.put<dynamic>('$_base/$path/$id', data: {'label': label});
+  Future<void> updateCategory(
+    String path,
+    String id,
+    String label, {
+    String? description,
+    bool? active,
+  }) => _client.put<dynamic>(
+    '$_base/$path/$id',
+    data: {'label': label, 'description': ?description, 'active': ?active},
+  );
 
   Future<void> deleteCategory(String path, String id) =>
       _client.delete<dynamic>('$_base/$path/$id');
