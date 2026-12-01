@@ -385,7 +385,7 @@ abstract class AppLocalizations {
   /// No description provided for @languagePickerSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'You can change this later on the login screen.'**
+  /// **'You can change this later in Settings.'**
   String get languagePickerSubtitle;
 
   /// No description provided for @dashToday.
@@ -3555,6 +3555,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} staff'**
   String roleStaffCount(Object n);
+
+  /// No description provided for @loginForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account does not have permission to access the portal. Please contact your salon owner.'**
+  String get loginForbidden;
+
+  /// No description provided for @loginTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many login attempts. Please wait a moment and try again.'**
+  String get loginTooMany;
+
+  /// No description provided for @sessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again.'**
+  String get sessionExpired;
+
+  /// No description provided for @bioNotSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'No fingerprint or face is set up on this phone. Add one in the phone\'s Settings to use biometric login.'**
+  String get bioNotSetUp;
+
+  /// No description provided for @navApptShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Appt'**
+  String get navApptShort;
+
+  /// No description provided for @navPosShort.
+  ///
+  /// In en, this message translates to:
+  /// **'POS'**
+  String get navPosShort;
 }
 
 class _AppLocalizationsDelegate

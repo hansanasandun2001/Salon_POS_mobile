@@ -47,7 +47,7 @@
   "loginServerError": "සේවාදායකයේ ගැටලුවකි. පසුව නැවත උත්සාහ කරන්න.",
   "brandTagline": "සැලෝන් විකුණුම් පද්ධතිය",
   "languagePickerTitle": "ඔබේ භාෂාව තෝරන්න",
-  "languagePickerSubtitle": "මෙය පසුව පිවිසුම් තිරයෙන් වෙනස් කළ හැක.",
+  "languagePickerSubtitle": "මෙය පසුව Settings වලින් වෙනස් කළ හැක.",
   "dashToday": "අද",
   "dashThisWeek": "මේ සතිය",
   "dashThisMonth": "මේ මාසය",
@@ -575,5 +575,11 @@
   "sharedWebSeoTitle": "SEO මාතෘකාව",
   "sharedWebSeoDesc": "SEO විස්තරය",
   "errorServer": "සේවාදායකයේ ගැටලුවක් (දෝෂය {code}). කරුණාකර පසුව උත්සාහ කරන්න.",
-  "roleStaffCount": "කාර්ය මණ්ඩලය {n}"
+  "roleStaffCount": "කාර්ය මණ්ඩලය {n}",
+  "loginForbidden": "ඔබේ ගිණුමට පද්ධතියට පිවිසීමට අවසර නැත. කරුණාකර සැලෝන් හිමිකරු අමතන්න.",
+  "loginTooMany": "පිවිසීමේ උත්සාහ වැඩියි. මොහොතක් රැඳී නැවත උත්සාහ කරන්න.",
+  "sessionExpired": "ඔබේ සැසිය කල් ඉකුත් විය. කරුණාකර නැවත පිවිසෙන්න.",
+  "bioNotSetUp": "මෙම දුරකථනයේ ඇඟිලි සලකුණක් හෝ මුහුණක් සකසා නැත. biometric login භාවිතයට දුරකථන Settings වල එකක් එකතු කරන්න.",
+  "navApptShort": "වෙන්කිරීම්",
+  "navPosShort": "POS"
 }

@@ -61,26 +61,29 @@ class SalonModule extends PosModule {
       label: (c) => AppLocalizations.of(c).navDashboard,
       permission: SalonPermissions.dashboardView,
     ),
+    // Web mobile bottom nav (C15): Dashboard, Appt, (POS: the app keeps it
+    // as a tab, owner decision 2026-12-01), Products, then "More" (added by
+    // the shell). Short labels so 5 tabs fit in si / ta too.
     NavItem(
       path: appointmentsPath,
       icon: Icons.event_outlined,
       selectedIcon: Icons.event_rounded,
-      label: (c) => AppLocalizations.of(c).navAppointments,
+      label: (c) => AppLocalizations.of(c).navApptShort,
       permission: SalonPermissions.appointmentsView,
     ),
     NavItem(
       path: checkoutPath,
       icon: Icons.point_of_sale_outlined,
       selectedIcon: Icons.point_of_sale_rounded,
-      label: (c) => AppLocalizations.of(c).navCheckout,
+      label: (c) => AppLocalizations.of(c).navPosShort,
       permission: SalonPermissions.checkoutCreate,
     ),
     NavItem(
-      path: customersPath,
-      icon: Icons.people_outline_rounded,
-      selectedIcon: Icons.people_rounded,
-      label: (c) => AppLocalizations.of(c).navCustomers,
-      permission: SalonPermissions.customersView,
+      path: productsPath,
+      icon: Icons.inventory_2_outlined,
+      selectedIcon: Icons.inventory_2_rounded,
+      label: (c) => AppLocalizations.of(c).navProducts,
+      permission: SalonPermissions.productsView,
     ),
   ];
 

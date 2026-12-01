@@ -5,7 +5,9 @@ import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/widgets/app_nav_bar.dart';
 import 'package:pos/modules/module_registry.dart';
 import 'package:pos/platform/shell/app_drawer.dart';
+import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/platform/shell/biometric_offer.dart';
+import 'package:pos/platform/shell/more_sheet.dart';
 import 'package:pos/platform/shell/platform_banner.dart';
 import 'package:pos/platform/shell/shell_nav.dart';
 import 'package:pos/platform/shell/shell_scaffold_key.dart';
@@ -46,22 +48,28 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     );
     final inactive = index < 0;
 
-    // The floating bar needs at least 2 tabs. On a drawer-only page
-    // (Services, Staff ...) no tab looks selected.
-    final Widget? bar = items.length >= 2
-        ? AppNavBar(
-            selectedIndex: inactive ? null : index,
-            onSelected: (i) => context.go(items[i].path),
-            items: [
-              for (final item in items)
-                AppNavItem(
-                  icon: item.icon,
-                  selectedIcon: item.selectedIcon ?? item.icon,
-                  label: item.label(context),
-                ),
-            ],
-          )
-        : null;
+    // Module tabs + "More" (opens the web-style More sheet; it is not a
+    // page). On a page reached from More (Customers, Staff ...) no tab looks
+    // selected.
+    final Widget bar = AppNavBar(
+      selectedIndex: inactive ? null : index,
+      onSelected: (i) => i < items.length
+          ? context.go(items[i].path)
+          : showMoreSheet(context),
+      items: [
+        for (final item in items)
+          AppNavItem(
+            icon: item.icon,
+            selectedIcon: item.selectedIcon ?? item.icon,
+            label: item.label(context),
+          ),
+        AppNavItem(
+          icon: Icons.menu_rounded,
+          selectedIcon: Icons.menu_rounded,
+          label: AppLocalizations.of(context).navMore,
+        ),
+      ],
+    );
 
     return Scaffold(
       key: shellScaffoldKey,

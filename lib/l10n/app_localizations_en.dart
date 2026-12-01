@@ -160,8 +160,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languagePickerTitle => 'Choose your language';
 
   @override
-  String get languagePickerSubtitle =>
-      'You can change this later on the login screen.';
+  String get languagePickerSubtitle => 'You can change this later in Settings.';
 
   @override
   String get dashToday => 'Today';
@@ -1842,4 +1841,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String roleStaffCount(Object n) {
     return '$n staff';
   }
+
+  @override
+  String get loginForbidden =>
+      'Your account does not have permission to access the portal. Please contact your salon owner.';
+
+  @override
+  String get loginTooMany =>
+      'Too many login attempts. Please wait a moment and try again.';
+
+  @override
+  String get sessionExpired =>
+      'Your session has expired. Please sign in again.';
+
+  @override
+  String get bioNotSetUp =>
+      'No fingerprint or face is set up on this phone. Add one in the phone\'s Settings to use biometric login.';
+
+  @override
+  String get navApptShort => 'Appt';
+
+  @override
+  String get navPosShort => 'POS';
 }

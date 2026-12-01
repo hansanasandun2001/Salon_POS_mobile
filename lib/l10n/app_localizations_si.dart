@@ -160,8 +160,7 @@ class AppLocalizationsSi extends AppLocalizations {
   String get languagePickerTitle => 'ඔබේ භාෂාව තෝරන්න';
 
   @override
-  String get languagePickerSubtitle =>
-      'මෙය පසුව පිවිසුම් තිරයෙන් වෙනස් කළ හැක.';
+  String get languagePickerSubtitle => 'මෙය පසුව Settings වලින් වෙනස් කළ හැක.';
 
   @override
   String get dashToday => 'අද';
@@ -1828,4 +1827,26 @@ class AppLocalizationsSi extends AppLocalizations {
   String roleStaffCount(Object n) {
     return 'කාර්ය මණ්ඩලය $n';
   }
+
+  @override
+  String get loginForbidden =>
+      'ඔබේ ගිණුමට පද්ධතියට පිවිසීමට අවසර නැත. කරුණාකර සැලෝන් හිමිකරු අමතන්න.';
+
+  @override
+  String get loginTooMany =>
+      'පිවිසීමේ උත්සාහ වැඩියි. මොහොතක් රැඳී නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get sessionExpired =>
+      'ඔබේ සැසිය කල් ඉකුත් විය. කරුණාකර නැවත පිවිසෙන්න.';
+
+  @override
+  String get bioNotSetUp =>
+      'මෙම දුරකථනයේ ඇඟිලි සලකුණක් හෝ මුහුණක් සකසා නැත. biometric login භාවිතයට දුරකථන Settings වල එකක් එකතු කරන්න.';
+
+  @override
+  String get navApptShort => 'වෙන්කිරීම්';
+
+  @override
+  String get navPosShort => 'POS';
 }

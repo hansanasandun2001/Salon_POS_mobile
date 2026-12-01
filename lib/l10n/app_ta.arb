@@ -47,7 +47,7 @@
   "loginServerError": "சேவையக சிக்கல். பின்னர் முயற்சிக்கவும்.",
   "brandTagline": "சலூன் விற்பனை முனையம்",
   "languagePickerTitle": "உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்",
-  "languagePickerSubtitle": "இதை பின்னர் உள்நுழைவு திரையில் மாற்றலாம்.",
+  "languagePickerSubtitle": "இதை பின்னர் Settings இல் மாற்றலாம்.",
   "dashToday": "இன்று",
   "dashThisWeek": "இந்த வாரம்",
   "dashThisMonth": "இந்த மாதம்",
@@ -575,5 +575,11 @@
   "sharedWebSeoTitle": "SEO தலைப்பு",
   "sharedWebSeoDesc": "SEO விளக்கம்",
   "errorServer": "சேவையகத்தில் சிக்கல் (பிழை {code}). பின்னர் மீண்டும் முயற்சிக்கவும்.",
-  "roleStaffCount": "{n} ஊழியர்கள்"
+  "roleStaffCount": "{n} ஊழியர்கள்",
+  "loginForbidden": "உங்கள் கணக்கிற்கு அணுகல் அனுமதி இல்லை. சலூன் உரிமையாளரைத் தொடர்பு கொள்ளவும்.",
+  "loginTooMany": "அதிகமான உள்நுழைவு முயற்சிகள். சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.",
+  "sessionExpired": "உங்கள் அமர்வு காலாவதியானது. மீண்டும் உள்நுழையவும்.",
+  "bioNotSetUp": "இந்த தொலைபேசியில் கைரேகை அல்லது முகம் அமைக்கப்படவில்லை. biometric login பயன்படுத்த தொலைபேசி Settings இல் ஒன்றைச் சேர்க்கவும்.",
+  "navApptShort": "முன்பதிவு",
+  "navPosShort": "POS"
 }

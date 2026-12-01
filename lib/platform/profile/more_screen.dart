@@ -83,11 +83,14 @@ class MoreScreen extends ConsumerWidget {
           if (session != null) ...[
             DisplayRow(
               label: t.profileName,
-              value: session.userName.isEmpty ? '-' : session.userName,
+              value: displayName(session),
             ),
             if (session.userEmail.isNotEmpty)
               DisplayRow(label: t.profileEmail, value: session.userEmail),
-            DisplayRow(label: t.profileRole, value: roleLabel(session)),
+            DisplayRow(
+              label: t.profileRole,
+              value: roleLabel(session).isEmpty ? '-' : roleLabel(session),
+            ),
             DisplayRow(label: t.profileBusiness, value: session.businessName),
           ],
           if (memberships.length > 1) ...[

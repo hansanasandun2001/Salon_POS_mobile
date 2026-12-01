@@ -54,7 +54,7 @@
   "loginServerError": "Server problem. Please try again later.",
   "brandTagline": "Salon point of sale",
   "languagePickerTitle": "Choose your language",
-  "languagePickerSubtitle": "You can change this later on the login screen.",
+  "languagePickerSubtitle": "You can change this later in Settings.",
   "dashToday": "Today",
   "dashThisWeek": "This Week",
   "dashThisMonth": "This Month",
@@ -683,5 +683,11 @@
   "sharedWebSeoTitle": "SEO title",
   "sharedWebSeoDesc": "SEO description",
   "errorServer": "The server had a problem (error {code}). Please try again later.",
-  "roleStaffCount": "{n} staff"
+  "roleStaffCount": "{n} staff",
+  "loginForbidden": "Your account does not have permission to access the portal. Please contact your salon owner.",
+  "loginTooMany": "Too many login attempts. Please wait a moment and try again.",
+  "sessionExpired": "Your session has expired. Please sign in again.",
+  "bioNotSetUp": "No fingerprint or face is set up on this phone. Add one in the phone's Settings to use biometric login.",
+  "navApptShort": "Appt",
+  "navPosShort": "POS"
 }
