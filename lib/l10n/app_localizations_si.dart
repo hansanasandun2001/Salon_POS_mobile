@@ -1283,4 +1283,22 @@ class AppLocalizationsSi extends AppLocalizations {
   @override
   String get errScreenBody =>
       'යම් දෝෂයක් සිදු විය. ආපසු ගොස් නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get limitStaff => 'කාර්ය මණ්ඩල සීමාව';
+
+  @override
+  String get limitServices => 'සේවා';
+
+  @override
+  String get limitProducts => 'නිෂ්පාදන';
+
+  @override
+  String get planLockedTitle => 'පැකේජය උසස් කළ යුතුයි';
+
+  @override
+  String get planLockedBody => 'ඔබගේ වත්මන් පැකේජයට මෙම පහසුකම ඇතුළත් නැහැ.';
+
+  @override
+  String get planUpgradeButton => 'පැකේජය උසස් කරන්න';
 }

@@ -1294,4 +1294,22 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get errScreenBody =>
       'ஏதோ தவறு நடந்தது. திரும்பிச் சென்று மீண்டும் முயலவும்.';
+
+  @override
+  String get limitStaff => 'பணியாளர் வரம்பு';
+
+  @override
+  String get limitServices => 'சேவைகள்';
+
+  @override
+  String get limitProducts => 'பொருட்கள்';
+
+  @override
+  String get planLockedTitle => 'தொகுப்பை மேம்படுத்த வேண்டும்';
+
+  @override
+  String get planLockedBody => 'உங்கள் தற்போதைய தொகுப்பில் இந்த வசதி இல்லை.';
+
+  @override
+  String get planUpgradeButton => 'தொகுப்பை மேம்படுத்து';
 }

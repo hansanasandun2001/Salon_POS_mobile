@@ -2535,6 +2535,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Go back and try again.'**
   String get errScreenBody;
+
+  /// No description provided for @limitStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff Limit'**
+  String get limitStaff;
+
+  /// No description provided for @limitServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get limitServices;
+
+  /// No description provided for @limitProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get limitProducts;
+
+  /// No description provided for @planLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Package upgrade needed'**
+  String get planLockedTitle;
+
+  /// No description provided for @planLockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current package does not include this feature.'**
+  String get planLockedBody;
+
+  /// No description provided for @planUpgradeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade Package'**
+  String get planUpgradeButton;
 }
 
 class _AppLocalizationsDelegate

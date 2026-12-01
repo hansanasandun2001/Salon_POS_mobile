@@ -405,5 +405,11 @@
   "coCashFull": "முழு தொகை - Cash",
   "coCardFull": "முழு தொகை - Card",
   "errScreenTitle": "இந்தப் பகுதியைக் காட்ட முடியவில்லை",
-  "errScreenBody": "ஏதோ தவறு நடந்தது. திரும்பிச் சென்று மீண்டும் முயலவும்."
+  "errScreenBody": "ஏதோ தவறு நடந்தது. திரும்பிச் சென்று மீண்டும் முயலவும்.",
+  "limitStaff": "பணியாளர் வரம்பு",
+  "limitServices": "சேவைகள்",
+  "limitProducts": "பொருட்கள்",
+  "planLockedTitle": "தொகுப்பை மேம்படுத்த வேண்டும்",
+  "planLockedBody": "உங்கள் தற்போதைய தொகுப்பில் இந்த வசதி இல்லை.",
+  "planUpgradeButton": "தொகுப்பை மேம்படுத்து"
 }

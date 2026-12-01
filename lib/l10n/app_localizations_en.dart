@@ -1294,4 +1294,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errScreenBody => 'Something went wrong. Go back and try again.';
+
+  @override
+  String get limitStaff => 'Staff Limit';
+
+  @override
+  String get limitServices => 'Services';
+
+  @override
+  String get limitProducts => 'Products';
+
+  @override
+  String get planLockedTitle => 'Package upgrade needed';
+
+  @override
+  String get planLockedBody =>
+      'Your current package does not include this feature.';
+
+  @override
+  String get planUpgradeButton => 'Upgrade Package';
 }

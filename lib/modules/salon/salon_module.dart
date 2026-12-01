@@ -8,6 +8,7 @@ import 'package:pos/modules/salon/features/checkout/presentation/checkout_page.d
 import 'package:pos/modules/salon/features/customers/presentation/customers_screen.dart';
 import 'package:pos/modules/salon/features/notifications/notifications_feature.dart';
 import 'package:pos/modules/salon/features/packages/packages_feature.dart';
+import 'package:pos/modules/salon/features/packages/plan_access.dart';
 import 'package:pos/modules/salon/features/settings/presentation/settings_screen.dart';
 import 'package:pos/modules/salon/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:pos/modules/salon/features/services/presentation/services_screen.dart';
@@ -212,12 +213,34 @@ class SalonModule extends PosModule {
     servicesPath: () => const ServicesScreen(),
   };
 
+  /// Pages the subscription plan can lock (web rules, WEB_REFERENCE §2.5).
+  /// A locked page shows the "Upgrade Package" view instead.
+  static const Map<String, PlanFeature> _planFeature = {
+    appointmentsPath: PlanFeature.appointments,
+    checkoutPath: PlanFeature.pos,
+    servicesPath: PlanFeature.services,
+    productsPath: PlanFeature.products,
+    customersPath: PlanFeature.customers,
+    staffPath: PlanFeature.staff,
+    ledgerPath: PlanFeature.ledger,
+    incomePath: PlanFeature.ledger,
+    transactionsPath: PlanFeature.ledger,
+    expensesPath: PlanFeature.expenses,
+  };
+
   @override
   List<RouteBase> get routes => [
     for (final e in _screens.entries)
       GoRoute(
         path: e.key,
-        pageBuilder: (context, state) => NoTransitionPage(child: e.value()),
+        pageBuilder: (context, state) {
+          final feature = _planFeature[e.key];
+          return NoTransitionPage(
+            child: feature == null
+                ? e.value()
+                : PlanGate(feature: feature, child: e.value()),
+          );
+        },
       ),
     for (final item in _comingSoonPages)
       GoRoute(

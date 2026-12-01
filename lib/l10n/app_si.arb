@@ -405,5 +405,11 @@
   "coCashFull": "මුළු මුදල - Cash",
   "coCardFull": "මුළු මුදල - Card",
   "errScreenTitle": "මෙම කොටස පෙන්විය නොහැකි විය",
-  "errScreenBody": "යම් දෝෂයක් සිදු විය. ආපසු ගොස් නැවත උත්සාහ කරන්න."
+  "errScreenBody": "යම් දෝෂයක් සිදු විය. ආපසු ගොස් නැවත උත්සාහ කරන්න.",
+  "limitStaff": "කාර්ය මණ්ඩල සීමාව",
+  "limitServices": "සේවා",
+  "limitProducts": "නිෂ්පාදන",
+  "planLockedTitle": "පැකේජය උසස් කළ යුතුයි",
+  "planLockedBody": "ඔබගේ වත්මන් පැකේජයට මෙම පහසුකම ඇතුළත් නැහැ.",
+  "planUpgradeButton": "පැකේජය උසස් කරන්න"
 }
