@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/data/json_read.dart';
 import 'package:pos/core/network/api_client.dart';
+import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
+import 'package:pos/core/theme/app_theme.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/l10n/app_localizations.dart';
 
@@ -76,8 +79,18 @@ class _Dismissed extends Notifier<Set<String>> {
   void add(String id) => state = {...state, id};
 }
 
+/// Is any bar visible? The shell then removes the status-bar padding from
+/// the page below (the banner already takes it), so nothing is doubled.
+final hasPlatformBannerProvider = Provider<bool>((ref) {
+  final cfg = ref.watch(platformConfigProvider).value;
+  if (cfg == null) return false;
+  final dismissed = ref.watch(dismissedAnnouncementsProvider);
+  return cfg.maintenance ||
+      cfg.announcements.any((a) => !dismissed.contains(a.id));
+});
+
 /// Maintenance bar + one dismissible bar per active announcement, shown at
-/// the top of the shell.
+/// the top of the shell. Only the whole group sits below the status bar.
 class PlatformBanner extends ConsumerWidget {
   const PlatformBanner({super.key});
 
@@ -93,8 +106,8 @@ class PlatformBanner extends ConsumerWidget {
           text: cfg.maintenanceMessage.isEmpty
               ? t.platformMaintenance
               : cfg.maintenanceMessage,
-          background: const Color(0xFFFFF1D6),
-          foreground: const Color(0xFF9A5B00),
+          background: AppColors.warningBg,
+          foreground: AppColors.warning,
           icon: Icons.build_circle_outlined,
         ),
       for (final a in cfg.announcements)
@@ -102,14 +115,20 @@ class PlatformBanner extends ConsumerWidget {
           _Bar(
             text: [a.title, a.message].where((e) => e.isNotEmpty).join(': '),
             background: switch (a.severity) {
-              'warning' || 'maintenance' => const Color(0xFFFFF1D6),
-              'promo' => const Color(0xFFFCE7F3),
-              _ => const Color(0xFFE0ECFF),
+              'warning' || 'maintenance' => AppColors.warningBg,
+              'promo' => AppColors.petal,
+              _ =>
+                AppColors.isDark
+                    ? const Color(0xFF14233F)
+                    : const Color(0xFFE0ECFF),
             },
             foreground: switch (a.severity) {
-              'warning' || 'maintenance' => const Color(0xFF9A5B00),
-              'promo' => const Color(0xFF9D174D),
-              _ => const Color(0xFF1D4ED8),
+              'warning' || 'maintenance' => AppColors.warning,
+              'promo' => AppColors.onPetal,
+              _ =>
+                AppColors.isDark
+                    ? const Color(0xFF9CC0FF)
+                    : const Color(0xFF1D4ED8),
             },
             icon: Icons.campaign_outlined,
             onClose: () =>
@@ -117,7 +136,16 @@ class PlatformBanner extends ConsumerWidget {
           ),
     ];
     if (bars.isEmpty) return const SizedBox.shrink();
-    return Column(mainAxisSize: MainAxisSize.min, children: bars);
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: AppTheme.onPage(),
+      child: ColoredBox(
+        color: AppColors.paper,
+        child: SafeArea(
+          bottom: false,
+          child: Column(mainAxisSize: MainAxisSize.min, children: bars),
+        ),
+      ),
+    );
   }
 }
 
@@ -139,33 +167,30 @@ class _Bar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Material(
     color: background,
-    child: SafeArea(
-      bottom: false,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.md,
-          vertical: AppSpacing.sm,
-        ),
-        child: Row(
-          children: [
-            Icon(icon, size: 18, color: foreground),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: Text(
-                text,
-                style: AppTextStyles.bodySmall.copyWith(color: foreground),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.sm,
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: 18, color: foreground),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Text(
+              text,
+              style: AppTextStyles.bodySmall.copyWith(color: foreground),
+            ),
+          ),
+          if (onClose != null)
+            InkWell(
+              onTap: onClose,
+              child: Padding(
+                padding: const EdgeInsets.all(4),
+                child: Icon(Icons.close_rounded, size: 18, color: foreground),
               ),
             ),
-            if (onClose != null)
-              InkWell(
-                onTap: onClose,
-                child: Padding(
-                  padding: const EdgeInsets.all(4),
-                  child: Icon(Icons.close_rounded, size: 18, color: foreground),
-                ),
-              ),
-          ],
-        ),
+        ],
       ),
     ),
   );

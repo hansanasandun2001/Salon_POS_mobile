@@ -69,7 +69,17 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       body: Column(
         children: [
           const PlatformBanner(),
-          Expanded(child: widget.child),
+          // The banner already sits below the status bar: remove that
+          // padding from the page, or its header would be pushed down twice.
+          Expanded(
+            child: ref.watch(hasPlatformBannerProvider)
+                ? MediaQuery.removePadding(
+                    context: context,
+                    removeTop: true,
+                    child: widget.child,
+                  )
+                : widget.child,
+          ),
         ],
       ),
       bottomNavigationBar: bar,
