@@ -1922,4 +1922,8 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get resetDone =>
       'கடவுச்சொல் மாற்றப்பட்டது. புதிய கடவுச்சொல்லுடன் உள்நுழையவும்.';
+
+  @override
+  String get errorTimeout =>
+      'சர்வர் பதிலளிக்க தாமதமாகிறது. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.';
 }

@@ -115,8 +115,9 @@ class _State extends ConsumerState<ForgotPasswordPage> {
     final s = await _repo.resend(_sent!.sessionId, _email.text.trim());
     _sent = s;
     _startCooldown(s.cooldownSeconds);
-    if (mounted)
+    if (mounted) {
       AppSnack.success(context, AppLocalizations.of(context).resetResent);
+    }
   });
 
   List<Widget> _fields(AppLocalizations t) => switch (_step) {

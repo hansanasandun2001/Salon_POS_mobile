@@ -69,6 +69,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   /// Same messages as the web login (WEB_REFERENCE §0).
   String _errorText(Object error, AppLocalizations l10n) {
     if (error is ApiException) {
+      if (error.type == ApiErrorType.timeout) return l10n.errorTimeout;
       if (error.isOffline) return l10n.loginOffline;
       if (error.type == ApiErrorType.server) return l10n.loginServerError;
       if (error.type == ApiErrorType.forbidden) return l10n.loginForbidden;

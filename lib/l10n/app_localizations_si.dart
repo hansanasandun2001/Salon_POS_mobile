@@ -1904,4 +1904,8 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get resetDone => 'මුරපදය වෙනස් කළා. අලුත් මුරපදයෙන් පිවිසෙන්න.';
+
+  @override
+  String get errorTimeout =>
+      'සර්වරය පිළිතුරු දීමට ප්‍රමාදයි. මොහොතකින් නැවත උත්සාහ කරන්න.';
 }

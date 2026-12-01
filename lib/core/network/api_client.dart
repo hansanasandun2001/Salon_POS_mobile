@@ -32,7 +32,7 @@ class ApiClient {
   }) : _dio = dio ?? Dio() {
     _dio.options
       ..baseUrl = baseUrl ?? Env.apiBaseUrl
-      ..connectTimeout = const Duration(seconds: 15)
+      ..connectTimeout = const Duration(seconds: 30) // Azure cold start
       ..receiveTimeout = const Duration(seconds: 30)
       ..headers['Accept'] = 'application/json';
     _dio.interceptors.add(

@@ -3687,6 +3687,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password changed. Sign in with the new password.'**
   String get resetDone;
+
+  /// No description provided for @errorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is slow to answer. Please try again in a moment.'**
+  String get errorTimeout;
 }
 
 class _AppLocalizationsDelegate

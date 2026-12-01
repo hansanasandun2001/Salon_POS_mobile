@@ -24,6 +24,7 @@ class AppSnack {
 String errorText(BuildContext context, Object error) {
   final t = AppLocalizations.of(context);
   if (error is ApiException) {
+    if (error.type == ApiErrorType.timeout) return t.errorTimeout;
     if (error.isOffline) return t.errorNetwork;
     // 4xx with the backend's own reason (web shows detail too), e.g. 403
     // "Plan limit reached: ... allows up to 10 staff members".

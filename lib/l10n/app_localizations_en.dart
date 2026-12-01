@@ -1918,4 +1918,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetDone => 'Password changed. Sign in with the new password.';
+
+  @override
+  String get errorTimeout =>
+      'The server is slow to answer. Please try again in a moment.';
 }

@@ -705,5 +705,6 @@
   "resetPasswordMismatch": "The passwords do not match.",
   "resetContinue": "Continue",
   "resetSave": "Save new password",
-  "resetDone": "Password changed. Sign in with the new password."
+  "resetDone": "Password changed. Sign in with the new password.",
+  "errorTimeout": "The server is slow to answer. Please try again in a moment."
 }
