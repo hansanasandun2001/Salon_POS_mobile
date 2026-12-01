@@ -76,3 +76,15 @@ Format: `- YYYY-MM-DD — decision. Why: reason.`
 - 2026-11-30: Login / app start always lands on the Dashboard (open to every logged-in user, router rule + `go('/')`); Profile is never the first page. Login controller no longer writes state after it was disposed (log error fixed).
 - 2026-11-30: Notification bell polls every 45 s like the web (`notificationPollEvery`).
 - 2026-11-30: Invoice PDF shared from the receipt via `share_plus` (file in the temp folder). Web parity gaps and the extra-features list live in ROADMAP Phase 9; items that need a new package or a backend answer were NOT built.
+
+## Web parity Dec 2026 (2026-12-01)
+- 2026-12-01: Branch `feat/web-parity-dec`, one commit per item, no push until the owner says OK (this task only; overrides "commit to main").
+- 2026-12-01: New package `image_picker` (logo upload) approved. Firebase / FCM NOT added for now. Why: needs a Firebase project, `google-services.json` and a backend answer.
+- 2026-12-01: Staff "Login & Shift Policies" are saved on the phone only (secure storage) and say so on screen. Why: the web keeps them in the browser and enforces nothing.
+- 2026-12-01: Biometric switch lives on Profile AND on Settings > Security (same state). Settings route is open to every user; the web cards inside need `manageStaff`, Security needs nothing.
+- 2026-12-01: Plan gating copies the web keyword rules exactly (`plan_access.dart`). While the plan is loading or the call fails nothing is locked; no active plan = only Dashboard (and Settings / Packages) stay open. Gating applies to owners too (same as the web).
+- 2026-12-01: Notification `link` (web path) is mapped to an app route; unknown links show no "View".
+- 2026-12-01: Receipt uses Layout Settings: PDF gets `template`, the on-screen / shared text gets header, footer, logo and compact rows. Why: the backend renders the PDF.
+- 2026-12-01: A release-safe `ErrorWidget.builder` shows a friendly card instead of the grey / blank error box (debug keeps the red screen).
+- 2026-12-01: Idle lock time is a device setting (5 / 15 / 30 / 60 min, default 15).
+- 2026-12-01: After `flutter pub add` / `pub get` run `flutter gen-l10n` (generated l10n files are tracked in git and pub get removed them once).

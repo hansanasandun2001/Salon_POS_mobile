@@ -128,3 +128,30 @@ Suggested next (ordered):
 8. [ ] Customer birthday / "inactive customer" reminders - needs backend.
 9. [ ] Calendar view per staff (day timeline) for appointments.
 10. [ ] Barcode / SKU scan in POS (camera package).
+
+## Phase 10 - Web parity Dec 2026 (branch `feat/web-parity-dec`, WEB_REFERENCE d424053)
+Status: DONE = built and tested (`flutter analyze` clean, `flutter test` green); NOT DONE = reason given. Nothing could be tried on a real phone in this session (no device / no live login), so every row still needs the owner's phone test.
+
+| # | Gap (web change) | Status | Notes / why |
+|---|---|---|---|
+| 1 | POS Terminal blank screen | PARTLY | Could not reproduce (widget tests on small phone, si/ta, big text, offline, error and empty lists all build fine). Added a release-safe `ErrorWidget.builder` (friendly card instead of grey/blank), walk-in / appointment switch, category chips, Cash Full / Card Full. Needs a phone test; if still blank send `adb logcat -s flutter` |
+| 2 | Landing on Profile after login | DONE | Router tests for login / cold start / unlock / logout-then-login; unlock now also forces `go('/')` |
+| 3a | Settings: General (logo upload/remove, language, currency, time zone, hours, reset) | DONE | uses new package `image_picker` |
+| 3b | Settings: Staff Settings (roles CRUD + active toggle, 15-key matrix, policies) | DONE | policies are saved on the phone only (owner decision) |
+| 3c | Settings: Layout Settings (backend `settings/layout`) | DONE | used on the receipt (template for PDF, header/footer, logo, compact). Stylist / duration toggles are saved but the receipt has no stylist / duration data yet |
+| 3d | Settings: Notification Settings (backend `notifications/preferences` + reset) | DONE | |
+| 3e | Settings: Category tabs Product / Service / Expense | DONE | |
+| 3f | Settings: Referrals, Shared Web (locked without `shared web`) | DONE | |
+| 3g | App-only Security section for every user (biometric + idle lock time) | DONE | biometric switch kept on Profile too (owner decision) |
+| 4a | Plan gating by keywords + "Upgrade Package" view | DONE | not locked while loading / on error; no plan = only Dashboard |
+| 4b | Packages: Staff / Services / Products limits | DONE | |
+| 4c | Notifications: delete one, clear all, mark read / all, All/Unread, tap opens link, settings shortcut | DONE | needs live check: endpoints may not exist on the server yet (BACKEND_QUESTIONS) |
+| 4d | FCM device token | NOT DONE | owner said no Firebase for now (needs Firebase project + `google-services.json` + backend answer) |
+| 4e | Platform announcements / maintenance banner | DONE | |
+| 4f | Share links for Services and Products (C10) | DONE | `Env.shareWebUrl` (default `https://salorashare.netlify.app`) |
+| 4g | Relative logo URL fix (C11) | DONE | `resolveMediaUrl` |
+| 4h | WhatsApp text without PDF link (C12) | DONE | already text only |
+| 4i | Success / error snackbar after every create / update / delete / status change (C8) | DONE | |
+| 4j | Appointment card + buttons (C9) | PARTLY | Approve, Checkout, View, Edit done. "Print" button not on the card (the receipt page has Share PDF); needs an invoice fetch per card |
+| 4k | Settings "Staff Settings" login policies enforced | NOT DONE | the web does not enforce them either |
+| 4l | Offline checkout, Bluetooth printer, refunds screen | NOT DONE | older roadmap items, out of scope for this task |

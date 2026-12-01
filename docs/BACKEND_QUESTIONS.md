@@ -219,3 +219,17 @@ Hi team. A few more things for the mobile app:
 7. Logo upload: max file size and allowed types.
 ```
 
+
+### Part 5 - new (2026-12-01, web parity Dec 2026)
+```
+Hi team. The web now uses these endpoints; the mobile app calls them too. Please confirm each exists on the LIVE server (the web swallows errors, so we could not tell):
+
+1. Notifications: DELETE /salon/notifications/{id}, DELETE /salon/notifications/clear, GET/PUT /salon/notifications/preferences, POST /salon/notifications/preferences/reset.
+2. Receipt layout: GET/PUT /salon/settings/layout. Does GET /salon/invoices/{id}/pdf?template=modern|thermal|luxury also use the saved layout (header, footer, logo, compact, show stylist, show duration)? Please also return the stylist name and line duration in the invoice JSON so the app can show them.
+3. Staff roles: PUT /salon/staff/roles/{id} with {permissions:{...}}. For default roles (id starts "default-") is {id} the right URL key? Can default roles be edited?
+4. Push notifications (FCM): POST/DELETE /salon/notifications/device-token {token, platform:"android"}. Is it live? (The app does NOT register a token yet.)
+5. Platform config: GET /api/v1/super-admin/public/platform-config - confirm it is public and live.
+6. Logo: POST /salon/settings/logo returns {logo_url}: is it relative (/uploads/...)? The app prefixes the API host.
+7. Plan features: please send the exact strings in packages features[] (the app matches web keywords: appointment, pos/terminal/checkout, service, product/inventory, customer/client, staff & stylist, role-based security / permissions matrix / staff role, ledger/income/expense, shared web).
+8. Still open from before: POST /auth/refresh returns 500; POST /salon/appointments returned 500 (re-test).
+```
