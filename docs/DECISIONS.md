@@ -91,6 +91,7 @@ Format: `- YYYY-MM-DD — decision. Why: reason.`
 
 ## Master fix Dec 1 (branch `feat/master-fix-dec1`)
 - 2026-12-01: Release builds use `tool/build_apk.ps1` / `.sh` with `--dart-define-from-file=env/prod.json` (gitignored; `env/prod.example.json` committed). Why: an APK built without API_BASE_URL opened on "API_BASE_URL is missing".
+- 2026-12-01: The main AndroidManifest declares INTERNET and ACCESS_NETWORK_STATE; connect timeout 30s; a timeout says "server is slow", not "No internet". Why: release builds had no internet permission, and the Azure cold start takes over 15s.
 - 2026-12-01: Theme buttons never use `Size.fromHeight` (infinite width). Why: it broke the POS Terminal layout (blank page). Widget tests now use the real `AppTheme`.
 - 2026-12-01: POS Terminal = one scrolling column + sticky Grand Total / Complete bar, web sections (walk-in + Load Appointment, Retail Products / Extra Services, SKU search, category chips, cart, Customer Details, Billing Breakdown, Payments, Reset POS). Catalog shows 20 items + "Show more" (no nested scroll).
 - 2026-12-01: Router redirect builds permissions + module from the session read inside the redirect (not `permissionsProvider`). Why: a stale value made "home" = Profile after login / start.

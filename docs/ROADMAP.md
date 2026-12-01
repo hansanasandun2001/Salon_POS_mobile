@@ -162,6 +162,7 @@ Tested on the Android emulator (Pixel 6a, API 36) against the LIVE backend with 
 | # | Problem found | Status | How / why |
 |---|---|---|---|
 | A1 | Release APK opened on "API_BASE_URL is missing" | FIXED | `tool/build_apk.ps1` / `.sh` + `env/prod.json` (gitignored), `env/prod.example.json` committed |
+| A1b | Release APK login always said "No internet" | FIXED | INTERNET + ACCESS_NETWORK_STATE were missing in the main AndroidManifest (debug adds them). Connect timeout 30s; timeout shows "server is slow". Release APK checked on the emulator: login, lock/unlock, all tabs, sale INV-2026-0004, Light/Dark |
 | A2 | POS Terminal blank (no header) | FIXED | Cause: theme `FilledButton.minimumSize = Size.fromHeight` (infinite width) → the "Add" button in a ListTile failed layout. POS rebuilt like the web checkout; sticky Grand Total + Complete; real sale INV-2026-0003 done on the emulator |
 | A3 | App opens Profile after login / start / unlock | FIXED | Router read a stale `permissionsProvider` → home = /more. Now built from the session; router tests added |
 | A4a | Unlock screen stuck spinning after Cancel / wrong finger | FIXED | `local_auth` throws `LocalAuthException`; all errors now = not verified; "Use password" always on; unit test |
