@@ -1605,4 +1605,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get shareNoSlug => 'முதலில் அமைப்புகளில் Shared Web ஐ அமைக்கவும்.';
+
+  @override
+  String get commonView => 'பார்';
 }

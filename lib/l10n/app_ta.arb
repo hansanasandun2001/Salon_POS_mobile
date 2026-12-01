@@ -503,5 +503,6 @@
   "platformMaintenance": "திட்டமிடப்பட்ட பராமரிப்பு நடைபெறுகிறது.",
   "shareCatalog": "பகிர்",
   "shareCopied": "இணைப்பு நகலெடுக்கப்பட்டது",
-  "shareNoSlug": "முதலில் அமைப்புகளில் Shared Web ஐ அமைக்கவும்."
+  "shareNoSlug": "முதலில் அமைப்புகளில் Shared Web ஐ அமைக்கவும்.",
+  "commonView": "பார்"
 }

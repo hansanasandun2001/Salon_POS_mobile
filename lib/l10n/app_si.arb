@@ -503,5 +503,6 @@
   "platformMaintenance": "සැලසුම් කළ නඩත්තුවක් සිදු වෙමින් පවතී.",
   "shareCatalog": "බෙදාගන්න",
   "shareCopied": "සබැඳිය පිටපත් කළා",
-  "shareNoSlug": "පළමුව සැකසුම් තුළ Shared Web සකසන්න."
+  "shareNoSlug": "පළමුව සැකසුම් තුළ Shared Web සකසන්න.",
+  "commonView": "බලන්න"
 }

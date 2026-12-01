@@ -1604,4 +1604,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareNoSlug => 'Set up Shared Web in Settings first.';
+
+  @override
+  String get commonView => 'View';
 }

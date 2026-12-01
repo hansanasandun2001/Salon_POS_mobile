@@ -1590,4 +1590,7 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get shareNoSlug => 'පළමුව සැකසුම් තුළ Shared Web සකසන්න.';
+
+  @override
+  String get commonView => 'බලන්න';
 }

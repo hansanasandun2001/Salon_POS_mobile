@@ -611,5 +611,6 @@
   "platformMaintenance": "Scheduled maintenance is in progress.",
   "shareCatalog": "Share",
   "shareCopied": "Link copied",
-  "shareNoSlug": "Set up Shared Web in Settings first."
+  "shareNoSlug": "Set up Shared Web in Settings first.",
+  "commonView": "View"
 }

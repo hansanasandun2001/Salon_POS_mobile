@@ -3,18 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/theme/app_spacing.dart';
-import 'package:pos/core/theme/app_text_styles.dart';
-import 'package:pos/core/utils/money.dart';
-import 'package:pos/core/widgets/list_row_card.dart';
 import 'package:pos/core/widgets/lists/debounced_search.dart';
 import 'package:pos/core/widgets/lists/filter_chips.dart';
 import 'package:pos/core/widgets/lists/paged_list_view.dart';
 import 'package:pos/core/widgets/lists/push_page.dart';
 import 'package:pos/core/widgets/lists/stat_strip.dart';
-import 'package:pos/core/widgets/status_chip.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/salon/features/appointments/domain/appointment.dart';
-import 'package:pos/modules/salon/features/appointments/presentation/appointment_detail_page.dart';
+import 'package:pos/modules/salon/features/appointments/presentation/appointment_card.dart';
 import 'package:pos/modules/salon/features/appointments/presentation/appointment_form_page.dart';
 import 'package:pos/modules/salon/features/appointments/presentation/appointment_status_ui.dart';
 import 'package:pos/modules/salon/features/appointments/presentation/appointments_providers.dart';
@@ -137,39 +133,7 @@ class AppointmentsScreen extends ConsumerWidget {
             ],
           ),
         ),
-        itemBuilder: (context, a) => ListRowCard(
-          title: a.customerName.isEmpty ? a.number : a.customerName,
-          subtitle: [
-            a.number,
-            a.customerPhone,
-            '${a.date} ${formatApiTime(a.startTime)}'.trim(),
-            a.services.map((s) => s.name).join(', '),
-            a.staffName,
-          ].where((e) => e.isNotEmpty).join(' · '),
-          trailing: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              StatusChip(
-                label: appointmentStatusLabel(t, a.status),
-                kind: appointmentStatusKind(a.status),
-              ),
-              if (a.total > 0) ...[
-                const SizedBox(height: AppSpacing.xs),
-                Text(Money.format(a.total), style: AppTextStyles.bodySmall),
-              ],
-            ],
-          ),
-          onTap: () async {
-            if (await pushPage<bool>(
-                  context,
-                  AppointmentDetailPage(appointment: a),
-                ) ==
-                true) {
-              notifier.refresh();
-            }
-          },
-        ),
+        itemBuilder: (context, a) => AppointmentCard(appointment: a),
       ),
     );
   }

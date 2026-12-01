@@ -3123,6 +3123,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set up Shared Web in Settings first.'**
   String get shareNoSlug;
+
+  /// No description provided for @commonView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get commonView;
 }
 
 class _AppLocalizationsDelegate
