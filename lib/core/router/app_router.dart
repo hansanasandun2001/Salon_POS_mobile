@@ -30,7 +30,12 @@ final routerProvider = Provider<GoRouter>((ref) {
   });
   ref.listen(localeProvider, (_, _) => refresh.value++);
   ref.listen(splashDoneProvider, (_, _) => refresh.value++);
-  ref.listen(appLockProvider, (_, _) => refresh.value++);
+  ref.listen(appLockProvider, (prev, next) {
+    refresh.value++;
+    // Unlocked with fingerprint / face: always show the Dashboard, never a
+    // page restored from before the lock (e.g. Profile).
+    if (prev?.value == true && next.value == false) routerRef?.go('/');
+  });
   ref.onDispose(refresh.dispose);
 
   final router = GoRouter(
