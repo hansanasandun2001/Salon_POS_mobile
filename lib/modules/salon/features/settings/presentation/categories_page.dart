@@ -14,10 +14,18 @@ import 'package:pos/modules/salon/features/settings/data/settings_repository.dar
 /// Add / rename / delete the categories of one kind. [path] is the endpoint
 /// under /api/v1/salon (docs/API.md), [title] the page title.
 class CategoriesPage extends ConsumerWidget {
-  const CategoriesPage({super.key, required this.path, required this.title});
+  const CategoriesPage({
+    super.key,
+    required this.path,
+    required this.title,
+    this.embedded = false,
+  });
 
   final String path;
   final String title;
+
+  /// Inside the Category Settings tabs: no header of its own.
+  final bool embedded;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -68,13 +76,16 @@ class CategoriesPage extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppHeaderBar(
-        title: title,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded),
-          onPressed: () => Navigator.of(context).maybePop(),
-        ),
-      ),
+      backgroundColor: embedded ? Colors.transparent : null,
+      appBar: embedded
+          ? null
+          : AppHeaderBar(
+              title: title,
+              leading: IconButton(
+                icon: const Icon(Icons.arrow_back_rounded),
+                onPressed: () => Navigator.of(context).maybePop(),
+              ),
+            ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: edit,
         icon: const Icon(Icons.add_rounded),

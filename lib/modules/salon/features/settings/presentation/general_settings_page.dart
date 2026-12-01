@@ -1,14 +1,18 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
+import 'package:pos/core/utils/media_url.dart';
 import 'package:pos/core/utils/validators.dart';
 import 'package:pos/core/widgets/app_header_bar.dart';
 import 'package:pos/core/widgets/app_text_field.dart';
-import 'package:pos/core/widgets/display_row.dart';
 import 'package:pos/core/widgets/error_view.dart';
 import 'package:pos/core/widgets/lists/app_form_page.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
+import 'package:pos/core/widgets/lists/confirm_dialog.dart';
 import 'package:pos/core/widgets/loading_view.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/salon/features/settings/data/settings_repository.dart';
@@ -59,6 +63,24 @@ class _FormState extends ConsumerState<_Form> {
   bool _showErrors = false;
   bool _saving = false;
   late List<BusinessDay> _hours = widget.initial.hours;
+  late String _currency = widget.initial.currency;
+  late String _timeZone = widget.initial.timeZone;
+  late String _language = widget.initial.language;
+  late String _logoUrl = widget.initial.logoUrl;
+
+  static const _currencies = [
+    'LKR (Rs.)',
+    r'USD ($)',
+    'EUR (€)',
+    'GBP (£)',
+  ];
+  static const _zones = [
+    'Asia/Colombo (GMT+5:30)',
+    'Asia/Dubai (GMT+4:00)',
+    'Asia/Singapore (GMT+8:00)',
+    'UTC (GMT+0:00)',
+  ];
+  static const _languages = ['en', 'si', 'ta'];
 
   @override
   void dispose() {
@@ -93,6 +115,9 @@ class _FormState extends ConsumerState<_Form> {
               taxRate: num.parse(_tax.text.trim()),
               opening: _open.text.trim(),
               closing: _close.text.trim(),
+              currency: _currency,
+              timeZone: _timeZone,
+              language: _language,
               hours: _hours,
             ),
           );
@@ -105,6 +130,148 @@ class _FormState extends ConsumerState<_Form> {
       setState(() => _saving = false);
       AppSnack.error(context, e);
     }
+  }
+
+  Future<void> _uploadLogo() async {
+    final t = AppLocalizations.of(context);
+    final picked = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 90,
+    );
+    if (picked == null) return;
+    const allowed = ['png', 'jpg', 'jpeg', 'webp', 'svg', 'gif'];
+    final ext = picked.name.split('.').last.toLowerCase();
+    if (!allowed.contains(ext) || await File(picked.path).length() > 5 << 20) {
+      if (mounted) AppSnack.success(context, t.logoInvalid);
+      return;
+    }
+    setState(() => _saving = true);
+    try {
+      final url = await ref
+          .read(settingsRepositoryProvider)
+          .uploadLogo(picked.path, picked.name);
+      ref.invalidate(generalSettingsProvider);
+      if (!mounted) return;
+      setState(() {
+        _logoUrl = url;
+        _saving = false;
+      });
+      AppSnack.success(context, t.commonSaved);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _saving = false);
+      AppSnack.error(context, e);
+    }
+  }
+
+  Future<void> _removeLogo() async {
+    final t = AppLocalizations.of(context);
+    final ok = await confirmDialog(
+      context,
+      message: t.logoRemoveConfirm,
+      confirmLabel: t.logoRemove,
+    );
+    if (!ok) return;
+    setState(() => _saving = true);
+    try {
+      await ref.read(settingsRepositoryProvider).deleteLogo();
+      ref.invalidate(generalSettingsProvider);
+      if (!mounted) return;
+      setState(() {
+        _logoUrl = '';
+        _saving = false;
+      });
+      AppSnack.success(context, t.commonDeleted);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _saving = false);
+      AppSnack.error(context, e);
+    }
+  }
+
+  Future<void> _reset() async {
+    final t = AppLocalizations.of(context);
+    final ok = await confirmDialog(
+      context,
+      title: t.settingsResetDefaults,
+      message: t.settingsResetConfirm,
+      confirmLabel: t.settingsResetDefaults,
+    );
+    if (!ok) return;
+    setState(() => _saving = true);
+    try {
+      await ref.read(settingsRepositoryProvider).resetGeneral();
+      ref.invalidate(generalSettingsProvider);
+      if (!mounted) return;
+      AppSnack.success(context, t.commonSaved);
+      Navigator.of(context).pop(true);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _saving = false);
+      AppSnack.error(context, e);
+    }
+  }
+
+  Widget _logoRow(AppLocalizations t) {
+    final url = resolveMediaUrl(_logoUrl);
+    return Row(
+      children: [
+        Container(
+          width: 64,
+          height: 64,
+          decoration: BoxDecoration(
+            color: AppColors.petal,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: url.isEmpty
+              ? const Icon(Icons.storefront_outlined)
+              : Image.network(
+                  url,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) =>
+                      const Icon(Icons.broken_image_outlined),
+                ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Wrap(
+            spacing: 8,
+            children: [
+              OutlinedButton(
+                onPressed: _saving ? null : _uploadLogo,
+                child: Text(t.logoUpload),
+              ),
+              if (_logoUrl.isNotEmpty)
+                TextButton(
+                  onPressed: _saving ? null : _removeLogo,
+                  child: Text(t.logoRemove),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Dropdown that also keeps a value the list does not know (from backend).
+  Widget _dropdown(
+    String label,
+    String value,
+    List<String> options,
+    ValueChanged<String> on, {
+    String Function(String)? text,
+  }) {
+    final items = {if (value.isNotEmpty) value, ...options}.toList();
+    return DropdownButtonFormField<String>(
+      initialValue: value.isEmpty ? null : value,
+      decoration: InputDecoration(labelText: label),
+      items: [
+        for (final o in items)
+          DropdownMenuItem(value: o, child: Text(text?.call(o) ?? o)),
+      ],
+      onChanged: _saving ? null : (v) => v == null ? null : on(v),
+    );
   }
 
   Future<void> _pickTime(TextEditingController c) async {
@@ -181,6 +348,7 @@ class _FormState extends ConsumerState<_Form> {
       saving: _saving,
       onSave: _save,
       children: [
+        _logoRow(t),
         AppTextField(
           label: t.settingsSalonName,
           controller: _name,
@@ -212,6 +380,29 @@ class _FormState extends ConsumerState<_Form> {
           enabled: !_saving,
           maxLines: 2,
         ),
+        _dropdown(
+          t.language,
+          _language,
+          _languages,
+          (v) => setState(() => _language = v),
+          text: (c) => switch (c) {
+            'si' => 'සිංහල',
+            'ta' => 'தமிழ்',
+            _ => 'English',
+          },
+        ),
+        _dropdown(
+          t.settingsCurrency,
+          _currency,
+          _currencies,
+          (v) => setState(() => _currency = v),
+        ),
+        _dropdown(
+          t.settingsTimeZone,
+          _timeZone,
+          _zones,
+          (v) => setState(() => _timeZone = v),
+        ),
         AppTextField(
           label: t.settingsTaxRate,
           controller: _tax,
@@ -242,16 +433,10 @@ class _FormState extends ConsumerState<_Form> {
           Text(t.settingsBusinessHours, style: AppTextStyles.section),
           for (var i = 0; i < _hours.length; i++) _dayRow(t, i),
         ],
-        if (widget.initial.currency.isNotEmpty)
-          DisplayRow(
-            label: t.settingsCurrency,
-            value: widget.initial.currency,
-          ),
-        if (widget.initial.timeZone.isNotEmpty)
-          DisplayRow(
-            label: t.settingsTimeZone,
-            value: widget.initial.timeZone,
-          ),
+        OutlinedButton(
+          onPressed: _saving ? null : _reset,
+          child: Text(t.settingsResetDefaults),
+        ),
       ],
     );
   }

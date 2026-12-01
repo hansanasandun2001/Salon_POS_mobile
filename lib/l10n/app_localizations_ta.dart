@@ -1037,10 +1037,11 @@ class AppLocalizationsTa extends AppLocalizations {
   String get settingsGeneralSub => 'பெயர், தொடர்பு, நேரம்';
 
   @override
-  String get settingsCategories => 'வகைகள்';
+  String get settingsCategories => 'வகை அமைப்புகள்';
 
   @override
-  String get settingsCategoriesSub => 'சேவைகள், பொருட்கள், செலவுகள்';
+  String get settingsCategoriesSub =>
+      'பொருள் மற்றும் சேவை வகைகளை நிர்வகிக்கவும்.';
 
   @override
   String get settingsReferrals => 'பரிந்துரைகள்';
@@ -1312,4 +1313,275 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get planUpgradeButton => 'தொகுப்பை மேம்படுத்து';
+
+  @override
+  String get settingsStaff => 'பணியாளர் அமைப்புகள்';
+
+  @override
+  String get settingsStaffSub =>
+      'பணியாளர் பங்கு அனுமதிகள், POS அணுகல், உள்நுழைவு கொள்கைகள் மற்றும் ஷிப்ட் விதிகள்.';
+
+  @override
+  String get settingsLayout => 'தளவமைப்பு அமைப்புகள்';
+
+  @override
+  String get settingsLayoutSub =>
+      'POS ரசீது வார்ப்புருக்கள், விலைப்பட்டியல் பிராண்டிங் மற்றும் அச்சு அமைப்புகள்.';
+
+  @override
+  String get settingsNotifications => 'அறிவிப்பு அமைப்புகள்';
+
+  @override
+  String get settingsNotificationsSub =>
+      'SMS நினைவூட்டல்கள், முன்பதிவு உறுதிப்படுத்தல்கள், வாடிக்கையாளர் எச்சரிக்கைகள் மற்றும் மின்னஞ்சல்.';
+
+  @override
+  String get settingsSecurity => 'பாதுகாப்பு';
+
+  @override
+  String get settingsSecuritySub =>
+      'இந்த தொலைபேசியில் கைரேகை உள்நுழைவு மற்றும் தானியங்கு பூட்டு நேரம்.';
+
+  @override
+  String get settingsResetDefaults => 'இயல்புநிலைக்கு மீட்டமை';
+
+  @override
+  String get settingsResetConfirm =>
+      'இந்த அமைப்புகளை இயல்புநிலைக்கு மீட்டமைக்கவா?';
+
+  @override
+  String get layoutSave => 'தளவமைப்பைச் சேமி';
+
+  @override
+  String get layoutTemplate => 'விலைப்பட்டியல் வார்ப்புரு';
+
+  @override
+  String get templateModern => 'நவீனம்';
+
+  @override
+  String get templateThermal => 'தெர்மல்';
+
+  @override
+  String get templateLuxury => 'ஆடம்பரம்';
+
+  @override
+  String get layoutCompact => 'சுருக்கமான வரிசைகள்';
+
+  @override
+  String get layoutShowLogo => 'விலைப்பட்டியலின் மேல் சலூன் லோகோவை அச்சிடு';
+
+  @override
+  String get layoutShowStylist =>
+      'ரசீதில் ஒதுக்கப்பட்ட ஸ்டைலிஸ்ட் பெயரைக் காட்டு';
+
+  @override
+  String get layoutShowDuration => 'ரசீது உருப்படிகளில் கால அளவைக் காட்டு';
+
+  @override
+  String get layoutHeader => 'ரசீது மேல் குறிப்பு';
+
+  @override
+  String get layoutFooter => 'ரசீது அடிக்குறிப்பு / சமூக ஊடகம்';
+
+  @override
+  String get nsSave => 'அறிவிப்பு அமைப்புகளைச் சேமி';
+
+  @override
+  String get nsInAppSection => 'பயன்பாட்டு அறிவிப்புகள்';
+
+  @override
+  String get nsInAppAppointments => 'முன்பதிவுகள்';
+
+  @override
+  String get nsInAppLowStock => 'குறைந்த இருப்பு';
+
+  @override
+  String get nsInAppPayments => 'கொடுப்பனவுகள்';
+
+  @override
+  String get nsCustomerSection => 'வாடிக்கையாளர் செய்திகள்';
+
+  @override
+  String get nsBookingSms => 'முன்பதிவு உறுதிப்படுத்தல் SMS அனுப்பு';
+
+  @override
+  String get nsReminderSms => 'நினைவூட்டல் SMS அனுப்பு';
+
+  @override
+  String get nsReminderTiming => 'நினைவூட்டல் நேரம்';
+
+  @override
+  String nsHoursBefore(int h) {
+    return '$h மணி நேரம் முன்பு';
+  }
+
+  @override
+  String get nsWhatsapp => 'WhatsApp நேரடி பகிர்வு இணைப்புகளை இயக்கு';
+
+  @override
+  String get nsEmailSection => 'மின்னஞ்சல்';
+
+  @override
+  String get nsLowStockEmail => 'குறைந்த இருப்பு மின்னஞ்சல் எச்சரிக்கைகள்';
+
+  @override
+  String get nsManagerEmail => 'மேலாளர் அறிவிப்பு மின்னஞ்சல்';
+
+  @override
+  String get ssRoles => 'பணியாளர் பங்குகள்';
+
+  @override
+  String get ssMatrix => 'அனுமதி அணி';
+
+  @override
+  String get ssPolicies => 'உள்நுழைவு & ஷிப்ட் கொள்கைகள்';
+
+  @override
+  String get roleAdd => 'பங்கைச் சேர்';
+
+  @override
+  String get roleEdit => 'பங்கைத் திருத்து';
+
+  @override
+  String get roleName => 'பங்கின் பெயர்';
+
+  @override
+  String get roleDescription => 'விளக்கம்';
+
+  @override
+  String get roleDeleteConfirm =>
+      'இந்தப் பங்கை நீக்கவா? இதைப் பயன்படுத்தும் பணியாளர்கள் அணுகலை இழக்கலாம்.';
+
+  @override
+  String get roleNone => 'இன்னும் பங்குகள் இல்லை';
+
+  @override
+  String get roleBuiltIn => 'உள்ளமைந்த';
+
+  @override
+  String get ssPickRole => 'ஒரு பங்கைத் தேர்ந்தெடு';
+
+  @override
+  String get ssSelectAll => 'அனைத்தையும் தேர்ந்தெடு';
+
+  @override
+  String get ssDeselectAll => 'அனைத்தையும் நீக்கு';
+
+  @override
+  String get ssSavePermissions => 'அனுமதிகளைச் சேமி';
+
+  @override
+  String get pgAppointments => 'முன்பதிவுகள்';
+
+  @override
+  String get pgPos => 'POS & செக்அவுட்';
+
+  @override
+  String get pgInventory => 'இருப்பு & சேவைகள்';
+
+  @override
+  String get pgCustomers => 'வாடிக்கையாளர் & நிதி';
+
+  @override
+  String get permViewAppointments => 'முன்பதிவுகளைப் பார்';
+
+  @override
+  String get permCreateAppointments => 'முன்பதிவுகளை உருவாக்கு';
+
+  @override
+  String get permEditCancelAppointments => 'முன்பதிவுகளைத் திருத்து / ரத்து';
+
+  @override
+  String get permCheckoutAppointments => 'முன்பதிவுகளுக்கு செக்அவுட்';
+
+  @override
+  String get permAccessPosCheckout => 'POS செக்அவுட் அணுகல்';
+
+  @override
+  String get permApplyDiscounts => 'தள்ளுபடி பயன்படுத்து';
+
+  @override
+  String get permProcessRefunds => 'பணத்தைத் திரும்பத் தருதல்';
+
+  @override
+  String get permReprintReceipts => 'ரசீதுகளை மீண்டும் அச்சிடு';
+
+  @override
+  String get permViewProducts => 'பொருட்களைப் பார்';
+
+  @override
+  String get permManageInventory => 'இருப்பை நிர்வகி';
+
+  @override
+  String get permManageServices => 'சேவைகளை நிர்வகி';
+
+  @override
+  String get permViewCustomers => 'வாடிக்கையாளர்களைப் பார்';
+
+  @override
+  String get permManageCustomers => 'வாடிக்கையாளர்களை நிர்வகி';
+
+  @override
+  String get permViewFinancialLedger => 'நிதி பேரேட்டைப் பார்';
+
+  @override
+  String get permManageStaff => 'பணியாளர் & அமைப்புகள்';
+
+  @override
+  String get ssPoliciesLocalNote =>
+      'இந்தக் கொள்கைகள் இந்த தொலைபேசியில் மட்டும் சேமிக்கப்படும். இன்னும் செயல்படுத்தப்படவில்லை.';
+
+  @override
+  String get ssPoliciesHint =>
+      'வலையைப் போலவே: இவை உங்கள் குழுவுக்கான நினைவூட்டல்கள்.';
+
+  @override
+  String get polRequirePin => 'செக்அவுட்டுக்கு பணியாளர் PIN தேவை';
+
+  @override
+  String get polAutoLogout => 'செயலற்ற பின் தானாக வெளியேறு (நிமிடங்கள்)';
+
+  @override
+  String get polWorkingHours => 'வேலை நேரத்தில் மட்டும் உள்நுழைவு';
+
+  @override
+  String get polOwnBookings =>
+      'பணியாளர் தங்கள் முன்பதிவுகளை மட்டும் பார்க்கலாம்';
+
+  @override
+  String get polAutoAssign => 'Walk-in தானாக ஒதுக்கு';
+
+  @override
+  String get polEnforceBreaks => 'இடைவேளை அட்டவணையை அமல்படுத்து';
+
+  @override
+  String get polBreakMinutes => 'கட்டாய இடைவேளை (நிமிடங்கள்)';
+
+  @override
+  String get polSave => 'பணியாளர் கொள்கைகளைச் சேமி';
+
+  @override
+  String get secIdleTitle => 'செயலற்ற பின் தானாகப் பூட்டு';
+
+  @override
+  String secMinutes(int m) {
+    return '$m நிமிடங்கள்';
+  }
+
+  @override
+  String get secIdleHint =>
+      'கைரேகை உள்நுழைவு இயக்கத்தில் இருந்தால் பூட்டப்படும்; இல்லையெனில் வெளியேறுவீர்கள்.';
+
+  @override
+  String get logoUpload => 'லோகோவைப் பதிவேற்று';
+
+  @override
+  String get logoRemove => 'லோகோவை நீக்கு';
+
+  @override
+  String get logoRemoveConfirm => 'சலூன் லோகோவை நீக்கவா?';
+
+  @override
+  String get logoInvalid =>
+      '5 MB வரை PNG, JPG, WEBP, SVG அல்லது GIF படத்தைப் பயன்படுத்தவும்.';
 }

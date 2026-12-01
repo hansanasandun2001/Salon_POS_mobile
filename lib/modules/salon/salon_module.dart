@@ -164,7 +164,8 @@ class SalonModule extends PosModule {
       path: settingsPath,
       icon: Icons.settings_outlined,
       label: (c) => AppLocalizations.of(c).navSettings,
-      permission: SalonPermissions.staffManage,
+      // Open to everyone: the Security section is for every user. The
+      // cards inside need manageStaff (same as the web).
     ),
     DrawerItem(
       path: packagesPath,

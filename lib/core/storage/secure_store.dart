@@ -65,6 +65,14 @@ class SecureStore implements TokenStore {
   Future<void> saveBiometricChoice(bool on) =>
       _storage.write(key: _kBiometric, value: on ? 'on' : 'off');
 
+  /// Device-only settings (idle lock time, staff policies). They are not
+  /// secrets, but secure storage is the one local store we already have.
+  /// Kept after logout (they belong to the phone, not the session).
+  Future<String?> readValue(String key) => _storage.read(key: 'pref_$key');
+
+  Future<void> writeValue(String key, String value) =>
+      _storage.write(key: 'pref_$key', value: value);
+
   /// Logout: removes tokens + session + biometric choice. Keeps the language.
   @override
   Future<void> clear() async {

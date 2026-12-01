@@ -1,8 +1,10 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/data/json_read.dart';
 import 'package:pos/core/data/option_item.dart';
 import 'package:pos/core/data/paged.dart';
 import 'package:pos/core/network/api_client.dart';
+import 'package:pos/modules/salon/features/settings/data/settings_models.dart';
 
 /// One weekday of the opening hours (`day_of_week` 0 = Monday).
 class BusinessDay {
@@ -57,6 +59,8 @@ class GeneralSettings {
     this.closing = '',
     this.currency = '',
     this.timeZone = '',
+    this.language = '',
+    this.logoUrl = '',
     this.hours = const [],
   });
 
@@ -69,6 +73,8 @@ class GeneralSettings {
   final String closing;
   final String currency;
   final String timeZone;
+  final String language;
+  final String logoUrl;
   final List<BusinessDay> hours;
 
   factory GeneralSettings.fromJson(Map<String, dynamic> j) => GeneralSettings(
@@ -81,6 +87,8 @@ class GeneralSettings {
     closing: J.str(j, ['closing_time']),
     currency: J.str(j, ['currency']),
     timeZone: J.str(j, ['time_zone']),
+    language: J.str(j, ['language']),
+    logoUrl: J.str(j, ['logo_url']),
     hours: J.list(j, ['business_hours']).map(BusinessDay.fromJson).toList(),
   );
 
@@ -90,6 +98,9 @@ class GeneralSettings {
     'email': email,
     'address': address,
     'tax_rate': taxRate,
+    if (currency.isNotEmpty) 'currency': currency,
+    if (timeZone.isNotEmpty) 'time_zone': timeZone,
+    if (language.isNotEmpty) 'language': language,
     if (opening.isNotEmpty) 'opening_time': opening,
     if (closing.isNotEmpty) 'closing_time': closing,
     if (hours.isNotEmpty) 'business_hours': [for (final h in hours) h.toJson()],
@@ -144,6 +155,75 @@ class SettingsRepository {
   Future<void> saveGeneral(GeneralSettings s) =>
       _client.put<dynamic>('$_base/settings/general', data: s.toJson());
 
+  Future<void> resetGeneral() =>
+      _client.post<dynamic>('$_base/settings/general/reset');
+
+  /// Uploads the logo (multipart field `file`). Returns the new `logo_url`.
+  Future<String> uploadLogo(String filePath, String fileName) async {
+    final res = await _client.post<Map<String, dynamic>>(
+      '$_base/settings/logo',
+      data: FormData.fromMap({
+        'file': await MultipartFile.fromFile(filePath, filename: fileName),
+      }),
+    );
+    return J.str(res, ['logo_url']);
+  }
+
+  Future<void> deleteLogo() => _client.delete<dynamic>('$_base/settings/logo');
+
+  Future<LayoutSettings> layout() async => LayoutSettings.fromJson(
+    await _client.get<Map<String, dynamic>>('$_base/settings/layout'),
+  );
+
+  Future<void> saveLayout(LayoutSettings s) =>
+      _client.put<dynamic>('$_base/settings/layout', data: s.toJson());
+
+  Future<NotificationPrefs> notificationPrefs() async =>
+      NotificationPrefs.fromJson(
+        await _client.get<Map<String, dynamic>>(
+          '$_base/notifications/preferences',
+        ),
+      );
+
+  Future<void> saveNotificationPrefs(NotificationPrefs p) => _client
+      .put<dynamic>('$_base/notifications/preferences', data: p.toJson());
+
+  Future<void> resetNotificationPrefs() =>
+      _client.post<dynamic>('$_base/notifications/preferences/reset');
+
+  Future<List<StaffRole>> staffRoles() async => parsePage(
+    await _client.get<dynamic>('$_base/staff/roles'),
+    StaffRole.fromJson,
+  ).items;
+
+  Future<void> createRole({
+    required String label,
+    String description = '',
+    bool active = true,
+  }) => _client.post<dynamic>(
+    '$_base/staff/roles',
+    data: {'label': label, 'description': description, 'active': active},
+  );
+
+  Future<void> updateRole(
+    StaffRole r, {
+    String? label,
+    String? description,
+    bool? active,
+    Map<String, bool>? permissions,
+  }) => _client.put<dynamic>(
+    '$_base/staff/roles/${r.key}',
+    data: {
+      'label': ?label,
+      'description': ?description,
+      'active': ?active,
+      'permissions': ?permissions,
+    },
+  );
+
+  Future<void> deleteRole(StaffRole r) =>
+      _client.delete<dynamic>('$_base/staff/roles/${r.key}');
+
   Future<ReferralInfo> referrals() async => ReferralInfo.fromJson(
     await _client.get<Map<String, dynamic>>('$_base/referrals/summary'),
   );
@@ -170,6 +250,19 @@ final settingsRepositoryProvider = Provider<SettingsRepository>(
 
 final generalSettingsProvider = FutureProvider.autoDispose<GeneralSettings>(
   (ref) => ref.watch(settingsRepositoryProvider).general(),
+);
+
+final layoutSettingsProvider = FutureProvider.autoDispose<LayoutSettings>(
+  (ref) => ref.watch(settingsRepositoryProvider).layout(),
+);
+
+final notificationPrefsProvider =
+    FutureProvider.autoDispose<NotificationPrefs>(
+      (ref) => ref.watch(settingsRepositoryProvider).notificationPrefs(),
+    );
+
+final staffRolesProvider = FutureProvider.autoDispose<List<StaffRole>>(
+  (ref) => ref.watch(settingsRepositoryProvider).staffRoles(),
 );
 
 final referralsProvider = FutureProvider.autoDispose<ReferralInfo>(

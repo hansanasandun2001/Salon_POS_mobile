@@ -3,11 +3,13 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/auth/app_lock.dart';
+import 'package:pos/core/auth/idle_minutes.dart';
 import 'package:pos/core/auth/session_provider.dart';
 
-/// Locks (biometric on) or signs the user out after this long without a touch (or after the app was
-/// in the background this long). Same idea as the web auto logout.
-const Duration idleLogoutAfter = Duration(minutes: 15);
+/// Locks (biometric on) or signs the user out after this long without a touch
+/// (or after the app was in the background this long). Same idea as the web
+/// auto logout. The time is a device setting (Settings > Security),
+/// default [defaultIdleMinutes].
 
 /// Wrap the whole app. Any touch restarts the timer. Does nothing while
 /// nobody is logged in.
@@ -25,11 +27,16 @@ class _IdleLogoutState extends ConsumerState<IdleLogout>
   Timer? _timer;
   DateTime _lastTouch = DateTime.now();
 
+  Duration get _after =>
+      Duration(minutes: ref.read(idleMinutesProvider).value ?? defaultIdleMinutes);
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _restart();
+    // A new idle time applies straight away.
+    ref.listenManual(idleMinutesProvider, (_, _) => _restart());
   }
 
   @override
@@ -42,7 +49,7 @@ class _IdleLogoutState extends ConsumerState<IdleLogout>
   void _restart() {
     _lastTouch = DateTime.now();
     _timer?.cancel();
-    _timer = Timer(idleLogoutAfter, _expire);
+    _timer = Timer(_after, _expire);
   }
 
   Future<void> _expire() async {
@@ -56,7 +63,7 @@ class _IdleLogoutState extends ConsumerState<IdleLogout>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed &&
-        DateTime.now().difference(_lastTouch) >= idleLogoutAfter) {
+        DateTime.now().difference(_lastTouch) >= _after) {
       _expire();
     }
   }

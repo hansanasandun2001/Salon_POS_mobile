@@ -2041,13 +2041,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsCategories.
   ///
   /// In en, this message translates to:
-  /// **'Categories'**
+  /// **'Category Settings'**
   String get settingsCategories;
 
   /// No description provided for @settingsCategoriesSub.
   ///
   /// In en, this message translates to:
-  /// **'Services, products, expenses'**
+  /// **'Manage product categories and salon service categories, classifications, and active states.'**
   String get settingsCategoriesSub;
 
   /// No description provided for @settingsReferrals.
@@ -2571,6 +2571,516 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Upgrade Package'**
   String get planUpgradeButton;
+
+  /// No description provided for @settingsStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff Settings'**
+  String get settingsStaff;
+
+  /// No description provided for @settingsStaffSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff role permissions, POS checkout access, login policies, and shift rules.'**
+  String get settingsStaffSub;
+
+  /// No description provided for @settingsLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Layout Settings'**
+  String get settingsLayout;
+
+  /// No description provided for @settingsLayoutSub.
+  ///
+  /// In en, this message translates to:
+  /// **'POS receipt templates, invoice branding, compact views, and print layouts.'**
+  String get settingsLayoutSub;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Settings'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsNotificationsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS reminders, automated booking confirmations, customer alerts, and email notifications.'**
+  String get settingsNotificationsSub;
+
+  /// No description provided for @settingsSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get settingsSecurity;
+
+  /// No description provided for @settingsSecuritySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric login and auto-lock time on this phone.'**
+  String get settingsSecuritySub;
+
+  /// No description provided for @settingsResetDefaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Defaults'**
+  String get settingsResetDefaults;
+
+  /// No description provided for @settingsResetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset these settings to the defaults?'**
+  String get settingsResetConfirm;
+
+  /// No description provided for @layoutSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Layout Settings'**
+  String get layoutSave;
+
+  /// No description provided for @layoutTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice template'**
+  String get layoutTemplate;
+
+  /// No description provided for @templateModern.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern'**
+  String get templateModern;
+
+  /// No description provided for @templateThermal.
+  ///
+  /// In en, this message translates to:
+  /// **'Thermal'**
+  String get templateThermal;
+
+  /// No description provided for @templateLuxury.
+  ///
+  /// In en, this message translates to:
+  /// **'Luxury'**
+  String get templateLuxury;
+
+  /// No description provided for @layoutCompact.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact Table Rows'**
+  String get layoutCompact;
+
+  /// No description provided for @layoutShowLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Print Salon Logo on Top of Invoice'**
+  String get layoutShowLogo;
+
+  /// No description provided for @layoutShowStylist.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Assigned Stylist Name on Customer Receipt'**
+  String get layoutShowStylist;
+
+  /// No description provided for @layoutShowDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Display Duration on Receipt Line Items'**
+  String get layoutShowDuration;
+
+  /// No description provided for @layoutHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt Top Header Note'**
+  String get layoutHeader;
+
+  /// No description provided for @layoutFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt Footer Disclaimer / Social Handles'**
+  String get layoutFooter;
+
+  /// No description provided for @nsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Notification Settings'**
+  String get nsSave;
+
+  /// No description provided for @nsInAppSection.
+  ///
+  /// In en, this message translates to:
+  /// **'In-app notifications'**
+  String get nsInAppSection;
+
+  /// No description provided for @nsInAppAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get nsInAppAppointments;
+
+  /// No description provided for @nsInAppLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get nsInAppLowStock;
+
+  /// No description provided for @nsInAppPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get nsInAppPayments;
+
+  /// No description provided for @nsCustomerSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer messages'**
+  String get nsCustomerSection;
+
+  /// No description provided for @nsBookingSms.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Booking Confirmation SMS'**
+  String get nsBookingSms;
+
+  /// No description provided for @nsReminderSms.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Appointment Reminder SMS'**
+  String get nsReminderSms;
+
+  /// No description provided for @nsReminderTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder Timing'**
+  String get nsReminderTiming;
+
+  /// No description provided for @nsHoursBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{h} hour(s) before'**
+  String nsHoursBefore(int h);
+
+  /// No description provided for @nsWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable WhatsApp Direct Share Links'**
+  String get nsWhatsapp;
+
+  /// No description provided for @nsEmailSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get nsEmailSection;
+
+  /// No description provided for @nsLowStockEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Stock Product Alert Emails'**
+  String get nsLowStockEmail;
+
+  /// No description provided for @nsManagerEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Manager Notification Email'**
+  String get nsManagerEmail;
+
+  /// No description provided for @ssRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff Roles'**
+  String get ssRoles;
+
+  /// No description provided for @ssMatrix.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission Matrix'**
+  String get ssMatrix;
+
+  /// No description provided for @ssPolicies.
+  ///
+  /// In en, this message translates to:
+  /// **'Login & Shift Policies'**
+  String get ssPolicies;
+
+  /// No description provided for @roleAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Role'**
+  String get roleAdd;
+
+  /// No description provided for @roleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Role'**
+  String get roleEdit;
+
+  /// No description provided for @roleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Role name'**
+  String get roleName;
+
+  /// No description provided for @roleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get roleDescription;
+
+  /// No description provided for @roleDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this role? Staff using it may lose access.'**
+  String get roleDeleteConfirm;
+
+  /// No description provided for @roleNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No roles yet'**
+  String get roleNone;
+
+  /// No description provided for @roleBuiltIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in'**
+  String get roleBuiltIn;
+
+  /// No description provided for @ssPickRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a role'**
+  String get ssPickRole;
+
+  /// No description provided for @ssSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get ssSelectAll;
+
+  /// No description provided for @ssDeselectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Deselect all'**
+  String get ssDeselectAll;
+
+  /// No description provided for @ssSavePermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Save permissions'**
+  String get ssSavePermissions;
+
+  /// No description provided for @pgAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get pgAppointments;
+
+  /// No description provided for @pgPos.
+  ///
+  /// In en, this message translates to:
+  /// **'POS & Checkout'**
+  String get pgPos;
+
+  /// No description provided for @pgInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory & Services'**
+  String get pgInventory;
+
+  /// No description provided for @pgCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers & Financials'**
+  String get pgCustomers;
+
+  /// No description provided for @permViewAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'View appointments'**
+  String get permViewAppointments;
+
+  /// No description provided for @permCreateAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Create appointments'**
+  String get permCreateAppointments;
+
+  /// No description provided for @permEditCancelAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit / cancel appointments'**
+  String get permEditCancelAppointments;
+
+  /// No description provided for @permCheckoutAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Check out appointments'**
+  String get permCheckoutAppointments;
+
+  /// No description provided for @permAccessPosCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Access POS checkout'**
+  String get permAccessPosCheckout;
+
+  /// No description provided for @permApplyDiscounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply discounts'**
+  String get permApplyDiscounts;
+
+  /// No description provided for @permProcessRefunds.
+  ///
+  /// In en, this message translates to:
+  /// **'Process refunds'**
+  String get permProcessRefunds;
+
+  /// No description provided for @permReprintReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Reprint receipts'**
+  String get permReprintReceipts;
+
+  /// No description provided for @permViewProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'View products'**
+  String get permViewProducts;
+
+  /// No description provided for @permManageInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage inventory'**
+  String get permManageInventory;
+
+  /// No description provided for @permManageServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage services'**
+  String get permManageServices;
+
+  /// No description provided for @permViewCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'View customers'**
+  String get permViewCustomers;
+
+  /// No description provided for @permManageCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage customers'**
+  String get permManageCustomers;
+
+  /// No description provided for @permViewFinancialLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'View financial ledger'**
+  String get permViewFinancialLedger;
+
+  /// No description provided for @permManageStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage staff & settings'**
+  String get permManageStaff;
+
+  /// No description provided for @ssPoliciesLocalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These policies are saved on this phone only. They are not enforced yet.'**
+  String get ssPoliciesLocalNote;
+
+  /// No description provided for @ssPoliciesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the web: these are reminders for your team.'**
+  String get ssPoliciesHint;
+
+  /// No description provided for @polRequirePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Require Staff PIN for Checkout Transactions'**
+  String get polRequirePin;
+
+  /// No description provided for @polAutoLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-logout after idle (minutes)'**
+  String get polAutoLogout;
+
+  /// No description provided for @polWorkingHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Restrict login to working hours'**
+  String get polWorkingHours;
+
+  /// No description provided for @polOwnBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff can only view own bookings'**
+  String get polOwnBookings;
+
+  /// No description provided for @polAutoAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-assign walk-ins'**
+  String get polAutoAssign;
+
+  /// No description provided for @polEnforceBreaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Enforce break schedule'**
+  String get polEnforceBreaks;
+
+  /// No description provided for @polBreakMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandatory break duration (minutes)'**
+  String get polBreakMinutes;
+
+  /// No description provided for @polSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Staff Policies'**
+  String get polSave;
+
+  /// No description provided for @secIdleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-lock after idle'**
+  String get secIdleTitle;
+
+  /// No description provided for @secMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{m} minutes'**
+  String secMinutes(int m);
+
+  /// No description provided for @secIdleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'With biometric login on the app locks; otherwise you are signed out.'**
+  String get secIdleHint;
+
+  /// No description provided for @logoUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload logo'**
+  String get logoUpload;
+
+  /// No description provided for @logoRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove logo'**
+  String get logoRemove;
+
+  /// No description provided for @logoRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the salon logo?'**
+  String get logoRemoveConfirm;
+
+  /// No description provided for @logoInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a PNG, JPG, WEBP, SVG or GIF image up to 5 MB.'**
+  String get logoInvalid;
 }
 
 class _AppLocalizationsDelegate

@@ -6,6 +6,7 @@ import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/core/widgets/app_button.dart';
+import 'package:pos/core/widgets/app_header_bar.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/salon/features/packages/packages_feature.dart';
 import 'package:pos/platform/shell/shell_header_bar.dart';
@@ -68,17 +69,35 @@ final planAllowsProvider = Provider.family<bool, PlanFeature>((ref, feature) {
 /// Shows [child] when the plan allows [feature], else the "Upgrade Package"
 /// page. [embedded] pages bring their own header.
 class PlanGate extends ConsumerWidget {
-  const PlanGate({super.key, required this.feature, required this.child});
+  const PlanGate({
+    super.key,
+    required this.feature,
+    required this.child,
+    this.pushed = false,
+  });
 
   final PlanFeature feature;
   final Widget child;
+
+  /// Opened with a back button (settings sub-pages) instead of the menu.
+  final bool pushed;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) =>
       ref.watch(planAllowsProvider(feature))
       ? child
       : Scaffold(
-          appBar: ShellHeaderBar(title: AppLocalizations.of(context).navPackages),
+          appBar: pushed
+              ? AppHeaderBar(
+                  title: AppLocalizations.of(context).navPackages,
+                  leading: IconButton(
+                    icon: const Icon(Icons.arrow_back_rounded),
+                    onPressed: () => Navigator.of(context).maybePop(),
+                  ),
+                )
+              : ShellHeaderBar(
+                  title: AppLocalizations.of(context).navPackages,
+                ),
           body: const PackageLockedView(),
         );
 }

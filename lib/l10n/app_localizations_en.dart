@@ -1033,10 +1033,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsGeneralSub => 'Name, contact, hours';
 
   @override
-  String get settingsCategories => 'Categories';
+  String get settingsCategories => 'Category Settings';
 
   @override
-  String get settingsCategoriesSub => 'Services, products, expenses';
+  String get settingsCategoriesSub =>
+      'Manage product categories and salon service categories, classifications, and active states.';
 
   @override
   String get settingsReferrals => 'Referrals';
@@ -1313,4 +1314,273 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planUpgradeButton => 'Upgrade Package';
+
+  @override
+  String get settingsStaff => 'Staff Settings';
+
+  @override
+  String get settingsStaffSub =>
+      'Staff role permissions, POS checkout access, login policies, and shift rules.';
+
+  @override
+  String get settingsLayout => 'Layout Settings';
+
+  @override
+  String get settingsLayoutSub =>
+      'POS receipt templates, invoice branding, compact views, and print layouts.';
+
+  @override
+  String get settingsNotifications => 'Notification Settings';
+
+  @override
+  String get settingsNotificationsSub =>
+      'SMS reminders, automated booking confirmations, customer alerts, and email notifications.';
+
+  @override
+  String get settingsSecurity => 'Security';
+
+  @override
+  String get settingsSecuritySub =>
+      'Biometric login and auto-lock time on this phone.';
+
+  @override
+  String get settingsResetDefaults => 'Reset Defaults';
+
+  @override
+  String get settingsResetConfirm => 'Reset these settings to the defaults?';
+
+  @override
+  String get layoutSave => 'Save Layout Settings';
+
+  @override
+  String get layoutTemplate => 'Invoice template';
+
+  @override
+  String get templateModern => 'Modern';
+
+  @override
+  String get templateThermal => 'Thermal';
+
+  @override
+  String get templateLuxury => 'Luxury';
+
+  @override
+  String get layoutCompact => 'Compact Table Rows';
+
+  @override
+  String get layoutShowLogo => 'Print Salon Logo on Top of Invoice';
+
+  @override
+  String get layoutShowStylist =>
+      'Show Assigned Stylist Name on Customer Receipt';
+
+  @override
+  String get layoutShowDuration => 'Display Duration on Receipt Line Items';
+
+  @override
+  String get layoutHeader => 'Receipt Top Header Note';
+
+  @override
+  String get layoutFooter => 'Receipt Footer Disclaimer / Social Handles';
+
+  @override
+  String get nsSave => 'Save Notification Settings';
+
+  @override
+  String get nsInAppSection => 'In-app notifications';
+
+  @override
+  String get nsInAppAppointments => 'Appointments';
+
+  @override
+  String get nsInAppLowStock => 'Low stock';
+
+  @override
+  String get nsInAppPayments => 'Payments';
+
+  @override
+  String get nsCustomerSection => 'Customer messages';
+
+  @override
+  String get nsBookingSms => 'Send Booking Confirmation SMS';
+
+  @override
+  String get nsReminderSms => 'Send Appointment Reminder SMS';
+
+  @override
+  String get nsReminderTiming => 'Reminder Timing';
+
+  @override
+  String nsHoursBefore(int h) {
+    return '$h hour(s) before';
+  }
+
+  @override
+  String get nsWhatsapp => 'Enable WhatsApp Direct Share Links';
+
+  @override
+  String get nsEmailSection => 'Email';
+
+  @override
+  String get nsLowStockEmail => 'Low Stock Product Alert Emails';
+
+  @override
+  String get nsManagerEmail => 'Manager Notification Email';
+
+  @override
+  String get ssRoles => 'Staff Roles';
+
+  @override
+  String get ssMatrix => 'Permission Matrix';
+
+  @override
+  String get ssPolicies => 'Login & Shift Policies';
+
+  @override
+  String get roleAdd => 'Add Role';
+
+  @override
+  String get roleEdit => 'Edit Role';
+
+  @override
+  String get roleName => 'Role name';
+
+  @override
+  String get roleDescription => 'Description';
+
+  @override
+  String get roleDeleteConfirm =>
+      'Delete this role? Staff using it may lose access.';
+
+  @override
+  String get roleNone => 'No roles yet';
+
+  @override
+  String get roleBuiltIn => 'Built-in';
+
+  @override
+  String get ssPickRole => 'Select a role';
+
+  @override
+  String get ssSelectAll => 'Select all';
+
+  @override
+  String get ssDeselectAll => 'Deselect all';
+
+  @override
+  String get ssSavePermissions => 'Save permissions';
+
+  @override
+  String get pgAppointments => 'Appointments';
+
+  @override
+  String get pgPos => 'POS & Checkout';
+
+  @override
+  String get pgInventory => 'Inventory & Services';
+
+  @override
+  String get pgCustomers => 'Customers & Financials';
+
+  @override
+  String get permViewAppointments => 'View appointments';
+
+  @override
+  String get permCreateAppointments => 'Create appointments';
+
+  @override
+  String get permEditCancelAppointments => 'Edit / cancel appointments';
+
+  @override
+  String get permCheckoutAppointments => 'Check out appointments';
+
+  @override
+  String get permAccessPosCheckout => 'Access POS checkout';
+
+  @override
+  String get permApplyDiscounts => 'Apply discounts';
+
+  @override
+  String get permProcessRefunds => 'Process refunds';
+
+  @override
+  String get permReprintReceipts => 'Reprint receipts';
+
+  @override
+  String get permViewProducts => 'View products';
+
+  @override
+  String get permManageInventory => 'Manage inventory';
+
+  @override
+  String get permManageServices => 'Manage services';
+
+  @override
+  String get permViewCustomers => 'View customers';
+
+  @override
+  String get permManageCustomers => 'Manage customers';
+
+  @override
+  String get permViewFinancialLedger => 'View financial ledger';
+
+  @override
+  String get permManageStaff => 'Manage staff & settings';
+
+  @override
+  String get ssPoliciesLocalNote =>
+      'These policies are saved on this phone only. They are not enforced yet.';
+
+  @override
+  String get ssPoliciesHint =>
+      'Same as the web: these are reminders for your team.';
+
+  @override
+  String get polRequirePin => 'Require Staff PIN for Checkout Transactions';
+
+  @override
+  String get polAutoLogout => 'Auto-logout after idle (minutes)';
+
+  @override
+  String get polWorkingHours => 'Restrict login to working hours';
+
+  @override
+  String get polOwnBookings => 'Staff can only view own bookings';
+
+  @override
+  String get polAutoAssign => 'Auto-assign walk-ins';
+
+  @override
+  String get polEnforceBreaks => 'Enforce break schedule';
+
+  @override
+  String get polBreakMinutes => 'Mandatory break duration (minutes)';
+
+  @override
+  String get polSave => 'Save Staff Policies';
+
+  @override
+  String get secIdleTitle => 'Auto-lock after idle';
+
+  @override
+  String secMinutes(int m) {
+    return '$m minutes';
+  }
+
+  @override
+  String get secIdleHint =>
+      'With biometric login on the app locks; otherwise you are signed out.';
+
+  @override
+  String get logoUpload => 'Upload logo';
+
+  @override
+  String get logoRemove => 'Remove logo';
+
+  @override
+  String get logoRemoveConfirm => 'Remove the salon logo?';
+
+  @override
+  String get logoInvalid =>
+      'Use a PNG, JPG, WEBP, SVG or GIF image up to 5 MB.';
 }
