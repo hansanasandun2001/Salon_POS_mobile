@@ -10,7 +10,10 @@ import 'package:pos/core/utils/validators.dart';
 import 'package:pos/core/widgets/app_button.dart';
 import 'package:pos/core/widgets/app_text_field.dart';
 import 'package:pos/core/widgets/info_banner.dart';
+import 'package:pos/core/widgets/lists/push_page.dart';
 import 'package:pos/l10n/app_localizations.dart';
+import 'package:pos/platform/auth/forgot_password_page.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:pos/platform/auth/presentation/login_controller.dart';
 import 'package:pos/platform/auth/presentation/widgets/login_brand_card.dart';
 import 'package:pos/platform/auth/presentation/widgets/login_dev_tools.dart';
@@ -51,12 +54,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         .submit(_email.text, _password.text);
   }
 
-  // Register and Forgot password screens are separate roadmap tasks.
-  void _comingSoon() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context).comingSoon)),
-    );
-  }
+  void _forgot() =>
+      pushPage<void>(context, ForgotPasswordPage(email: _email.text.trim()));
+
+  /// In-app sign-up is not built yet: open the web registration page.
+  void _register() => launchUrl(
+    Uri.parse(Env.registerUrl),
+    mode: LaunchMode.externalApplication,
+  );
 
   String? _requiredError(String text, AppLocalizations l10n) =>
       _showErrors && text.trim().isEmpty ? l10n.loginFieldRequired : null;
@@ -139,7 +144,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 child: AppButton(
                   label: l10n.loginForgot,
                   variant: AppButtonVariant.text,
-                  onPressed: _comingSoon,
+                  onPressed: _forgot,
                 ),
               ),
               if (login.hasError) ...[
@@ -158,7 +163,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               AppButton(
                 label: l10n.loginCreateAccount,
                 variant: AppButtonVariant.secondary,
-                onPressed: _comingSoon,
+                onPressed: _register,
               ),
               if (Env.devTools) ...[
                 const SizedBox(height: AppSpacing.xl),

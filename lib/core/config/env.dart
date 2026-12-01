@@ -15,6 +15,16 @@ class Env {
     defaultValue: 'https://salorashare.netlify.app',
   );
 
+  /// Main Salora web site (web `SALORA_WEB_URL`). Override with
+  /// `--dart-define=SALORA_WEB_URL=...`.
+  static const String saloraWebUrl = String.fromEnvironment(
+    'SALORA_WEB_URL',
+    defaultValue: 'https://salora.lk',
+  );
+
+  /// Web registration page (the referral link uses the same path).
+  static String get registerUrl => '$saloraWebUrl/register';
+
   static const bool _devToolsFlag = bool.fromEnvironment('DEV_TOOLS');
 
   /// Dev-only buttons/screens (fake sign-in, widget gallery). Can never be

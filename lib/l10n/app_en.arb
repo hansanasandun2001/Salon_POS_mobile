@@ -689,5 +689,21 @@
   "sessionExpired": "Your session has expired. Please sign in again.",
   "bioNotSetUp": "No fingerprint or face is set up on this phone. Add one in the phone's Settings to use biometric login.",
   "navApptShort": "Appt",
-  "navPosShort": "POS"
+  "navPosShort": "POS",
+  "resetTitle": "Reset password",
+  "resetStep": "Step {n} of 3",
+  "resetEmailHint": "Enter your account e-mail. We will send a 6-digit code.",
+  "resetCodeHint": "Enter the 6-digit code sent to {email}.",
+  "resetCode": "6-digit code",
+  "resetCodeInvalid": "Enter the 6 digits.",
+  "resetResend": "Resend code",
+  "resetResendIn": "Resend in {s}s",
+  "resetResent": "A new code was sent.",
+  "resetNewPassword": "New password",
+  "resetConfirmPassword": "Confirm new password",
+  "resetPasswordShort": "Use at least 8 characters.",
+  "resetPasswordMismatch": "The passwords do not match.",
+  "resetContinue": "Continue",
+  "resetSave": "Save new password",
+  "resetDone": "Password changed. Sign in with the new password."
 }

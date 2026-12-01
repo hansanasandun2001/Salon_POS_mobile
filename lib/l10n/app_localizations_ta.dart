@@ -1866,4 +1866,60 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get navPosShort => 'POS';
+
+  @override
+  String get resetTitle => 'கடவுச்சொல்லை மீட்டமை';
+
+  @override
+  String resetStep(Object n) {
+    return 'படி $n / 3';
+  }
+
+  @override
+  String get resetEmailHint =>
+      'உங்கள் கணக்கு மின்னஞ்சலை உள்ளிடவும். 6 இலக்க குறியீடு அனுப்பப்படும்.';
+
+  @override
+  String resetCodeHint(Object email) {
+    return '$email க்கு அனுப்பிய 6 இலக்க குறியீட்டை உள்ளிடவும்.';
+  }
+
+  @override
+  String get resetCode => '6 இலக்க குறியீடு';
+
+  @override
+  String get resetCodeInvalid => '6 இலக்கங்களை உள்ளிடவும்.';
+
+  @override
+  String get resetResend => 'குறியீட்டை மீண்டும் அனுப்பு';
+
+  @override
+  String resetResendIn(Object s) {
+    return '$s வினாடிகளில் மீண்டும் அனுப்பு';
+  }
+
+  @override
+  String get resetResent => 'புதிய குறியீடு அனுப்பப்பட்டது.';
+
+  @override
+  String get resetNewPassword => 'புதிய கடவுச்சொல்';
+
+  @override
+  String get resetConfirmPassword => 'புதிய கடவுச்சொல்லை உறுதிப்படுத்து';
+
+  @override
+  String get resetPasswordShort => 'குறைந்தது 8 எழுத்துகள் பயன்படுத்தவும்.';
+
+  @override
+  String get resetPasswordMismatch => 'கடவுச்சொற்கள் பொருந்தவில்லை.';
+
+  @override
+  String get resetContinue => 'தொடர்';
+
+  @override
+  String get resetSave => 'புதிய கடவுச்சொல்லைச் சேமி';
+
+  @override
+  String get resetDone =>
+      'கடவுச்சொல் மாற்றப்பட்டது. புதிய கடவுச்சொல்லுடன் உள்நுழையவும்.';
 }

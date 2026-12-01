@@ -1863,4 +1863,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navPosShort => 'POS';
+
+  @override
+  String get resetTitle => 'Reset password';
+
+  @override
+  String resetStep(Object n) {
+    return 'Step $n of 3';
+  }
+
+  @override
+  String get resetEmailHint =>
+      'Enter your account e-mail. We will send a 6-digit code.';
+
+  @override
+  String resetCodeHint(Object email) {
+    return 'Enter the 6-digit code sent to $email.';
+  }
+
+  @override
+  String get resetCode => '6-digit code';
+
+  @override
+  String get resetCodeInvalid => 'Enter the 6 digits.';
+
+  @override
+  String get resetResend => 'Resend code';
+
+  @override
+  String resetResendIn(Object s) {
+    return 'Resend in ${s}s';
+  }
+
+  @override
+  String get resetResent => 'A new code was sent.';
+
+  @override
+  String get resetNewPassword => 'New password';
+
+  @override
+  String get resetConfirmPassword => 'Confirm new password';
+
+  @override
+  String get resetPasswordShort => 'Use at least 8 characters.';
+
+  @override
+  String get resetPasswordMismatch => 'The passwords do not match.';
+
+  @override
+  String get resetContinue => 'Continue';
+
+  @override
+  String get resetSave => 'Save new password';
+
+  @override
+  String get resetDone => 'Password changed. Sign in with the new password.';
 }

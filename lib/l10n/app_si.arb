@@ -581,5 +581,21 @@
   "sessionExpired": "ඔබේ සැසිය කල් ඉකුත් විය. කරුණාකර නැවත පිවිසෙන්න.",
   "bioNotSetUp": "මෙම දුරකථනයේ ඇඟිලි සලකුණක් හෝ මුහුණක් සකසා නැත. biometric login භාවිතයට දුරකථන Settings වල එකක් එකතු කරන්න.",
   "navApptShort": "වෙන්කිරීම්",
-  "navPosShort": "POS"
+  "navPosShort": "POS",
+  "resetTitle": "මුරපදය යළි සකසන්න",
+  "resetStep": "පියවර {n} / 3",
+  "resetEmailHint": "ඔබේ ගිණුමේ ඊමේල් ලිපිනය දෙන්න. අංක 6 ක කේතයක් එවනු ලැබේ.",
+  "resetCodeHint": "{email} වෙත එවූ අංක 6 කේතය දෙන්න.",
+  "resetCode": "අංක 6 කේතය",
+  "resetCodeInvalid": "අංක 6 ම දෙන්න.",
+  "resetResend": "කේතය නැවත යවන්න",
+  "resetResendIn": "තත්පර {s} කින් නැවත යවන්න",
+  "resetResent": "අලුත් කේතයක් යැව්වා.",
+  "resetNewPassword": "අලුත් මුරපදය",
+  "resetConfirmPassword": "අලුත් මුරපදය තහවුරු කරන්න",
+  "resetPasswordShort": "අවම අකුරු 8 ක් භාවිත කරන්න.",
+  "resetPasswordMismatch": "මුරපද ගැළපෙන්නේ නැත.",
+  "resetContinue": "ඉදිරියට",
+  "resetSave": "අලුත් මුරපදය සුරකින්න",
+  "resetDone": "මුරපදය වෙනස් කළා. අලුත් මුරපදයෙන් පිවිසෙන්න."
 }

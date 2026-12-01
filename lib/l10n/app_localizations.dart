@@ -3591,6 +3591,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'POS'**
   String get navPosShort;
+
+  /// No description provided for @resetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get resetTitle;
+
+  /// No description provided for @resetStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n} of 3'**
+  String resetStep(Object n);
+
+  /// No description provided for @resetEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your account e-mail. We will send a 6-digit code.'**
+  String get resetEmailHint;
+
+  /// No description provided for @resetCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code sent to {email}.'**
+  String resetCodeHint(Object email);
+
+  /// No description provided for @resetCode.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get resetCode;
+
+  /// No description provided for @resetCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6 digits.'**
+  String get resetCodeInvalid;
+
+  /// No description provided for @resetResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get resetResend;
+
+  /// No description provided for @resetResendIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend in {s}s'**
+  String resetResendIn(Object s);
+
+  /// No description provided for @resetResent.
+  ///
+  /// In en, this message translates to:
+  /// **'A new code was sent.'**
+  String get resetResent;
+
+  /// No description provided for @resetNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get resetNewPassword;
+
+  /// No description provided for @resetConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get resetConfirmPassword;
+
+  /// No description provided for @resetPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters.'**
+  String get resetPasswordShort;
+
+  /// No description provided for @resetPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords do not match.'**
+  String get resetPasswordMismatch;
+
+  /// No description provided for @resetContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get resetContinue;
+
+  /// No description provided for @resetSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save new password'**
+  String get resetSave;
+
+  /// No description provided for @resetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed. Sign in with the new password.'**
+  String get resetDone;
 }
 
 class _AppLocalizationsDelegate

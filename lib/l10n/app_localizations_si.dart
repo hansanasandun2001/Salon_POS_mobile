@@ -1849,4 +1849,59 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get navPosShort => 'POS';
+
+  @override
+  String get resetTitle => 'මුරපදය යළි සකසන්න';
+
+  @override
+  String resetStep(Object n) {
+    return 'පියවර $n / 3';
+  }
+
+  @override
+  String get resetEmailHint =>
+      'ඔබේ ගිණුමේ ඊමේල් ලිපිනය දෙන්න. අංක 6 ක කේතයක් එවනු ලැබේ.';
+
+  @override
+  String resetCodeHint(Object email) {
+    return '$email වෙත එවූ අංක 6 කේතය දෙන්න.';
+  }
+
+  @override
+  String get resetCode => 'අංක 6 කේතය';
+
+  @override
+  String get resetCodeInvalid => 'අංක 6 ම දෙන්න.';
+
+  @override
+  String get resetResend => 'කේතය නැවත යවන්න';
+
+  @override
+  String resetResendIn(Object s) {
+    return 'තත්පර $s කින් නැවත යවන්න';
+  }
+
+  @override
+  String get resetResent => 'අලුත් කේතයක් යැව්වා.';
+
+  @override
+  String get resetNewPassword => 'අලුත් මුරපදය';
+
+  @override
+  String get resetConfirmPassword => 'අලුත් මුරපදය තහවුරු කරන්න';
+
+  @override
+  String get resetPasswordShort => 'අවම අකුරු 8 ක් භාවිත කරන්න.';
+
+  @override
+  String get resetPasswordMismatch => 'මුරපද ගැළපෙන්නේ නැත.';
+
+  @override
+  String get resetContinue => 'ඉදිරියට';
+
+  @override
+  String get resetSave => 'අලුත් මුරපදය සුරකින්න';
+
+  @override
+  String get resetDone => 'මුරපදය වෙනස් කළා. අලුත් මුරපදයෙන් පිවිසෙන්න.';
 }
