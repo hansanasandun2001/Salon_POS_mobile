@@ -233,3 +233,11 @@ Checked with a logged-in call: login, appointments (list), customers (list, stat
 - `POST/PUT/DELETE /api/v1/salon/staff/roles[/{id}]` (roles CRUD, permission matrix).
 - `GET /api/v1/super-admin/public/platform-config` (no login).
 - `GET /api/v1/salon/invoices/{id}/pdf?download=true&template=modern|thermal|luxury`.
+
+---
+## LIVE check 2026-12-01 (master fix task, owner test login)
+- Work: settings/general GET/PUT (currency `LKR`, time_zone `Asia/Colombo` as codes), settings/layout GET/PUT, notifications/preferences GET/PUT, staff/roles POST/PUT, products|services|expenses categories POST/PUT/DELETE (`{label, description, active}`), referrals/summary, settings/shared-web GET/PUT/PATCH + publish/unpublish, packages, platform-config, notifications read / read-all / DELETE {id}, appointments POST (now 201 with `total_amount`) and PATCH status, invoices/checkout (INV-2026-0003), auth/refresh (now 200), auth/password-reset/initiate.
+- Logo: `POST settings/logo` multipart `file`; allowed `.gif .jpeg .jpg .png .webp` (400 otherwise: "Unsupported file format"); answer `{logo_url:"/uploads/salon_logos/...", message}`; `DELETE settings/logo` → `{logo_url:null}`.
+- Broken: `DELETE staff/roles/{id}` → 500; old uploaded logo file → 404 (storage lost). See BACKEND_QUESTIONS Part 6.
+- `POST salon/staff` → 403 `{"detail":"Plan limit reached: ..."}` when the plan's `max_staff` is reached.
+- `POST auth/password-reset/initiate {email}` → `{success, session_id, masked_email, masked_phone, expires_in, cooldown_seconds, message}`; `verify-otp {session_id,email,otp}` → `{verification_token}`; `resend-otp {session_id,email}`; `confirm {verification_token,email,new_password}`.

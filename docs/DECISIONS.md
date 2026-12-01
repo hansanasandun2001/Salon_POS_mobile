@@ -88,3 +88,16 @@ Format: `- YYYY-MM-DD — decision. Why: reason.`
 - 2026-12-01: A release-safe `ErrorWidget.builder` shows a friendly card instead of the grey / blank error box (debug keeps the red screen).
 - 2026-12-01: Idle lock time is a device setting (5 / 15 / 30 / 60 min, default 15).
 - 2026-12-01: After `flutter pub add` / `pub get` run `flutter gen-l10n` (generated l10n files are tracked in git and pub get removed them once).
+
+## Master fix Dec 1 (branch `feat/master-fix-dec1`)
+- 2026-12-01: Release builds use `tool/build_apk.ps1` / `.sh` with `--dart-define-from-file=env/prod.json` (gitignored; `env/prod.example.json` committed). Why: an APK built without API_BASE_URL opened on "API_BASE_URL is missing".
+- 2026-12-01: Theme buttons never use `Size.fromHeight` (infinite width). Why: it broke the POS Terminal layout (blank page). Widget tests now use the real `AppTheme`.
+- 2026-12-01: POS Terminal = one scrolling column + sticky Grand Total / Complete bar, web sections (walk-in + Load Appointment, Retail Products / Extra Services, SKU search, category chips, cart, Customer Details, Billing Breakdown, Payments, Reset POS). Catalog shows 20 items + "Show more" (no nested scroll).
+- 2026-12-01: Router redirect builds permissions + module from the session read inside the redirect (not `permissionsProvider`). Why: a stale value made "home" = Profile after login / start.
+- 2026-12-01: Dark mode: neutral / status colour tokens are getters that follow the theme; `PaletteScope` switches the palette and rebuilds all widgets once. Appearance (Light / Dark / System, default System) is a device setting. Why: no rewrite of 50+ screens, and `const` widgets also update.
+- 2026-12-01: Bottom nav = Dashboard, Appt, POS, Products, More (web C15; POS kept as a tab, owner answer 6A). More = sheet with the other pages + Logout.
+- 2026-12-01: Errors show the backend's own reason for every 4xx (incl. 403 "Plan limit reached"); 5xx says "server problem (error N)". Why: the spec asks to show backend errors; the generic text hid real causes.
+- 2026-12-01: Biometric: every `local_auth` error = "not verified" (it throws `LocalAuthException` now); "Use password" always enabled; idle clock restarts on unlock / sign-in. Session that cannot be renewed → login with "Your session has expired".
+- 2026-12-01: Settings currency / time zone are sent as codes (`LKR`, `Asia/Colombo`, what the live server stores) and shown with the web labels. Logo: PNG/JPG/WEBP/GIF only (server rejects SVG).
+- 2026-12-01: Forgot password built (initiate → 6-digit code with resend cooldown → new password). "Create a salon account" opens the web registration page (`Env.saloraWebUrl`/register) until in-app sign-up is built.
+- 2026-12-01: Release APK for this hand-over is signed with the debug key (owner answer 4A). Play Store needs a real keystore later.
