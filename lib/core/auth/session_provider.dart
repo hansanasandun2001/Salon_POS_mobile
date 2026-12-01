@@ -10,7 +10,18 @@ class SessionController extends AsyncNotifier<Session?> {
   SecureStore get _store => ref.read(secureStoreProvider);
 
   @override
-  Future<Session?> build() => _store.readSession();
+  Future<Session?> build() async {
+    final session = await _store.readSession();
+    final refresh = await _store.readRefreshToken();
+    if (session != null && refresh != null && refresh.isNotEmpty) {
+      return session;
+    }
+    // No valid saved login: drop any leftover data (incl. the biometric flag)
+    // so a fresh install can never start on the lock screen.
+    if (session != null || refresh != null) await _store.clear();
+    await _store.saveBiometricChoiceReset();
+    return null;
+  }
 
   /// Call after login / register-complete / switch business.
   Future<void> signIn({

@@ -25,6 +25,8 @@ class AuthRepository {
     }
     final notifier = _ref.read(sessionProvider.notifier);
     var session = Session.fromLoginResponse(json);
+    // A fresh password login: biometric must be turned on again afterwards.
+    await _ref.read(secureStoreProvider).saveBiometricChoiceReset();
     await notifier.signIn(
       session: session,
       accessToken: access,
