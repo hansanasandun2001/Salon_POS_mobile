@@ -23,7 +23,7 @@ class OfflineBanner extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             Icons.cloud_off_rounded,
             size: AppSizes.iconInRow,
             color: AppColors.warning,

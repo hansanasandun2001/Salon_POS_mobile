@@ -871,7 +871,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coDiscountTooBig => 'Discount cannot be more than the subtotal.';
 
   @override
-  String get coGrandTotal => 'Total to pay';
+  String get coGrandTotal => 'Grand Total';
 
   @override
   String get coPayment => 'Payment';
@@ -889,7 +889,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coChange => 'Change to return';
 
   @override
-  String get coComplete => 'Complete sale';
+  String get coComplete => 'Complete Checkout';
 
   @override
   String get coFullRequired => 'Full payment is required to complete.';
@@ -1607,4 +1607,98 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonView => 'View';
+
+  @override
+  String get coWalkInTitle => 'Walk-in Customer';
+
+  @override
+  String get coWalkInBody => 'New sale without an appointment.';
+
+  @override
+  String get coLoadAppointment => 'Load Appointment';
+
+  @override
+  String get coApptLoaded => 'Appointment loaded';
+
+  @override
+  String get coSearchProducts => 'Search products or SKU';
+
+  @override
+  String get coSearchServices => 'Search services';
+
+  @override
+  String coSku(Object sku) {
+    return 'SKU: $sku';
+  }
+
+  @override
+  String get coAddToCart => '+ Add';
+
+  @override
+  String get coShowMore => 'Show more';
+
+  @override
+  String get coCart => 'Cart';
+
+  @override
+  String get coCartEmpty =>
+      'The cart is empty. Add products or services above.';
+
+  @override
+  String get coCustomerDetails => 'Customer Details';
+
+  @override
+  String get coClientName => 'Client name (optional)';
+
+  @override
+  String get coWhatsAppPhone => 'Phone (for WhatsApp receipt)';
+
+  @override
+  String get coBillingBreakdown => 'Billing Breakdown';
+
+  @override
+  String get coPayments => 'Payments';
+
+  @override
+  String get coPaymentMethod => 'Payment method';
+
+  @override
+  String get coTotalPaid => 'Total paid';
+
+  @override
+  String get coResetPos => 'Reset POS';
+
+  @override
+  String get coResetConfirm => 'Clear the cart and start a new sale?';
+
+  @override
+  String get coNoProductsInCategory =>
+      'No retail products available in this category.';
+
+  @override
+  String coNoServicesMatch(Object q) {
+    return 'No services found matching \"$q\".';
+  }
+
+  @override
+  String coNoProductsMatch(Object q) {
+    return 'No retail products found matching \"$q\".';
+  }
+
+  @override
+  String coAdded(Object name) {
+    return 'Added: $name';
+  }
+
+  @override
+  String get coMethodCash => 'Cash';
+
+  @override
+  String get coMethodCard => 'Credit/Debit Card';
+
+  @override
+  String get coMethodBank => 'Bank Transfer';
+
+  @override
+  String get coMethodDigital => 'Digital/QR';
 }

@@ -874,7 +874,7 @@ class AppLocalizationsTa extends AppLocalizations {
       'தள்ளுபடி கூட்டுத்தொகையை விட அதிகமாக இருக்கக்கூடாது.';
 
   @override
-  String get coGrandTotal => 'செலுத்த வேண்டிய மொத்தம்';
+  String get coGrandTotal => 'மொத்தத் தொகை';
 
   @override
   String get coPayment => 'கட்டணம்';
@@ -892,7 +892,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get coChange => 'திருப்பித் தர வேண்டிய மீதி';
 
   @override
-  String get coComplete => 'விற்பனையை முடி';
+  String get coComplete => 'Checkout முடிக்கவும்';
 
   @override
   String get coFullRequired => 'முடிக்க முழு கட்டணம் தேவை.';
@@ -1608,4 +1608,97 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get commonView => 'பார்';
+
+  @override
+  String get coWalkInTitle => 'நேரடி வாடிக்கையாளர்';
+
+  @override
+  String get coWalkInBody => 'முன்பதிவு இல்லாத புதிய விற்பனை.';
+
+  @override
+  String get coLoadAppointment => 'முன்பதிவை ஏற்றவும்';
+
+  @override
+  String get coApptLoaded => 'முன்பதிவு ஏற்றப்பட்டது';
+
+  @override
+  String get coSearchProducts => 'பொருட்கள் அல்லது SKU தேடவும்';
+
+  @override
+  String get coSearchServices => 'சேவைகளைத் தேடவும்';
+
+  @override
+  String coSku(Object sku) {
+    return 'SKU: $sku';
+  }
+
+  @override
+  String get coAddToCart => '+ சேர்';
+
+  @override
+  String get coShowMore => 'மேலும் காட்டு';
+
+  @override
+  String get coCart => 'கூடை';
+
+  @override
+  String get coCartEmpty =>
+      'கூடை காலியாக உள்ளது. மேலே பொருட்கள் அல்லது சேவைகளைச் சேர்க்கவும்.';
+
+  @override
+  String get coCustomerDetails => 'வாடிக்கையாளர் விவரங்கள்';
+
+  @override
+  String get coClientName => 'வாடிக்கையாளர் பெயர் (விருப்பம்)';
+
+  @override
+  String get coWhatsAppPhone => 'தொலைபேசி (WhatsApp ரசீதுக்கு)';
+
+  @override
+  String get coBillingBreakdown => 'பில் விவரம்';
+
+  @override
+  String get coPayments => 'கட்டணங்கள்';
+
+  @override
+  String get coPaymentMethod => 'கட்டண முறை';
+
+  @override
+  String get coTotalPaid => 'செலுத்திய மொத்தம்';
+
+  @override
+  String get coResetPos => 'POS மீட்டமை';
+
+  @override
+  String get coResetConfirm => 'கூடையை அழித்து புதிய விற்பனையைத் தொடங்கவா?';
+
+  @override
+  String get coNoProductsInCategory => 'இந்த வகையில் பொருட்கள் இல்லை.';
+
+  @override
+  String coNoServicesMatch(Object q) {
+    return '\"$q\" உடன் பொருந்தும் சேவைகள் இல்லை.';
+  }
+
+  @override
+  String coNoProductsMatch(Object q) {
+    return '\"$q\" உடன் பொருந்தும் பொருட்கள் இல்லை.';
+  }
+
+  @override
+  String coAdded(Object name) {
+    return 'சேர்க்கப்பட்டது: $name';
+  }
+
+  @override
+  String get coMethodCash => 'பணம்';
+
+  @override
+  String get coMethodCard => 'கிரெடிட்/டெபிட் அட்டை';
+
+  @override
+  String get coMethodBank => 'வங்கி பரிமாற்றம்';
+
+  @override
+  String get coMethodDigital => 'டிஜிட்டல்/QR';
 }

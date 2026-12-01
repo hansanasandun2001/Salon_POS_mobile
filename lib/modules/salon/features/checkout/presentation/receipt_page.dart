@@ -18,12 +18,20 @@ import 'package:url_launcher/url_launcher.dart';
 
 /// Receipt shown after a sale: items, totals, share / WhatsApp.
 class ReceiptPage extends ConsumerWidget {
-  const ReceiptPage({super.key, required this.invoice, this.change = 0});
+  const ReceiptPage({
+    super.key,
+    required this.invoice,
+    this.change = 0,
+    this.fromPos = false,
+  });
 
   final Invoice invoice;
 
   /// Overpayment the cashier must hand back (known only on this phone).
   final num change;
+
+  /// Opened by the POS Terminal: the last button starts a new sale.
+  final bool fromPos;
 
   /// Plain-text receipt for sharing (built on the phone like the web does).
   /// The header / footer notes come from Layout Settings. No PDF link in it
@@ -83,6 +91,7 @@ class ReceiptPage extends ConsumerWidget {
     final wa = whatsappNumber(invoice.customerPhone);
     return Scaffold(
       appBar: AppHeaderBar(title: t.coReceipt),
+      // Success view: back = start a new sale as well.
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.screenPadding),
         children: [
@@ -102,7 +111,7 @@ class ReceiptPage extends ConsumerWidget {
           Center(
             child: Column(
               children: [
-                const Icon(
+                Icon(
                   Icons.check_circle_rounded,
                   size: 56,
                   color: AppColors.success,
@@ -185,7 +194,7 @@ class ReceiptPage extends ConsumerWidget {
           ],
           const SizedBox(height: AppSpacing.sm),
           AppButton(
-            label: t.coDone,
+            label: fromPos ? t.coNewSale : t.coDone,
             onPressed: () => Navigator.of(context).pop(),
           ),
         ],

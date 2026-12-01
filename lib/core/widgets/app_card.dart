@@ -11,13 +11,15 @@ class AppCard extends StatelessWidget {
     required this.child,
     this.onTap,
     this.padding = const EdgeInsets.all(AppSpacing.lg),
-    this.color = AppColors.surface,
+    this.color,
   });
 
   final Widget child;
   final VoidCallback? onTap;
   final EdgeInsetsGeometry padding;
-  final Color color;
+
+  /// Default: the surface colour of the current (light / dark) theme.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -25,10 +27,10 @@ class AppCard extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(borderRadius: radius),
       child: Material(
-        color: color,
+        color: color ?? AppColors.surface,
         shape: RoundedRectangleBorder(
           borderRadius: radius,
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: AppColors.border),
         ),
         child: InkWell(
           borderRadius: radius,

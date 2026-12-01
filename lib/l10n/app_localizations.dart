@@ -1735,7 +1735,7 @@ abstract class AppLocalizations {
   /// No description provided for @coGrandTotal.
   ///
   /// In en, this message translates to:
-  /// **'Total to pay'**
+  /// **'Grand Total'**
   String get coGrandTotal;
 
   /// No description provided for @coPayment.
@@ -1771,7 +1771,7 @@ abstract class AppLocalizations {
   /// No description provided for @coComplete.
   ///
   /// In en, this message translates to:
-  /// **'Complete sale'**
+  /// **'Complete Checkout'**
   String get coComplete;
 
   /// No description provided for @coFullRequired.
@@ -3129,6 +3129,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View'**
   String get commonView;
+
+  /// No description provided for @coWalkInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk-in Customer'**
+  String get coWalkInTitle;
+
+  /// No description provided for @coWalkInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'New sale without an appointment.'**
+  String get coWalkInBody;
+
+  /// No description provided for @coLoadAppointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Load Appointment'**
+  String get coLoadAppointment;
+
+  /// No description provided for @coApptLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment loaded'**
+  String get coApptLoaded;
+
+  /// No description provided for @coSearchProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Search products or SKU'**
+  String get coSearchProducts;
+
+  /// No description provided for @coSearchServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Search services'**
+  String get coSearchServices;
+
+  /// No description provided for @coSku.
+  ///
+  /// In en, this message translates to:
+  /// **'SKU: {sku}'**
+  String coSku(Object sku);
+
+  /// No description provided for @coAddToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Add'**
+  String get coAddToCart;
+
+  /// No description provided for @coShowMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get coShowMore;
+
+  /// No description provided for @coCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart'**
+  String get coCart;
+
+  /// No description provided for @coCartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The cart is empty. Add products or services above.'**
+  String get coCartEmpty;
+
+  /// No description provided for @coCustomerDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer Details'**
+  String get coCustomerDetails;
+
+  /// No description provided for @coClientName.
+  ///
+  /// In en, this message translates to:
+  /// **'Client name (optional)'**
+  String get coClientName;
+
+  /// No description provided for @coWhatsAppPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone (for WhatsApp receipt)'**
+  String get coWhatsAppPhone;
+
+  /// No description provided for @coBillingBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing Breakdown'**
+  String get coBillingBreakdown;
+
+  /// No description provided for @coPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get coPayments;
+
+  /// No description provided for @coPaymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get coPaymentMethod;
+
+  /// No description provided for @coTotalPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Total paid'**
+  String get coTotalPaid;
+
+  /// No description provided for @coResetPos.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset POS'**
+  String get coResetPos;
+
+  /// No description provided for @coResetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the cart and start a new sale?'**
+  String get coResetConfirm;
+
+  /// No description provided for @coNoProductsInCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No retail products available in this category.'**
+  String get coNoProductsInCategory;
+
+  /// No description provided for @coNoServicesMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No services found matching \"{q}\".'**
+  String coNoServicesMatch(Object q);
+
+  /// No description provided for @coNoProductsMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No retail products found matching \"{q}\".'**
+  String coNoProductsMatch(Object q);
+
+  /// No description provided for @coAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added: {name}'**
+  String coAdded(Object name);
+
+  /// No description provided for @coMethodCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get coMethodCash;
+
+  /// No description provided for @coMethodCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit/Debit Card'**
+  String get coMethodCard;
+
+  /// No description provided for @coMethodBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank Transfer'**
+  String get coMethodBank;
+
+  /// No description provided for @coMethodDigital.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital/QR'**
+  String get coMethodDigital;
 }
 
 class _AppLocalizationsDelegate
