@@ -1,42 +1,72 @@
 # Salora POS Web — Reference for the Flutter app
 
-Read-only analysis of the web repo. Paths are relative to the repo root. `file:line` = where the fact lives. **(inferred)** = my guess, not proven by the code.
+Generated on **2026-12-01** from the web repo `anjuparanagama/Salon_POS`, branch `main`, commit `d424053` (2026-12-01 16:58 +0530). This replaces the previous version.
+Read-only analysis. Paths are relative to the web repo root. `file:line` = where the fact lives (line numbers can drift by a few lines). **(inferred)** = a guess, not proven by the code.
+
+## What changed in the web since the last WEB_REFERENCE.md (read this first)
+
+| # | Change | Where | What the app should do |
+|---|---|---|---|
+| C1 | **New notification endpoints**: `DELETE salon/notifications/{id}`, `DELETE salon/notifications/clear`, `POST/DELETE salon/notifications/device-token` (FCM), `GET/PUT salon/notifications/preferences`, `POST salon/notifications/preferences/reset` | src/config/api.config.ts:154-163; src/services/notification.service.ts | Use the real delete / clear-all calls. Register the FCM token (`platform:"android"`). Build the Notification Settings screen on the preferences API (§3.10, §3.8.4). Check each endpoint on the live server first; the web swallows errors, so some may not exist yet |
+| C2 | **Layout (receipt) settings now saved on the backend**: `GET/PUT salon/settings/layout` | src/services/settings.service.ts:137-186 | Add a Layout Settings screen; use these values when rendering/sharing receipts (§3.8.3) |
+| C3 | **Notification settings now saved on the backend** (preferences API, 9 fields incl. 3 new in-app toggles) | notification-settings/index.tsx; notification.service.ts:10-61 | Add a Notification Settings screen (§3.8.4) |
+| C4 | **Plan (package) gating changed**: Staff page needs `staff & stylist` / `staff management` / `stylist management`; new key `staff-settings` needs `role-based security` / `permissions matrix` / `staff role`; Shared Web needs `shared web`. Sidebar hides pages the plan does not allow; locked pages show `PackageLockedView` | src/context/subscription-provider.tsx:76-118; src/App.tsx:93-95; src/pages/settings/index.tsx:112-116 | Copy the exact keyword rules (§2.5) |
+| C5 | **Packages**: plans now have `max_products` (default 25), shown as a third limit box | src/services/packages.service.ts; pages/packages/index.tsx | Show staff / services / products limits |
+| C6 | **Platform config / announcements**: `GET /api/v1/super-admin/public/platform-config` (no auth) → maintenance banner, dismissible announcements, seasonal theme | src/hooks/use-platform-config.ts; src/layout/main.tsx:39-110 | Show a maintenance/announcement banner at the top of the shell (§3.12) |
+| C7 | **Notification dropdown** in the header with mark read, mark all read, remove one, clear all; badge = unread count | src/components/notification-dropdown; src/components/topheader/index.tsx | Same actions in the app (§3.10) |
+| C8 | **Toasts** for success/error on login, appointments, customers, checkout | src/components/toast; hooks/*/use-*.ts | Show a SnackBar after every create/update/delete/status change |
+| C9 | **Mobile card layouts** for appointments, customers, staff, products, income, expenses, transactions lists (cards < md, table ≥ md). Appointment card: number, date/time, status dropdown (Approve button when pending), client, price, service, specialist, Checkout / Print / View / Edit buttons | pages/*/components/*-list or *-table | Match the card content and buttons (§3.1) |
+| C10 | **Share links**: services `SHARE_WEB_URL/services/<slug>`, products `SHARE_WEB_URL/products/<slug>`, public site `SHARE_WEB_URL/salon/<slug>`; all locked without the `shared web` feature | share-services-modal, share-products-modal, shared-web-settings | Add Share buttons on Services and Products |
+| C11 | **Logo URL**: relative logo paths (`/uploads/...`) are now prefixed with the API base URL; the invoice template shows the logo image | src/helpers/salon-profile.helper.ts:3-16; components/invoice-template | Resolve relative `logo_url` the same way |
+| C12 | WhatsApp receipt text no longer contains the PDF link | hooks/checkout/use-checkout-whatsapp.ts | Text only (or share the PDF file, as the app already does) |
+| C13 | Referral settings: the "invite link" box is commented out; only the code, WhatsApp invite and history remain | pages/settings/components/referral-settings | Show code + copy + WhatsApp invite + stats + history |
+| C14 | Login/register no longer read `dev_otp` | auth.types.ts, auth.service.ts | Do not depend on `dev_otp` |
+| C15 | Bottom nav (web mobile view): tabs **Dashboard, Appt, Services, Products, More**. More drawer: Customers, Staff, Income, Expenses, Settings, Packages, install app, Logout. Header has a **POS** button that opens a fresh checkout | src/components/bottom-nav/index.tsx:100-180; App.tsx:240 | See §6 |
+
+Unchanged since the last version: all salon service files for dashboard, appointments, checkout, customers, services, staff, products and ledger (same request/response shapes), the permission keys and the route guards (except the plan gating above).
 
 ## 0. Global facts
 
 | Fact | Value | Source |
 |---|---|---|
-| Base URL | `VITE_API_BASE_URL` or `VITE_API_URL`, trailing `/` stripped. In dev it is `""` (Vite proxies `/api` and `/uploads`) | src/config/api.config.ts:1-10, vite.config.ts:20-33 |
+| Base URL | `VITE_API_BASE_URL` or `VITE_API_URL`, trailing `/` stripped. In dev it is `""` (Vite proxies `/api` and `/uploads`) unless `VITE_DIRECT_API=true` | src/config/api.config.ts:1-10 |
+| Other URLs | `SHARE_WEB_URL` = `VITE_SHARE_WEB_URL` / `VITE_PUBLIC_WEB_URL` / default `https://salorashare.netlify.app` (public catalog + online booking). `SALORA_WEB_URL` default `https://salora.lk` | api.config.ts:12-25 |
 | Auth header | `Authorization: Bearer <token>` | src/lib/axios.ts:12-20 |
-| Token storage | key `salon_pos_token` (localStorage if "remember me", else sessionStorage); user in `salon_pos_user` | src/context/auth-provider.tsx:5-47 |
+| Token storage | key `salon_pos_token` (localStorage if "Remember Me", else sessionStorage); user in `salon_pos_user` | src/context/auth-provider.tsx |
 | Timeout | 15 s | src/lib/axios.ts:9 |
-| 401 handling | clears storage and redirects to `/` (unless already on `/`, `/login`, `/register`) | src/lib/axios.ts:36-54 |
+| 401 handling | clears storage and redirects to `/` (unless already on `/`, `/login`, `/register`). **The web has no refresh-token flow** | src/lib/axios.ts:36-54 |
 | Content type | JSON. A FormData body is sent as multipart | src/lib/axios.ts:22-29 |
-| Error text | `err.response.data.detail` (string) | src/pages/login/index.tsx:120-155, src/hooks/checkout/use-checkout.ts:247 |
+| Error text | `err.response.data.detail` (string). Login hides details containing "traceback" / "internal server" | src/pages/login/index.tsx |
+| Login error messages | network: "Unable to connect to Salora. Please check your internet connection and try again."; 401: backend `detail` or "Incorrect email or password. Please try again."; 403: "Your account does not have permission to access the portal…"; 422: "Please enter a valid email address and password."; 429: "Too many login attempts…"; 5xx: "Our service is temporarily unavailable…" | src/pages/login/index.tsx |
+| After login | navigate to **`/dashboard`**; toast "Welcome back, <name>!" | src/pages/login/index.tsx |
 | List response | `{ items: [...], total }` or a bare array; the web accepts both | src/services/appointments.service.ts:226-232 |
-| Languages | `en`, `si`, `ta`; stored in `salon_pos_lng`; fallback `en` | src/lib/i18n.ts:56-72 |
-| Currency format | `Rs.` + `en-US` grouping, 2 decimals (`Rs.1,113.00`). Negative amounts get a leading `-` | src/helpers/price.helper.ts:12-53 |
-| Dates | API dates are `YYYY-MM-DD`; API times are `HH:MM:SS` (24h); the UI shows `hh:mm AM/PM` | src/services/appointments.service.ts:58-79,139-146 |
-| Phone for WhatsApp | strip non-digits; leading `0` becomes `94`; add `94` if missing (Sri Lanka) | src/hooks/checkout/use-checkout-whatsapp.ts:50-53 |
+| Languages | `en`, `si`, `ta`; stored in `salon_pos_lng`; fallback `en`. General Settings also saves `language` on the backend | src/lib/i18n.ts; general-settings/index.tsx:170-200 |
+| Currency format | `Rs.` + `en-US` grouping, 2 decimals (`Rs.1,113.00`). Negative amounts get a leading `-` | src/helpers/price.helper.ts |
+| Dates | API dates `YYYY-MM-DD`; API times `HH:MM:SS` (24h); the UI shows `hh:mm AM/PM` | src/services/appointments.service.ts:58-79,139-146 |
+| Phone for WhatsApp | strip non-digits; leading `0` becomes `94`; add `94` if missing (Sri Lanka) | src/hooks/checkout/use-checkout-whatsapp.ts |
+| Logout | local only (no API call): clears token, user, `salora_active_subscription` cache and browser caches | auth-provider.tsx:49-63 |
 
-### Endpoints (all under `/api/v1`, `src/config/api.config.ts:15-148`)
-`auth/*`, `salon/dashboard/*`, `salon/services*`, `salon/products*`, `salon/appointments*`, `salon/invoices*`, `salon/staff*`, `salon/customers*`, `salon/ledger/*`, `salon/referrals*`, `salon/settings/*`, `salon/packages*`, `salon/notifications*`. Each is detailed below.
+### Endpoints (all under `/api/v1`, `src/config/api.config.ts:27-165`)
+`auth/*`, `salon/dashboard/*`, `salon/services*`, `salon/products*`, `salon/appointments*`, `salon/invoices*`, `salon/staff*`, `salon/customers*`, `salon/ledger/*`, `salon/referrals*`, `salon/settings/*` (general, **layout**, logo, shared-web), `salon/packages*`, `salon/notifications*` (incl. **preferences, delete, clear, device-token**), and the public `super-admin/public/platform-config`. Each is detailed below.
+New "summary" paths are listed in the config but not called by any page: `salon/services/summary`, `salon/products/summary`, `salon/staff/summary`, `salon/customers/summary`, `salon/ledger/{income,expenses,transactions}/summary`, `salon/ledger/transactions/{id}`.
 
 ### Auth endpoints (src/services/auth.service.ts)
 | Call | Request | Response |
 |---|---|---|
-| `POST auth/login` (:129) | `{email, password, salon_id?}`. The web never sends `salon_id` (login/index.tsx:78) | `{access_token, refresh_token?, token_type, expires_in?, user_id, salon_id, role, salon_name?, permissions?: {key: bool}}` (:21-31) |
+| `POST auth/login` | `{email, password, salon_id?}`. The web never sends `salon_id` | `{access_token, refresh_token?, token_type, expires_in?, user_id, salon_id, role, salon_name?, permissions?: {key: bool}}` |
 | `POST auth/register/initiate` | `{full_name, email, phone, password, referral_code?}` | `{success, session_id, masked_email, masked_phone, expires_in, cooldown_seconds, message}` |
 | `POST auth/register/verify-otp` | `{session_id, email, otp}` | `{success, verified, verification_token, message}` |
 | `POST auth/register/resend-otp` | `{session_id, email}` | `{success, session_id, expires_in, cooldown_seconds, message}` |
 | `GET auth/register/check-slug?slug=` | | `{available, slug, message}` |
-| `GET auth/referral/validate?code=` (code is upper-cased) | | `{valid, referral_code, referrer_name?, reward_hint?, message}` (auth.types.ts:97-103) |
+| `GET auth/referral/validate?code=` (upper-cased) | | `{valid, referral_code, referrer_name?, reward_hint?, message}` |
 | `POST auth/register/complete` | `{verification_token, full_name, email, phone, password, referral_code?, salon_name, slug?, salon_phone?, salon_email?, address?, city?, district?, salon_type?, currency?, timezone?}` | `{success, access_token, refresh_token?, token_type, expires_in, user{id,email,full_name?,role}, salon{id,name,slug,phone?,email?,address?,referral_code?,currency,timezone}, message}` |
-| `POST auth/password-reset/initiate`, `/verify-otp`, `/resend-otp`, `/confirm` | initiate `{email}`; verify `{session_id,email,otp}`; resend `{session_id,email}`; confirm `{verification_token,email,new_password}` | auth.types.ts:121-172 |
+| `POST auth/password-reset/initiate`, `/verify-otp`, `/resend-otp`, `/confirm` | initiate `{email}`; verify `{session_id,email,otp}`; resend `{session_id,email}`; confirm `{verification_token,email,new_password}` | auth.types.ts |
 
-- The web has no refresh-token flow. `refresh_token` is ignored, so on 401 the user is logged out (src/lib/axios.ts:39-50).
-- Registration defaults are `currency: "LKR"` and `timezone: "Asia/Colombo"` (src/pages/register/index.tsx:54-55).
-- The login user's display name is derived from the email local part (`formatDisplayName`, login/index.tsx:18-25). The backend returns no name at login.
+- `refresh_token` is ignored by the web. The mobile app uses `POST auth/refresh`, which the web never calls (and which currently returns 500, see BACKEND_QUESTIONS.md).
+- No profile-edit or change-password endpoint exists in the web (`auth/me`, `auth/change-password` are not in the config).
+- Registration defaults: `currency: "LKR"`, `timezone: "Asia/Colombo"`.
+- The login user's display name is derived from the email local part (`formatDisplayName`). The backend returns no name at login.
+- Login form: email, password, "Remember Me", "Forgot password" (OTP reset modal), link to Register.
 
 ---
 
@@ -169,25 +199,29 @@ Role admin endpoints:
 - Saving the matrix also writes localStorage `sribees_staff_permissions_settings`, which is web-only (staff-settings/index.tsx:141-164).
 
 ### 2.5 Other access controls
-- **Staff POS login**: `StaffMember.canAccessPos` (sent as both `canAccessPos` and `can_access_pos`) plus a `password`. When enabled, the staff member can log in via `auth/login` with their email and password (staff.service.ts:125-143, staff-panel/index.tsx:277-315). The password is optional on edit; blank means unchanged.
-- **Subscription gating** (src/context/subscription-provider.tsx:72-104). Plans come from `GET salon/packages`. A page is allowed only if `activePlan.features[]` has a string containing a keyword (case-insensitive):
+- **Staff POS login**: `StaffMember.canAccessPos` (sent as both `canAccessPos` and `can_access_pos`) plus a `password`. When enabled, the staff member can log in via `auth/login` with their email and password (staff.service.ts:125-143). The password is optional on edit; blank means unchanged.
+- **Subscription (plan) gating** (src/context/subscription-provider.tsx:76-118). Plans come from `GET salon/packages`. The active plan = the plan whose `id == current_subscription.plan_id` or `code == plan_code` (case-insensitive); if there is no current subscription, the **first plan**. `hasFeature(k)` = some string in `activePlan.features[]` contains `k` (case-insensitive). No active plan → every feature is false (only Dashboard and unknown pages stay open).
 
-| Page | Feature keyword(s) |
+| Page / key | Allowed when the plan feature list contains |
 |---|---|
-| Dashboard | always allowed |
+| Dashboard | always |
 | Appointments | `appointment` |
 | Checkout / POS | `pos`, `terminal` or `checkout` |
 | Services | `service` |
 | Products | `product` or `inventory` |
 | Customers | `customer` or `client` |
-| Staff | `staff` or `stylist` |
-| Ledger | `ledger`, `income` or `expense` |
-| Expenses submenu | `expense` (App.tsx:77) |
-| Shared Web settings | `shared web` (shared-web-settings/index.tsx:104) |
+| **Staff settings** (`staff-settings`, roles + permission matrix) | `role-based security`, `permissions matrix` or `staff role` |
+| **Staff** page | `staff & stylist`, `staff management` or `stylist management` |
+| Ledger (income) | `ledger`, `income` or `expense` |
+| Expenses menu item | `expense` (App.tsx:69-79) |
+| Shared Web settings, Share services/products | `shared web` |
+| Anything else (Settings, Packages) | always |
 
-  If a page is not allowed, a `PackageLockedView` is shown (routes/index.tsx:40-42).
-- **Limits** from the plan: `max_staff` (default 1), `max_services` (default 5), `max_products` (default 25), also `max_branches` (subscription-provider.tsx:111-113). I did not find where the UI enforces them (inferred: the backend does).
-- Subscription statuses: `active | trialing | past_due | canceled`. Billing cycles: `monthly | yearly` (packages.service.ts:21-31).
+  - Route guard order: not logged in → login; missing permission → silent redirect to `/dashboard`; plan does not allow the page → `PackageLockedView` ("Upgrade Package" button to `/packages`) (routes/index.tsx:22-43). While the subscription is loading the page is allowed.
+  - Sidebar items are filtered by plan (App.tsx:97) and by permission (sidebar/index.tsx:132-140). The Settings card "Staff Settings" is hidden when `staff-settings` is not allowed.
+  - The current subscription is cached in localStorage `salora_active_subscription`.
+- **Limits** from the plan: `max_staff` (default 1), `max_services` (default 5), `max_products` (default 25), also `max_branches`. Exposed by the provider; enforcement is on the backend (inferred).
+- Subscription statuses: `active | trialing | past_due | canceled`. Billing cycles: `monthly | yearly`.
 
 ---
 
@@ -298,7 +332,7 @@ Submit (use-checkout.ts:214-243):
 Receipt / invoice:
 - `GET salon/invoices/{id}` (falls back to the localStorage copy).
 - `GET salon/invoices/{id}/pdf?download=true&template=<modern|thermal|luxury>` (blob).
-- `GET {base}/api/v1/salon/invoices/{id}/receipt-pdf?template=` is a public link used inside the WhatsApp text.
+- `GET {base}/api/v1/salon/invoices/{id}/receipt-pdf?template=` is a public PDF link. **Changed (Dec 1):** the web no longer puts this link in the WhatsApp text (use-checkout-whatsapp.ts). The WhatsApp message is text only.
 - `POST salon/invoices/{id}/whatsapp {recipient_phone, customer_consent, template}` returns `{message_id, provider_message_id?, status, recipient, simulated, note?}`.
 - `GET salon/invoices/{id}/whatsapp/history`.
 - The WhatsApp API call is wired in `use-appointment-checkout.ts:402`, and the success view mostly uses `wa.me` or WhatsApp Web deep links with a text message (use-checkout-whatsapp.ts:14-62).
@@ -330,7 +364,7 @@ Receipt / invoice:
 | Categories | `GET/POST salon/services/categories`, `PUT/DELETE salon/services/categories/{id}` | `{id,label,value,description?,active?,itemCount?}` | :52-77 |
 
 - Filters: search by name (default), category or description. Category. Status all, active, inactive. Sort: name (default), price-asc, price-desc, duration (all client side) (index.tsx:118-159).
-- "Share" opens a public catalog link built from `VITE_PUBLIC_WEB_URL` + `/services/<slug>` (share-services-modal/index.tsx:6-21).
+- "Share" opens a public catalog link `SHARE_WEB_URL/services/<slug>` (default host `https://salorashare.netlify.app`). The slug comes from `GET salon/settings/shared-web` (cached). **Changed (Dec 1):** the share modal shows "Feature Locked / Upgrade Package" when the plan has no `shared web` feature (share-services-modal/index.tsx).
 
 ### 3.5 Staff (`/staff`, permission `manageStaff`)
 | Action | Call | Notes | Source |
@@ -380,31 +414,88 @@ There is **no separate "Reports" module** in the web. The ledger is the only fin
 - Income and transactions are read-only in the UI. Only expenses have add/edit/delete.
 - Refunds: there is no refund action in the UI. Refunds only appear as `type:"refund"` rows.
 
-### 3.8 Settings (`/settings?section=…`, permission `manageStaff`)
-Sections (settings/index.tsx:26-115): `general` (tabs profile / financial / operations), `staff` (tabs roles / permissions / policies), `layout`, `notifications`, `categories` (tabs product / service / expense), `referrals`, `shared-web`. The `appointments` section is commented out.
+### 3.8 Settings (`/settings?section=…&tab=…`, permission `manageStaff`)
+The Settings home is a grid of cards. Order and text (src/pages/settings/index.tsx:28-113):
 
-| Section | Backend-persisted? | Calls / storage |
+| # | Card (`section`) | Description shown | Tabs (`tab`) |
+|---|---|---|---|
+| 1 | General Settings (`general`) | Salon profile, operating hours, currency, tax rates, and regional format. | Salon Profile (`profile`), Financial & Regional (`financial`), Daily Operations (`operations`) |
+| 2 | Staff Settings (`staff`) — hidden unless plan allows `staff-settings` | Staff role permissions, POS checkout access, login policies, and shift rules. | Staff Roles (`roles`), Permission Matrix (`permissions`), Login & Shift Policies (`policies`) |
+| 3 | Layout Settings (`layout`) | POS receipt templates, invoice branding, compact views, and print layouts. | – |
+| 4 | Notification Settings (`notifications`) | SMS reminders, automated booking confirmations, customer alerts, and email notifications. | – |
+| 5 | Category Settings (`categories`) | Manage product categories and salon service categories, classifications, and active states. | Product (`product`), Service (`service`), Expense (`expense`) |
+| 6 | Referrals & Rewards (`referrals`) | Share your referral code, invite fellow salons, and earn free monthly subscriptions. | – |
+| 7 | Shared Web (`shared-web`) | Public salon booking website, custom slug, brand theme, booking rules, and social SEO. | – (locked view without `shared web` feature) |
+
+"Appointments Settings" exists in code but is commented out (not shown). Each detail view has "Back to all settings".
+
+#### 3.8.1 General (`GET/PUT salon/settings/general`, `POST …/general/reset`)
+- **Salon Profile**: logo (upload `POST salon/settings/logo`, multipart field `file`, types PNG/JPG/WEBP/SVG/GIF, max 5 MB → `{logo_url, message}`; remove `DELETE salon/settings/logo` with a confirm), Salon Business Name, Official Phone Number, Contact Email, Physical Address / Branch, Language (en/si/ta; also switches the UI language).
+- **Financial & Regional**: Currency (`LKR (Rs.)`, `USD ($)`, `EUR (€)`, `GBP (£)` — stored as these label strings), Default Service Tax (%), Time zone (`Asia/Colombo (GMT+5:30)`, `Asia/Dubai (GMT+4:00)`, `Asia/Singapore (GMT+8:00)`, `UTC (GMT+0:00)`), language picker again.
+- **Daily Operations**: Standard Opening Time, Standard Closing Time, and per-day `business_hours[]` rows `{day_of_week, day_name, opening_time, closing_time, is_closed}` with a "Closed" checkbox.
+- Buttons: Save (shows "Settings Saved!" 2.5 s), Reset (confirm → `POST …/general/reset`, also resets language to `en`).
+- API fields: `salon_name, phone, email, address, logo_url, currency, tax_rate, time_zone, language, opening_time, closing_time, business_hours[], updated_at` (interface/settings.types.ts). PUT sends only changed fields; `business_hours` items without `day_name`.
+- Relative `logo_url` → prefix with API base URL (salon-profile.helper.ts:3-16).
+- Note: the web always displays `Rs.`; currency and tax rate do not change checkout (tax is always 0).
+
+#### 3.8.2 Staff Settings
+- **Staff Roles** tab: table of roles from `GET salon/staff/roles` (search by name/slug/id, sort, page size, column toggle, CSV export), Add Role / Edit Role / Delete Role modals (`POST`, `PUT salon/staff/roles/{id}`, `DELETE salon/staff/roles/{id}`), quick active toggle. Role fields `{id?, label, value, description?, permissions?, active?, staffCount?}`. Ids starting `default-` are built-in.
+- **Permission Matrix** tab: pick a role, toggle the 15 keys of §2.2 (grouped: Appointments, POS & Checkout, Inventory & Services, Customers & Financials), Select all / Deselect all, Save → `PUT salon/staff/roles/{id or value}` with `{permissions:{…}}`. Reset Defaults is local.
+- **Login & Shift Policies** tab — **localStorage only** (`sribees_staff_permissions_settings`), not enforced anywhere: Require Staff PIN for Checkout Transactions, Auto-logout after idle minutes (default 30), Restrict login to working hours, Staff can only view own bookings, Auto-assign walk-ins, Enforce break schedule, Mandatory Break Duration (default 30). Button "Save Staff Policies".
+
+#### 3.8.3 Layout Settings — **now backend** (`GET/PUT salon/settings/layout`, settings.service.ts:137-186)
+| UI | API field | Default |
 |---|---|---|
-| General | Yes | `GET/PUT salon/settings/general`; `POST salon/settings/general/reset`; `POST salon/settings/logo` (multipart field `file`) → `{logo_url, message}`; `DELETE salon/settings/logo`. Fields: `salon_name, phone, email, address, logo_url, currency, tax_rate, time_zone, language, opening_time, closing_time, business_hours[{day_of_week, day_name, opening_time, closing_time, is_closed}], updated_at` (settings.types.ts:56-86). Cached in `sribees_general_settings` (settings.service.ts:9-41,67-135) |
-| Staff roles / permissions | Yes | role endpoints in §2.4 |
-| Staff "policies" (requirePinForCheckout, autoLogoutMinutes 30, restrictLoginToWorkingHours, staffCanOnlyViewOwnBookings, autoAssignWalkIns, enforceBreakSchedule, breakDurationMinutes 30) | **No: localStorage only** (`sribees_staff_permissions_settings`), no enforcement found | staff-settings.constants.ts:91-101 |
-| Layout (invoice template, compact density, receipt header and footer, show logo or specialist or duration) | **No: localStorage only** `sribees_layout_settings` | layout-settings.helper.ts |
-| Notifications settings (SMS reminders, etc.) | **No: localStorage only** `sribees_notification_settings` | notification-settings/index.tsx:19-31 |
-| Appointments settings | hidden, localStorage `sribees_appointments_settings` | |
-| Categories | Yes | service, product and expense category endpoints (§3.4, §3.6, §3.7) |
-| Referrals | Yes | `GET salon/referrals/summary` → `{referral_code, referral_link, total_referrals, successful_referrals, free_months_earned, reward_balance, referred_by_salon_name?, recent_referrals[{id, referee_salon_name, referee_email?, joined_date, status, reward_type, reward_status, reward_description}]}`. `GET salon/referrals` and `…/summary` are in the endpoint list; only summary is called |
-| Shared Web (public booking site) | Yes | `GET/PUT salon/settings/shared-web`; `POST …/publish`; `POST …/unpublish`. Fields in shared-web.types.ts:21-81 (slug, theme, colors, `show_services/products/prices`, `allow_online_booking`, `booking_requires_approval`, WhatsApp, Facebook, Instagram, SEO, hours, holidays, `is_published`, `public_url`, …). Needs the plan feature "shared web" |
+| Invoice template (Modern / Thermal / Luxury cards + Live Preview + "Apply Layout", "Test Print") | `selected_invoice_template` (`modern`/`thermal`/`luxury`) | `modern` |
+| Compact Table Rows | `compact_density` | false |
+| Print Salon Logo on Top of Invoice | `show_logo_on_receipt` | true |
+| Show Assigned Stylist Name on Customer Receipt | `show_specialist_on_receipt` | true |
+| Display Duration on Receipt Line Items | `show_appointment_duration` | true |
+| Receipt Top Header Note | `receipt_header` | "" |
+| Receipt Footer Disclaimer / Social Handles | `receipt_footer` | "" |
 
-- Currency choices: `LKR (Rs.)`, `USD ($)`, `EUR (€)`, `GBP (£)`. Time zones: `Asia/Colombo (GMT+5:30)`, `Asia/Dubai (GMT+4:00)`, `Asia/Singapore (GMT+8:00)`, `UTC (GMT+0:00)` (general-settings/index.tsx:505-546). The setting is stored as a label string, **but the app always renders `Rs.`** (price.helper.ts:12), so changing the currency does not change the display. Default `taxRate` is 2.5 (settings.service.ts:18), but checkout uses 0.
+Buttons "Save Layout Settings", "Reset Defaults". The web saves to localStorage `sribees_layout_settings` first and then PUTs (errors are only logged). On GET failure it uses the local copy.
+
+#### 3.8.4 Notification Settings — **now backend** (`GET/PUT salon/notifications/preferences`, `POST …/preferences/reset`)
+| UI | API field (snake_case) | Default |
+|---|---|---|
+| In-app: appointments | `in_app_appointments` | true |
+| In-app: low stock | `in_app_low_stock` | true |
+| In-app: payments | `in_app_payments` | true |
+| Send Booking Confirmation SMS | `enable_booking_confirmation_sms` | true |
+| Send Appointment Reminder SMS | `enable_sms_reminders` | true |
+| Reminder Timing ("1 Hour before", "2 Hours before (Recommended)", …) | `sms_advance_hours` (number) | 2 |
+| Customer WhatsApp Notifications / Enable WhatsApp Direct Share Links | `enable_whatsapp_notifications` | true |
+| Low Stock Product Alert Emails | `enable_low_stock_email` | true |
+| Manager Notification Email | `manager_notification_email` | "" |
+
+Buttons "Save Notification Settings", "Reset Defaults". GET failure → cached `sribees_notification_settings` → defaults.
+
+#### 3.8.5 Category Settings
+Tabs Product / Service / Expense. Table with generated code `CAT-01…`, name, slug/value, description, item count, status. Search (name/slug/id/all), sort, page size 10, column toggle, CSV export, Add / Edit (name, code, description, active) / Delete with confirm. Endpoints: `salon/products/categories`, `salon/services/categories`, `salon/ledger/expenses/categories` (+ `/{id}` for PUT/DELETE).
+
+#### 3.8.6 Referrals & Rewards
+`GET salon/referrals/summary` → `{referral_code, referral_link, total_referrals, successful_referrals, free_months_earned, reward_balance, referred_by_salon_name?, recent_referrals[{id, referee_salon_name, referee_email?, joined_date, status, reward_type, reward_status, reward_description}]}`. UI: "Share Your Code" (Copy Code), "Invite via WhatsApp", stat cards Total Referrals / Successful Activations / Rewards Earned, "How the Referral Program Works" (Share Your Code → They Register → Both Get Rewarded), "Referred Salons History" table (Salon Name, Email, Joined Date, Status, Reward), empty state "No Referrals Yet". The invite-link box is commented out.
+
+#### 3.8.7 Shared Web (public booking site)
+`GET/PUT salon/settings/shared-web`; `POST …/publish`; `POST …/unpublish`. Fields: `id, name, slug, phone, email, address, logo_url, cover_image_url, description, timezone, currency, theme, primary_color, secondary_color, show_services, show_products, show_prices, allow_online_booking, booking_requires_approval, whatsapp_number, facebook_url, instagram_url, seo_title, seo_description, business_hours[{day_of_week, day_name, opening_time, closing_time, is_closed}], holidays[{holiday_date, reason?}], is_open_now, today_hours, stats?{total_services,total_staff,rating,reviews_count}, is_published, published_at?, public_url`. Public link shown = `SHARE_WEB_URL/salon/<slug>`. Theme presets set primary/secondary colours (e.g. `#380721`/`#EA7860`). Locked view without the `shared web` feature.
 
 ### 3.9 Packages (`/packages`, any logged-in user)
-`GET salon/packages` → `{plans[{id, name, code, description?, price_monthly, price_yearly, currency, max_branches, max_staff, max_services, max_products?, features[], is_active, is_popular}], current_subscription?{id, plan_id, plan_name, plan_code, billing_cycle, status, current_period_start?, current_period_end?, auto_renew}, salon_name?}`. `POST salon/packages/request-upgrade {plan_id, billing_cycle, notes?}` → `{success, message}`. **Web quirk**: if this call fails, the web still returns "success" with a fake message (packages.service.ts:62-75). Don't copy that. There is no payment integration; it is a contact request (inferred). Yearly shows "Save ~18%" as hardcoded text (packages/index.tsx:453).
+`GET salon/packages` → `{plans[{id, name, code, description?, price_monthly, price_yearly, currency, max_branches, max_staff, max_services, max_products?, features[], is_active, is_popular}], current_subscription?{id, plan_id, plan_name, plan_code, billing_cycle, status, current_period_start?, current_period_end?, auto_renew}, salon_name?}`. Each plan card shows three limit boxes: Staff Limit, Services, Products (`max_products || 25`). `POST salon/packages/request-upgrade {plan_id, billing_cycle, notes?}` → `{success, message}`. **Web quirk**: if this call fails the web still shows success. Don't copy that. No payment integration (a contact request, inferred). Yearly shows a hardcoded "Save ~18%".
 
-### 3.10 Notifications (header bell)
-- `GET salon/notifications` → `{items:[{id, type:"booking"|"stock"|"payment"|"system", title, message, timestamp, read, link?, priority?}], unread_count}`.
+### 3.10 Notifications (header bell + dropdown)
+- `GET salon/notifications` → `{items:[{id, type:"booking"|"stock"|"payment"|"system", title, message, timestamp(ISO), read, link?, priority?:"low"|"medium"|"high"}], unread_count}`.
 - `POST salon/notifications/{id}/read`; `POST salon/notifications/read-all`.
-- The web polls every 45 s (notification-provider.tsx:46-48).
-- It also keeps a local "read ids" set and filters out demo items (notification.service.ts:33-45). Remove, clear and delete are **local only**; there is no delete endpoint (notification-provider.tsx:66-90).
+- **New**: `DELETE salon/notifications/{id}` (remove one), `DELETE salon/notifications/clear` (clear all), `POST salon/notifications/device-token {token, platform:"android"|"ios"|"web", device_name?}`, `DELETE salon/notifications/device-token {token}` (body). The web registers no token itself (no FCM in the web); the endpoint is for the mobile app.
+- Polls every 45 s while logged in (notification-provider.tsx:46-48). Badge = unread count; dot only when unread > 0.
+- Dropdown: tabs All / Unread, "Mark all as read", each item: icon by type, title, message, relative time, "View" (if `link`), remove (×); footer "Clear all" and "Notification Settings" (opens `/settings?section=notifications`). Tapping an item marks it read and opens `link`.
+- Web quirks: keeps a local read-ids set and cache, hides demo items (ids containing `demo`/`welcome`, sample names), and ignores API errors on read/delete/clear.
+
+### 3.11 POS Terminal (checkout) screen layout
+The header POS button (and the bottom nav) open `/checkout` with `state {fresh:true}` = a new empty walk-in sale. Checkout page layout (pages/checkout/index.tsx): appointment mode card (pick an open appointment or walk-in), catalog explorer (tabs Services / Retail Products, category chips, search, empty texts "No services found matching …" / "No retail products available in this category."), cart table, customer card (name, phone), billing card (subtotal, discount with 5/10/15% quick buttons, total), payments card (method + amount, Cash Full / Card Full), Complete button; then a success view (invoice number, print/PDF, WhatsApp share, new sale). A skeleton is shown while loading and an error banner on failure — **never a blank page**.
+
+### 3.12 Platform config, announcements, maintenance
+`GET {base}/api/v1/super-admin/public/platform-config` (plain fetch, no auth, cached for the session) → `{seasonal_theme:"xmas"|"none", maintenance_mode, maintenance_message, announcements[{id, title, message, severity:"info"|"promo"|"warning"|"maintenance", is_active, created_at}]}`. Defaults on error: `{seasonal_theme:"xmas", maintenance_mode:false, maintenance_message:"", announcements:[]}`. The layout shows a maintenance bar ("Scheduled maintenance is in progress." if no message) and one dismissible bar per active announcement (amber for warning/maintenance, pink for promo, blue for info). `xmas` adds a snowfall effect (cosmetic).
 
 ---
 
@@ -431,27 +522,36 @@ Sections (settings/index.tsx:26-115): `general` (tabs profile / financial / oper
 
 ---
 
+
+---
+
 ## 5. Things the web does that the backend API does NOT support directly
 
-1. **Dashboard deltas**: "+100%" and "vs yesterday" are fake. The backend returns no previous-period data (use-dashboard.ts:71-135).
-2. **Dashboard gauges**: targets of Rs. 50,000 revenue and 20 customers / 20 products are hardcoded (use-dashboard.ts:99,123,135).
-3. **Top products / services revenue** are invented (`×2500`, `×3500`). Payment "transactions" is a constant `1` (use-dashboard.ts:241,273,304).
-4. **"This Year" chart option** is really a rolling 365 days (dashboard.service.ts:58-62).
+1. **Dashboard deltas**: "+100%" and "vs yesterday" are fake. The backend returns no previous-period data.
+2. **Dashboard gauges**: targets of Rs. 50,000 revenue and 20 customers / 20 products are hardcoded.
+3. **Top products / services revenue** are invented (`×2500`, `×3500`). Payment "transactions" is a constant `1`.
+4. **"This Year" chart option** is really a rolling 365 days.
 5. **No custom date range** on the dashboard, though the API accepts `from`/`to`.
-6. **All list filtering, search, sorting and pagination is client side**, because pages call the list endpoints with no params. Affected: appointments, services, products, staff, ledger. Customers fetch `page_size=100` and cap at 100. `appointments`, `products` and `ledger` pass `pageSize` (camelCase) instead of `page_size` when they pass anything (inferred inconsistency; check the backend's accepted names).
-7. **Stats cards are computed in the browser** for appointments, services, products and the three ledger screens, although `/summary` or `/stats` endpoints exist. Customer stats come from the backend. Staff stats are fetched and unused.
-8. **Staff time-conflict detection** is client side only, over the loaded appointments (appointment-modal/index.tsx:176-228). Whether the backend also validates is unknown.
-9. **Checkout fallbacks and fake invoices** when the endpoints return 404 or 500 (checkout.service.ts:118-300). The mobile app should show the error instead.
-10. **Staff policies, layout/receipt settings, notification settings and appointment settings** are only in localStorage. There is no backend persistence or enforcement (§3.8). The Flutter app has no way to read the web's values.
-11. **Fine-grained permissions** (create/edit/cancel appointments, discounts, refunds, inventory, customer management) are defined and editable but not enforced by the web UI (§2.3).
-12. **Notifications "remove" and "clear all"** are local only (notification-provider.tsx:66-90).
-13. **Package upgrade** reports success even on failure (packages.service.ts:70-74).
-14. **Currency setting** does not change the display; tax rate is ignored at checkout (§4).
-15. **Receipt rendering** (the 3 templates, thermal/luxury/modern) is done in the browser (`src/components/invoice-template`), plus a backend PDF endpoint. The WhatsApp text receipt is built client side.
-16. **CSV exports** are generated client side from the filtered list (appointments, customers, services, staff, income, expenses, roles).
-17. **Display names**: the logged-in user's name is derived from the email address; the backend login response has no name, so the app shows `salon_name` only if you read it from `login` (the web does not use `salon_name` either, login/index.tsx:89-100).
-18. **Defined but unused endpoints**: `appointments/{id}/history`, `appointments/{id}/cancel` (no UI), `products/{id}/movements`, `invoices/{id}/whatsapp/history`, `ledger/summary`, `ledger/*/stats`, `referrals` (list), `salon/staff/{id}`, `salon/services/{id}`, `salon/products/{id}` GETs, `customers/{id}` GET.
-19. **Token refresh**: none (`refresh_token` ignored). **Logout** is purely local (no API call) and clears caches (auth-provider.tsx:49-62).
+6. **All list filtering, search, sorting and pagination is client side**. Customers fetch `page_size=100` and cap at 100. Some lists send `pageSize` (camelCase), others `page_size`.
+7. **Stats cards are computed in the browser** for appointments, services, products and the ledger screens. Customer stats come from the backend. Staff stats are fetched and unused.
+8. **Staff time-conflict detection** is client side only.
+9. **Checkout fallbacks and fake invoices** when the endpoints return 404 or 500. The mobile app should show the error instead.
+10. **Staff policies and appointment settings** are localStorage only. (Layout and notification settings are **now on the backend**, §3.8.3–3.8.4.)
+11. **Fine-grained permissions** (create/edit/cancel appointments, discounts, refunds, inventory, customer management) are editable but not enforced by the web UI. The app enforces them (keep that).
+12. **Notification read state / delete / clear** are applied locally first; API errors are ignored. The real endpoints now exist (§3.10).
+13. **Package upgrade** reports success even on failure.
+14. **Currency setting** does not change the display; tax rate is ignored at checkout.
+15. **Receipt rendering** (modern / thermal / luxury) is done in the browser, plus a backend PDF endpoint. The WhatsApp text receipt is built client side (no PDF link any more).
+16. **CSV exports** are generated client side.
+17. **Display names**: derived from the email; the login response has no name.
+18. **Defined but unused endpoints**: `appointments/{id}/history`, `appointments/{id}/cancel`, `products/{id}/movements`, `invoices/{id}/whatsapp/history`, `ledger/summary`, `ledger/*/stats`, all new `*/summary` paths, `referrals` (list), single-item GETs, `notifications/device-token` (for mobile).
+19. **Token refresh**: none in the web. **Logout** is local only.
+20. **No own-profile edit / change password** in the web.
 
-## 6. Quick map for the Flutter bottom nav (from the web)
-Main tabs: Dashboard, Appointments, Services, plus a "More" drawer for Customers, Staff, Ledger (income, expenses), Settings, Packages and logout. A POS shortcut opens `/checkout` (bottom-nav/index.tsx:85-120; App.tsx:225).
+## 6. Navigation map (web mobile view → Flutter)
+- After login and on app start when already logged in: **Dashboard** (`/dashboard`). Unknown routes → Dashboard (logged in) or Login.
+- Bottom nav (src/components/bottom-nav/index.tsx): **Dashboard, Appt, Services, Products, More**. Active tab = pink icon.
+- **More** drawer: user card (name, role, online dot), Customers, Staff, Income, Expenses, Settings, Packages, "Install app" (PWA), **Logout**.
+- Header: page title/breadcrumb, **POS** button (opens a fresh checkout, needs `accessPosCheckout` + plan `pos`), notification bell + dropdown, user profile menu (name, role, logout).
+- Desktop sidebar order: Dashboard, Appointments, Services, Customers, Staff, Products, Ledger (Income, Expenses); bottom: Settings, Packages, Logout. Filtered by plan and permission. Transactions is routed (`/ledger/transactions`) but not in any menu.
+- Settings (all sections) require `manageStaff`. Dashboard and Packages need no permission.
