@@ -95,9 +95,7 @@ class PlanGate extends ConsumerWidget {
                     onPressed: () => Navigator.of(context).maybePop(),
                   ),
                 )
-              : ShellHeaderBar(
-                  title: AppLocalizations.of(context).navPackages,
-                ),
+              : ShellHeaderBar(title: AppLocalizations.of(context).navPackages),
           body: const PackageLockedView(),
         );
 }

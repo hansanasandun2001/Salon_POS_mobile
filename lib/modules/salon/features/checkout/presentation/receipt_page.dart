@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
+import 'package:pos/core/utils/media_url.dart';
 import 'package:pos/core/utils/money.dart';
 import 'package:pos/core/widgets/app_button.dart';
 import 'package:pos/core/widgets/app_header_bar.dart';
@@ -9,11 +11,13 @@ import 'package:pos/core/widgets/status_chip.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/salon/features/checkout/domain/checkout_models.dart';
 import 'package:pos/modules/salon/features/checkout/presentation/receipt_pdf_button.dart';
+import 'package:pos/modules/salon/features/settings/data/settings_models.dart';
+import 'package:pos/modules/salon/features/settings/data/settings_repository.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Receipt shown after a sale: items, totals, share / WhatsApp.
-class ReceiptPage extends StatelessWidget {
+class ReceiptPage extends ConsumerWidget {
   const ReceiptPage({super.key, required this.invoice, this.change = 0});
 
   final Invoice invoice;
@@ -22,8 +26,15 @@ class ReceiptPage extends StatelessWidget {
   final num change;
 
   /// Plain-text receipt for sharing (built on the phone like the web does).
-  String text(AppLocalizations t) {
-    final b = StringBuffer()
+  /// The header / footer notes come from Layout Settings. No PDF link in it
+  /// (web change C12).
+  String text(
+    AppLocalizations t, [
+    LayoutSettings layout = const LayoutSettings(),
+  ]) {
+    final b = StringBuffer();
+    if (layout.header.isNotEmpty) b.writeln(layout.header);
+    b
       ..writeln('${t.coInvoiceNumber} ${invoice.number}')
       ..writeln();
     for (final i in invoice.items) {
@@ -38,6 +49,11 @@ class ReceiptPage extends StatelessWidget {
       );
     }
     b.writeln('${t.apptTotal}: ${Money.format(invoice.total)}');
+    if (layout.footer.isNotEmpty) {
+      b
+        ..writeln()
+        ..writeln(layout.footer);
+    }
     return b.toString();
   }
 
@@ -51,8 +67,18 @@ class ReceiptPage extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
+    // Layout Settings (saved on the backend). If they cannot be read the
+    // receipt still works with the defaults.
+    final layout =
+        ref.watch(layoutSettingsProvider).value ?? const LayoutSettings();
+    final logo = layout.showLogo
+        ? resolveMediaUrl(
+            ref.watch(generalSettingsProvider).value?.logoUrl ?? '',
+          )
+        : '';
+    final gap = layout.compact ? 0.0 : AppSpacing.xs;
     final status = invoice.paymentStatus.toLowerCase();
     final wa = whatsappNumber(invoice.customerPhone);
     return Scaffold(
@@ -60,6 +86,19 @@ class ReceiptPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.screenPadding),
         children: [
+          if (logo.isNotEmpty)
+            Center(
+              child: Image.network(
+                logo,
+                height: 56,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
+            ),
+          if (layout.header.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: Text(layout.header, textAlign: TextAlign.center),
+            ),
           Center(
             child: Column(
               children: [
@@ -90,7 +129,7 @@ class ReceiptPage extends StatelessWidget {
           const SizedBox(height: AppSpacing.xl),
           for (final i in invoice.items)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+              padding: EdgeInsets.symmetric(vertical: gap),
               child: Row(
                 children: [
                   Expanded(
@@ -115,12 +154,17 @@ class ReceiptPage extends StatelessWidget {
           if (invoice.outstanding > 0)
             _row(t.coBalance, Money.format(invoice.outstanding)),
           if (change > 0) _row(t.coChange, Money.format(change), bold: true),
+          if (layout.footer.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.md),
+              child: Text(layout.footer, textAlign: TextAlign.center),
+            ),
           const SizedBox(height: AppSpacing.xl),
           AppButton(
             label: t.coShare,
             variant: AppButtonVariant.secondary,
             onPressed: () =>
-                SharePlus.instance.share(ShareParams(text: text(t))),
+                SharePlus.instance.share(ShareParams(text: text(t, layout))),
           ),
           if (invoice.id.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.sm),
@@ -133,7 +177,7 @@ class ReceiptPage extends StatelessWidget {
               variant: AppButtonVariant.secondary,
               onPressed: () => launchUrl(
                 Uri.parse(
-                  'https://wa.me/$wa?text=${Uri.encodeComponent(text(t))}',
+                  'https://wa.me/$wa?text=${Uri.encodeComponent(text(t, layout))}',
                 ),
                 mode: LaunchMode.externalApplication,
               ),

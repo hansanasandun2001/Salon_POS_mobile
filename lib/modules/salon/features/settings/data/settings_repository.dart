@@ -256,10 +256,9 @@ final layoutSettingsProvider = FutureProvider.autoDispose<LayoutSettings>(
   (ref) => ref.watch(settingsRepositoryProvider).layout(),
 );
 
-final notificationPrefsProvider =
-    FutureProvider.autoDispose<NotificationPrefs>(
-      (ref) => ref.watch(settingsRepositoryProvider).notificationPrefs(),
-    );
+final notificationPrefsProvider = FutureProvider.autoDispose<NotificationPrefs>(
+  (ref) => ref.watch(settingsRepositoryProvider).notificationPrefs(),
+);
 
 final staffRolesProvider = FutureProvider.autoDispose<List<StaffRole>>(
   (ref) => ref.watch(settingsRepositoryProvider).staffRoles(),

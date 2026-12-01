@@ -68,12 +68,7 @@ class _FormState extends ConsumerState<_Form> {
   late String _language = widget.initial.language;
   late String _logoUrl = widget.initial.logoUrl;
 
-  static const _currencies = [
-    'LKR (Rs.)',
-    r'USD ($)',
-    'EUR (€)',
-    'GBP (£)',
-  ];
+  static const _currencies = ['LKR (Rs.)', r'USD ($)', 'EUR (€)', 'GBP (£)'];
   static const _zones = [
     'Asia/Colombo (GMT+5:30)',
     'Asia/Dubai (GMT+4:00)',

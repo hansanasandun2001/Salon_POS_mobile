@@ -85,7 +85,9 @@ class StaffPoliciesController extends AsyncNotifier<StaffPolicies> {
   }
 
   Future<void> save(StaffPolicies p) async {
-    await ref.read(secureStoreProvider).writeValue(_key, jsonEncode(p.toJson()));
+    await ref
+        .read(secureStoreProvider)
+        .writeValue(_key, jsonEncode(p.toJson()));
     state = AsyncData(p);
   }
 }

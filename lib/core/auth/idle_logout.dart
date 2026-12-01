@@ -27,8 +27,9 @@ class _IdleLogoutState extends ConsumerState<IdleLogout>
   Timer? _timer;
   DateTime _lastTouch = DateTime.now();
 
-  Duration get _after =>
-      Duration(minutes: ref.read(idleMinutesProvider).value ?? defaultIdleMinutes);
+  Duration get _after => Duration(
+    minutes: ref.read(idleMinutesProvider).value ?? defaultIdleMinutes,
+  );
 
   @override
   void initState() {
