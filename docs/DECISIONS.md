@@ -102,3 +102,6 @@ Format: `- YYYY-MM-DD — decision. Why: reason.`
 - 2026-12-01: Settings currency / time zone are sent as codes (`LKR`, `Asia/Colombo`, what the live server stores) and shown with the web labels. Logo: PNG/JPG/WEBP/GIF only (server rejects SVG).
 - 2026-12-01: Forgot password built (initiate → 6-digit code with resend cooldown → new password). "Create a salon account" opens the web registration page (`Env.saloraWebUrl`/register) until in-app sign-up is built.
 - 2026-12-01: Release APK for this hand-over is signed with the debug key (owner answer 4A). Play Store needs a real keystore later.
+
+- 2026-12-01: Lock only with a valid saved login. At start-up the session AND refresh token must both exist, otherwise all stored data (incl. the biometric flag) is wiped and Login shows. A fresh password login resets the biometric flag, so the user must turn it on again. allowBackup stays false; logout already clears the flag.
+- 2026-12-01: Release builds default API_BASE_URL to the live Azure URL when no dart-define is given (Android Studio / plain `flutter build apk` now work). Debug builds still have no default. A dart-define always wins.
