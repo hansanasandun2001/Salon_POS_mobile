@@ -160,8 +160,7 @@ class AppLocalizationsSi extends AppLocalizations {
   String get languagePickerTitle => 'ඔබේ භාෂාව තෝරන්න';
 
   @override
-  String get languagePickerSubtitle =>
-      'මෙය පසුව පිවිසුම් තිරයෙන් වෙනස් කළ හැක.';
+  String get languagePickerSubtitle => 'මෙය පසුව Settings වලින් වෙනස් කළ හැක.';
 
   @override
   String get dashToday => 'අද';
@@ -865,7 +864,7 @@ class AppLocalizationsSi extends AppLocalizations {
   String get coDiscountTooBig => 'වට්ටම උප එකතුවට වඩා වැඩි විය නොහැක.';
 
   @override
-  String get coGrandTotal => 'ගෙවිය යුතු මුළු මුදල';
+  String get coGrandTotal => 'මුළු එකතුව';
 
   @override
   String get coPayment => 'ගෙවීම';
@@ -883,7 +882,7 @@ class AppLocalizationsSi extends AppLocalizations {
   String get coChange => 'ආපසු දිය යුතු ඉතිරිය';
 
   @override
-  String get coComplete => 'විකුණුම සම්පූර්ණ කරන්න';
+  String get coComplete => 'Checkout සම්පූර්ණ කරන්න';
 
   @override
   String get coFullRequired => 'සම්පූර්ණ කිරීමට සම්පූර්ණ ගෙවීම අවශ්‍යයි.';
@@ -1021,44 +1020,46 @@ class AppLocalizationsSi extends AppLocalizations {
   String get packagesNotes => 'අපට සටහනක් (විකල්ප)';
 
   @override
-  String get settingsGeneral => 'ව්‍යාපාර පැතිකඩ';
+  String get settingsGeneral => 'සාමාන්‍ය සැකසුම්';
 
   @override
-  String get settingsGeneralSub => 'නම, සම්බන්ධතා, වේලාවන්';
+  String get settingsGeneralSub =>
+      'සැලෝන් පැතිකඩ, විවෘත වේලාවන්, මුදල් ඒකකය, බදු අනුපාත සහ කලාපීය ආකෘතිය.';
 
   @override
-  String get settingsCategories => 'කාණ්ඩ';
+  String get settingsCategories => 'වර්ග සැකසුම්';
 
   @override
-  String get settingsCategoriesSub => 'සේවා, නිෂ්පාදන, වියදම්';
+  String get settingsCategoriesSub => 'නිෂ්පාදන සහ සේවා වර්ග කළමනාකරණය කරන්න.';
 
   @override
-  String get settingsReferrals => 'නිර්දේශ';
+  String get settingsReferrals => 'යොමු කිරීම් සහ ත්‍යාග';
 
   @override
-  String get settingsReferralsSub => 'වෙනත් සැලූන් ආරාධනා කරන්න';
+  String get settingsReferralsSub =>
+      'ඔබේ යොමු කේතය බෙදාගෙන, වෙනත් සැලෝන් ආරාධනා කර නොමිලේ මාසික දායකත්ව ලබාගන්න.';
 
   @override
-  String get settingsLanguageSub => 'යෙදුමේ භාෂාව';
+  String get settingsLanguageSub => 'මෙම දුරකථනයේ app භාෂාව.';
 
   @override
-  String get settingsSalonName => 'ව්‍යාපාරයේ නම';
+  String get settingsSalonName => 'සැලෝන් ව්‍යාපාර නම';
 
   @override
-  String get settingsAddress => 'ලිපිනය';
+  String get settingsAddress => 'ලිපිනය / ශාඛාව';
 
   @override
-  String get settingsTaxRate => 'බදු අනුපාතය (%)';
+  String get settingsTaxRate => 'සේවා බද්ද (%)';
 
   @override
   String get settingsTaxNote =>
       'සුරැකේ, නමුත් POS Terminal බදු එකතු නොකරයි (වෙබ් එක මෙන්).';
 
   @override
-  String get settingsOpening => 'විවෘත වේලාව';
+  String get settingsOpening => 'සාමාන්‍ය විවෘත වේලාව';
 
   @override
-  String get settingsClosing => 'වසන වේලාව';
+  String get settingsClosing => 'සාමාන්‍ය වසන වේලාව';
 
   @override
   String get settingsNotAllowed => 'Settings විවෘත කළ හැක්කේ හිමිකරුට පමණි.';
@@ -1172,10 +1173,11 @@ class AppLocalizationsSi extends AppLocalizations {
   String get notifNoUnread => 'නොකියවූ දැනුම්දීම් නැත';
 
   @override
-  String get settingsSharedWeb => 'පොදු වෙබ් පිටුව';
+  String get settingsSharedWeb => 'Shared Web';
 
   @override
-  String get settingsSharedWebSub => 'ගනුදෙනුකරුවන්ට පොදු වෙබ් පිටුව';
+  String get settingsSharedWebSub =>
+      'පොදු සැලෝන් වෙන්කිරීම් වෙබ් අඩවිය, slug, තේමාව, වෙන්කිරීම් නීති සහ SEO.';
 
   @override
   String get sharedWebPublished => 'පල කර ඇත';
@@ -1261,4 +1263,649 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get coSharePdf => 'PDF බෙදාගන්න';
+
+  @override
+  String get coWalkIn => 'සෘජුවම පැමිණි (Walk-in)';
+
+  @override
+  String get coFromAppointment => 'වෙන්කිරීමක්';
+
+  @override
+  String get coCategoryAll => 'සියල්ල';
+
+  @override
+  String get coCashFull => 'මුළු මුදල - Cash';
+
+  @override
+  String get coCardFull => 'මුළු මුදල - Card';
+
+  @override
+  String get errScreenTitle => 'මෙම කොටස පෙන්විය නොහැකි විය';
+
+  @override
+  String get errScreenBody =>
+      'යම් දෝෂයක් සිදු විය. ආපසු ගොස් නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get limitStaff => 'කාර්ය මණ්ඩල සීමාව';
+
+  @override
+  String get limitServices => 'සේවා';
+
+  @override
+  String get limitProducts => 'නිෂ්පාදන';
+
+  @override
+  String get planLockedTitle => 'පැකේජය උසස් කළ යුතුයි';
+
+  @override
+  String get planLockedBody => 'ඔබගේ වත්මන් පැකේජයට මෙම පහසුකම ඇතුළත් නැහැ.';
+
+  @override
+  String get planUpgradeButton => 'පැකේජය උසස් කරන්න';
+
+  @override
+  String get settingsStaff => 'කාර්ය මණ්ඩල සැකසුම්';
+
+  @override
+  String get settingsStaffSub =>
+      'කාර්ය මණ්ඩල භූමිකා අවසර, POS ප්‍රවේශය, පිවිසුම් ප්‍රතිපත්ති සහ සේවා වේලා නීති.';
+
+  @override
+  String get settingsLayout => 'පිරිසැලසුම් සැකසුම්';
+
+  @override
+  String get settingsLayoutSub =>
+      'POS රිසිට්පත් ආකෘති, ඉන්වොයිස් සන්නාමකරණය සහ මුද්‍රණ පිරිසැලසුම්.';
+
+  @override
+  String get settingsNotifications => 'දැනුම්දීම් සැකසුම්';
+
+  @override
+  String get settingsNotificationsSub =>
+      'SMS සිහිකැඳවීම්, වෙන්කිරීම් තහවුරු කිරීම්, පාරිභෝගික දැනුම්දීම් සහ ඊමේල්.';
+
+  @override
+  String get settingsSecurity => 'ආරක්ෂාව';
+
+  @override
+  String get settingsSecuritySub =>
+      'මෙම දුරකථනයේ biometric login සහ ස්වයං-අගුලු වේලාව.';
+
+  @override
+  String get settingsResetDefaults => 'පෙරනිමි වෙත යළි සකසන්න';
+
+  @override
+  String get settingsResetConfirm =>
+      'මෙම සැකසුම් මුල් අගයන්ට යළි සකසන්නද? දැනට ඇති අගයන් වෙනස් වේ.';
+
+  @override
+  String get layoutSave => 'පිරිසැලසුම සුරකින්න';
+
+  @override
+  String get layoutTemplate => 'ඉන්වොයිස් ආකෘතිය';
+
+  @override
+  String get templateModern => 'නවීන';
+
+  @override
+  String get templateThermal => 'තාප (Thermal)';
+
+  @override
+  String get templateLuxury => 'සුඛෝපභෝගී';
+
+  @override
+  String get layoutCompact => 'සංක්ෂිප්ත වගු පේළි';
+
+  @override
+  String get layoutShowLogo => 'ඉන්වොයිස් මුදුනේ සැලෝන් ලාංඡනය මුද්‍රණය කරන්න';
+
+  @override
+  String get layoutShowStylist => 'රිසිට්පතේ ස්ටයිලිස්ට් නම පෙන්වන්න';
+
+  @override
+  String get layoutShowDuration => 'රිසිට්පත් අයිතමවල කාලසීමාව පෙන්වන්න';
+
+  @override
+  String get layoutHeader => 'රිසිට්පතේ ඉහළ සටහන';
+
+  @override
+  String get layoutFooter => 'රිසිට්පතේ පහළ සටහන / සමාජ මාධ්‍ය';
+
+  @override
+  String get nsSave => 'දැනුම්දීම් සැකසුම් සුරකින්න';
+
+  @override
+  String get nsInAppSection => 'යෙදුම තුළ දැනුම්දීම්';
+
+  @override
+  String get nsInAppAppointments => 'වෙන්කිරීම්';
+
+  @override
+  String get nsInAppLowStock => 'අඩු තොග';
+
+  @override
+  String get nsInAppPayments => 'ගෙවීම්';
+
+  @override
+  String get nsCustomerSection => 'පාරිභෝගික පණිවිඩ';
+
+  @override
+  String get nsBookingSms => 'වෙන්කිරීම් තහවුරු SMS යවන්න';
+
+  @override
+  String get nsReminderSms => 'වෙන්කිරීම් සිහිකැඳවීම් SMS යවන්න';
+
+  @override
+  String get nsReminderTiming => 'සිහිකැඳවීමේ වේලාව';
+
+  @override
+  String nsHoursBefore(int h) {
+    return 'පැය $h කට පෙර';
+  }
+
+  @override
+  String get nsWhatsapp => 'WhatsApp සෘජු බෙදාගැනීම් සබැඳි සක්‍රීය කරන්න';
+
+  @override
+  String get nsEmailSection => 'ඊමේල්';
+
+  @override
+  String get nsLowStockEmail => 'අඩු තොග නිෂ්පාදන ඊමේල් ඇඟවීම්';
+
+  @override
+  String get nsManagerEmail => 'කළමනාකරුගේ දැනුම්දීම් ඊමේල්';
+
+  @override
+  String get ssRoles => 'කාර්ය මණ්ඩල භූමිකා';
+
+  @override
+  String get ssMatrix => 'අවසර වගුව';
+
+  @override
+  String get ssPolicies => 'පිවිසුම් සහ වේලා ප්‍රතිපත්ති';
+
+  @override
+  String get roleAdd => 'භූමිකාවක් එක් කරන්න';
+
+  @override
+  String get roleEdit => 'භූමිකාව සංස්කරණය';
+
+  @override
+  String get roleName => 'භූමිකාවේ නම';
+
+  @override
+  String get roleDescription => 'විස්තරය';
+
+  @override
+  String get roleDeleteConfirm =>
+      'මෙම භූමිකාව මකන්නද? එය භාවිතා කරන කාර්ය මණ්ඩලයට ප්‍රවේශය අහිමි විය හැක.';
+
+  @override
+  String get roleNone => 'තවම භූමිකා නැත';
+
+  @override
+  String get roleBuiltIn => 'ඇතුළත් කළ';
+
+  @override
+  String get ssPickRole => 'භූමිකාවක් තෝරන්න';
+
+  @override
+  String get ssSelectAll => 'සියල්ල තෝරන්න';
+
+  @override
+  String get ssDeselectAll => 'සියල්ල ඉවත් කරන්න';
+
+  @override
+  String get ssSavePermissions => 'අවසර සුරකින්න';
+
+  @override
+  String get pgAppointments => 'වෙන්කිරීම්';
+
+  @override
+  String get pgPos => 'POS සහ ගෙවීම්';
+
+  @override
+  String get pgInventory => 'තොග සහ සේවා';
+
+  @override
+  String get pgCustomers => 'පාරිභෝගික සහ මූල්‍ය';
+
+  @override
+  String get permViewAppointments => 'වෙන්කිරීම් බලන්න';
+
+  @override
+  String get permCreateAppointments => 'වෙන්කිරීම් සාදන්න';
+
+  @override
+  String get permEditCancelAppointments => 'වෙන්කිරීම් සංස්කරණ / අවලංගු';
+
+  @override
+  String get permCheckoutAppointments => 'වෙන්කිරීම් ගෙවීම';
+
+  @override
+  String get permAccessPosCheckout => 'POS ගෙවීම් භාවිතය';
+
+  @override
+  String get permApplyDiscounts => 'වට්ටම් යොදන්න';
+
+  @override
+  String get permProcessRefunds => 'ආපසු ගෙවීම්';
+
+  @override
+  String get permReprintReceipts => 'රිසිට්පත් නැවත මුද්‍රණය';
+
+  @override
+  String get permViewProducts => 'නිෂ්පාදන බලන්න';
+
+  @override
+  String get permManageInventory => 'තොග කළමනාකරණය';
+
+  @override
+  String get permManageServices => 'සේවා කළමනාකරණය';
+
+  @override
+  String get permViewCustomers => 'පාරිභෝගිකයන් බලන්න';
+
+  @override
+  String get permManageCustomers => 'පාරිභෝගික කළමනාකරණය';
+
+  @override
+  String get permViewFinancialLedger => 'මූල්‍ය ලෙජරය බලන්න';
+
+  @override
+  String get permManageStaff => 'කාර්ය මණ්ඩලය සහ සැකසුම්';
+
+  @override
+  String get ssPoliciesLocalNote =>
+      'මෙම ප්‍රතිපත්ති සුරැකෙන්නේ මෙම දුරකථනයේ පමණි. තවම බලාත්මක නොවේ.';
+
+  @override
+  String get ssPoliciesHint =>
+      'වෙබ් එකේ මෙන්ම: මේවා ඔබේ කණ්ඩායමට සිහිකැඳවීම් පමණි.';
+
+  @override
+  String get polRequirePin => 'ගෙවීම් සඳහා කාර්ය මණ්ඩල PIN අවශ්‍යයි';
+
+  @override
+  String get polAutoLogout => 'අක්‍රිය වූ පසු ස්වයංක්‍රීය පිටවීම (මිනිත්තු)';
+
+  @override
+  String get polWorkingHours => 'සේවා වේලාවට පමණක් පිවිසීම';
+
+  @override
+  String get polOwnBookings => 'කාර්ය මණ්ඩලයට තමන්ගේ වෙන්කිරීම් පමණක්';
+
+  @override
+  String get polAutoAssign => 'Walk-in ස්වයංක්‍රීයව පවරන්න';
+
+  @override
+  String get polEnforceBreaks => 'විවේක කාලසටහන බලාත්මක කරන්න';
+
+  @override
+  String get polBreakMinutes => 'අනිවාර්ය විවේක කාලය (මිනිත්තු)';
+
+  @override
+  String get polSave => 'කාර්ය මණ්ඩල ප්‍රතිපත්ති සුරකින්න';
+
+  @override
+  String get secIdleTitle => 'අක්‍රිය වූ පසු ස්වයංක්‍රීය අගුළු';
+
+  @override
+  String secMinutes(int m) {
+    return 'මිනිත්තු $m';
+  }
+
+  @override
+  String get secIdleHint =>
+      'ඇඟිලි සලකුණු පිවිසුම සක්‍රීය නම් යෙදුම අගුළු වේ; නැතිනම් ඔබ පිටවේ.';
+
+  @override
+  String get logoUpload => 'ලාංඡනය උඩුගත කරන්න';
+
+  @override
+  String get logoRemove => 'ලාංඡනය ඉවත් කරන්න';
+
+  @override
+  String get logoRemoveConfirm => 'සැලෝන් ලාංඡනය ඉවත් කරන්නද?';
+
+  @override
+  String get logoInvalid =>
+      '5 MB දක්වා PNG, JPG, WEBP හෝ GIF රූපයක් භාවිත කරන්න.';
+
+  @override
+  String get notifClearAll => 'සියල්ල මකන්න';
+
+  @override
+  String get notifClearConfirm => 'සියලු දැනුම්දීම් ඉවත් කරන්නද?';
+
+  @override
+  String get notifView => 'බලන්න';
+
+  @override
+  String get platformMaintenance => 'සැලසුම් කළ නඩත්තුවක් සිදු වෙමින් පවතී.';
+
+  @override
+  String get shareCatalog => 'බෙදාගන්න';
+
+  @override
+  String get shareCopied => 'සබැඳිය පිටපත් කළා';
+
+  @override
+  String get shareNoSlug => 'පළමුව සැකසුම් තුළ Shared Web සකසන්න.';
+
+  @override
+  String get commonView => 'බලන්න';
+
+  @override
+  String get coWalkInTitle => 'Walk-in පාරිභෝගිකයා';
+
+  @override
+  String get coWalkInBody => 'Appointment එකක් නැතිව අලුත් විකුණුමක්.';
+
+  @override
+  String get coLoadAppointment => 'Appointment එකක් ගන්න';
+
+  @override
+  String get coApptLoaded => 'Appointment එක ගත්තා';
+
+  @override
+  String get coSearchProducts => 'භාණ්ඩ හෝ SKU සොයන්න';
+
+  @override
+  String get coSearchServices => 'සේවා සොයන්න';
+
+  @override
+  String coSku(Object sku) {
+    return 'SKU: $sku';
+  }
+
+  @override
+  String get coAddToCart => '+ එකතු කරන්න';
+
+  @override
+  String get coShowMore => 'තව පෙන්වන්න';
+
+  @override
+  String get coCart => 'කරත්තය';
+
+  @override
+  String get coCartEmpty => 'කරත්තය හිස්. ඉහළින් භාණ්ඩ හෝ සේවා එකතු කරන්න.';
+
+  @override
+  String get coCustomerDetails => 'පාරිභෝගික විස්තර';
+
+  @override
+  String get coClientName => 'පාරිභෝගික නම (අත්‍යවශ්‍ය නැත)';
+
+  @override
+  String get coWhatsAppPhone => 'දුරකථන අංකය (WhatsApp රිසිට්පත සඳහා)';
+
+  @override
+  String get coBillingBreakdown => 'බිල්පත් විස්තරය';
+
+  @override
+  String get coPayments => 'ගෙවීම්';
+
+  @override
+  String get coPaymentMethod => 'ගෙවීමේ ක්‍රමය';
+
+  @override
+  String get coTotalPaid => 'ගෙවූ මුළු මුදල';
+
+  @override
+  String get coResetPos => 'POS යළි සකසන්න';
+
+  @override
+  String get coResetConfirm => 'කරත්තය හිස් කර අලුත් විකුණුමක් අරඹන්නද?';
+
+  @override
+  String get coNoProductsInCategory => 'මෙම කාණ්ඩයේ භාණ්ඩ නැත.';
+
+  @override
+  String coNoServicesMatch(Object q) {
+    return '\"$q\" ට ගැළපෙන සේවා නැත.';
+  }
+
+  @override
+  String coNoProductsMatch(Object q) {
+    return '\"$q\" ට ගැළපෙන භාණ්ඩ නැත.';
+  }
+
+  @override
+  String coAdded(Object name) {
+    return 'එකතු කළා: $name';
+  }
+
+  @override
+  String get coMethodCash => 'මුදල්';
+
+  @override
+  String get coMethodCard => 'ක්‍රෙඩිට්/ඩෙබිට් කාඩ්';
+
+  @override
+  String get coMethodBank => 'බැංකු මාරුව';
+
+  @override
+  String get coMethodDigital => 'ඩිජිටල්/QR';
+
+  @override
+  String get gsTabProfile => 'සැලෝන් පැතිකඩ';
+
+  @override
+  String get gsTabFinancial => 'මූල්‍ය සහ කලාපීය';
+
+  @override
+  String get gsTabOperations => 'දෛනික මෙහෙයුම්';
+
+  @override
+  String get gsPhone => 'නිල දුරකථන අංකය';
+
+  @override
+  String get gsEmail => 'සම්බන්ධතා ඊමේල්';
+
+  @override
+  String get settingsSaved => 'සැකසුම් සුරැකුණා!';
+
+  @override
+  String get gsLogo => 'සැලෝන් ලාංඡනය';
+
+  @override
+  String get logoHint => 'PNG, JPG, WEBP හෝ GIF, උපරිම 5 MB.';
+
+  @override
+  String get logoUploaded => 'ලාංඡනය උඩුගත කළා';
+
+  @override
+  String get logoRemoved => 'ලාංඡනය ඉවත් කළා';
+
+  @override
+  String get gsLanguageNote => 'මෙම දුරකථනයේ app භාෂාවත් වෙනස් කරයි.';
+
+  @override
+  String get settingsAppearance => 'පෙනුම';
+
+  @override
+  String get settingsAppearanceSub => 'ආලෝක, අඳුරු හෝ දුරකථනය අනුව.';
+
+  @override
+  String get themeLight => 'ආලෝක';
+
+  @override
+  String get themeDark => 'අඳුරු';
+
+  @override
+  String get themeSystem => 'පද්ධතිය';
+
+  @override
+  String get settingsAppOnly => 'මෙම දුරකථනය';
+
+  @override
+  String get commonFixErrors => 'සලකුණු කළ ක්ෂේත්‍ර නිවැරදි කරන්න.';
+
+  @override
+  String get catTabProduct => 'භාණ්ඩ';
+
+  @override
+  String get catTabService => 'සේවා';
+
+  @override
+  String get catTabExpense => 'වියදම්';
+
+  @override
+  String categoryItems(Object n) {
+    return 'අයිතම $n';
+  }
+
+  @override
+  String get refShareTitle => 'ඔබේ කේතය බෙදාගන්න';
+
+  @override
+  String get refCopy => 'කේතය පිටපත් කරන්න';
+
+  @override
+  String get refCopied => 'කේතය පිටපත් කළා';
+
+  @override
+  String get refWhatsApp => 'WhatsApp හරහා ආරාධනා කරන්න';
+
+  @override
+  String refInviteText(Object code, Object link) {
+    return 'මම භාවිත කරන සැලෝන් POS එක Salora ට එක්වන්න. මගේ යොමු කේතය $code සමඟ ලියාපදිංචි වුණොත් අපි දෙදෙනාටම ත්‍යාග ලැබේ. $link';
+  }
+
+  @override
+  String get refTotal => 'මුළු යොමු කිරීම්';
+
+  @override
+  String get refSuccessful => 'සාර්ථක සක්‍රිය කිරීම්';
+
+  @override
+  String get refRewards => 'ලැබූ ත්‍යාග';
+
+  @override
+  String get refHowTitle => 'යොමු කිරීමේ වැඩසටහන ක්‍රියා කරන ආකාරය';
+
+  @override
+  String get refStep1 => 'ඔබේ කේතය බෙදාගන්න';
+
+  @override
+  String get refStep1Body => 'ඔබේ යොමු කේතය වෙනත් සැලෝන් හිමිකරුවන්ට යවන්න.';
+
+  @override
+  String get refStep2 => 'ඔවුන් ලියාපදිංචි වේ';
+
+  @override
+  String get refStep2Body =>
+      'ඔවුන් ඔබේ කේතය භාවිතයෙන් Salora වෙත ලියාපදිංචි වේ.';
+
+  @override
+  String get refStep3 => 'දෙදෙනාටම ත්‍යාග';
+
+  @override
+  String get refStep3Body =>
+      'ඔවුන්ගේ ගිණුම සක්‍රිය වූ විට ඔබ දෙදෙනාටම නොමිලේ දායක කාලය ලැබේ.';
+
+  @override
+  String get refHistory => 'යොමු කළ සැලෝන් ඉතිහාසය';
+
+  @override
+  String get refNoneYet => 'තවම යොමු කිරීම් නැත';
+
+  @override
+  String get sharedWebSeoTitle => 'SEO මාතෘකාව';
+
+  @override
+  String get sharedWebSeoDesc => 'SEO විස්තරය';
+
+  @override
+  String errorServer(Object code) {
+    return 'සේවාදායකයේ ගැටලුවක් (දෝෂය $code). කරුණාකර පසුව උත්සාහ කරන්න.';
+  }
+
+  @override
+  String roleStaffCount(Object n) {
+    return 'කාර්ය මණ්ඩලය $n';
+  }
+
+  @override
+  String get loginForbidden =>
+      'ඔබේ ගිණුමට පද්ධතියට පිවිසීමට අවසර නැත. කරුණාකර සැලෝන් හිමිකරු අමතන්න.';
+
+  @override
+  String get loginTooMany =>
+      'පිවිසීමේ උත්සාහ වැඩියි. මොහොතක් රැඳී නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get sessionExpired =>
+      'ඔබේ සැසිය කල් ඉකුත් විය. කරුණාකර නැවත පිවිසෙන්න.';
+
+  @override
+  String get bioNotSetUp =>
+      'මෙම දුරකථනයේ ඇඟිලි සලකුණක් හෝ මුහුණක් සකසා නැත. biometric login භාවිතයට දුරකථන Settings වල එකක් එකතු කරන්න.';
+
+  @override
+  String get navApptShort => 'වෙන්කිරීම්';
+
+  @override
+  String get navPosShort => 'POS';
+
+  @override
+  String get resetTitle => 'මුරපදය යළි සකසන්න';
+
+  @override
+  String resetStep(Object n) {
+    return 'පියවර $n / 3';
+  }
+
+  @override
+  String get resetEmailHint =>
+      'ඔබේ ගිණුමේ ඊමේල් ලිපිනය දෙන්න. අංක 6 ක කේතයක් එවනු ලැබේ.';
+
+  @override
+  String resetCodeHint(Object email) {
+    return '$email වෙත එවූ අංක 6 කේතය දෙන්න.';
+  }
+
+  @override
+  String get resetCode => 'අංක 6 කේතය';
+
+  @override
+  String get resetCodeInvalid => 'අංක 6 ම දෙන්න.';
+
+  @override
+  String get resetResend => 'කේතය නැවත යවන්න';
+
+  @override
+  String resetResendIn(Object s) {
+    return 'තත්පර $s කින් නැවත යවන්න';
+  }
+
+  @override
+  String get resetResent => 'අලුත් කේතයක් යැව්වා.';
+
+  @override
+  String get resetNewPassword => 'අලුත් මුරපදය';
+
+  @override
+  String get resetConfirmPassword => 'අලුත් මුරපදය තහවුරු කරන්න';
+
+  @override
+  String get resetPasswordShort => 'අවම අකුරු 8 ක් භාවිත කරන්න.';
+
+  @override
+  String get resetPasswordMismatch => 'මුරපද ගැළපෙන්නේ නැත.';
+
+  @override
+  String get resetContinue => 'ඉදිරියට';
+
+  @override
+  String get resetSave => 'අලුත් මුරපදය සුරකින්න';
+
+  @override
+  String get resetDone => 'මුරපදය වෙනස් කළා. අලුත් මුරපදයෙන් පිවිසෙන්න.';
+
+  @override
+  String get errorTimeout =>
+      'සර්වරය පිළිතුරු දීමට ප්‍රමාදයි. මොහොතකින් නැවත උත්සාහ කරන්න.';
 }

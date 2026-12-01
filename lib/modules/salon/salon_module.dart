@@ -8,6 +8,7 @@ import 'package:pos/modules/salon/features/checkout/presentation/checkout_page.d
 import 'package:pos/modules/salon/features/customers/presentation/customers_screen.dart';
 import 'package:pos/modules/salon/features/notifications/notifications_feature.dart';
 import 'package:pos/modules/salon/features/packages/packages_feature.dart';
+import 'package:pos/modules/salon/features/packages/plan_access.dart';
 import 'package:pos/modules/salon/features/settings/presentation/settings_screen.dart';
 import 'package:pos/modules/salon/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:pos/modules/salon/features/services/presentation/services_screen.dart';
@@ -60,26 +61,29 @@ class SalonModule extends PosModule {
       label: (c) => AppLocalizations.of(c).navDashboard,
       permission: SalonPermissions.dashboardView,
     ),
+    // Web mobile bottom nav (C15): Dashboard, Appt, (POS: the app keeps it
+    // as a tab, owner decision 2026-12-01), Products, then "More" (added by
+    // the shell). Short labels so 5 tabs fit in si / ta too.
     NavItem(
       path: appointmentsPath,
       icon: Icons.event_outlined,
       selectedIcon: Icons.event_rounded,
-      label: (c) => AppLocalizations.of(c).navAppointments,
+      label: (c) => AppLocalizations.of(c).navApptShort,
       permission: SalonPermissions.appointmentsView,
     ),
     NavItem(
       path: checkoutPath,
       icon: Icons.point_of_sale_outlined,
       selectedIcon: Icons.point_of_sale_rounded,
-      label: (c) => AppLocalizations.of(c).navCheckout,
+      label: (c) => AppLocalizations.of(c).navPosShort,
       permission: SalonPermissions.checkoutCreate,
     ),
     NavItem(
-      path: customersPath,
-      icon: Icons.people_outline_rounded,
-      selectedIcon: Icons.people_rounded,
-      label: (c) => AppLocalizations.of(c).navCustomers,
-      permission: SalonPermissions.customersView,
+      path: productsPath,
+      icon: Icons.inventory_2_outlined,
+      selectedIcon: Icons.inventory_2_rounded,
+      label: (c) => AppLocalizations.of(c).navProducts,
+      permission: SalonPermissions.productsView,
     ),
   ];
 
@@ -163,7 +167,8 @@ class SalonModule extends PosModule {
       path: settingsPath,
       icon: Icons.settings_outlined,
       label: (c) => AppLocalizations.of(c).navSettings,
-      permission: SalonPermissions.staffManage,
+      // Open to everyone: the Security section is for every user. The
+      // cards inside need manageStaff (same as the web).
     ),
     DrawerItem(
       path: packagesPath,
@@ -212,12 +217,34 @@ class SalonModule extends PosModule {
     servicesPath: () => const ServicesScreen(),
   };
 
+  /// Pages the subscription plan can lock (web rules, WEB_REFERENCE §2.5).
+  /// A locked page shows the "Upgrade Package" view instead.
+  static const Map<String, PlanFeature> _planFeature = {
+    appointmentsPath: PlanFeature.appointments,
+    checkoutPath: PlanFeature.pos,
+    servicesPath: PlanFeature.services,
+    productsPath: PlanFeature.products,
+    customersPath: PlanFeature.customers,
+    staffPath: PlanFeature.staff,
+    ledgerPath: PlanFeature.ledger,
+    incomePath: PlanFeature.ledger,
+    transactionsPath: PlanFeature.ledger,
+    expensesPath: PlanFeature.expenses,
+  };
+
   @override
   List<RouteBase> get routes => [
     for (final e in _screens.entries)
       GoRoute(
         path: e.key,
-        pageBuilder: (context, state) => NoTransitionPage(child: e.value()),
+        pageBuilder: (context, state) {
+          final feature = _planFeature[e.key];
+          return NoTransitionPage(
+            child: feature == null
+                ? e.value()
+                : PlanGate(feature: feature, child: e.value()),
+          );
+        },
       ),
     for (final item in _comingSoonPages)
       GoRoute(

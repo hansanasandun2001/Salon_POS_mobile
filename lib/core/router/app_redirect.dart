@@ -42,7 +42,10 @@ String? computeRedirect({
   bool splashDone = true,
   bool locked = false,
 }) {
-  if (!splashDone && location == AppPaths.splash) return null;
+  // Until we know the session AND whether the app starts locked, every
+  // route waits on the splash. Otherwise a cold start with biometric on
+  // showed the Dashboard for a moment before the lock (found 2026-12-01).
+  if (!splashDone) return location == AppPaths.splash ? null : AppPaths.splash;
 
   if (session.isLoading && !session.hasValue) {
     return location == AppPaths.splash ? null : AppPaths.splash;

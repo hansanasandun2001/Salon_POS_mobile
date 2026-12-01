@@ -78,7 +78,7 @@ class _Segment extends StatelessWidget {
             textAlign: TextAlign.center,
             style: AppTextStyles.bodySmall.copyWith(
               fontWeight: FontWeight.w600,
-              color: selected ? AppColors.surface : AppColors.plum,
+              color: selected ? AppColors.onBrand : AppColors.onPetal,
             ),
           ),
         ),

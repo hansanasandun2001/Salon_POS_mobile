@@ -222,3 +222,22 @@ Checked with a logged-in call: login, appointments (list), customers (list, stat
 - Customer history item (camelCase): `id, appointmentId, invoiceId, appointmentNumber, invoiceNumber, date, serviceName, staffName, price, durationMinutes, status`. Stats: `totalCustomers,totalVisits,totalRevenue,avgSpendPerCustomer`.
 - Checkout response matches the app (`id, invoice_number, subtotal, discount, tax, total, paid, outstanding, payment_status, pdf_url, salon{}, customer{}, items[{description,quantity,unit_price,line_total}], payments[]`).
 - Dashboard charts accept `from`/`to` (period names like week/last_7_days are rejected with 422).
+
+
+---
+## Added 2026-12-01 (web parity Dec 2026, from WEB_REFERENCE d424053; not yet live-checked)
+- `GET/PUT /api/v1/salon/settings/layout` - receipt layout (`selected_invoice_template, compact_density, show_logo_on_receipt, show_specialist_on_receipt, show_appointment_duration, receipt_header, receipt_footer`).
+- `GET/PUT /api/v1/salon/notifications/preferences`, `POST .../preferences/reset` - 9 fields (WEB_REFERENCE 3.8.4).
+- `DELETE /api/v1/salon/notifications/{id}`, `DELETE .../notifications/clear`.
+- `POST /api/v1/salon/settings/general/reset`, `POST/DELETE /api/v1/salon/settings/logo` (multipart field `file`).
+- `POST/PUT/DELETE /api/v1/salon/staff/roles[/{id}]` (roles CRUD, permission matrix).
+- `GET /api/v1/super-admin/public/platform-config` (no login).
+- `GET /api/v1/salon/invoices/{id}/pdf?download=true&template=modern|thermal|luxury`.
+
+---
+## LIVE check 2026-12-01 (master fix task, owner test login)
+- Work: settings/general GET/PUT (currency `LKR`, time_zone `Asia/Colombo` as codes), settings/layout GET/PUT, notifications/preferences GET/PUT, staff/roles POST/PUT, products|services|expenses categories POST/PUT/DELETE (`{label, description, active}`), referrals/summary, settings/shared-web GET/PUT/PATCH + publish/unpublish, packages, platform-config, notifications read / read-all / DELETE {id}, appointments POST (now 201 with `total_amount`) and PATCH status, invoices/checkout (INV-2026-0003), auth/refresh (now 200), auth/password-reset/initiate.
+- Logo: `POST settings/logo` multipart `file`; allowed `.gif .jpeg .jpg .png .webp` (400 otherwise: "Unsupported file format"); answer `{logo_url:"/uploads/salon_logos/...", message}`; `DELETE settings/logo` → `{logo_url:null}`.
+- Broken: `DELETE staff/roles/{id}` → 500; old uploaded logo file → 404 (storage lost). See BACKEND_QUESTIONS Part 6.
+- `POST salon/staff` → 403 `{"detail":"Plan limit reached: ..."}` when the plan's `max_staff` is reached.
+- `POST auth/password-reset/initiate {email}` → `{success, session_id, masked_email, masked_phone, expires_in, cooldown_seconds, message}`; `verify-otp {session_id,email,otp}` → `{verification_token}`; `resend-otp {session_id,email}`; `confirm {verification_token,email,new_password}`.

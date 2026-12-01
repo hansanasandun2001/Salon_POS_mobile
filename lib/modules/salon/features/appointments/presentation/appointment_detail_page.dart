@@ -38,7 +38,9 @@ class _AppointmentDetailPageState extends ConsumerState<AppointmentDetailPage> {
     setState(() => _busy = true);
     try {
       await action();
-      if (mounted) Navigator.of(context).pop(true);
+      if (!mounted) return;
+      AppSnack.success(context, AppLocalizations.of(context).commonSaved);
+      Navigator.of(context).pop(true);
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);

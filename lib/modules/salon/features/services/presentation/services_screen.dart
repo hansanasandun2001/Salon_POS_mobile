@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pos/modules/salon/shared/share_catalog_button.dart';
 import 'package:pos/core/utils/text_format.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/theme/app_spacing.dart';
@@ -56,6 +57,7 @@ class ServicesScreen extends ConsumerWidget {
     Future<void> toggle(ServiceItem s) async {
       try {
         await ref.read(servicesRepositoryProvider).toggle(s.id);
+        if (context.mounted) AppSnack.success(context, t.commonSaved);
         notifier.refresh();
       } catch (e) {
         if (context.mounted) AppSnack.error(context, e);
@@ -83,6 +85,7 @@ class ServicesScreen extends ConsumerWidget {
           padding: const EdgeInsets.only(bottom: AppSpacing.sm),
           child: Column(
             children: [
+              const ShareCatalogButton(kind: 'services'),
               StatStrip(
                 boxes: stats == null
                     ? null

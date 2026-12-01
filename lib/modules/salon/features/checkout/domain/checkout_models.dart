@@ -12,6 +12,8 @@ class CartLine {
     required this.isProduct,
     this.quantity = 1,
     this.maxQuantity,
+    this.category = '',
+    this.sku = '',
   });
 
   final String id;
@@ -23,6 +25,12 @@ class CartLine {
   /// Products: current stock. `null` = no limit (services).
   final int? maxQuantity;
 
+  /// Catalog category (for the filter chips). Empty = none.
+  final String category;
+
+  /// Products: stock keeping unit (search + card). Empty for services.
+  final String sku;
+
   num get total => unitPrice * quantity;
 
   CartLine withQuantity(int q) => CartLine(
@@ -32,6 +40,8 @@ class CartLine {
     isProduct: isProduct,
     quantity: q,
     maxQuantity: maxQuantity,
+    category: category,
+    sku: sku,
   );
 }
 

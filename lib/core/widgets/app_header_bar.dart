@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_theme.dart';
 import '../theme/app_text_styles.dart';
 
 /// The one AppBar used on every main tab: big title, small muted subtitle
@@ -35,7 +35,10 @@ class AppHeaderBar extends StatelessWidget implements PreferredSizeWidget {
       toolbarHeight: 72,
       backgroundColor: AppColors.plum,
       foregroundColor: Colors.white,
-      systemOverlayStyle: SystemUiOverlayStyle.light,
+      // Plum header: light status-bar icons (and AppBar keeps the content
+      // below the status bar, so nothing overlaps).
+      systemOverlayStyle: AppTheme.onDarkHeader,
+      primary: true,
       surfaceTintColor: Colors.transparent,
       shadowColor: Colors.transparent,
       elevation: 0,

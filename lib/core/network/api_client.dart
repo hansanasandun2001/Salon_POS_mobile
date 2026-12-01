@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/auth/session_expired_notice.dart';
 import 'package:pos/core/auth/session_provider.dart';
 import 'package:pos/core/config/env.dart';
 import 'package:pos/core/network/api_exception.dart';
@@ -31,7 +32,7 @@ class ApiClient {
   }) : _dio = dio ?? Dio() {
     _dio.options
       ..baseUrl = baseUrl ?? Env.apiBaseUrl
-      ..connectTimeout = const Duration(seconds: 15)
+      ..connectTimeout = const Duration(seconds: 30) // Azure cold start
       ..receiveTimeout = const Duration(seconds: 30)
       ..headers['Accept'] = 'application/json';
     _dio.interceptors.add(
@@ -214,7 +215,12 @@ final tokenStoreProvider = Provider<TokenStore>(
 final apiClientProvider = Provider<ApiClient>(
   (ref) => ApiClient(
     tokens: ref.watch(tokenStoreProvider),
-    // Refresh was rejected → forget the session → router sends user to Login.
-    onSessionExpired: () => ref.read(sessionProvider.notifier).signOut(),
+    // Refresh was rejected → forget the session → router sends user to Login,
+    // which shows "Your session has expired" (never a broken screen).
+    onSessionExpired: () {
+      if (ref.read(sessionProvider).value == null) return;
+      ref.read(sessionExpiredNoticeProvider.notifier).show();
+      ref.read(sessionProvider.notifier).signOut();
+    },
   ),
 );

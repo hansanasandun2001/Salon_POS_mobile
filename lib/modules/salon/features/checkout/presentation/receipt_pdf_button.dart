@@ -9,6 +9,7 @@ import 'package:pos/core/widgets/lists/app_snack.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/salon/features/checkout/data/checkout_repository.dart';
 import 'package:pos/modules/salon/features/checkout/domain/checkout_models.dart';
+import 'package:pos/modules/salon/features/settings/data/settings_repository.dart';
 import 'package:share_plus/share_plus.dart';
 
 /// "Share PDF": downloads the invoice PDF from the backend and opens the
@@ -28,8 +29,11 @@ class _ReceiptPdfButtonState extends ConsumerState<ReceiptPdfButton> {
   Future<void> _share() async {
     setState(() => _busy = true);
     try {
+      // The template saved in Layout Settings (modern if it cannot be read).
+      final template =
+          ref.read(layoutSettingsProvider).value?.template ?? 'modern';
       final bytes = await CheckoutRepository(ref.read(apiClientProvider))
-          .invoicePdf(widget.invoice.id);
+          .invoicePdf(widget.invoice.id, template: template);
       final dir = await getTemporaryDirectory();
       final name = widget.invoice.number.isEmpty
           ? 'invoice'

@@ -31,18 +31,18 @@ class HeroAmountCard extends StatelessWidget {
         children: [
           Text(
             label,
-            style: AppTextStyles.bodySmall.copyWith(color: AppColors.petal),
+            style: AppTextStyles.bodySmall.copyWith(color: AppColors.onBrandMuted),
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
             amount,
-            style: AppTextStyles.display.copyWith(color: AppColors.surface),
+            style: AppTextStyles.display.copyWith(color: AppColors.onBrand),
           ),
           if (caption != null) ...[
             const SizedBox(height: AppSpacing.xs),
             Text(
               caption!,
-              style: AppTextStyles.label.copyWith(color: AppColors.petal),
+              style: AppTextStyles.label.copyWith(color: AppColors.onBrandMuted),
             ),
           ],
         ],

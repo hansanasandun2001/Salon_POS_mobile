@@ -1,24 +1,43 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/l10n/language_switcher.dart';
+import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
+import 'package:pos/core/theme/theme_mode_provider.dart';
 import 'package:pos/core/widgets/list_row_card.dart';
 import 'package:pos/core/widgets/lists/push_page.dart';
 import 'package:pos/l10n/app_localizations.dart';
-import 'package:pos/modules/salon/features/settings/presentation/categories_page.dart';
+import 'package:pos/modules/salon/features/packages/plan_access.dart';
+import 'package:pos/modules/salon/features/settings/presentation/categories_hub_page.dart';
 import 'package:pos/modules/salon/features/settings/presentation/general_settings_page.dart';
+import 'package:pos/modules/salon/features/settings/presentation/layout_settings_page.dart';
+import 'package:pos/modules/salon/features/settings/presentation/notification_settings_page.dart';
 import 'package:pos/modules/salon/features/settings/presentation/referrals_page.dart';
+import 'package:pos/modules/salon/features/settings/presentation/security_settings_page.dart';
 import 'package:pos/modules/salon/features/settings/presentation/shared_web_page.dart';
+import 'package:pos/modules/salon/features/settings/presentation/staff_settings_page.dart';
+import 'package:pos/modules/salon/salon_permissions.dart';
+import 'package:pos/platform/profile/appearance_page.dart';
 import 'package:pos/platform/shell/shell_header_bar.dart';
 
-/// Settings hub (needs `manageStaff`, like the web). Staff policies, layout
-/// and notification settings are browser-only in the web, so they are not here.
-class SettingsScreen extends StatelessWidget {
+/// Settings hub = the 7 web Settings cards (same order, titles and
+/// descriptions, WEB_REFERENCE §3.8) for people with `manageStaff`, then the
+/// app-only "This phone" part for EVERYONE: Security, Appearance, Language.
+class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
+    final canManage = ref
+        .watch(permissionsProvider)
+        .can(SalonPermissions.staffManage);
+    final staffSettingsOk = ref.watch(
+      planAllowsProvider(PlanFeature.staffSettings),
+    );
+    final mode = ref.watch(themeModeProvider);
 
     Widget row(IconData icon, String title, String sub, Widget page) => Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -35,52 +54,73 @@ class SettingsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.screenPadding),
         children: [
-          row(
-            Icons.storefront_outlined,
-            t.settingsGeneral,
-            t.settingsGeneralSub,
-            const GeneralSettingsPage(),
-          ),
-          row(
-            Icons.category_outlined,
-            t.categoriesService,
-            t.navServices,
-            CategoriesPage(
-              path: 'services/categories',
-              title: t.categoriesService,
+          if (canManage) ...[
+            row(
+              Icons.storefront_outlined,
+              t.settingsGeneral,
+              t.settingsGeneralSub,
+              const GeneralSettingsPage(),
             ),
-          ),
-          row(
-            Icons.category_outlined,
-            t.categoriesProduct,
-            t.navProducts,
-            CategoriesPage(
-              path: 'products/categories',
-              title: t.categoriesProduct,
+            if (staffSettingsOk)
+              row(
+                Icons.admin_panel_settings_outlined,
+                t.settingsStaff,
+                t.settingsStaffSub,
+                const StaffSettingsPage(),
+              ),
+            row(
+              Icons.receipt_long_outlined,
+              t.settingsLayout,
+              t.settingsLayoutSub,
+              const LayoutSettingsPage(),
             ),
-          ),
-          row(
-            Icons.category_outlined,
-            t.categoriesExpense,
-            t.navExpenses,
-            CategoriesPage(
-              path: 'ledger/expenses/categories',
-              title: t.categoriesExpense,
+            row(
+              Icons.notifications_active_outlined,
+              t.settingsNotifications,
+              t.settingsNotificationsSub,
+              const NotificationSettingsPage(),
             ),
+            row(
+              Icons.category_outlined,
+              t.settingsCategories,
+              t.settingsCategoriesSub,
+              const CategoriesHubPage(),
+            ),
+            row(
+              Icons.card_giftcard_outlined,
+              t.settingsReferrals,
+              t.settingsReferralsSub,
+              const ReferralsPage(),
+            ),
+            row(
+              Icons.public_rounded,
+              t.settingsSharedWeb,
+              t.settingsSharedWebSub,
+              const PlanGate(
+                feature: PlanFeature.sharedWeb,
+                pushed: true,
+                child: SharedWebPage(),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+          ],
+          Text(
+            t.settingsAppOnly,
+            style: AppTextStyles.label.copyWith(color: AppColors.inkMuted),
           ),
+          const SizedBox(height: AppSpacing.sm),
           row(
-            Icons.card_giftcard_outlined,
-            t.settingsReferrals,
-            t.settingsReferralsSub,
-            const ReferralsPage(),
+            Icons.lock_outline_rounded,
+            t.settingsSecurity,
+            t.settingsSecuritySub,
+            const SecuritySettingsPage(),
           ),
-          row(
-            Icons.public_rounded,
-            t.settingsSharedWeb,
-            t.settingsSharedWebSub,
-            const SharedWebPage(),
-          ),
-          const SizedBox(height: AppSpacing.lg),
+          row(Icons.palette_outlined, t.settingsAppearance, switch (mode) {
+            ThemeMode.light => t.themeLight,
+            ThemeMode.dark => t.themeDark,
+            ThemeMode.system => t.themeSystem,
+          }, const AppearancePage()),
+          const SizedBox(height: AppSpacing.sm),
           Text(t.language, style: AppTextStyles.section),
           const SizedBox(height: AppSpacing.md),
           const LanguageSwitcher(),

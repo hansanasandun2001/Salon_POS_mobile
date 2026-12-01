@@ -4,6 +4,7 @@ import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/auth/session.dart';
 import 'package:pos/core/router/app_redirect.dart';
 import 'package:pos/modules/salon/salon_module.dart';
+import 'package:pos/platform/shell/shell_nav.dart';
 
 void main() {
   const salon = SalonModule();
@@ -48,6 +49,23 @@ void main() {
       ),
       isNull,
     );
+  });
+
+  test('start-up not finished: every page waits on the splash', () {
+    const o = AsyncData<Session?>(owner);
+    for (final loc in ['/', SalonModule.dashboardPath, AppPaths.login]) {
+      expect(
+        computeRedirect(
+          session: o,
+          location: loc,
+          module: salon,
+          perms: Permissions(owner),
+          splashDone: false,
+        ),
+        AppPaths.splash,
+        reason: loc,
+      );
+    }
   });
 
   test('loading → splash', () {
@@ -99,5 +117,44 @@ void main() {
     expect(run(AppPaths.unlock, locked: true), isNull);
     // Unlocked: leaving the unlock screen goes home.
     expect(run(AppPaths.unlock, locked: false), SalonModule.dashboardPath);
+  });
+
+  group('always lands on the Dashboard', () {
+    const noPerms = Session(role: UserRole.staff); // staff with no keys at all
+    final users = {'owner': owner, 'staff': staff, 'no-permission staff': noPerms};
+
+    for (final e in users.entries) {
+      final s = AsyncData<Session?>(e.value);
+      test('${e.key}: login -> dashboard', () {
+        expect(go(s, AppPaths.login), SalonModule.dashboardPath);
+      });
+      test('${e.key}: cold start while logged in -> dashboard', () {
+        expect(go(s, AppPaths.splash), SalonModule.dashboardPath);
+        expect(go(s, '/'), SalonModule.dashboardPath);
+      });
+      test('${e.key}: unlock -> dashboard', () {
+        final r = computeRedirect(
+          session: s,
+          location: AppPaths.unlock,
+          module: salon,
+          perms: Permissions(e.value),
+          locked: false,
+        );
+        expect(r, SalonModule.dashboardPath);
+      });
+      test('${e.key}: logout from More, then login -> dashboard', () {
+        // 1. Logged in on More, user logs out: must go to login.
+        const out = AsyncData<Session?>(null);
+        expect(go(out, AppPaths.more), AppPaths.login);
+        // 2. Logging in again from the login screen: Dashboard, not More.
+        expect(go(s, AppPaths.login), SalonModule.dashboardPath);
+      });
+    }
+
+    test('homePath is never More for a salon user', () {
+      for (final u in users.values) {
+        expect(homePath(salon, Permissions(u)), isNot(AppPaths.more));
+      }
+    });
   });
 }

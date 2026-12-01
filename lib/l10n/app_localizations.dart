@@ -385,7 +385,7 @@ abstract class AppLocalizations {
   /// No description provided for @languagePickerSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'You can change this later on the login screen.'**
+  /// **'You can change this later in Settings.'**
   String get languagePickerSubtitle;
 
   /// No description provided for @dashToday.
@@ -1735,7 +1735,7 @@ abstract class AppLocalizations {
   /// No description provided for @coGrandTotal.
   ///
   /// In en, this message translates to:
-  /// **'Total to pay'**
+  /// **'Grand Total'**
   String get coGrandTotal;
 
   /// No description provided for @coPayment.
@@ -1771,7 +1771,7 @@ abstract class AppLocalizations {
   /// No description provided for @coComplete.
   ///
   /// In en, this message translates to:
-  /// **'Complete sale'**
+  /// **'Complete Checkout'**
   String get coComplete;
 
   /// No description provided for @coFullRequired.
@@ -2029,61 +2029,61 @@ abstract class AppLocalizations {
   /// No description provided for @settingsGeneral.
   ///
   /// In en, this message translates to:
-  /// **'Business profile'**
+  /// **'General Settings'**
   String get settingsGeneral;
 
   /// No description provided for @settingsGeneralSub.
   ///
   /// In en, this message translates to:
-  /// **'Name, contact, hours'**
+  /// **'Salon profile, operating hours, currency, tax rates, and regional format.'**
   String get settingsGeneralSub;
 
   /// No description provided for @settingsCategories.
   ///
   /// In en, this message translates to:
-  /// **'Categories'**
+  /// **'Category Settings'**
   String get settingsCategories;
 
   /// No description provided for @settingsCategoriesSub.
   ///
   /// In en, this message translates to:
-  /// **'Services, products, expenses'**
+  /// **'Manage product categories and salon service categories, classifications, and active states.'**
   String get settingsCategoriesSub;
 
   /// No description provided for @settingsReferrals.
   ///
   /// In en, this message translates to:
-  /// **'Referrals'**
+  /// **'Referrals & Rewards'**
   String get settingsReferrals;
 
   /// No description provided for @settingsReferralsSub.
   ///
   /// In en, this message translates to:
-  /// **'Invite other salons'**
+  /// **'Share your referral code, invite fellow salons, and earn free monthly subscriptions.'**
   String get settingsReferralsSub;
 
   /// No description provided for @settingsLanguageSub.
   ///
   /// In en, this message translates to:
-  /// **'App language'**
+  /// **'App language on this phone.'**
   String get settingsLanguageSub;
 
   /// No description provided for @settingsSalonName.
   ///
   /// In en, this message translates to:
-  /// **'Business name'**
+  /// **'Salon Business Name'**
   String get settingsSalonName;
 
   /// No description provided for @settingsAddress.
   ///
   /// In en, this message translates to:
-  /// **'Address'**
+  /// **'Physical Address / Branch'**
   String get settingsAddress;
 
   /// No description provided for @settingsTaxRate.
   ///
   /// In en, this message translates to:
-  /// **'Tax rate (%)'**
+  /// **'Default Service Tax (%)'**
   String get settingsTaxRate;
 
   /// No description provided for @settingsTaxNote.
@@ -2095,13 +2095,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsOpening.
   ///
   /// In en, this message translates to:
-  /// **'Opening time'**
+  /// **'Standard Opening Time'**
   String get settingsOpening;
 
   /// No description provided for @settingsClosing.
   ///
   /// In en, this message translates to:
-  /// **'Closing time'**
+  /// **'Standard Closing Time'**
   String get settingsClosing;
 
   /// No description provided for @settingsNotAllowed.
@@ -2317,13 +2317,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsSharedWeb.
   ///
   /// In en, this message translates to:
-  /// **'Shared web page'**
+  /// **'Shared Web'**
   String get settingsSharedWeb;
 
   /// No description provided for @settingsSharedWebSub.
   ///
   /// In en, this message translates to:
-  /// **'Public booking page for customers'**
+  /// **'Public salon booking website, custom slug, brand theme, booking rules, and social SEO.'**
   String get settingsSharedWebSub;
 
   /// No description provided for @sharedWebPublished.
@@ -2493,6 +2493,1206 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share PDF'**
   String get coSharePdf;
+
+  /// No description provided for @coWalkIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk-in'**
+  String get coWalkIn;
+
+  /// No description provided for @coFromAppointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment'**
+  String get coFromAppointment;
+
+  /// No description provided for @coCategoryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get coCategoryAll;
+
+  /// No description provided for @coCashFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash Full'**
+  String get coCashFull;
+
+  /// No description provided for @coCardFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Card Full'**
+  String get coCardFull;
+
+  /// No description provided for @errScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This part could not be shown'**
+  String get errScreenTitle;
+
+  /// No description provided for @errScreenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Go back and try again.'**
+  String get errScreenBody;
+
+  /// No description provided for @limitStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff Limit'**
+  String get limitStaff;
+
+  /// No description provided for @limitServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get limitServices;
+
+  /// No description provided for @limitProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get limitProducts;
+
+  /// No description provided for @planLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Package upgrade needed'**
+  String get planLockedTitle;
+
+  /// No description provided for @planLockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current package does not include this feature.'**
+  String get planLockedBody;
+
+  /// No description provided for @planUpgradeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade Package'**
+  String get planUpgradeButton;
+
+  /// No description provided for @settingsStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff Settings'**
+  String get settingsStaff;
+
+  /// No description provided for @settingsStaffSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff role permissions, POS checkout access, login policies, and shift rules.'**
+  String get settingsStaffSub;
+
+  /// No description provided for @settingsLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Layout Settings'**
+  String get settingsLayout;
+
+  /// No description provided for @settingsLayoutSub.
+  ///
+  /// In en, this message translates to:
+  /// **'POS receipt templates, invoice branding, compact views, and print layouts.'**
+  String get settingsLayoutSub;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Settings'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsNotificationsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS reminders, automated booking confirmations, customer alerts, and email notifications.'**
+  String get settingsNotificationsSub;
+
+  /// No description provided for @settingsSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get settingsSecurity;
+
+  /// No description provided for @settingsSecuritySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric login and auto-lock time on this phone.'**
+  String get settingsSecuritySub;
+
+  /// No description provided for @settingsResetDefaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Defaults'**
+  String get settingsResetDefaults;
+
+  /// No description provided for @settingsResetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset these settings to the defaults? Your current values will be replaced.'**
+  String get settingsResetConfirm;
+
+  /// No description provided for @layoutSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Layout Settings'**
+  String get layoutSave;
+
+  /// No description provided for @layoutTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice template'**
+  String get layoutTemplate;
+
+  /// No description provided for @templateModern.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern'**
+  String get templateModern;
+
+  /// No description provided for @templateThermal.
+  ///
+  /// In en, this message translates to:
+  /// **'Thermal'**
+  String get templateThermal;
+
+  /// No description provided for @templateLuxury.
+  ///
+  /// In en, this message translates to:
+  /// **'Luxury'**
+  String get templateLuxury;
+
+  /// No description provided for @layoutCompact.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact Table Rows'**
+  String get layoutCompact;
+
+  /// No description provided for @layoutShowLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Print Salon Logo on Top of Invoice'**
+  String get layoutShowLogo;
+
+  /// No description provided for @layoutShowStylist.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Assigned Stylist Name on Customer Receipt'**
+  String get layoutShowStylist;
+
+  /// No description provided for @layoutShowDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Display Duration on Receipt Line Items'**
+  String get layoutShowDuration;
+
+  /// No description provided for @layoutHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt Top Header Note'**
+  String get layoutHeader;
+
+  /// No description provided for @layoutFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt Footer Disclaimer / Social Handles'**
+  String get layoutFooter;
+
+  /// No description provided for @nsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Notification Settings'**
+  String get nsSave;
+
+  /// No description provided for @nsInAppSection.
+  ///
+  /// In en, this message translates to:
+  /// **'In-app notifications'**
+  String get nsInAppSection;
+
+  /// No description provided for @nsInAppAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get nsInAppAppointments;
+
+  /// No description provided for @nsInAppLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get nsInAppLowStock;
+
+  /// No description provided for @nsInAppPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get nsInAppPayments;
+
+  /// No description provided for @nsCustomerSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer messages'**
+  String get nsCustomerSection;
+
+  /// No description provided for @nsBookingSms.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Booking Confirmation SMS'**
+  String get nsBookingSms;
+
+  /// No description provided for @nsReminderSms.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Appointment Reminder SMS'**
+  String get nsReminderSms;
+
+  /// No description provided for @nsReminderTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder Timing'**
+  String get nsReminderTiming;
+
+  /// No description provided for @nsHoursBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{h} hour(s) before'**
+  String nsHoursBefore(int h);
+
+  /// No description provided for @nsWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable WhatsApp Direct Share Links'**
+  String get nsWhatsapp;
+
+  /// No description provided for @nsEmailSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get nsEmailSection;
+
+  /// No description provided for @nsLowStockEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Stock Product Alert Emails'**
+  String get nsLowStockEmail;
+
+  /// No description provided for @nsManagerEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Manager Notification Email'**
+  String get nsManagerEmail;
+
+  /// No description provided for @ssRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff Roles'**
+  String get ssRoles;
+
+  /// No description provided for @ssMatrix.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission Matrix'**
+  String get ssMatrix;
+
+  /// No description provided for @ssPolicies.
+  ///
+  /// In en, this message translates to:
+  /// **'Login & Shift Policies'**
+  String get ssPolicies;
+
+  /// No description provided for @roleAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Role'**
+  String get roleAdd;
+
+  /// No description provided for @roleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Role'**
+  String get roleEdit;
+
+  /// No description provided for @roleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Role name'**
+  String get roleName;
+
+  /// No description provided for @roleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get roleDescription;
+
+  /// No description provided for @roleDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this role? Staff using it may lose access.'**
+  String get roleDeleteConfirm;
+
+  /// No description provided for @roleNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No roles yet'**
+  String get roleNone;
+
+  /// No description provided for @roleBuiltIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in'**
+  String get roleBuiltIn;
+
+  /// No description provided for @ssPickRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a role'**
+  String get ssPickRole;
+
+  /// No description provided for @ssSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get ssSelectAll;
+
+  /// No description provided for @ssDeselectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Deselect all'**
+  String get ssDeselectAll;
+
+  /// No description provided for @ssSavePermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Save permissions'**
+  String get ssSavePermissions;
+
+  /// No description provided for @pgAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get pgAppointments;
+
+  /// No description provided for @pgPos.
+  ///
+  /// In en, this message translates to:
+  /// **'POS & Checkout'**
+  String get pgPos;
+
+  /// No description provided for @pgInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory & Services'**
+  String get pgInventory;
+
+  /// No description provided for @pgCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers & Financials'**
+  String get pgCustomers;
+
+  /// No description provided for @permViewAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'View appointments'**
+  String get permViewAppointments;
+
+  /// No description provided for @permCreateAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Create appointments'**
+  String get permCreateAppointments;
+
+  /// No description provided for @permEditCancelAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit / cancel appointments'**
+  String get permEditCancelAppointments;
+
+  /// No description provided for @permCheckoutAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Check out appointments'**
+  String get permCheckoutAppointments;
+
+  /// No description provided for @permAccessPosCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Access POS checkout'**
+  String get permAccessPosCheckout;
+
+  /// No description provided for @permApplyDiscounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply discounts'**
+  String get permApplyDiscounts;
+
+  /// No description provided for @permProcessRefunds.
+  ///
+  /// In en, this message translates to:
+  /// **'Process refunds'**
+  String get permProcessRefunds;
+
+  /// No description provided for @permReprintReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Reprint receipts'**
+  String get permReprintReceipts;
+
+  /// No description provided for @permViewProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'View products'**
+  String get permViewProducts;
+
+  /// No description provided for @permManageInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage inventory'**
+  String get permManageInventory;
+
+  /// No description provided for @permManageServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage services'**
+  String get permManageServices;
+
+  /// No description provided for @permViewCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'View customers'**
+  String get permViewCustomers;
+
+  /// No description provided for @permManageCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage customers'**
+  String get permManageCustomers;
+
+  /// No description provided for @permViewFinancialLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'View financial ledger'**
+  String get permViewFinancialLedger;
+
+  /// No description provided for @permManageStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage staff & settings'**
+  String get permManageStaff;
+
+  /// No description provided for @ssPoliciesLocalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These policies are saved on this phone only. They are not enforced yet.'**
+  String get ssPoliciesLocalNote;
+
+  /// No description provided for @ssPoliciesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the web: these are reminders for your team.'**
+  String get ssPoliciesHint;
+
+  /// No description provided for @polRequirePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Require Staff PIN for Checkout Transactions'**
+  String get polRequirePin;
+
+  /// No description provided for @polAutoLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-logout after idle (minutes)'**
+  String get polAutoLogout;
+
+  /// No description provided for @polWorkingHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Restrict login to working hours'**
+  String get polWorkingHours;
+
+  /// No description provided for @polOwnBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff can only view own bookings'**
+  String get polOwnBookings;
+
+  /// No description provided for @polAutoAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-assign walk-ins'**
+  String get polAutoAssign;
+
+  /// No description provided for @polEnforceBreaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Enforce break schedule'**
+  String get polEnforceBreaks;
+
+  /// No description provided for @polBreakMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandatory break duration (minutes)'**
+  String get polBreakMinutes;
+
+  /// No description provided for @polSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Staff Policies'**
+  String get polSave;
+
+  /// No description provided for @secIdleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-lock after idle'**
+  String get secIdleTitle;
+
+  /// No description provided for @secMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{m} minutes'**
+  String secMinutes(int m);
+
+  /// No description provided for @secIdleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'With biometric login on the app locks; otherwise you are signed out.'**
+  String get secIdleHint;
+
+  /// No description provided for @logoUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload logo'**
+  String get logoUpload;
+
+  /// No description provided for @logoRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove logo'**
+  String get logoRemove;
+
+  /// No description provided for @logoRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the salon logo?'**
+  String get logoRemoveConfirm;
+
+  /// No description provided for @logoInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a PNG, JPG, WEBP or GIF image up to 5 MB.'**
+  String get logoInvalid;
+
+  /// No description provided for @notifClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get notifClearAll;
+
+  /// No description provided for @notifClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all notifications?'**
+  String get notifClearConfirm;
+
+  /// No description provided for @notifView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get notifView;
+
+  /// No description provided for @platformMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled maintenance is in progress.'**
+  String get platformMaintenance;
+
+  /// No description provided for @shareCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareCatalog;
+
+  /// No description provided for @shareCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get shareCopied;
+
+  /// No description provided for @shareNoSlug.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up Shared Web in Settings first.'**
+  String get shareNoSlug;
+
+  /// No description provided for @commonView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get commonView;
+
+  /// No description provided for @coWalkInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk-in Customer'**
+  String get coWalkInTitle;
+
+  /// No description provided for @coWalkInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'New sale without an appointment.'**
+  String get coWalkInBody;
+
+  /// No description provided for @coLoadAppointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Load Appointment'**
+  String get coLoadAppointment;
+
+  /// No description provided for @coApptLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment loaded'**
+  String get coApptLoaded;
+
+  /// No description provided for @coSearchProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Search products or SKU'**
+  String get coSearchProducts;
+
+  /// No description provided for @coSearchServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Search services'**
+  String get coSearchServices;
+
+  /// No description provided for @coSku.
+  ///
+  /// In en, this message translates to:
+  /// **'SKU: {sku}'**
+  String coSku(Object sku);
+
+  /// No description provided for @coAddToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Add'**
+  String get coAddToCart;
+
+  /// No description provided for @coShowMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get coShowMore;
+
+  /// No description provided for @coCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart'**
+  String get coCart;
+
+  /// No description provided for @coCartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The cart is empty. Add products or services above.'**
+  String get coCartEmpty;
+
+  /// No description provided for @coCustomerDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer Details'**
+  String get coCustomerDetails;
+
+  /// No description provided for @coClientName.
+  ///
+  /// In en, this message translates to:
+  /// **'Client name (optional)'**
+  String get coClientName;
+
+  /// No description provided for @coWhatsAppPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone (for WhatsApp receipt)'**
+  String get coWhatsAppPhone;
+
+  /// No description provided for @coBillingBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing Breakdown'**
+  String get coBillingBreakdown;
+
+  /// No description provided for @coPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get coPayments;
+
+  /// No description provided for @coPaymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get coPaymentMethod;
+
+  /// No description provided for @coTotalPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Total paid'**
+  String get coTotalPaid;
+
+  /// No description provided for @coResetPos.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset POS'**
+  String get coResetPos;
+
+  /// No description provided for @coResetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the cart and start a new sale?'**
+  String get coResetConfirm;
+
+  /// No description provided for @coNoProductsInCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No retail products available in this category.'**
+  String get coNoProductsInCategory;
+
+  /// No description provided for @coNoServicesMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No services found matching \"{q}\".'**
+  String coNoServicesMatch(Object q);
+
+  /// No description provided for @coNoProductsMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No retail products found matching \"{q}\".'**
+  String coNoProductsMatch(Object q);
+
+  /// No description provided for @coAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added: {name}'**
+  String coAdded(Object name);
+
+  /// No description provided for @coMethodCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get coMethodCash;
+
+  /// No description provided for @coMethodCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit/Debit Card'**
+  String get coMethodCard;
+
+  /// No description provided for @coMethodBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank Transfer'**
+  String get coMethodBank;
+
+  /// No description provided for @coMethodDigital.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital/QR'**
+  String get coMethodDigital;
+
+  /// No description provided for @gsTabProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Salon Profile'**
+  String get gsTabProfile;
+
+  /// No description provided for @gsTabFinancial.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial & Regional'**
+  String get gsTabFinancial;
+
+  /// No description provided for @gsTabOperations.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Operations'**
+  String get gsTabOperations;
+
+  /// No description provided for @gsPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Official Phone Number'**
+  String get gsPhone;
+
+  /// No description provided for @gsEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Email'**
+  String get gsEmail;
+
+  /// No description provided for @settingsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings Saved!'**
+  String get settingsSaved;
+
+  /// No description provided for @gsLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Salon Logo'**
+  String get gsLogo;
+
+  /// No description provided for @logoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'PNG, JPG, WEBP or GIF, max 5 MB.'**
+  String get logoHint;
+
+  /// No description provided for @logoUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo uploaded'**
+  String get logoUploaded;
+
+  /// No description provided for @logoRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo removed'**
+  String get logoRemoved;
+
+  /// No description provided for @gsLanguageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Also changes the app language on this phone.'**
+  String get gsLanguageNote;
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// No description provided for @settingsAppearanceSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Light, dark, or follow the phone.'**
+  String get settingsAppearanceSub;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @settingsAppOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone'**
+  String get settingsAppOnly;
+
+  /// No description provided for @commonFixErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fix the marked fields.'**
+  String get commonFixErrors;
+
+  /// No description provided for @catTabProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get catTabProduct;
+
+  /// No description provided for @catTabService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get catTabService;
+
+  /// No description provided for @catTabExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get catTabExpense;
+
+  /// No description provided for @categoryItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} items'**
+  String categoryItems(Object n);
+
+  /// No description provided for @refShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Your Code'**
+  String get refShareTitle;
+
+  /// No description provided for @refCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Code'**
+  String get refCopy;
+
+  /// No description provided for @refCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get refCopied;
+
+  /// No description provided for @refWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite via WhatsApp'**
+  String get refWhatsApp;
+
+  /// No description provided for @refInviteText.
+  ///
+  /// In en, this message translates to:
+  /// **'Join Salora, the salon POS I use. Register with my referral code {code} and we both get rewarded. {link}'**
+  String refInviteText(Object code, Object link);
+
+  /// No description provided for @refTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Referrals'**
+  String get refTotal;
+
+  /// No description provided for @refSuccessful.
+  ///
+  /// In en, this message translates to:
+  /// **'Successful Activations'**
+  String get refSuccessful;
+
+  /// No description provided for @refRewards.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewards Earned'**
+  String get refRewards;
+
+  /// No description provided for @refHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How the Referral Program Works'**
+  String get refHowTitle;
+
+  /// No description provided for @refStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Your Code'**
+  String get refStep1;
+
+  /// No description provided for @refStep1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your referral code to other salon owners.'**
+  String get refStep1Body;
+
+  /// No description provided for @refStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'They Register'**
+  String get refStep2;
+
+  /// No description provided for @refStep2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'They sign up for Salora using your code.'**
+  String get refStep2Body;
+
+  /// No description provided for @refStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Both Get Rewarded'**
+  String get refStep3;
+
+  /// No description provided for @refStep3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'When their account is activated, you both earn free subscription time.'**
+  String get refStep3Body;
+
+  /// No description provided for @refHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Referred Salons History'**
+  String get refHistory;
+
+  /// No description provided for @refNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No Referrals Yet'**
+  String get refNoneYet;
+
+  /// No description provided for @sharedWebSeoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SEO title'**
+  String get sharedWebSeoTitle;
+
+  /// No description provided for @sharedWebSeoDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'SEO description'**
+  String get sharedWebSeoDesc;
+
+  /// No description provided for @errorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server had a problem (error {code}). Please try again later.'**
+  String errorServer(Object code);
+
+  /// No description provided for @roleStaffCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} staff'**
+  String roleStaffCount(Object n);
+
+  /// No description provided for @loginForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account does not have permission to access the portal. Please contact your salon owner.'**
+  String get loginForbidden;
+
+  /// No description provided for @loginTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many login attempts. Please wait a moment and try again.'**
+  String get loginTooMany;
+
+  /// No description provided for @sessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again.'**
+  String get sessionExpired;
+
+  /// No description provided for @bioNotSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'No fingerprint or face is set up on this phone. Add one in the phone\'s Settings to use biometric login.'**
+  String get bioNotSetUp;
+
+  /// No description provided for @navApptShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Appt'**
+  String get navApptShort;
+
+  /// No description provided for @navPosShort.
+  ///
+  /// In en, this message translates to:
+  /// **'POS'**
+  String get navPosShort;
+
+  /// No description provided for @resetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get resetTitle;
+
+  /// No description provided for @resetStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n} of 3'**
+  String resetStep(Object n);
+
+  /// No description provided for @resetEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your account e-mail. We will send a 6-digit code.'**
+  String get resetEmailHint;
+
+  /// No description provided for @resetCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code sent to {email}.'**
+  String resetCodeHint(Object email);
+
+  /// No description provided for @resetCode.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get resetCode;
+
+  /// No description provided for @resetCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6 digits.'**
+  String get resetCodeInvalid;
+
+  /// No description provided for @resetResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get resetResend;
+
+  /// No description provided for @resetResendIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend in {s}s'**
+  String resetResendIn(Object s);
+
+  /// No description provided for @resetResent.
+  ///
+  /// In en, this message translates to:
+  /// **'A new code was sent.'**
+  String get resetResent;
+
+  /// No description provided for @resetNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get resetNewPassword;
+
+  /// No description provided for @resetConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get resetConfirmPassword;
+
+  /// No description provided for @resetPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters.'**
+  String get resetPasswordShort;
+
+  /// No description provided for @resetPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords do not match.'**
+  String get resetPasswordMismatch;
+
+  /// No description provided for @resetContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get resetContinue;
+
+  /// No description provided for @resetSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save new password'**
+  String get resetSave;
+
+  /// No description provided for @resetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed. Sign in with the new password.'**
+  String get resetDone;
+
+  /// No description provided for @errorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is slow to answer. Please try again in a moment.'**
+  String get errorTimeout;
 }
 
 class _AppLocalizationsDelegate

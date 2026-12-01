@@ -4,6 +4,7 @@ import 'app_colors.dart';
 
 /// Typography tokens from docs/DESIGN.md §1. Minimum size is 12 sp.
 /// Inter has no Sinhala/Tamil glyphs, so Noto fonts are the fallback.
+/// Getters (not finals) so the text colour follows light / dark mode.
 class AppTextStyles {
   const AppTextStyles._();
 
@@ -21,10 +22,10 @@ class AppTextStyles {
     );
   }
 
-  static final TextStyle display = _style(28, FontWeight.w700, 34);
-  static final TextStyle title = _style(22, FontWeight.w700, 28);
-  static final TextStyle section = _style(18, FontWeight.w600, 24);
-  static final TextStyle body = _style(16, FontWeight.w400, 22);
-  static final TextStyle bodySmall = _style(14, FontWeight.w400, 20);
-  static final TextStyle label = _style(12, FontWeight.w500, 16);
+  static TextStyle get display => _style(28, FontWeight.w700, 34);
+  static TextStyle get title => _style(22, FontWeight.w700, 28);
+  static TextStyle get section => _style(18, FontWeight.w600, 24);
+  static TextStyle get body => _style(16, FontWeight.w400, 22);
+  static TextStyle get bodySmall => _style(14, FontWeight.w400, 20);
+  static TextStyle get label => _style(12, FontWeight.w500, 16);
 }

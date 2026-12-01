@@ -31,6 +31,7 @@ class ApiException implements Exception {
     required this.message,
     this.statusCode,
     this.fieldErrors = const {},
+    this.hasDetail = false,
   });
 
   final ApiErrorType type;
@@ -41,6 +42,9 @@ class ApiException implements Exception {
 
   /// field name → message, when the backend reports per-field errors.
   final Map<String, String> fieldErrors;
+
+  /// True when [message] came from the backend (not our fallback text).
+  final bool hasDetail;
 
   bool get isOffline =>
       type == ApiErrorType.network || type == ApiErrorType.timeout;
@@ -100,6 +104,7 @@ class ApiException implements Exception {
       message:
           parsed.message ?? 'Request failed${code == null ? '' : ' ($code)'}.',
       fieldErrors: parsed.fields,
+      hasDetail: parsed.message != null,
     );
   }
 

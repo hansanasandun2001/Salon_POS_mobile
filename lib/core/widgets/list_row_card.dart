@@ -64,7 +64,7 @@ class ListRowCard extends StatelessWidget {
             ],
             if (showChevron && onTap != null) ...[
               const SizedBox(width: AppSpacing.xs),
-              const Icon(
+              Icon(
                 Icons.chevron_right_rounded,
                 size: AppSizes.icon,
                 color: AppColors.inkMuted,

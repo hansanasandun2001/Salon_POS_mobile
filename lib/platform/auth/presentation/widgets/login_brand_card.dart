@@ -27,7 +27,7 @@ class LoginBrandCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           Text(
             AppLocalizations.of(context).brandTagline,
-            style: AppTextStyles.bodySmall.copyWith(color: AppColors.surface),
+            style: AppTextStyles.bodySmall.copyWith(color: AppColors.onBrand),
           ),
         ],
       ),

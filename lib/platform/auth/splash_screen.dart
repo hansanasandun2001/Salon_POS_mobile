@@ -70,7 +70,7 @@ class _SplashScreenState extends State<SplashScreen>
                       l10n.brandTagline,
                       textAlign: TextAlign.center,
                       style: AppTextStyles.body.copyWith(
-                        color: AppColors.surface,
+                        color: AppColors.onBrand,
                       ),
                     ),
                   ],

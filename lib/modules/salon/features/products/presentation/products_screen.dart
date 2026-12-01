@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pos/modules/salon/shared/share_catalog_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/theme/app_spacing.dart';
@@ -57,8 +58,8 @@ class ProductsScreen extends ConsumerWidget {
     }) async {
       try {
         await action();
-        if (deleted && context.mounted) {
-          AppSnack.success(context, t.commonDeleted);
+        if (context.mounted) {
+          AppSnack.success(context, deleted ? t.commonDeleted : t.commonSaved);
         }
         notifier.refresh();
       } catch (e) {
@@ -114,6 +115,7 @@ class ProductsScreen extends ConsumerWidget {
           padding: const EdgeInsets.only(bottom: AppSpacing.sm),
           child: Column(
             children: [
+              const ShareCatalogButton(kind: 'products'),
               StatStrip(
                 boxes: stats == null
                     ? null
@@ -171,7 +173,10 @@ class ProductsScreen extends ConsumerWidget {
                     if (p.sku.isNotEmpty)
                       DisplayRow(label: t.productSku, value: p.sku),
                     if (p.category.isNotEmpty)
-                      DisplayRow(label: t.commonCategory, value: categoryName(p.category)),
+                      DisplayRow(
+                        label: t.commonCategory,
+                        value: categoryName(p.category),
+                      ),
                     if (p.brand.isNotEmpty)
                       DisplayRow(label: t.productBrand, value: p.brand),
                     DisplayRow(

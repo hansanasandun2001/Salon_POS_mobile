@@ -197,7 +197,7 @@ Hi team. We tested the live API with a real login. Everything we need works. The
 4. GET /salon/customers/{id}/history returns camelCase while the appointment list is snake_case (see 2). Customer list returns serviceHistory: [] always - is it unused?
 5. Staff "role" in GET /salon/staff is free text ("senior hair stylist") but GET /salon/staff/roles has values like "admin". Which value must POST/PUT staff send as role?
 6. Unknown query values: dashboard charts return 422 for period=week / last_7_days; we use from/to and it works. Please list the allowed period values.
-0. URGENT BUG: POST /api/v1/auth/refresh with a VALID refresh_token returns 500 Internal Server Error (a bad token gives 401, an empty body 422). Access tokens last 1 hour, so after 1 hour the app cannot renew and the user is kicked to login. Please fix.
+0. (FIXED 2026-12-01: refresh now returns 200) URGENT BUG: POST /api/v1/auth/refresh with a VALID refresh_token returns 500 Internal Server Error (a bad token gives 401, an empty body 422). Access tokens last 1 hour, so after 1 hour the app cannot renew and the user is kicked to login. Please fix.
 0b. URGENT BUG: POST /api/v1/salon/appointments returns 500 Internal Server Error for a valid body (customer_name, customer_phone, appointment_date, start_time "10:00:00", services[{service_id,name,unit_price,duration_minutes,quantity}], with or without assigned_staff_id). The app cannot create bookings until this is fixed.
 0c. Dashboard "today" looks like UTC: an invoice made at 22:03 UTC on 29 Nov (03:33 on 30 Nov in Sri Lanka) is not in "today" payment-types for 30 Nov. Please use the salon time_zone (Asia/Colombo) for today/week/month.
 0d. Dashboard top-services counts appointments, not invoiced services (our walk-in sale of "Aromatherapy Full Body Massage" does not show). Is that intended?
@@ -219,3 +219,42 @@ Hi team. A few more things for the mobile app:
 7. Logo upload: max file size and allowed types.
 ```
 
+
+### Part 5 - new (2026-12-01, web parity Dec 2026)
+```
+Hi team. The web now uses these endpoints; the mobile app calls them too. Please confirm each exists on the LIVE server (the web swallows errors, so we could not tell):
+
+1. Notifications: DELETE /salon/notifications/{id}, DELETE /salon/notifications/clear, GET/PUT /salon/notifications/preferences, POST /salon/notifications/preferences/reset.
+2. Receipt layout: GET/PUT /salon/settings/layout. Does GET /salon/invoices/{id}/pdf?template=modern|thermal|luxury also use the saved layout (header, footer, logo, compact, show stylist, show duration)? Please also return the stylist name and line duration in the invoice JSON so the app can show them.
+3. Staff roles: PUT /salon/staff/roles/{id} with {permissions:{...}}. For default roles (id starts "default-") is {id} the right URL key? Can default roles be edited?
+4. Push notifications (FCM): POST/DELETE /salon/notifications/device-token {token, platform:"android"}. Is it live? (The app does NOT register a token yet.)
+5. Platform config: GET /api/v1/super-admin/public/platform-config - confirm it is public and live.
+6. Logo: POST /salon/settings/logo returns {logo_url}: is it relative (/uploads/...)? The app prefixes the API host.
+7. Plan features: please send the exact strings in packages features[] (the app matches web keywords: appointment, pos/terminal/checkout, service, product/inventory, customer/client, staff & stylist, role-based security / permissions matrix / staff role, ledger/income/expense, shared web).
+8. Still open from before: POST /auth/refresh returns 500; POST /salon/appointments returned 500 (re-test).
+```
+Re-tested 2026-12-01 (live): items 1, 2 (layout GET/PUT), 3 (roles PUT), 5 (platform-config), 6 (logo_url is relative `/uploads/...`) all work. Item 8: **both FIXED** (refresh 200, appointment create 201 and now returns `total_amount`).
+
+### Part 6 - live test 2026-12-01 (master fix task)
+```
+Hi team. We tested every Settings option of the mobile app against the live server. Most things work. Real problems:
+
+1. BUG: DELETE /api/v1/salon/staff/roles/{id} returns 500 (empty body) for a custom role with 0 staff
+   (id 09ee7ac9-e736-4bf2-b57c-945289453017, "QA Test Role", created by our test). Please fix and delete that role
+   (we set it to inactive). POST and PUT on roles work.
+2. BUG: uploaded logos disappear. settings/general had logo_url /uploads/salon_logos/logo_..._6504dffc18.png but
+   GET {host}/uploads/... returned 404. A fresh upload is served right away, so files are probably stored on the
+   App Service's local disk and lost on restart/redeploy. Please store uploads in Azure Blob Storage (or similar).
+   (Our test uploaded and then removed a logo, so logo_url is now null; please upload the real logo again.)
+3. Logo types: the server allows .gif .jpeg .jpg .png .webp. The web says SVG is allowed too. Which is right?
+   The app follows the server (no SVG).
+4. Currency / time zone are stored as codes ("LKR", "Asia/Colombo") but the web saves the labels
+   ("LKR (Rs.)", "Asia/Colombo (GMT+5:30)"). Please accept / return one format. The app sends the codes.
+5. Plan limit: POST /salon/staff returns 403 "Plan limit reached: ... allows up to 10 staff members" for this salon,
+   so we could not create a test staff login. Please give us a staff test account with few permissions
+   (e.g. only viewAppointments + accessPosCheckout) for QA.
+6. Dashboard summary "payments" is money (2200.0, same as revenue) but the web shows it as "Total Count".
+   Is there a payment COUNT field? (asked before, Part 1 item 9)
+7. Password reset: POST /auth/password-reset/initiate works (same answer for unknown e-mails - good). Please confirm
+   the OTP e-mail is really sent on production (we did not test with a real inbox).
+```

@@ -321,7 +321,7 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
           ),
           _section(
             'LoadingView',
-            const SizedBox(
+            SizedBox(
               height: 220,
               child: DecoratedBox(
                 decoration: BoxDecoration(color: AppColors.paper),

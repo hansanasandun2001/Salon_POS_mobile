@@ -19,7 +19,7 @@ class StatusChip extends StatelessWidget {
       StatusKind.success => (AppColors.success, AppColors.successBg),
       StatusKind.warning => (AppColors.warning, AppColors.warningBg),
       StatusKind.error => (AppColors.error, AppColors.errorBg),
-      StatusKind.neutral => (AppColors.plum, AppColors.petal),
+      StatusKind.neutral => (AppColors.onPetal, AppColors.petal),
     };
     return Container(
       padding: const EdgeInsets.symmetric(

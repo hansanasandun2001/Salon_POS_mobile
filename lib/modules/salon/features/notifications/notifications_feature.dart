@@ -12,6 +12,11 @@ import 'package:pos/core/widgets/app_card.dart';
 import 'package:pos/core/widgets/empty_view.dart';
 import 'package:pos/core/widgets/error_view.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
+import 'package:pos/core/widgets/lists/confirm_dialog.dart';
+import 'package:pos/core/widgets/lists/push_page.dart';
+import 'package:pos/core/auth/permissions.dart';
+import 'package:pos/modules/salon/features/settings/presentation/notification_settings_page.dart';
+import 'package:pos/modules/salon/salon_permissions.dart';
 import 'package:pos/core/widgets/loading_view.dart';
 import 'package:pos/l10n/app_localizations.dart';
 
@@ -24,6 +29,7 @@ class AppNotification {
     this.message = '',
     this.timestamp = '',
     this.read = false,
+    this.link = '',
   });
 
   final String id;
@@ -33,6 +39,10 @@ class AppNotification {
   final String timestamp;
   final bool read;
 
+  /// A web path from the backend (e.g. `/appointments`). Opened through
+  /// [mapNotificationLink]; empty = nothing to open.
+  final String link;
+
   factory AppNotification.fromJson(Map<String, dynamic> j) => AppNotification(
     id: J.str(j, ['id']),
     type: J.str(j, ['type'], 'system'),
@@ -40,6 +50,7 @@ class AppNotification {
     message: J.str(j, ['message']),
     timestamp: J.str(j, ['timestamp']),
     read: J.boolean(j, ['read']),
+    link: J.str(j, ['link']),
   );
 
   IconData get icon => switch (type) {
@@ -73,6 +84,41 @@ class NotificationsRepository {
 
   Future<void> markRead(String id) => _client.post<dynamic>('$_base/$id/read');
   Future<void> markAllRead() => _client.post<dynamic>('$_base/read-all');
+
+  /// Real delete (backend, web change C1).
+  Future<void> remove(String id) => _client.delete<dynamic>('$_base/$id');
+
+  /// Real "clear all".
+  Future<void> clearAll() => _client.delete<dynamic>('$_base/clear');
+}
+
+/// Turns a web `link` into an app route (null = not openable in the app).
+/// Only the first path part matters; query strings are ignored.
+String? mapNotificationLink(String link) {
+  final path = link.trim().split('?').first.split('#').first;
+  if (path.isEmpty) return null;
+  const map = {
+    '/dashboard': '/salon/dashboard',
+    '/appointments': '/salon/appointments',
+    '/checkout': '/salon/checkout',
+    '/services': '/salon/services',
+    '/customers': '/salon/customers',
+    '/staff': '/salon/staff',
+    '/products': '/salon/products',
+    '/ledger': '/salon/ledger/income',
+    '/ledger/income': '/salon/ledger/income',
+    '/ledger/expenses': '/salon/ledger/expenses',
+    '/ledger/transactions': '/salon/ledger/transactions',
+    '/packages': '/salon/packages',
+    '/settings': '/salon/settings',
+  };
+  final clean = path.length > 1 && path.endsWith('/')
+      ? path.substring(0, path.length - 1)
+      : path;
+  if (map.containsKey(clean)) return map[clean];
+  // Deep links such as /appointments/<id>: open the list.
+  final first = '/${clean.split('/').where((p) => p.isNotEmpty).first}';
+  return map[first];
 }
 
 final notificationsRepositoryProvider = Provider<NotificationsRepository>(
@@ -100,7 +146,7 @@ final unreadNotificationsProvider = Provider<int>(
 );
 
 /// Header bell page. Tap a row to mark it read; "Mark all" in the app bar.
-/// (Remove / clear are local-only in the web; the backend has no delete.)
+/// Real remove, clear all, mark read / all read; tap opens the `link`.
 class NotificationsScreen extends ConsumerStatefulWidget {
   const NotificationsScreen({super.key});
 
@@ -137,9 +183,45 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         actions: [
           if ((async.value?.unread ?? 0) > 0)
             TextButton(
-              onPressed: () => run(repo.markAllRead),
+              onPressed: () => run(() async {
+                await repo.markAllRead();
+                if (context.mounted) AppSnack.success(context, t.commonSaved);
+              }),
               child: Text(t.notifMarkAll),
             ),
+          PopupMenuButton<String>(
+            onSelected: (v) async {
+              if (v == 'clear') {
+                if (!await confirmDialog(
+                  context,
+                  title: t.notifClearAll,
+                  message: t.notifClearConfirm,
+                  confirmLabel: t.notifClearAll,
+                )) {
+                  return;
+                }
+                await run(() async {
+                  await repo.clearAll();
+                  if (context.mounted) {
+                    AppSnack.success(context, t.commonDeleted);
+                  }
+                });
+              } else if (v == 'settings') {
+                pushPage<void>(context, const NotificationSettingsPage());
+              }
+            },
+            itemBuilder: (_) => [
+              if ((async.value?.items.isNotEmpty ?? false))
+                PopupMenuItem(value: 'clear', child: Text(t.notifClearAll)),
+              if (ref
+                  .read(permissionsProvider)
+                  .can(SalonPermissions.staffManage))
+                PopupMenuItem(
+                  value: 'settings',
+                  child: Text(t.settingsNotifications),
+                ),
+            ],
+          ),
         ],
       ),
       body: async.when(
@@ -212,12 +294,16 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               itemBuilder: (_, i) {
                 final n = shown[i];
                 return AppCard(
-                  onTap: n.read ? null : () => run(() => repo.markRead(n.id)),
+                  onTap: () async {
+                    if (!n.read) await run(() => repo.markRead(n.id));
+                    final route = mapNotificationLink(n.link);
+                    if (route != null && mounted) context.go(route);
+                  },
                   color: n.read ? AppColors.surface : AppColors.petal,
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(n.icon, color: AppColors.plum),
+                      Icon(n.icon, color: AppColors.onPetal),
                       const SizedBox(width: AppSpacing.md),
                       Expanded(
                         child: Column(
@@ -232,6 +318,13 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                               ),
                             ),
                             Text(n.message, style: AppTextStyles.bodySmall),
+                            if (mapNotificationLink(n.link) != null)
+                              Text(
+                                t.notifView,
+                                style: AppTextStyles.label.copyWith(
+                                  color: AppColors.rose,
+                                ),
+                              ),
                             Text(
                               n.timestamp.length >= 16
                                   ? n.timestamp
@@ -244,6 +337,17 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                             ),
                           ],
                         ),
+                      ),
+                      IconButton(
+                        tooltip: t.commonDelete,
+                        visualDensity: VisualDensity.compact,
+                        icon: const Icon(Icons.close_rounded, size: 18),
+                        onPressed: () => run(() async {
+                          await repo.remove(n.id);
+                          if (mounted) {
+                            AppSnack.success(context, t.commonDeleted);
+                          }
+                        }),
                       ),
                     ],
                   ),

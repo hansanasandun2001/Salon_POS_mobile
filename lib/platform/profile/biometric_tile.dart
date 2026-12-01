@@ -23,7 +23,19 @@ class BiometricTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
     final state = ref.watch(_biometricStateProvider).value;
-    if (state == null || !state.$1) return const SizedBox.shrink();
+    if (state == null) return const SizedBox.shrink();
+    // No fingerprint / face enrolled: show the switch off and say why
+    // (Settings > Security is for every user, B2).
+    if (!state.$1) {
+      return SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        secondary: const Icon(Icons.fingerprint_rounded),
+        title: Text(t.bioSwitchTitle),
+        subtitle: Text(t.bioNotSetUp),
+        value: false,
+        onChanged: null,
+      );
+    }
 
     Future<void> toggle(bool on) async {
       if (on) {

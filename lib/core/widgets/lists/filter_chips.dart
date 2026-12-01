@@ -37,7 +37,7 @@ class FilterChips extends StatelessWidget {
             showCheckmark: false,
             selectedColor: AppColors.plum,
             backgroundColor: AppColors.surface,
-            side: const BorderSide(color: AppColors.border),
+            side: BorderSide(color: AppColors.border),
             onSelected: (_) => onChanged(i),
           );
         },

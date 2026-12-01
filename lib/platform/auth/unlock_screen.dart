@@ -63,11 +63,7 @@ class _UnlockScreenState extends ConsumerState<UnlockScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Icon(
-                Icons.fingerprint_rounded,
-                size: 72,
-                color: AppColors.plum,
-              ),
+              Icon(Icons.fingerprint_rounded, size: 72, color: AppColors.rose),
               const SizedBox(height: AppSpacing.lg),
               Text(
                 t.unlockTitle,
@@ -89,10 +85,11 @@ class _UnlockScreenState extends ConsumerState<UnlockScreen> {
                 onPressed: _busy ? null : _unlock,
               ),
               const SizedBox(height: AppSpacing.sm),
+              // Always usable: the way out when the finger is not accepted.
               AppButton(
                 label: t.unlockUsePassword,
                 variant: AppButtonVariant.text,
-                onPressed: _busy ? null : _usePassword,
+                onPressed: _usePassword,
               ),
             ],
           ),

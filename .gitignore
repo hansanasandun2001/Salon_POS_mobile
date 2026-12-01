@@ -53,3 +53,7 @@ app.*.map.json
 *.keystore
 key.properties
 google-services.json
+
+# Build config with real URLs (copy env/prod.example.json)
+env/*.json
+!env/*.example.json

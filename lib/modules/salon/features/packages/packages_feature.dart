@@ -20,34 +20,44 @@ class PricingPlan {
   const PricingPlan({
     required this.id,
     required this.name,
+    this.code = '',
     this.description = '',
     this.priceMonthly = 0,
     this.priceYearly = 0,
     this.maxStaff,
     this.maxServices,
+    this.maxProducts,
     this.features = const [],
     this.popular = false,
   });
 
   final String id;
   final String name;
+  final String code;
   final String description;
   final num priceMonthly;
   final num priceYearly;
   final int? maxStaff;
   final int? maxServices;
+
+  /// Web default is 25 when the plan has none.
+  final int? maxProducts;
   final List<String> features;
   final bool popular;
 
   factory PricingPlan.fromJson(Map<String, dynamic> j) => PricingPlan(
     id: J.str(j, ['id']),
     name: J.str(j, ['name']),
+    code: J.str(j, ['code']),
     description: J.str(j, ['description']),
     priceMonthly: J.number(j, ['price_monthly']),
     priceYearly: J.number(j, ['price_yearly']),
     maxStaff: j['max_staff'] is num ? (j['max_staff'] as num).toInt() : null,
     maxServices: j['max_services'] is num
         ? (j['max_services'] as num).toInt()
+        : null,
+    maxProducts: j['max_products'] is num
+        ? (j['max_products'] as num).toInt()
         : null,
     features: J.strings(j, ['features']),
     popular: J.boolean(j, ['is_popular']),
@@ -59,9 +69,11 @@ class PackagesData {
     this.plans,
     this.currentPlanId,
     this.currentPlanName,
-    this.cycle,
-  );
+    this.cycle, {
+    this.currentPlanCode,
+  });
   final List<PricingPlan> plans;
+  final String? currentPlanCode;
   final String? currentPlanId;
   final String? currentPlanName;
   final String cycle;
@@ -81,6 +93,7 @@ class PackagesRepository {
       J.strOrNull(sub, ['plan_id']),
       J.strOrNull(sub, ['plan_name']),
       J.str(sub, ['billing_cycle']),
+      currentPlanCode: J.strOrNull(sub, ['plan_code']),
     );
   }
 
@@ -267,18 +280,26 @@ class _PlanCard extends StatelessWidget {
             '${Money.format(price)} ${yearly ? t.packagesPerYear : t.packagesPerMonth}',
             style: AppTextStyles.section.copyWith(color: AppColors.rose),
           ),
-          if (plan.maxStaff != null && plan.maxServices != null)
-            Text(
-              t.packagesLimits('${plan.maxStaff}', '${plan.maxServices}'),
-              style: AppTextStyles.bodySmall,
-            ),
+          const SizedBox(height: AppSpacing.xs),
+          Row(
+            children: [
+              _LimitBox(label: t.limitStaff, value: plan.maxStaff ?? 1),
+              const SizedBox(width: AppSpacing.sm),
+              _LimitBox(label: t.limitServices, value: plan.maxServices ?? 5),
+              const SizedBox(width: AppSpacing.sm),
+              _LimitBox(
+                label: t.limitProducts,
+                value: (plan.maxProducts ?? 0) > 0 ? plan.maxProducts! : 25,
+              ),
+            ],
+          ),
           for (final f in plan.features)
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.xs),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.check_rounded,
                     size: 18,
                     color: AppColors.success,
@@ -300,4 +321,33 @@ class _PlanCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Small box with a plan limit (Staff / Services / Products).
+class _LimitBox extends StatelessWidget {
+  const _LimitBox({required this.label, required this.value});
+
+  final String label;
+  final int value;
+
+  @override
+  Widget build(BuildContext context) => Expanded(
+    child: Container(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      decoration: BoxDecoration(
+        color: AppColors.petal,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        children: [
+          Text('$value', style: AppTextStyles.section),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: AppTextStyles.label.copyWith(color: AppColors.inkMuted),
+          ),
+        ],
+      ),
+    ),
+  );
 }

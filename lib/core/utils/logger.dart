@@ -6,8 +6,13 @@ import 'package:flutter/foundation.dart';
 class AppLogger {
   const AppLogger._();
 
+  /// Debug builds only. Also printed with `debugPrint` so it shows in
+  /// `adb logcat -s flutter` (developer.log is only visible in DevTools).
   static void d(String message, {String tag = 'app'}) {
-    if (kDebugMode) developer.log(message, name: tag);
+    if (kDebugMode) {
+      developer.log(message, name: tag);
+      debugPrint('[$tag] $message');
+    }
   }
 
   static void e(
@@ -17,6 +22,7 @@ class AppLogger {
     String tag = 'app',
   }) {
     if (kDebugMode) {
+      debugPrint('[$tag] ERROR $message ${error ?? ''}');
       developer.log(
         message,
         name: tag,

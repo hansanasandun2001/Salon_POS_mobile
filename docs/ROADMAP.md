@@ -32,7 +32,7 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 - [ ] [S] Register step 1 owner details + `/register/initiate`.
 - [ ] [S] Register step 2 OTP (+ resend with cooldown).
 - [ ] [S] Register step 3 business details (common + module fields, slug check) + `/register/complete`.
-- [ ] [S] Forgot password (initiate → OTP → confirm).
+- [x] [S] Forgot password (initiate → OTP → confirm). (2026-12-01)
 - [ ] [S] `/auth/me` on start-up + business switcher (`/auth/switch-salon`).
 
 ## Phase 3 — Salon MVP (the money path)
@@ -91,7 +91,7 @@ Every chunk: real backend only, web wording, permission-aware, skeleton / empty 
 - [x] Flat, simple bottom nav + app bar (DESIGN.md, DECISIONS.md updated).
 - [x] Performance clean-up: unused packages removed, lazy lists, autoDispose providers, no heavy animations.
 - [x] Security pass + `docs/SECURITY.md` (https only, wipe on logout, validators, release hardening).
-- [ ] LIVE check of every screen with a test login (the login was not available on 2026-11-30): confirm JSON shapes, fix parsers.
+- [x] LIVE check of every screen with a test login (the login was not available on 2026-11-30): confirm JSON shapes, fix parsers.
 - [ ] Offline checkout (drift outbox + SyncEngine) and cached lists.
 - [ ] Refund screen, logo upload, staff roles/permission editor, invoice PDF.
 - [ ] B9 QA pass: small phones, si/ta overflow, accessibility, offline.
@@ -105,13 +105,13 @@ Every chunk: real backend only, web wording, permission-aware, skeleton / empty 
 ### Web parity check (WEB_REFERENCE.md vs app) - what is still different
 Built and matching: dashboard (4 cards, charts, top lists, period chips), appointments (list/filters/stats/create/edit/status/cancel), POS checkout (cart, discount, full payment, receipt, WhatsApp), customers, services (+categories), staff, products (+stock in/adjust), ledger (income, expenses CRUD, transactions), settings (business profile + hours, categories, referrals, shared web), packages, notifications, profile/switch business.
 Still missing or different (needs owner OK, a new package or a backend answer):
-- [ ] Plan-feature page locking ("PackageLockedView" by `features[]` keywords). Needs the exact feature strings from the backend (asked).
-- [ ] Staff roles / permission matrix editor (`salon/staff/roles` POST/PUT/DELETE). Big screen; list + dropdown exist.
-- [ ] Logo upload (`POST settings/logo`). Needs an image picker package (ask owner).
+- [x] Plan-feature page locking ("PackageLockedView" by `features[]` keywords). Needs the exact feature strings from the backend (asked).
+- [x] Staff roles / permission matrix editor (`salon/staff/roles` POST/PUT/DELETE). Big screen; list + dropdown exist.
+- [x] Logo upload (`POST settings/logo`). Needs an image picker package (ask owner).
 - [ ] Customers: gender filter + sort (recent / visits / spent / name) and staff list sort. Server `sort_by` values not confirmed (asked).
 - [ ] Appointments: search-by field modes, staff filter, client-side time-conflict warning (web only; backend answer asked).
 - [ ] Refund screen (`POST invoices/{id}/refund`, permission `processRefunds`). The web has NO refund screen; rules asked.
-- [ ] Services "Share" public catalog link. Needs the public web URL (asked).
+- [x] Services "Share" public catalog link. Needs the public web URL (asked).
 - [ ] Web-only settings (staff policies, invoice layout, notification settings) live in the browser only: nothing to show.
 - [ ] Offline checkout + outbox (Phase 3 tasks above).
 
@@ -122,9 +122,74 @@ Suggested next (ordered):
 2. [ ] Bluetooth thermal printer (receipt print) - needs a new package.
 3. [ ] PIN app lock for phones without biometrics (same lock screen).
 4. [ ] Push notifications (FCM) for new bookings / low stock - needs backend device-token endpoint.
-5. [ ] Dark mode (all colours are tokens, but screens use light-only surfaces; do after QA).
+5. [x] Dark mode (all colours are tokens, but screens use light-only surfaces; do after QA).
 6. [ ] Low-stock alert card on the Dashboard (uses `products/stats` low count).
 7. [ ] Daily closing report (cash drawer count) - needs backend.
 8. [ ] Customer birthday / "inactive customer" reminders - needs backend.
 9. [ ] Calendar view per staff (day timeline) for appointments.
 10. [ ] Barcode / SKU scan in POS (camera package).
+
+## Phase 10 - Web parity Dec 2026 (branch `feat/web-parity-dec`, WEB_REFERENCE d424053)
+Status: DONE = built and tested (`flutter analyze` clean, `flutter test` green); NOT DONE = reason given. Nothing could be tried on a real phone in this session (no device / no live login), so every row still needs the owner's phone test.
+
+| # | Gap (web change) | Status | Notes / why |
+|---|---|---|---|
+| 1 | POS Terminal blank screen | PARTLY | Could not reproduce (widget tests on small phone, si/ta, big text, offline, error and empty lists all build fine). Added a release-safe `ErrorWidget.builder` (friendly card instead of grey/blank), walk-in / appointment switch, category chips, Cash Full / Card Full. Needs a phone test; if still blank send `adb logcat -s flutter` |
+| 2 | Landing on Profile after login | DONE | Router tests for login / cold start / unlock / logout-then-login; unlock now also forces `go('/')` |
+| 3a | Settings: General (logo upload/remove, language, currency, time zone, hours, reset) | DONE | uses new package `image_picker` |
+| 3b | Settings: Staff Settings (roles CRUD + active toggle, 15-key matrix, policies) | DONE | policies are saved on the phone only (owner decision) |
+| 3c | Settings: Layout Settings (backend `settings/layout`) | DONE | used on the receipt (template for PDF, header/footer, logo, compact). Stylist / duration toggles are saved but the receipt has no stylist / duration data yet |
+| 3d | Settings: Notification Settings (backend `notifications/preferences` + reset) | DONE | |
+| 3e | Settings: Category tabs Product / Service / Expense | DONE | |
+| 3f | Settings: Referrals, Shared Web (locked without `shared web`) | DONE | |
+| 3g | App-only Security section for every user (biometric + idle lock time) | DONE | biometric switch kept on Profile too (owner decision) |
+| 4a | Plan gating by keywords + "Upgrade Package" view | DONE | not locked while loading / on error; no plan = only Dashboard |
+| 4b | Packages: Staff / Services / Products limits | DONE | |
+| 4c | Notifications: delete one, clear all, mark read / all, All/Unread, tap opens link, settings shortcut | DONE | needs live check: endpoints may not exist on the server yet (BACKEND_QUESTIONS) |
+| 4d | FCM device token | NOT DONE | owner said no Firebase for now (needs Firebase project + `google-services.json` + backend answer) |
+| 4e | Platform announcements / maintenance banner | DONE | |
+| 4f | Share links for Services and Products (C10) | DONE | `Env.shareWebUrl` (default `https://salorashare.netlify.app`) |
+| 4g | Relative logo URL fix (C11) | DONE | `resolveMediaUrl` |
+| 4h | WhatsApp text without PDF link (C12) | DONE | already text only |
+| 4i | Success / error snackbar after every create / update / delete / status change (C8) | DONE | |
+| 4j | Appointment card + buttons (C9) | PARTLY | Approve, Checkout, View, Edit done. "Print" button not on the card (the receipt page has Share PDF); needs an invoice fetch per card |
+| 4k | Settings "Staff Settings" login policies enforced | NOT DONE | the web does not enforce them either |
+| 4l | Offline checkout, Bluetooth printer, refunds screen | NOT DONE | older roadmap items, out of scope for this task |
+
+## Phase 10 – Web parity + audit Dec 2026 (branch `feat/master-fix-dec1`, 2026-12-01)
+Tested on the Android emulator (Pixel 6a, API 36) against the LIVE backend with the owner login. Staff login could not be tested live (see D3).
+
+| # | Problem found | Status | How / why |
+|---|---|---|---|
+| A1 | Release APK opened on "API_BASE_URL is missing" | FIXED | `tool/build_apk.ps1` / `.sh` + `env/prod.json` (gitignored), `env/prod.example.json` committed |
+| A1b | Release APK login always said "No internet" | FIXED | INTERNET + ACCESS_NETWORK_STATE were missing in the main AndroidManifest (debug adds them). Connect timeout 30s; timeout shows "server is slow". Release APK checked on the emulator: login, lock/unlock, all tabs, sale INV-2026-0004, Light/Dark |
+| A2 | POS Terminal blank (no header) | FIXED | Cause: theme `FilledButton.minimumSize = Size.fromHeight` (infinite width) → the "Add" button in a ListTile failed layout. POS rebuilt like the web checkout; sticky Grand Total + Complete; real sale INV-2026-0003 done on the emulator |
+| A3 | App opens Profile after login / start / unlock | FIXED | Router read a stale `permissionsProvider` → home = /more. Now built from the session; router tests added |
+| A4a | Unlock screen stuck spinning after Cancel / wrong finger | FIXED | `local_auth` throws `LocalAuthException`; all errors now = not verified; "Use password" always on; unit test |
+| A4b | App locked again right after unlocking (idle) | FIXED | idle clock restarts on unlock / sign-in |
+| A4c | Dashboard visible for a moment before the lock on cold start | FIXED | every route waits on the splash until the lock state is known |
+| A4d | Expired session → login with no explanation | FIXED | "Your session has expired" banner; test with a fake server (refresh 500 / 401). Live refresh now returns 200 |
+| A4e | Phone without fingerprint: Security page showed nothing | FIXED | switch shown off with the reason |
+| A5 | Status bar overlap / white icons on white | FIXED | banner took the top padding twice; overlay styles: light icons on plum, dark icons on light pages (and dark mode) |
+| B1 | Appearance Light / Dark / System | DONE | device setting, applied at start-up; every main screen checked in dark mode |
+| B2 | Settings → Security for every user | DONE | biometric switch + auto-lock time (5/15/30/60) |
+| C1 | Settings cards / wording differ from the web | FIXED | same 7 cards, order, titles, descriptions; app-only "This phone" (Security, Appearance, Language) |
+| C2 | General Settings: no web tabs; currency/time zone shown twice ("LKR" + "LKR (Rs.)") | FIXED | tabs Salon Profile / Financial & Regional / Daily Operations, web labels, codes as stored by the server |
+| C3 | Logo upload / remove | FIXED + live tested | PNG/JPG/WEBP/GIF ≤ 5 MB (server rejects SVG). Old logo file was already 404 on the server (backend storage, BACKEND_QUESTIONS P6-2) |
+| C4 | Categories: name only, no success message | FIXED | code CAT-01, description, item count, active, success / error snackbars; live CRUD tested |
+| C5 | Referrals layout differs from the web | FIXED | Share Your Code (copy + WhatsApp), 3 stats, how it works, history / "No Referrals Yet" |
+| C6 | Shared Web public link wrong (`<api>/public/salons/..`) | FIXED | `SHARE_WEB_URL/salon/<slug>` + open; SEO title/description added; publish/unpublish live tested |
+| C7 | Staff roles: delete returns 500 | NOT FIXED – backend | DELETE staff/roles/{id} → 500 (BACKEND_QUESTIONS P6-1); the app shows "server problem (error 500)" |
+| C8 | Shared Web theme colours, business hours, holidays | NOT DONE | the app edits switches, contacts, SEO; the rest stays on the web (time) |
+| D1 | Backend reasons hidden (403 "Plan limit reached…" showed "no permission") | FIXED | every 4xx shows the backend text; 5xx shows the code |
+| D2 | Bottom nav differs from the web (C15) | FIXED | Dashboard, Appt, POS, Products, More (sheet + Logout) – owner answer 6A |
+| D3 | Staff with few permissions not tested on a device | NOT DONE – backend | salon is at its plan limit (10/10 staff): creating a test staff → 403. Covered by unit tests (router, More sheet, permissions). Asked for a staff test account |
+| D4 | Forgot password = "Coming soon" | FIXED | 3-step reset (code e-mail not tested with a real inbox) |
+| D5 | Create a salon account = "Coming soon" | PARTLY | opens the web sign-up page; in-app registration not built |
+| D6 | Profile name "-" | FIXED | name made from the e-mail like the web |
+| D7 | Dashboard card title "Appointme / nts" | FIXED | one line, shrinks to fit |
+| D8 | Floating "Add" buttons purple (Material default) | FIXED | brand rose |
+| D9 | Language picker said "change this on the login screen" | FIXED | "...later in Settings" |
+| D10 | Revenues card "Total Count: 2,200" is money, not a count | NOT FIXED – backend | same as the web (`payments`); asked again (P6-6) |
+| D11 | Appointment card "Print" button | NOT DONE | receipt page has Share PDF; needs an invoice fetch per card |
+| D12 | FCM push, offline checkout + outbox, Bluetooth printer, refund screen | NOT DONE | owner decision / older roadmap items / web has no refund screen |

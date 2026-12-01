@@ -160,8 +160,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languagePickerTitle => 'Choose your language';
 
   @override
-  String get languagePickerSubtitle =>
-      'You can change this later on the login screen.';
+  String get languagePickerSubtitle => 'You can change this later in Settings.';
 
   @override
   String get dashToday => 'Today';
@@ -871,7 +870,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coDiscountTooBig => 'Discount cannot be more than the subtotal.';
 
   @override
-  String get coGrandTotal => 'Total to pay';
+  String get coGrandTotal => 'Grand Total';
 
   @override
   String get coPayment => 'Payment';
@@ -889,7 +888,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coChange => 'Change to return';
 
   @override
-  String get coComplete => 'Complete sale';
+  String get coComplete => 'Complete Checkout';
 
   @override
   String get coFullRequired => 'Full payment is required to complete.';
@@ -1027,44 +1026,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get packagesNotes => 'Note for us (optional)';
 
   @override
-  String get settingsGeneral => 'Business profile';
+  String get settingsGeneral => 'General Settings';
 
   @override
-  String get settingsGeneralSub => 'Name, contact, hours';
+  String get settingsGeneralSub =>
+      'Salon profile, operating hours, currency, tax rates, and regional format.';
 
   @override
-  String get settingsCategories => 'Categories';
+  String get settingsCategories => 'Category Settings';
 
   @override
-  String get settingsCategoriesSub => 'Services, products, expenses';
+  String get settingsCategoriesSub =>
+      'Manage product categories and salon service categories, classifications, and active states.';
 
   @override
-  String get settingsReferrals => 'Referrals';
+  String get settingsReferrals => 'Referrals & Rewards';
 
   @override
-  String get settingsReferralsSub => 'Invite other salons';
+  String get settingsReferralsSub =>
+      'Share your referral code, invite fellow salons, and earn free monthly subscriptions.';
 
   @override
-  String get settingsLanguageSub => 'App language';
+  String get settingsLanguageSub => 'App language on this phone.';
 
   @override
-  String get settingsSalonName => 'Business name';
+  String get settingsSalonName => 'Salon Business Name';
 
   @override
-  String get settingsAddress => 'Address';
+  String get settingsAddress => 'Physical Address / Branch';
 
   @override
-  String get settingsTaxRate => 'Tax rate (%)';
+  String get settingsTaxRate => 'Default Service Tax (%)';
 
   @override
   String get settingsTaxNote =>
       'Saved, but POS Terminal does not add tax yet (same as the web).';
 
   @override
-  String get settingsOpening => 'Opening time';
+  String get settingsOpening => 'Standard Opening Time';
 
   @override
-  String get settingsClosing => 'Closing time';
+  String get settingsClosing => 'Standard Closing Time';
 
   @override
   String get settingsNotAllowed => 'Only the owner can open Settings.';
@@ -1184,10 +1186,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifNoUnread => 'No unread notifications';
 
   @override
-  String get settingsSharedWeb => 'Shared web page';
+  String get settingsSharedWeb => 'Shared Web';
 
   @override
-  String get settingsSharedWebSub => 'Public booking page for customers';
+  String get settingsSharedWebSub =>
+      'Public salon booking website, custom slug, brand theme, booking rules, and social SEO.';
 
   @override
   String get sharedWebPublished => 'Published';
@@ -1273,4 +1276,650 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coSharePdf => 'Share PDF';
+
+  @override
+  String get coWalkIn => 'Walk-in';
+
+  @override
+  String get coFromAppointment => 'Appointment';
+
+  @override
+  String get coCategoryAll => 'All';
+
+  @override
+  String get coCashFull => 'Cash Full';
+
+  @override
+  String get coCardFull => 'Card Full';
+
+  @override
+  String get errScreenTitle => 'This part could not be shown';
+
+  @override
+  String get errScreenBody => 'Something went wrong. Go back and try again.';
+
+  @override
+  String get limitStaff => 'Staff Limit';
+
+  @override
+  String get limitServices => 'Services';
+
+  @override
+  String get limitProducts => 'Products';
+
+  @override
+  String get planLockedTitle => 'Package upgrade needed';
+
+  @override
+  String get planLockedBody =>
+      'Your current package does not include this feature.';
+
+  @override
+  String get planUpgradeButton => 'Upgrade Package';
+
+  @override
+  String get settingsStaff => 'Staff Settings';
+
+  @override
+  String get settingsStaffSub =>
+      'Staff role permissions, POS checkout access, login policies, and shift rules.';
+
+  @override
+  String get settingsLayout => 'Layout Settings';
+
+  @override
+  String get settingsLayoutSub =>
+      'POS receipt templates, invoice branding, compact views, and print layouts.';
+
+  @override
+  String get settingsNotifications => 'Notification Settings';
+
+  @override
+  String get settingsNotificationsSub =>
+      'SMS reminders, automated booking confirmations, customer alerts, and email notifications.';
+
+  @override
+  String get settingsSecurity => 'Security';
+
+  @override
+  String get settingsSecuritySub =>
+      'Biometric login and auto-lock time on this phone.';
+
+  @override
+  String get settingsResetDefaults => 'Reset Defaults';
+
+  @override
+  String get settingsResetConfirm =>
+      'Reset these settings to the defaults? Your current values will be replaced.';
+
+  @override
+  String get layoutSave => 'Save Layout Settings';
+
+  @override
+  String get layoutTemplate => 'Invoice template';
+
+  @override
+  String get templateModern => 'Modern';
+
+  @override
+  String get templateThermal => 'Thermal';
+
+  @override
+  String get templateLuxury => 'Luxury';
+
+  @override
+  String get layoutCompact => 'Compact Table Rows';
+
+  @override
+  String get layoutShowLogo => 'Print Salon Logo on Top of Invoice';
+
+  @override
+  String get layoutShowStylist =>
+      'Show Assigned Stylist Name on Customer Receipt';
+
+  @override
+  String get layoutShowDuration => 'Display Duration on Receipt Line Items';
+
+  @override
+  String get layoutHeader => 'Receipt Top Header Note';
+
+  @override
+  String get layoutFooter => 'Receipt Footer Disclaimer / Social Handles';
+
+  @override
+  String get nsSave => 'Save Notification Settings';
+
+  @override
+  String get nsInAppSection => 'In-app notifications';
+
+  @override
+  String get nsInAppAppointments => 'Appointments';
+
+  @override
+  String get nsInAppLowStock => 'Low stock';
+
+  @override
+  String get nsInAppPayments => 'Payments';
+
+  @override
+  String get nsCustomerSection => 'Customer messages';
+
+  @override
+  String get nsBookingSms => 'Send Booking Confirmation SMS';
+
+  @override
+  String get nsReminderSms => 'Send Appointment Reminder SMS';
+
+  @override
+  String get nsReminderTiming => 'Reminder Timing';
+
+  @override
+  String nsHoursBefore(int h) {
+    return '$h hour(s) before';
+  }
+
+  @override
+  String get nsWhatsapp => 'Enable WhatsApp Direct Share Links';
+
+  @override
+  String get nsEmailSection => 'Email';
+
+  @override
+  String get nsLowStockEmail => 'Low Stock Product Alert Emails';
+
+  @override
+  String get nsManagerEmail => 'Manager Notification Email';
+
+  @override
+  String get ssRoles => 'Staff Roles';
+
+  @override
+  String get ssMatrix => 'Permission Matrix';
+
+  @override
+  String get ssPolicies => 'Login & Shift Policies';
+
+  @override
+  String get roleAdd => 'Add Role';
+
+  @override
+  String get roleEdit => 'Edit Role';
+
+  @override
+  String get roleName => 'Role name';
+
+  @override
+  String get roleDescription => 'Description';
+
+  @override
+  String get roleDeleteConfirm =>
+      'Delete this role? Staff using it may lose access.';
+
+  @override
+  String get roleNone => 'No roles yet';
+
+  @override
+  String get roleBuiltIn => 'Built-in';
+
+  @override
+  String get ssPickRole => 'Select a role';
+
+  @override
+  String get ssSelectAll => 'Select all';
+
+  @override
+  String get ssDeselectAll => 'Deselect all';
+
+  @override
+  String get ssSavePermissions => 'Save permissions';
+
+  @override
+  String get pgAppointments => 'Appointments';
+
+  @override
+  String get pgPos => 'POS & Checkout';
+
+  @override
+  String get pgInventory => 'Inventory & Services';
+
+  @override
+  String get pgCustomers => 'Customers & Financials';
+
+  @override
+  String get permViewAppointments => 'View appointments';
+
+  @override
+  String get permCreateAppointments => 'Create appointments';
+
+  @override
+  String get permEditCancelAppointments => 'Edit / cancel appointments';
+
+  @override
+  String get permCheckoutAppointments => 'Check out appointments';
+
+  @override
+  String get permAccessPosCheckout => 'Access POS checkout';
+
+  @override
+  String get permApplyDiscounts => 'Apply discounts';
+
+  @override
+  String get permProcessRefunds => 'Process refunds';
+
+  @override
+  String get permReprintReceipts => 'Reprint receipts';
+
+  @override
+  String get permViewProducts => 'View products';
+
+  @override
+  String get permManageInventory => 'Manage inventory';
+
+  @override
+  String get permManageServices => 'Manage services';
+
+  @override
+  String get permViewCustomers => 'View customers';
+
+  @override
+  String get permManageCustomers => 'Manage customers';
+
+  @override
+  String get permViewFinancialLedger => 'View financial ledger';
+
+  @override
+  String get permManageStaff => 'Manage staff & settings';
+
+  @override
+  String get ssPoliciesLocalNote =>
+      'These policies are saved on this phone only. They are not enforced yet.';
+
+  @override
+  String get ssPoliciesHint =>
+      'Same as the web: these are reminders for your team.';
+
+  @override
+  String get polRequirePin => 'Require Staff PIN for Checkout Transactions';
+
+  @override
+  String get polAutoLogout => 'Auto-logout after idle (minutes)';
+
+  @override
+  String get polWorkingHours => 'Restrict login to working hours';
+
+  @override
+  String get polOwnBookings => 'Staff can only view own bookings';
+
+  @override
+  String get polAutoAssign => 'Auto-assign walk-ins';
+
+  @override
+  String get polEnforceBreaks => 'Enforce break schedule';
+
+  @override
+  String get polBreakMinutes => 'Mandatory break duration (minutes)';
+
+  @override
+  String get polSave => 'Save Staff Policies';
+
+  @override
+  String get secIdleTitle => 'Auto-lock after idle';
+
+  @override
+  String secMinutes(int m) {
+    return '$m minutes';
+  }
+
+  @override
+  String get secIdleHint =>
+      'With biometric login on the app locks; otherwise you are signed out.';
+
+  @override
+  String get logoUpload => 'Upload logo';
+
+  @override
+  String get logoRemove => 'Remove logo';
+
+  @override
+  String get logoRemoveConfirm => 'Remove the salon logo?';
+
+  @override
+  String get logoInvalid => 'Use a PNG, JPG, WEBP or GIF image up to 5 MB.';
+
+  @override
+  String get notifClearAll => 'Clear all';
+
+  @override
+  String get notifClearConfirm => 'Remove all notifications?';
+
+  @override
+  String get notifView => 'View';
+
+  @override
+  String get platformMaintenance => 'Scheduled maintenance is in progress.';
+
+  @override
+  String get shareCatalog => 'Share';
+
+  @override
+  String get shareCopied => 'Link copied';
+
+  @override
+  String get shareNoSlug => 'Set up Shared Web in Settings first.';
+
+  @override
+  String get commonView => 'View';
+
+  @override
+  String get coWalkInTitle => 'Walk-in Customer';
+
+  @override
+  String get coWalkInBody => 'New sale without an appointment.';
+
+  @override
+  String get coLoadAppointment => 'Load Appointment';
+
+  @override
+  String get coApptLoaded => 'Appointment loaded';
+
+  @override
+  String get coSearchProducts => 'Search products or SKU';
+
+  @override
+  String get coSearchServices => 'Search services';
+
+  @override
+  String coSku(Object sku) {
+    return 'SKU: $sku';
+  }
+
+  @override
+  String get coAddToCart => '+ Add';
+
+  @override
+  String get coShowMore => 'Show more';
+
+  @override
+  String get coCart => 'Cart';
+
+  @override
+  String get coCartEmpty =>
+      'The cart is empty. Add products or services above.';
+
+  @override
+  String get coCustomerDetails => 'Customer Details';
+
+  @override
+  String get coClientName => 'Client name (optional)';
+
+  @override
+  String get coWhatsAppPhone => 'Phone (for WhatsApp receipt)';
+
+  @override
+  String get coBillingBreakdown => 'Billing Breakdown';
+
+  @override
+  String get coPayments => 'Payments';
+
+  @override
+  String get coPaymentMethod => 'Payment method';
+
+  @override
+  String get coTotalPaid => 'Total paid';
+
+  @override
+  String get coResetPos => 'Reset POS';
+
+  @override
+  String get coResetConfirm => 'Clear the cart and start a new sale?';
+
+  @override
+  String get coNoProductsInCategory =>
+      'No retail products available in this category.';
+
+  @override
+  String coNoServicesMatch(Object q) {
+    return 'No services found matching \"$q\".';
+  }
+
+  @override
+  String coNoProductsMatch(Object q) {
+    return 'No retail products found matching \"$q\".';
+  }
+
+  @override
+  String coAdded(Object name) {
+    return 'Added: $name';
+  }
+
+  @override
+  String get coMethodCash => 'Cash';
+
+  @override
+  String get coMethodCard => 'Credit/Debit Card';
+
+  @override
+  String get coMethodBank => 'Bank Transfer';
+
+  @override
+  String get coMethodDigital => 'Digital/QR';
+
+  @override
+  String get gsTabProfile => 'Salon Profile';
+
+  @override
+  String get gsTabFinancial => 'Financial & Regional';
+
+  @override
+  String get gsTabOperations => 'Daily Operations';
+
+  @override
+  String get gsPhone => 'Official Phone Number';
+
+  @override
+  String get gsEmail => 'Contact Email';
+
+  @override
+  String get settingsSaved => 'Settings Saved!';
+
+  @override
+  String get gsLogo => 'Salon Logo';
+
+  @override
+  String get logoHint => 'PNG, JPG, WEBP or GIF, max 5 MB.';
+
+  @override
+  String get logoUploaded => 'Logo uploaded';
+
+  @override
+  String get logoRemoved => 'Logo removed';
+
+  @override
+  String get gsLanguageNote => 'Also changes the app language on this phone.';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsAppearanceSub => 'Light, dark, or follow the phone.';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get settingsAppOnly => 'This phone';
+
+  @override
+  String get commonFixErrors => 'Please fix the marked fields.';
+
+  @override
+  String get catTabProduct => 'Product';
+
+  @override
+  String get catTabService => 'Service';
+
+  @override
+  String get catTabExpense => 'Expense';
+
+  @override
+  String categoryItems(Object n) {
+    return '$n items';
+  }
+
+  @override
+  String get refShareTitle => 'Share Your Code';
+
+  @override
+  String get refCopy => 'Copy Code';
+
+  @override
+  String get refCopied => 'Code copied';
+
+  @override
+  String get refWhatsApp => 'Invite via WhatsApp';
+
+  @override
+  String refInviteText(Object code, Object link) {
+    return 'Join Salora, the salon POS I use. Register with my referral code $code and we both get rewarded. $link';
+  }
+
+  @override
+  String get refTotal => 'Total Referrals';
+
+  @override
+  String get refSuccessful => 'Successful Activations';
+
+  @override
+  String get refRewards => 'Rewards Earned';
+
+  @override
+  String get refHowTitle => 'How the Referral Program Works';
+
+  @override
+  String get refStep1 => 'Share Your Code';
+
+  @override
+  String get refStep1Body => 'Send your referral code to other salon owners.';
+
+  @override
+  String get refStep2 => 'They Register';
+
+  @override
+  String get refStep2Body => 'They sign up for Salora using your code.';
+
+  @override
+  String get refStep3 => 'Both Get Rewarded';
+
+  @override
+  String get refStep3Body =>
+      'When their account is activated, you both earn free subscription time.';
+
+  @override
+  String get refHistory => 'Referred Salons History';
+
+  @override
+  String get refNoneYet => 'No Referrals Yet';
+
+  @override
+  String get sharedWebSeoTitle => 'SEO title';
+
+  @override
+  String get sharedWebSeoDesc => 'SEO description';
+
+  @override
+  String errorServer(Object code) {
+    return 'The server had a problem (error $code). Please try again later.';
+  }
+
+  @override
+  String roleStaffCount(Object n) {
+    return '$n staff';
+  }
+
+  @override
+  String get loginForbidden =>
+      'Your account does not have permission to access the portal. Please contact your salon owner.';
+
+  @override
+  String get loginTooMany =>
+      'Too many login attempts. Please wait a moment and try again.';
+
+  @override
+  String get sessionExpired =>
+      'Your session has expired. Please sign in again.';
+
+  @override
+  String get bioNotSetUp =>
+      'No fingerprint or face is set up on this phone. Add one in the phone\'s Settings to use biometric login.';
+
+  @override
+  String get navApptShort => 'Appt';
+
+  @override
+  String get navPosShort => 'POS';
+
+  @override
+  String get resetTitle => 'Reset password';
+
+  @override
+  String resetStep(Object n) {
+    return 'Step $n of 3';
+  }
+
+  @override
+  String get resetEmailHint =>
+      'Enter your account e-mail. We will send a 6-digit code.';
+
+  @override
+  String resetCodeHint(Object email) {
+    return 'Enter the 6-digit code sent to $email.';
+  }
+
+  @override
+  String get resetCode => '6-digit code';
+
+  @override
+  String get resetCodeInvalid => 'Enter the 6 digits.';
+
+  @override
+  String get resetResend => 'Resend code';
+
+  @override
+  String resetResendIn(Object s) {
+    return 'Resend in ${s}s';
+  }
+
+  @override
+  String get resetResent => 'A new code was sent.';
+
+  @override
+  String get resetNewPassword => 'New password';
+
+  @override
+  String get resetConfirmPassword => 'Confirm new password';
+
+  @override
+  String get resetPasswordShort => 'Use at least 8 characters.';
+
+  @override
+  String get resetPasswordMismatch => 'The passwords do not match.';
+
+  @override
+  String get resetContinue => 'Continue';
+
+  @override
+  String get resetSave => 'Save new password';
+
+  @override
+  String get resetDone => 'Password changed. Sign in with the new password.';
+
+  @override
+  String get errorTimeout =>
+      'The server is slow to answer. Please try again in a moment.';
 }

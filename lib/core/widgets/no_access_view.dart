@@ -17,7 +17,7 @@ class NoAccessView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
+            Icon(
               Icons.lock_outline_rounded,
               size: 48,
               color: AppColors.inkMuted,

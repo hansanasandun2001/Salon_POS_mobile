@@ -24,4 +24,28 @@ class SalonPermissions {
   static const customersManage = 'manageCustomers';
   static const inventoryManage = 'manageInventory';
   static const discountsApply = 'applyDiscounts';
+
+  /// The 15 keys of the web permission matrix, grouped like the web screen
+  /// (docs/WEB_REFERENCE.md 2.2 and 3.8.2).
+  static const Map<String, List<String>> matrixGroups = {
+    'appointments': [
+      'viewAppointments',
+      'createAppointments',
+      'editCancelAppointments',
+      'checkoutAppointments',
+    ],
+    'pos': [
+      'accessPosCheckout',
+      'applyDiscounts',
+      'processRefunds',
+      'reprintReceipts',
+    ],
+    'inventory': ['viewProducts', 'manageInventory', 'manageServices'],
+    'customers': [
+      'viewCustomers',
+      'manageCustomers',
+      'viewFinancialLedger',
+      'manageStaff',
+    ],
+  };
 }
