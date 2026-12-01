@@ -48,6 +48,7 @@ class StaffScreen extends ConsumerWidget {
     Future<void> toggle(StaffMember m) async {
       try {
         await ref.read(staffRepositoryProvider).toggle(m.id);
+        if (context.mounted) AppSnack.success(context, t.commonSaved);
         notifier.refresh();
       } catch (e) {
         if (context.mounted) AppSnack.error(context, e);

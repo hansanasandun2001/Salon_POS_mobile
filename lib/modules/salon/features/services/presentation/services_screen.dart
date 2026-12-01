@@ -57,6 +57,7 @@ class ServicesScreen extends ConsumerWidget {
     Future<void> toggle(ServiceItem s) async {
       try {
         await ref.read(servicesRepositoryProvider).toggle(s.id);
+        if (context.mounted) AppSnack.success(context, t.commonSaved);
         notifier.refresh();
       } catch (e) {
         if (context.mounted) AppSnack.error(context, e);

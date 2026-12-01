@@ -58,8 +58,8 @@ class ProductsScreen extends ConsumerWidget {
     }) async {
       try {
         await action();
-        if (deleted && context.mounted) {
-          AppSnack.success(context, t.commonDeleted);
+        if (context.mounted) {
+          AppSnack.success(context, deleted ? t.commonDeleted : t.commonSaved);
         }
         notifier.refresh();
       } catch (e) {
