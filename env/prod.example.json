@@ -1,0 +1,4 @@
+{
+  "API_BASE_URL": "https://<your-backend-host>",
+  "SHARE_WEB_URL": "https://salorashare.netlify.app"
+}
