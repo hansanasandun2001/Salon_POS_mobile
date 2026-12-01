@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/auth/session_expired_notice.dart';
 import 'package:pos/core/config/env.dart';
 import 'package:pos/core/network/api_exception.dart';
 import 'package:pos/core/theme/app_colors.dart';
@@ -8,6 +9,7 @@ import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/core/utils/validators.dart';
 import 'package:pos/core/widgets/app_button.dart';
 import 'package:pos/core/widgets/app_text_field.dart';
+import 'package:pos/core/widgets/info_banner.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/platform/auth/presentation/login_controller.dart';
 import 'package:pos/platform/auth/presentation/widgets/login_brand_card.dart';
@@ -43,6 +45,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       return;
     }
     FocusScope.of(context).unfocus();
+    ref.read(sessionExpiredNoticeProvider.notifier).clear();
     ref
         .read(loginControllerProvider.notifier)
         .submit(_email.text, _password.text);
@@ -58,10 +61,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   String? _requiredError(String text, AppLocalizations l10n) =>
       _showErrors && text.trim().isEmpty ? l10n.loginFieldRequired : null;
 
+  /// Same messages as the web login (WEB_REFERENCE §0).
   String _errorText(Object error, AppLocalizations l10n) {
     if (error is ApiException) {
       if (error.isOffline) return l10n.loginOffline;
       if (error.type == ApiErrorType.server) return l10n.loginServerError;
+      if (error.type == ApiErrorType.forbidden) return l10n.loginForbidden;
+      if (error.statusCode == 429) return l10n.loginTooMany;
       if (error.type == ApiErrorType.unauthorized ||
           error.type == ApiErrorType.validation) {
         return l10n.loginInvalidCredentials;
@@ -74,6 +80,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final login = ref.watch(loginControllerProvider);
+    final expired = ref.watch(sessionExpiredNoticeProvider);
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -92,6 +99,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
               ),
               const SizedBox(height: AppSpacing.xl),
+              if (expired) ...[
+                InfoBanner(
+                  message: l10n.sessionExpired,
+                  kind: BannerKind.warning,
+                ),
+                const SizedBox(height: AppSpacing.md),
+              ],
               AppTextField(
                 label: l10n.loginEmail,
                 controller: _email,

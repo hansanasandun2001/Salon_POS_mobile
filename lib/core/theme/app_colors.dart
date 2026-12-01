@@ -57,6 +57,9 @@ class AppColors {
   /// Always-white text / icons on brand colours (rose buttons, plum header).
   static const Color onBrand = Color(0xFFFFFFFF);
 
+  /// Softer text on plum (secondary lines on the hero card).
+  static const Color onBrandMuted = Color(0xFFFCE7F3);
+
   /// Dashboard gradient pairs (start -> end) for GradientStatCard.
   static const List<Color> gradientBlue = [
     Color(0xFF3B82F6),

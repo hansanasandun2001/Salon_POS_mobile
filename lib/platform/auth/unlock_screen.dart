@@ -85,10 +85,11 @@ class _UnlockScreenState extends ConsumerState<UnlockScreen> {
                 onPressed: _busy ? null : _unlock,
               ),
               const SizedBox(height: AppSpacing.sm),
+              // Always usable: the way out when the finger is not accepted.
               AppButton(
                 label: t.unlockUsePassword,
                 variant: AppButtonVariant.text,
-                onPressed: _busy ? null : _usePassword,
+                onPressed: _usePassword,
               ),
             ],
           ),
