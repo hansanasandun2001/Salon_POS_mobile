@@ -52,6 +52,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
   String _method = 'cash';
   bool _submitting = false;
   Appointment? _picked;
+  bool _apptMode = false;
 
   Appointment? get _appt => widget.appointment ?? _picked;
 
@@ -168,6 +169,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
       } else {
         setState(() {
           _picked = null;
+          _apptMode = false;
           _lines = [];
           _submitting = false;
           _discount.clear();
@@ -210,24 +212,40 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
             InfoBanner(message: t.coOnlineOnly, kind: BannerKind.warning),
             const SizedBox(height: AppSpacing.md),
           ],
-          if (widget.embedded && widget.appointment == null)
-            _picked == null
-                ? OutlinedButton.icon(
-                    onPressed: _submitting ? null : _pickAppointment,
-                    icon: const Icon(Icons.event_available_outlined),
-                    label: Text(t.coPickAppt),
-                  )
-                : ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.event_available_outlined),
-                    title: Text(_picked!.number),
-                    subtitle: Text(_picked!.customerName),
-                    trailing: IconButton(
-                      tooltip: t.coClearAppt,
-                      icon: const Icon(Icons.close_rounded),
-                      onPressed: _submitting ? null : _clearAppointment,
+          if (widget.embedded && widget.appointment == null) ...[
+            SegmentedButton<bool>(
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(value: false, label: Text(t.coWalkIn)),
+                ButtonSegment(value: true, label: Text(t.coFromAppointment)),
+              ],
+              selected: {_apptMode},
+              onSelectionChanged: _submitting
+                  ? null
+                  : (s) {
+                      setState(() => _apptMode = s.first);
+                      if (!_apptMode) _clearAppointment();
+                    },
+            ),
+            if (_apptMode)
+              _picked == null
+                  ? OutlinedButton.icon(
+                      onPressed: _submitting ? null : _pickAppointment,
+                      icon: const Icon(Icons.event_available_outlined),
+                      label: Text(t.coPickAppt),
+                    )
+                  : ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.event_available_outlined),
+                      title: Text(_picked!.number),
+                      subtitle: Text(_picked!.customerName),
+                      trailing: IconButton(
+                        tooltip: t.coClearAppt,
+                        icon: const Icon(Icons.close_rounded),
+                        onPressed: _submitting ? null : _clearAppointment,
+                      ),
                     ),
-                  ),
+          ],
           const SizedBox(height: AppSpacing.md),
           AppTextField(
             label: t.coCustomerOptional,
@@ -304,12 +322,22 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             enabled: !_submitting,
             onChanged: (_) => setState(() {}),
-            suffixIcon: TextButton(
-              onPressed: _submitting
-                  ? null
-                  : () => setState(() => _paid.text = '${totals.grandTotal}'),
-              child: Text(t.coFullAmount),
-            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(
+            spacing: AppSpacing.sm,
+            children: [
+              for (final m in const ['cash', 'card'])
+                ActionChip(
+                  label: Text(m == 'cash' ? t.coCashFull : t.coCardFull),
+                  onPressed: _submitting || totals.grandTotal <= 0
+                      ? null
+                      : () => setState(() {
+                          _method = m;
+                          _paid.text = '${totals.grandTotal}';
+                        }),
+                ),
+            ],
           ),
           const SizedBox(height: AppSpacing.lg),
           _total(t.coSubtotal, totals.subtotal),

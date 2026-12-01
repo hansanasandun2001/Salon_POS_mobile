@@ -1273,4 +1273,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coSharePdf => 'Share PDF';
+
+  @override
+  String get coWalkIn => 'Walk-in';
+
+  @override
+  String get coFromAppointment => 'Appointment';
+
+  @override
+  String get coCategoryAll => 'All';
+
+  @override
+  String get coCashFull => 'Cash Full';
+
+  @override
+  String get coCardFull => 'Card Full';
+
+  @override
+  String get errScreenTitle => 'This part could not be shown';
+
+  @override
+  String get errScreenBody => 'Something went wrong. Go back and try again.';
 }

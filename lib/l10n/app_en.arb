@@ -492,5 +492,12 @@
   "unlockFailed": "Could not verify. Try again.",
   "unlockButton": "Unlock",
   "unlockUsePassword": "Use password instead",
-  "coSharePdf": "Share PDF"
+  "coSharePdf": "Share PDF",
+  "coWalkIn": "Walk-in",
+  "coFromAppointment": "Appointment",
+  "coCategoryAll": "All",
+  "coCashFull": "Cash Full",
+  "coCardFull": "Card Full",
+  "errScreenTitle": "This part could not be shown",
+  "errScreenBody": "Something went wrong. Go back and try again."
 }

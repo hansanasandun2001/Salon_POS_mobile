@@ -6,9 +6,11 @@ import 'package:pos/core/config/missing_config_app.dart';
 import 'package:pos/core/l10n/locale_provider.dart';
 import 'package:pos/core/storage/secure_store.dart';
 import 'package:pos/core/utils/logger.dart';
+import 'package:pos/core/widgets/friendly_error_widget.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  installFriendlyErrorWidget();
   // No API_BASE_URL (e.g. plain `flutter run`): show a clear message on the
   // screen instead of a blank page.
   if (!Env.hasApiBaseUrl) {

@@ -1261,4 +1261,26 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get coSharePdf => 'PDF බෙදාගන්න';
+
+  @override
+  String get coWalkIn => 'සෘජුවම පැමිණි (Walk-in)';
+
+  @override
+  String get coFromAppointment => 'වෙන්කිරීමක්';
+
+  @override
+  String get coCategoryAll => 'සියල්ල';
+
+  @override
+  String get coCashFull => 'මුළු මුදල - Cash';
+
+  @override
+  String get coCardFull => 'මුළු මුදල - Card';
+
+  @override
+  String get errScreenTitle => 'මෙම කොටස පෙන්විය නොහැකි විය';
+
+  @override
+  String get errScreenBody =>
+      'යම් දෝෂයක් සිදු විය. ආපසු ගොස් නැවත උත්සාහ කරන්න.';
 }

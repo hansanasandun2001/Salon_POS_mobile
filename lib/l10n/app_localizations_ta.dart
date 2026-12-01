@@ -1272,4 +1272,26 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get coSharePdf => 'PDF பகிர்';
+
+  @override
+  String get coWalkIn => 'நேரடி வருகை (Walk-in)';
+
+  @override
+  String get coFromAppointment => 'முன்பதிவு';
+
+  @override
+  String get coCategoryAll => 'அனைத்தும்';
+
+  @override
+  String get coCashFull => 'முழு தொகை - Cash';
+
+  @override
+  String get coCardFull => 'முழு தொகை - Card';
+
+  @override
+  String get errScreenTitle => 'இந்தப் பகுதியைக் காட்ட முடியவில்லை';
+
+  @override
+  String get errScreenBody =>
+      'ஏதோ தவறு நடந்தது. திரும்பிச் சென்று மீண்டும் முயலவும்.';
 }

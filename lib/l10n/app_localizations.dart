@@ -2493,6 +2493,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share PDF'**
   String get coSharePdf;
+
+  /// No description provided for @coWalkIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk-in'**
+  String get coWalkIn;
+
+  /// No description provided for @coFromAppointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment'**
+  String get coFromAppointment;
+
+  /// No description provided for @coCategoryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get coCategoryAll;
+
+  /// No description provided for @coCashFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash Full'**
+  String get coCashFull;
+
+  /// No description provided for @coCardFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Card Full'**
+  String get coCardFull;
+
+  /// No description provided for @errScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This part could not be shown'**
+  String get errScreenTitle;
+
+  /// No description provided for @errScreenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Go back and try again.'**
+  String get errScreenBody;
 }
 
 class _AppLocalizationsDelegate

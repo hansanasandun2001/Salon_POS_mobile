@@ -398,5 +398,12 @@
   "unlockFailed": "சரிபார்க்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
   "unlockButton": "திற",
   "unlockUsePassword": "கடவுச்சொல்லைப் பயன்படுத்து",
-  "coSharePdf": "PDF பகிர்"
+  "coSharePdf": "PDF பகிர்",
+  "coWalkIn": "நேரடி வருகை (Walk-in)",
+  "coFromAppointment": "முன்பதிவு",
+  "coCategoryAll": "அனைத்தும்",
+  "coCashFull": "முழு தொகை - Cash",
+  "coCardFull": "முழு தொகை - Card",
+  "errScreenTitle": "இந்தப் பகுதியைக் காட்ட முடியவில்லை",
+  "errScreenBody": "ஏதோ தவறு நடந்தது. திரும்பிச் சென்று மீண்டும் முயலவும்."
 }

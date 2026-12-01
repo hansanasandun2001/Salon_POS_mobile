@@ -398,5 +398,12 @@
   "unlockFailed": "තහවුරු කළ නොහැකි විය. නැවත උත්සාහ කරන්න.",
   "unlockButton": "අගුළු හරින්න",
   "unlockUsePassword": "මුරපදය භාවිතා කරන්න",
-  "coSharePdf": "PDF බෙදාගන්න"
+  "coSharePdf": "PDF බෙදාගන්න",
+  "coWalkIn": "සෘජුවම පැමිණි (Walk-in)",
+  "coFromAppointment": "වෙන්කිරීමක්",
+  "coCategoryAll": "සියල්ල",
+  "coCashFull": "මුළු මුදල - Cash",
+  "coCardFull": "මුළු මුදල - Card",
+  "errScreenTitle": "මෙම කොටස පෙන්විය නොහැකි විය",
+  "errScreenBody": "යම් දෝෂයක් සිදු විය. ආපසු ගොස් නැවත උත්සාහ කරන්න."
 }

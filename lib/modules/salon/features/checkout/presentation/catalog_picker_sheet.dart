@@ -30,7 +30,13 @@ final serviceLinesProvider = FutureProvider.autoDispose<List<CartLine>>((
   final items = await ref.watch(activeServicesProvider.future);
   return [
     for (final s in items)
-      CartLine(id: s.id, name: s.name, unitPrice: s.price, isProduct: false),
+      CartLine(
+        id: s.id,
+        name: s.name,
+        unitPrice: s.price,
+        isProduct: false,
+        category: s.category,
+      ),
   ];
 });
 
@@ -47,6 +53,7 @@ final productLinesProvider = FutureProvider.autoDispose<List<CartLine>>((
         unitPrice: p.sellingPrice,
         isProduct: true,
         maxQuantity: p.stock,
+        category: p.category,
       ),
   ];
 });

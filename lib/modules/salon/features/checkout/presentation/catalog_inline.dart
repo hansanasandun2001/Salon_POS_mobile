@@ -25,8 +25,37 @@ class CatalogInline extends ConsumerStatefulWidget {
 }
 
 class _CatalogInlineState extends ConsumerState<CatalogInline> {
-  bool _products = true;
+  /// "All" + one chip per category found in the loaded list.
+  Widget _categoryChips(AppLocalizations t, List<CartLine>? all) {
+    final cats = <String>{
+      for (final l in all ?? const <CartLine>[])
+        if (l.category.isNotEmpty) l.category,
+    }.toList()..sort();
+    if (cats.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.sm),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: [
+            for (final c in ['', ...cats])
+              Padding(
+                padding: const EdgeInsets.only(right: AppSpacing.sm),
+                child: ChoiceChip(
+                  label: Text(c.isEmpty ? t.coCategoryAll : c),
+                  selected: _category == c,
+                  onSelected: (_) => setState(() => _category = c),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  bool _products = false;
   String _search = '';
+  String _category = '';
 
   @override
   Widget build(BuildContext context) {
@@ -62,6 +91,7 @@ class _CatalogInlineState extends ConsumerState<CatalogInline> {
           onSelectionChanged: (s) => setState(() {
             _products = s.first;
             _search = '';
+            _category = '';
           }),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -70,6 +100,7 @@ class _CatalogInlineState extends ConsumerState<CatalogInline> {
           hint: t.coSearchCatalog,
           onChanged: (v) => setState(() => _search = v.trim().toLowerCase()),
         ),
+        _categoryChips(t, async.value),
         const SizedBox(height: AppSpacing.sm),
         SizedBox(
           height: 300,
@@ -81,11 +112,14 @@ class _CatalogInlineState extends ConsumerState<CatalogInline> {
               onRetry: () => ref.invalidate(provider),
             ),
             data: (all) {
-              final lines = _search.isEmpty
-                  ? all
-                  : all
-                        .where((l) => l.name.toLowerCase().contains(_search))
-                        .toList();
+              final lines = all
+                  .where(
+                    (l) =>
+                        (_category.isEmpty || l.category == _category) &&
+                        (_search.isEmpty ||
+                            l.name.toLowerCase().contains(_search)),
+                  )
+                  .toList();
               if (lines.isEmpty) return Center(child: Text(t.coPickEmpty));
               return ListView.separated(
                 itemCount: lines.length,
