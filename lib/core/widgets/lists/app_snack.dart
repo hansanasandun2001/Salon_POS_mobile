@@ -9,6 +9,10 @@ class AppSnack {
   static void success(BuildContext context, String message) =>
       _show(context, message);
 
+  /// Neutral hint, e.g. "Press back again to exit".
+  static void info(BuildContext context, String message) =>
+      _show(context, message);
+
   static void error(BuildContext context, Object error) =>
       _show(context, errorText(context, error));
 

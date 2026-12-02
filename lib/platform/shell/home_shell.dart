@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/widgets/app_nav_bar.dart';
+import 'package:pos/core/widgets/lists/app_snack.dart';
 import 'package:pos/modules/module_registry.dart';
 import 'package:pos/platform/shell/app_drawer.dart';
 import 'package:pos/l10n/app_localizations.dart';
@@ -25,6 +28,35 @@ class HomeShell extends ConsumerStatefulWidget {
 }
 
 class _HomeShellState extends ConsumerState<HomeShell> {
+  /// True for [_exitWindow] after the first back press on the home tab.
+  bool _exitArmed = false;
+  Timer? _exitTimer;
+  static const _exitWindow = Duration(seconds: 2);
+
+  @override
+  void dispose() {
+    _exitTimer?.cancel();
+    super.dispose();
+  }
+
+  /// Back on a main page: other tab -> home tab; home tab -> "press back
+  /// again to exit". While the app handles back (canPop false) Android does
+  /// not play its predictive "back to home" animation, which drew the whole
+  /// app smaller with black borders (found 2026-12-02, Android 16 emulator).
+  void _onBack(bool didPop, String location, String home) {
+    if (didPop) return;
+    if (location != home) {
+      context.go(home);
+      return;
+    }
+    _exitTimer?.cancel();
+    setState(() => _exitArmed = true);
+    _exitTimer = Timer(_exitWindow, () {
+      if (mounted) setState(() => _exitArmed = false);
+    });
+    AppSnack.info(context, AppLocalizations.of(context).pressBackAgainToExit);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -70,26 +102,31 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       ],
     );
 
-    return Scaffold(
-      key: shellScaffoldKey,
-      drawer: const AppDrawer(),
-      body: Column(
-        children: [
-          const PlatformBanner(),
-          // The banner already sits below the status bar: remove that
-          // padding from the page, or its header would be pushed down twice.
-          Expanded(
-            child: ref.watch(hasPlatformBannerProvider)
-                ? MediaQuery.removePadding(
-                    context: context,
-                    removeTop: true,
-                    child: widget.child,
-                  )
-                : widget.child,
-          ),
-        ],
+    final home = items.isEmpty ? '/' : items.first.path;
+    return PopScope(
+      canPop: _exitArmed && location == home,
+      onPopInvokedWithResult: (didPop, _) => _onBack(didPop, location, home),
+      child: Scaffold(
+        key: shellScaffoldKey,
+        drawer: const AppDrawer(),
+        body: Column(
+          children: [
+            const PlatformBanner(),
+            // The banner already sits below the status bar: remove that
+            // padding from the page, or its header would be pushed down twice.
+            Expanded(
+              child: ref.watch(hasPlatformBannerProvider)
+                  ? MediaQuery.removePadding(
+                      context: context,
+                      removeTop: true,
+                      child: widget.child,
+                    )
+                  : widget.child,
+            ),
+          ],
+        ),
+        bottomNavigationBar: bar,
       ),
-      bottomNavigationBar: bar,
     );
   }
 }

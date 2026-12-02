@@ -126,3 +126,9 @@ Format: `- YYYY-MM-DD — decision. Why: reason.`
 - 2026-12-02: General Settings shows the phone's language and changes it only when the user edits that field.
 - 2026-12-02: New colour tokens `AppColors.info / infoBg` (blue, light + dark) for "Ready for Pickup"; `StatusKind.info`.
 - 2026-12-02: Placing a test web order on the live public store was blocked by the assistant's safety check; Mark Ready / Cancel / order Checkout wait for a real Pending order.
+
+## Release 1.1.0 last fixes (2026-12-02 evening)
+- 2026-12-02: CI pins Flutter 3.47.5 (= the developer PC) and runs `flutter analyze --no-fatal-infos`. Why: `channel: stable` pulled a newer Flutter whose new deprecation infos failed CI. Migrating off deprecated `material.dart` waits for a Flutter upgrade (ROADMAP).
+- 2026-12-02: Riverpod automatic retry is OFF app-wide (`ProviderScope(retry: noAutoRetry)`). Why: Riverpod 3 retries a failed provider forever and keeps it in `loading`, so `AsyncValue.when` never showed the error. Settings > Shared Web (and any page whose first load failed) stayed on the skeleton forever. Proven with a widget test; every screen already has its own Retry.
+- 2026-12-02: Shared Web shows the public store link in its own card with "Copy link" and "View" buttons; for a draft page the link shows with "works after you publish".
+- 2026-12-02: The "app shrinks with black borders" glitch = Android 16's predictive back-to-home animation (targetSdk 36), seen when a back swipe starts on the Dashboard (the app then closed). Proof: screenshot mid-swipe on the Pixel 6a API 37 emulator. Fix: `HomeShell` handles back itself (`PopScope`): other tab → Dashboard; on Dashboard "Press back again to exit" within 2 s. While the app handles back, Android does not draw that animation. Also `SystemChrome.setEnabledSystemUIMode(edgeToEdge)` at start-up so phones below Android 15 look the same. No layout wrapper / scale transition was involved.
