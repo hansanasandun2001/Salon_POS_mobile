@@ -203,7 +203,7 @@
   "staffCommission": "Commission (%)",
   "staffCanPos": "Can use POS Terminal",
   "staffPassword": "Password (for staff login)",
-  "staffPasswordShort": "At least 8 characters",
+  "staffPasswordShort": "At least 6 characters",
   "staffNone": "No staff yet",
   "staffNoneMessage": "Tap Add to create the first staff member.",
   "staffDeleteMessage": "Their POS access and appointment schedules will be permanently revoked.",
@@ -701,10 +701,13 @@
   "resetResent": "A new code was sent.",
   "resetNewPassword": "New password",
   "resetConfirmPassword": "Confirm new password",
-  "resetPasswordShort": "Use at least 8 characters.",
+  "resetPasswordShort": "Use at least 6 characters.",
   "resetPasswordMismatch": "The passwords do not match.",
   "resetContinue": "Continue",
   "resetSave": "Save new password",
   "resetDone": "Password changed. Sign in with the new password.",
-  "errorTimeout": "The server is slow to answer. Please try again in a moment."
+  "errorTimeout": "The server is slow to answer. Please try again in a moment.",
+  "passwordShow": "Show password",
+  "passwordHide": "Hide password",
+  "passwordTooShort": "Password must be at least 6 characters."
 }

@@ -1111,7 +1111,7 @@ abstract class AppLocalizations {
   /// No description provided for @staffPasswordShort.
   ///
   /// In en, this message translates to:
-  /// **'At least 8 characters'**
+  /// **'At least 6 characters'**
   String get staffPasswordShort;
 
   /// No description provided for @staffNone.
@@ -3661,7 +3661,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetPasswordShort.
   ///
   /// In en, this message translates to:
-  /// **'Use at least 8 characters.'**
+  /// **'Use at least 6 characters.'**
   String get resetPasswordShort;
 
   /// No description provided for @resetPasswordMismatch.
@@ -3693,6 +3693,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The server is slow to answer. Please try again in a moment.'**
   String get errorTimeout;
+
+  /// No description provided for @passwordShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get passwordShow;
+
+  /// No description provided for @passwordHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get passwordHide;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters.'**
+  String get passwordTooShort;
 }
 
 class _AppLocalizationsDelegate

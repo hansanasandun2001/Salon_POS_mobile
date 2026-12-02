@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/utils/validators.dart';
+import 'package:pos/core/widgets/app_password_field.dart';
 import 'package:pos/core/widgets/app_text_field.dart';
 import 'package:pos/core/widgets/lists/app_form_page.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
@@ -45,7 +46,8 @@ class _StaffFormPageState extends ConsumerState<StaffFormPage> {
       _email.text.trim().isEmpty || Validators.email(_email.text);
   bool get _phoneOk =>
       _phone.text.trim().isEmpty || Validators.phone(_phone.text);
-  bool get _passwordOk => _password.text.isEmpty || _password.text.length >= 8;
+  bool get _passwordOk =>
+      _password.text.isEmpty || Validators.password(_password.text);
   bool get _commissionOk =>
       Validators.amount(_commission.text) &&
       (num.tryParse(_commission.text) ?? 0) <= 100;
@@ -148,10 +150,10 @@ class _StaffFormPageState extends ConsumerState<StaffFormPage> {
               : null,
           onChanged: (_) => setState(() {}),
         ),
-        AppTextField(
+        AppPasswordField(
           label: '${t.staffPassword} (${t.commonOptional})',
           controller: _password,
-          obscureText: true,
+          isNewPassword: true,
           enabled: !_saving,
           errorText: _showErrors && !_passwordOk ? t.staffPasswordShort : null,
           onChanged: (_) => setState(() {}),

@@ -552,7 +552,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get staffPassword => 'கடவுச்சொல் (பணியாளர் உள்நுழைவு)';
 
   @override
-  String get staffPasswordShort => 'குறைந்தது 8 எழுத்துகள்';
+  String get staffPasswordShort => 'குறைந்தது 6 எழுத்துகள்';
 
   @override
   String get staffNone => 'இன்னும் பணியாளர்கள் இல்லை';
@@ -1908,7 +1908,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get resetConfirmPassword => 'புதிய கடவுச்சொல்லை உறுதிப்படுத்து';
 
   @override
-  String get resetPasswordShort => 'குறைந்தது 8 எழுத்துகள் பயன்படுத்தவும்.';
+  String get resetPasswordShort => 'குறைந்தது 6 எழுத்துகளைப் பயன்படுத்தவும்.';
 
   @override
   String get resetPasswordMismatch => 'கடவுச்சொற்கள் பொருந்தவில்லை.';
@@ -1926,4 +1926,14 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get errorTimeout =>
       'சர்வர் பதிலளிக்க தாமதமாகிறது. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get passwordShow => 'கடவுச்சொல்லைக் காட்டு';
+
+  @override
+  String get passwordHide => 'கடவுச்சொல்லை மறை';
+
+  @override
+  String get passwordTooShort =>
+      'கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்.';
 }

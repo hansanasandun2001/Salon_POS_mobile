@@ -8,7 +8,9 @@ import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/core/utils/validators.dart';
 import 'package:pos/core/widgets/app_button.dart';
+import 'package:pos/core/widgets/app_password_field.dart';
 import 'package:pos/core/widgets/app_text_field.dart';
+import 'package:pos/core/widgets/lists/app_snack.dart';
 import 'package:pos/core/widgets/info_banner.dart';
 import 'package:pos/core/widgets/lists/push_page.dart';
 import 'package:pos/l10n/app_localizations.dart';
@@ -31,7 +33,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   bool _showErrors = false;
-  bool _hidePassword = true;
 
   @override
   void dispose() {
@@ -54,8 +55,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         .submit(_email.text, _password.text);
   }
 
-  void _forgot() =>
-      pushPage<void>(context, ForgotPasswordPage(email: _email.text.trim()));
+  /// After a successful reset the page pops the e-mail: fill it in here.
+  Future<void> _forgot() async {
+    final email = await pushPage<String>(
+      context,
+      ForgotPasswordPage(email: _email.text.trim()),
+    );
+    if (email == null || !mounted) return;
+    setState(() {
+      _email.text = email;
+      _password.clear();
+      _showErrors = false;
+    });
+    AppSnack.success(context, AppLocalizations.of(context).resetDone);
+  }
 
   /// In-app sign-up is not built yet: open the web registration page.
   void _register() => launchUrl(
@@ -126,19 +139,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 onChanged: (_) => setState(() {}),
               ),
               const SizedBox(height: AppSpacing.md),
-              AppTextField(
+              AppPasswordField(
                 label: l10n.loginPassword,
                 controller: _password,
-                obscureText: _hidePassword,
                 textInputAction: TextInputAction.done,
                 enabled: !login.isLoading,
                 errorText: _requiredError(_password.text, l10n),
                 onChanged: (_) => setState(() {}),
-                suffixIcon: TextButton(
-                  onPressed: () =>
-                      setState(() => _hidePassword = !_hidePassword),
-                  child: Text(_hidePassword ? l10n.loginShow : l10n.loginHide),
-                ),
+                onSubmitted: (_) => _submit(),
               ),
               Align(
                 alignment: Alignment.centerRight,

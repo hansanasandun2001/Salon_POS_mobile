@@ -547,7 +547,7 @@ class AppLocalizationsSi extends AppLocalizations {
   String get staffPassword => 'මුරපදය (කාර්ය මණ්ඩල පිවිසුම)';
 
   @override
-  String get staffPasswordShort => 'අවම වශයෙන් අකුරු 8ක්';
+  String get staffPasswordShort => 'අවම වශයෙන් අකුරු 6ක්';
 
   @override
   String get staffNone => 'තවම කාර්ය මණ්ඩලය නැත';
@@ -1891,7 +1891,7 @@ class AppLocalizationsSi extends AppLocalizations {
   String get resetConfirmPassword => 'අලුත් මුරපදය තහවුරු කරන්න';
 
   @override
-  String get resetPasswordShort => 'අවම අකුරු 8 ක් භාවිත කරන්න.';
+  String get resetPasswordShort => 'අවම වශයෙන් අකුරු 6ක් භාවිත කරන්න.';
 
   @override
   String get resetPasswordMismatch => 'මුරපද ගැළපෙන්නේ නැත.';
@@ -1908,4 +1908,13 @@ class AppLocalizationsSi extends AppLocalizations {
   @override
   String get errorTimeout =>
       'සර්වරය පිළිතුරු දීමට ප්‍රමාදයි. මොහොතකින් නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get passwordShow => 'මුරපදය පෙන්වන්න';
+
+  @override
+  String get passwordHide => 'මුරපදය සඟවන්න';
+
+  @override
+  String get passwordTooShort => 'මුරපදයේ අවම වශයෙන් අකුරු 6ක් තිබිය යුතුයි.';
 }

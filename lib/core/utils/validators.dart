@@ -18,4 +18,9 @@ class Validators {
   }
 
   static bool maxLength(String v, int max) => v.trim().length <= max;
+
+  /// Same minimum as the web (login, register, reset, staff login).
+  static const int minPasswordLength = 6;
+
+  static bool password(String v) => v.length >= minPasswordLength;
 }

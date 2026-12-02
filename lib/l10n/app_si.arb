@@ -168,7 +168,7 @@
   "staffCommission": "කොමිස් (%)",
   "staffCanPos": "POS Terminal භාවිතා කළ හැක",
   "staffPassword": "මුරපදය (කාර්ය මණ්ඩල පිවිසුම)",
-  "staffPasswordShort": "අවම වශයෙන් අකුරු 8ක්",
+  "staffPasswordShort": "අවම වශයෙන් අකුරු 6ක්",
   "staffNone": "තවම කාර්ය මණ්ඩලය නැත",
   "staffNoneMessage": "පළමු සාමාජිකයා සෑදීමට එක් කරන්න ඔබන්න.",
   "staffDeleteMessage": "ඔවුන්ගේ POS ප්‍රවේශය සහ හමුවීම් කාලසටහන් ස්ථිරවම ඉවත් වේ.",
@@ -593,10 +593,13 @@
   "resetResent": "අලුත් කේතයක් යැව්වා.",
   "resetNewPassword": "අලුත් මුරපදය",
   "resetConfirmPassword": "අලුත් මුරපදය තහවුරු කරන්න",
-  "resetPasswordShort": "අවම අකුරු 8 ක් භාවිත කරන්න.",
+  "resetPasswordShort": "අවම වශයෙන් අකුරු 6ක් භාවිත කරන්න.",
   "resetPasswordMismatch": "මුරපද ගැළපෙන්නේ නැත.",
   "resetContinue": "ඉදිරියට",
   "resetSave": "අලුත් මුරපදය සුරකින්න",
   "resetDone": "මුරපදය වෙනස් කළා. අලුත් මුරපදයෙන් පිවිසෙන්න.",
-  "errorTimeout": "සර්වරය පිළිතුරු දීමට ප්‍රමාදයි. මොහොතකින් නැවත උත්සාහ කරන්න."
+  "errorTimeout": "සර්වරය පිළිතුරු දීමට ප්‍රමාදයි. මොහොතකින් නැවත උත්සාහ කරන්න.",
+  "passwordShow": "මුරපදය පෙන්වන්න",
+  "passwordHide": "මුරපදය සඟවන්න",
+  "passwordTooShort": "මුරපදයේ අවම වශයෙන් අකුරු 6ක් තිබිය යුතුයි."
 }

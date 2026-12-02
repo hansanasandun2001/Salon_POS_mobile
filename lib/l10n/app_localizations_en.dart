@@ -549,7 +549,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffPassword => 'Password (for staff login)';
 
   @override
-  String get staffPasswordShort => 'At least 8 characters';
+  String get staffPasswordShort => 'At least 6 characters';
 
   @override
   String get staffNone => 'No staff yet';
@@ -1905,7 +1905,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resetConfirmPassword => 'Confirm new password';
 
   @override
-  String get resetPasswordShort => 'Use at least 8 characters.';
+  String get resetPasswordShort => 'Use at least 6 characters.';
 
   @override
   String get resetPasswordMismatch => 'The passwords do not match.';
@@ -1922,4 +1922,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorTimeout =>
       'The server is slow to answer. Please try again in a moment.';
+
+  @override
+  String get passwordShow => 'Show password';
+
+  @override
+  String get passwordHide => 'Hide password';
+
+  @override
+  String get passwordTooShort => 'Password must be at least 6 characters.';
 }
