@@ -5,7 +5,9 @@ import 'package:pos/modules/salon/features/dashboard/domain/dashboard_models.dar
 abstract class DashboardRepository {
   Future<DashboardSummary> summary(DashboardPeriod period);
 
-  /// Summary of the same number of days before [period] (for the % rings).
+  /// Summary of any window (from/to, both inclusive). Used to compute the
+  /// % change on the phone when the server sends no `*_change_pct`.
+  Future<DashboardSummary> summaryRange(DateTime from, DateTime to);
 
   /// Orders per day. [products] false = services, true = products.
   Future<List<OrdersPoint>> orders(

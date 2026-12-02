@@ -282,4 +282,11 @@ Hi team. Mobile app v1.1.0 was tested against the live server. Results:
    Please list the real sort_by values. The app sorts on the phone for now.
 7. Still open from Part 6: DELETE staff/roles/{id} -> 500; uploaded logos lost on restart; currency /
    time zone codes vs labels; staff test account; dashboard "payments" is money; "today" in UTC.
+8. Dashboard *_change_pct (new, thanks!): the app now shows them. Please confirm the definition: we measured
+   that this_week / this_month compare with the FULL previous week / month (1-2 Dec vs all of November),
+   not the same number of elapsed days. Is that intended? And please confirm it uses the salon time zone
+   (Asia/Colombo), not UTC.
+   When the previous period is 0 you return 100 (e.g. from=to=2026-11-29 -> revenue_change_pct 100 while
+   28 Nov had no revenue). The app cannot tell "+100%" from "new". Please send null (or a flag) in that case.
+   period=this_year and period=yesterday return 422; the app uses from/to for those.
 ```

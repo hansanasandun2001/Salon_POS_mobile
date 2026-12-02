@@ -314,6 +314,32 @@ class AppLocalizationsSi extends AppLocalizations {
   String get dashRingRate => 'හමුවීම් අනුපාතය';
 
   @override
+  String dashAppointmentRateValue(int pct) {
+    return 'හමුවීම් අනුපාතය: $pct%';
+  }
+
+  @override
+  String get dashChangeNew => 'නව';
+
+  @override
+  String get dashVsYesterday => 'ඊයේට සාපේක්ෂව';
+
+  @override
+  String get dashVsLastWeek => 'පසුගිය සතියට සාපේක්ෂව';
+
+  @override
+  String get dashVsLastMonth => 'පසුගිය මාසයට සාපේක්ෂව';
+
+  @override
+  String get dashVsLastYear => 'පසුගිය වසරට සාපේක්ෂව';
+
+  @override
+  String get dashVsPrev7Days => 'පෙර දින 7ට සාපේක්ෂව';
+
+  @override
+  String get dashVsPrev30Days => 'පෙර දින 30ට සාපේක්ෂව';
+
+  @override
   String get commonAdd => 'එක් කරන්න';
 
   @override

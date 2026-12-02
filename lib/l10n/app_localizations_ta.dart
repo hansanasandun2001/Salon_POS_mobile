@@ -316,6 +316,32 @@ class AppLocalizationsTa extends AppLocalizations {
   String get dashRingRate => 'முன்பதிவு விகிதம்';
 
   @override
+  String dashAppointmentRateValue(int pct) {
+    return 'முன்பதிவு விகிதம்: $pct%';
+  }
+
+  @override
+  String get dashChangeNew => 'புதியது';
+
+  @override
+  String get dashVsYesterday => 'நேற்றுடன் ஒப்பிடுகையில்';
+
+  @override
+  String get dashVsLastWeek => 'கடந்த வாரத்துடன் ஒப்பிடுகையில்';
+
+  @override
+  String get dashVsLastMonth => 'கடந்த மாதத்துடன் ஒப்பிடுகையில்';
+
+  @override
+  String get dashVsLastYear => 'கடந்த ஆண்டுடன் ஒப்பிடுகையில்';
+
+  @override
+  String get dashVsPrev7Days => 'முந்தைய 7 நாட்களுடன் ஒப்பிடுகையில்';
+
+  @override
+  String get dashVsPrev30Days => 'முந்தைய 30 நாட்களுடன் ஒப்பிடுகையில்';
+
+  @override
   String get commonAdd => 'சேர்';
 
   @override

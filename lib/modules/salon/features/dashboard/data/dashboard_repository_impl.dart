@@ -11,6 +11,12 @@ class DashboardRepositoryImpl implements DashboardRepository {
       DashboardSummary.fromJson(await _api.summary(period.query()));
 
   @override
+  Future<DashboardSummary> summaryRange(DateTime from, DateTime to) async =>
+      DashboardSummary.fromJson(
+        await _api.summary(DashboardPeriod.rangeQuery(from, to)),
+      );
+
+  @override
   Future<List<OrdersPoint>> orders(
     DashboardPeriod period, {
     required bool products,

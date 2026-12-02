@@ -84,6 +84,20 @@ The OpenAPI file has NO real example values and does not say which permission th
 `GET .../charts/payment-types` → `{"data": [{"type": "cash", "amount": 15000.0}]}`
 (Example values are made up; field names/types are from the spec.)
 
+**% change vs previous period — LIVE check 2026-12-02 (web `c7fe7d7`):** `summary` now ALSO returns
+`revenue_change_pct, appointments_change_pct, customers_change_pct, sold_products_change_pct` (whole numbers, can be
+negative or > 100). Returned for **every** call we tried: `period=today|this_week|this_month` AND `from`/`to`
+(1 day, 7 days, 30 days, Jan 1 → today). Real sample (`period=this_week`, 2 Dec):
+```json
+{"revenue":9180.5,"appointments":5,"cancelled_appointments":0,"appointment_rate":100,"customers":7,"payments":9180.5,
+ "sold_products":7,"revenue_change_pct":-39,"appointments_change_pct":-55,"customers_change_pct":-36,"sold_products_change_pct":250}
+```
+What we measured: the server compares with the **FULL previous period** (this week 30 Nov–2 Dec 9180.5 vs the whole
+last week 15000 → −39; this month 1–2 Dec 8974.5 vs all of November 15206 → −41; today vs yesterday 6709.5 vs 2265 → 196).
+When the previous window is empty it sends **100** (not "new"); both empty → 0. `period=this_year` and `period=yesterday` → 422
+(the app keeps `from`/`to`). Each summary call took 3–6 s. The app uses these fields when present and only computes on
+the phone (extra `from`/`to` call, same number of days) when a field is missing.
+
 Mobile gating (our own rule, until the backend says otherwise): money cards + payment types need
 `viewFinancialLedger`; booking cards + chart + top services need `viewAppointments`; customers card
 `viewCustomers`; sold products + top products `viewProducts`. Owner sees all.

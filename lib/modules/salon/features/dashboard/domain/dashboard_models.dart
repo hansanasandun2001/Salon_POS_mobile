@@ -26,8 +26,14 @@ enum DashboardPeriod {
     final api = apiValue;
     if (api != null) return {'period': api};
     final r = range(now);
-    return {'from': _iso(r.start), 'to': _iso(r.end)};
+    return rangeQuery(r.start, r.end);
   }
+
+  /// `?from=&to=` (YYYY-MM-DD, both inclusive) for any window.
+  static Map<String, String> rangeQuery(DateTime start, DateTime end) => {
+    'from': _iso(start),
+    'to': _iso(end),
+  };
 
   /// First and last day of this range (device local date, [end] = today).
   /// "This week" starts on Monday (assumption, see BACKEND_QUESTIONS).
@@ -52,6 +58,8 @@ enum DashboardPeriod {
 
 num _num(Object? v) => v is num ? v : (num.tryParse('${v ?? ''}') ?? 0);
 int _int(Object? v) => _num(v).toInt();
+num? _numOrNull(Object? v) =>
+    v is num ? v : (v == null ? null : num.tryParse('$v'));
 
 /// `/dashboard/summary` (docs/API.md).
 class DashboardSummary {
@@ -63,6 +71,10 @@ class DashboardSummary {
     this.customers = 0,
     this.payments = 0,
     this.soldProducts = 0,
+    this.revenueChangePct,
+    this.appointmentsChangePct,
+    this.customersChangePct,
+    this.soldProductsChangePct,
   });
 
   final num revenue;
@@ -75,7 +87,24 @@ class DashboardSummary {
   final num payments;
   final int soldProducts;
 
+  /// % change vs the previous period, sent by newer servers (null = missing).
+  final num? revenueChangePct;
+  final num? appointmentsChangePct;
+  final num? customersChangePct;
+  final num? soldProductsChangePct;
+
+  /// True when the server sent all four changes (no extra call needed).
+  bool get hasAllChanges =>
+      revenueChangePct != null &&
+      appointmentsChangePct != null &&
+      customersChangePct != null &&
+      soldProductsChangePct != null;
+
   factory DashboardSummary.fromJson(Map<String, dynamic> j) => DashboardSummary(
+    revenueChangePct: _numOrNull(j['revenue_change_pct']),
+    appointmentsChangePct: _numOrNull(j['appointments_change_pct']),
+    customersChangePct: _numOrNull(j['customers_change_pct']),
+    soldProductsChangePct: _numOrNull(j['sold_products_change_pct']),
     revenue: _num(j['revenue']),
     appointments: _int(j['appointments']),
     cancelledAppointments: _int(j['cancelled_appointments']),

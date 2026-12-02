@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 
-/// Coloured summary card: icon, big value, label, optional % ring.
-/// [ringPercent] (0-100) must only be set when the backend sends a real %.
+/// Coloured summary card: icon, big value, label, optional % ring and an
+/// optional "change vs previous period" pill.
+/// [ringPercent] (0-100) must only be set from an exact number.
 class GradientStatCard extends StatelessWidget {
   const GradientStatCard({
     super.key,
@@ -14,10 +16,24 @@ class GradientStatCard extends StatelessWidget {
     required this.value,
     this.ringPercent,
     this.ringHint,
+    this.ringIcon,
     this.totalCountText,
     this.caption,
+    this.changeText,
+    this.changeUp = true,
+    this.changeSubtitle,
     this.onTap,
   });
+
+  /// Shown in the middle of the ring instead of "N%".
+  final IconData? ringIcon;
+
+  /// Signed change pill, e.g. "+18%" (green when [changeUp], else red).
+  final String? changeText;
+  final bool changeUp;
+
+  /// Under the pill, e.g. "vs yesterday".
+  final String? changeSubtitle;
 
   final List<Color> gradient;
   final IconData icon;
@@ -84,7 +100,7 @@ class GradientStatCard extends StatelessWidget {
                       Tooltip(
                         message: ringHint ?? '',
                         triggerMode: TooltipTriggerMode.longPress,
-                        child: _Ring(percent: ringPercent!),
+                        child: _Ring(percent: ringPercent!, icon: ringIcon),
                       ),
                     ],
                   ],
@@ -98,6 +114,14 @@ class GradientStatCard extends StatelessWidget {
                     style: AppTextStyles.title.copyWith(color: Colors.white),
                   ),
                 ),
+                if (changeText != null) ...[
+                  const SizedBox(height: AppSpacing.xs),
+                  _ChangeRow(
+                    text: changeText!,
+                    up: changeUp,
+                    subtitle: changeSubtitle,
+                  ),
+                ],
                 if (totalCountText != null) ...[
                   const SizedBox(height: AppSpacing.sm),
                   Container(
@@ -133,9 +157,68 @@ class GradientStatCard extends StatelessWidget {
   }
 }
 
+/// "▲ +18%" pill (theme success / error colours, so it reads well on every
+/// gradient and in dark mode) + a small subtitle that may wrap.
+class _ChangeRow extends StatelessWidget {
+  const _ChangeRow({required this.text, required this.up, this.subtitle});
+  final String text;
+  final bool up;
+  final String? subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final fg = up ? AppColors.success : AppColors.error;
+    final bg = up ? AppColors.successBg : AppColors.errorBg;
+    return Wrap(
+      spacing: AppSpacing.xs,
+      runSpacing: AppSpacing.xs,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.sm,
+            vertical: 2,
+          ),
+          decoration: BoxDecoration(
+            color: bg,
+            borderRadius: BorderRadius.circular(AppRadius.pill),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                up ? Icons.arrow_upward_rounded : Icons.arrow_downward_rounded,
+                size: 14,
+                color: fg,
+              ),
+              const SizedBox(width: 2),
+              Text(
+                text,
+                maxLines: 1,
+                style: AppTextStyles.label.copyWith(
+                  color: fg,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (subtitle != null)
+          Text(
+            subtitle!,
+            style: AppTextStyles.label.copyWith(
+              color: Colors.white.withValues(alpha: 0.9),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
 class _Ring extends StatelessWidget {
-  const _Ring({required this.percent});
+  const _Ring({required this.percent, this.icon});
   final int percent;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -156,7 +239,13 @@ class _Ring extends StatelessWidget {
               valueColor: const AlwaysStoppedAnimation(Colors.white),
             ),
           ),
-          Text('$p%', style: AppTextStyles.label.copyWith(color: Colors.white)),
+          if (icon != null)
+            Icon(icon, size: 18, color: Colors.white)
+          else
+            Text(
+              '$p%',
+              style: AppTextStyles.label.copyWith(color: Colors.white),
+            ),
         ],
       ),
     );
