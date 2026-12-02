@@ -10,6 +10,7 @@ import 'package:pos/modules/salon/features/notifications/notifications_feature.d
 import 'package:pos/modules/salon/features/packages/packages_feature.dart';
 import 'package:pos/modules/salon/features/orders/presentation/orders_screen.dart';
 import 'package:pos/modules/salon/features/packages/plan_access.dart';
+import 'package:pos/modules/salon/features/search/global_search_page.dart';
 import 'package:pos/modules/salon/features/settings/presentation/settings_screen.dart';
 import 'package:pos/modules/salon/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:pos/modules/salon/features/services/presentation/services_screen.dart';
@@ -91,6 +92,12 @@ class SalonModule extends PosModule {
 
   @override
   String? get notificationsPath => notificationsRoute;
+
+  @override
+  Widget Function()? get globalSearch => GlobalSearchPage.new;
+
+  /// Plan feature that locks [path] (null = never locked).
+  static PlanFeature? planFeatureFor(String path) => _planFeature[path];
 
   @override
   ProviderListenable<int> get unreadBadge => unreadNotificationsProvider;

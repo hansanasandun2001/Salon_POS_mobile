@@ -835,5 +835,13 @@
   "customerSortName": "Name",
   "commonSortBy": "Sort by",
   "customerAlso": "Also: {names}",
-  "customerAlsoKnownAs": "Also saved as"
+  "customerAlsoKnownAs": "Also saved as",
+  "searchTitle": "Search",
+  "searchHint": "Search appointments, customers, orders…",
+  "searchClear": "Clear search",
+  "searchQuickPages": "Quick pages",
+  "searchMinChars": "Type at least 2 characters to search.",
+  "searchNoResults": "No results for \"{query}\".",
+  "dashLowStockTitle": "Low stock alert",
+  "dashLowStockBody": "{low} low · {out} out of stock. Tap to restock."
 }

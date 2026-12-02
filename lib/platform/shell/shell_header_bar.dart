@@ -7,6 +7,7 @@ import 'package:pos/core/router/app_redirect.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/core/widgets/app_header_bar.dart';
+import 'package:pos/core/widgets/lists/push_page.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/module_registry.dart';
 import 'package:pos/platform/shell/profile_avatar.dart';
@@ -46,6 +47,13 @@ class ShellHeaderBar extends ConsumerWidget implements PreferredSizeWidget {
         onPressed: () => shellScaffoldKey.currentState?.openDrawer(),
       ),
       actions: [
+        if (module.globalSearch case final search?)
+          IconButton(
+            tooltip: t.searchTitle,
+            visualDensity: VisualDensity.compact,
+            icon: const Icon(Icons.search_rounded),
+            onPressed: () => pushPage<void>(context, search()),
+          ),
         if (module.notificationsPath != null)
           IconButton(
             tooltip: t.navNotifications,

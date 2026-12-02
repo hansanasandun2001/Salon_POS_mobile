@@ -4467,6 +4467,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Also saved as'**
   String get customerAlsoKnownAs;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchTitle;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search appointments, customers, orders…'**
+  String get searchHint;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get searchClear;
+
+  /// No description provided for @searchQuickPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick pages'**
+  String get searchQuickPages;
+
+  /// No description provided for @searchMinChars.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 2 characters to search.'**
+  String get searchMinChars;
+
+  /// No description provided for @searchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results for \"{query}\".'**
+  String searchNoResults(Object query);
+
+  /// No description provided for @dashLowStockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock alert'**
+  String get dashLowStockTitle;
+
+  /// No description provided for @dashLowStockBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{low} low · {out} out of stock. Tap to restock.'**
+  String dashLowStockBody(Object low, Object out);
 }
 
 class _AppLocalizationsDelegate

@@ -2376,4 +2376,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get customerAlsoKnownAs => 'Also saved as';
+
+  @override
+  String get searchTitle => 'Search';
+
+  @override
+  String get searchHint => 'Search appointments, customers, orders…';
+
+  @override
+  String get searchClear => 'Clear search';
+
+  @override
+  String get searchQuickPages => 'Quick pages';
+
+  @override
+  String get searchMinChars => 'Type at least 2 characters to search.';
+
+  @override
+  String searchNoResults(Object query) {
+    return 'No results for \"$query\".';
+  }
+
+  @override
+  String get dashLowStockTitle => 'Low stock alert';
+
+  @override
+  String dashLowStockBody(Object low, Object out) {
+    return '$low low · $out out of stock. Tap to restock.';
+  }
 }

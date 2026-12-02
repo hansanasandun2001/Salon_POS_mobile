@@ -727,5 +727,13 @@
   "customerSortName": "பெயர்",
   "commonSortBy": "வரிசைப்படுத்து",
   "customerAlso": "மேலும்: {names}",
-  "customerAlsoKnownAs": "இப்படியும் சேமிக்கப்பட்டது"
+  "customerAlsoKnownAs": "இப்படியும் சேமிக்கப்பட்டது",
+  "searchTitle": "தேடு",
+  "searchHint": "முன்பதிவு, வாடிக்கையாளர், ஆர்டர் தேடு…",
+  "searchClear": "தேடலை அழி",
+  "searchQuickPages": "விரைவுப் பக்கங்கள்",
+  "searchMinChars": "தேட குறைந்தது 2 எழுத்துகளை உள்ளிடவும்.",
+  "searchNoResults": "\"{query}\" க்கு முடிவுகள் இல்லை.",
+  "dashLowStockTitle": "குறைந்த இருப்பு எச்சரிக்கை",
+  "dashLowStockBody": "குறைவு {low} · இருப்பு இல்லை {out}. நிரப்பத் தட்டவும்."
 }

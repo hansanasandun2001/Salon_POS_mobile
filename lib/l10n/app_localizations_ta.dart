@@ -2381,4 +2381,32 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get customerAlsoKnownAs => 'இப்படியும் சேமிக்கப்பட்டது';
+
+  @override
+  String get searchTitle => 'தேடு';
+
+  @override
+  String get searchHint => 'முன்பதிவு, வாடிக்கையாளர், ஆர்டர் தேடு…';
+
+  @override
+  String get searchClear => 'தேடலை அழி';
+
+  @override
+  String get searchQuickPages => 'விரைவுப் பக்கங்கள்';
+
+  @override
+  String get searchMinChars => 'தேட குறைந்தது 2 எழுத்துகளை உள்ளிடவும்.';
+
+  @override
+  String searchNoResults(Object query) {
+    return '\"$query\" க்கு முடிவுகள் இல்லை.';
+  }
+
+  @override
+  String get dashLowStockTitle => 'குறைந்த இருப்பு எச்சரிக்கை';
+
+  @override
+  String dashLowStockBody(Object low, Object out) {
+    return 'குறைவு $low · இருப்பு இல்லை $out. நிரப்பத் தட்டவும்.';
+  }
 }

@@ -727,5 +727,13 @@
   "customerSortName": "නම",
   "commonSortBy": "පිළිවෙළ",
   "customerAlso": "තවද: {names}",
-  "customerAlsoKnownAs": "මෙලෙසද සුරැකී ඇත"
+  "customerAlsoKnownAs": "මෙලෙසද සුරැකී ඇත",
+  "searchTitle": "සොයන්න",
+  "searchHint": "වෙන්කිරීම්, පාරිභෝගිකයින්, ඇණවුම් සොයන්න…",
+  "searchClear": "සෙවීම මකන්න",
+  "searchQuickPages": "ඉක්මන් පිටු",
+  "searchMinChars": "සෙවීමට අවම අකුරු 2ක් ටයිප් කරන්න.",
+  "searchNoResults": "\"{query}\" සඳහා ප්‍රතිඵල නැත.",
+  "dashLowStockTitle": "අඩු තොග අනතුරු ඇඟවීම",
+  "dashLowStockBody": "අඩු {low} · අවසන් {out}. නැවත පිරවීමට තට්ටු කරන්න."
 }

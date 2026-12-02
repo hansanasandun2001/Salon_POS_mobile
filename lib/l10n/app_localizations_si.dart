@@ -2361,4 +2361,32 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get customerAlsoKnownAs => 'මෙලෙසද සුරැකී ඇත';
+
+  @override
+  String get searchTitle => 'සොයන්න';
+
+  @override
+  String get searchHint => 'වෙන්කිරීම්, පාරිභෝගිකයින්, ඇණවුම් සොයන්න…';
+
+  @override
+  String get searchClear => 'සෙවීම මකන්න';
+
+  @override
+  String get searchQuickPages => 'ඉක්මන් පිටු';
+
+  @override
+  String get searchMinChars => 'සෙවීමට අවම අකුරු 2ක් ටයිප් කරන්න.';
+
+  @override
+  String searchNoResults(Object query) {
+    return '\"$query\" සඳහා ප්‍රතිඵල නැත.';
+  }
+
+  @override
+  String get dashLowStockTitle => 'අඩු තොග අනතුරු ඇඟවීම';
+
+  @override
+  String dashLowStockBody(Object low, Object out) {
+    return 'අඩු $low · අවසන් $out. නැවත පිරවීමට තට්ටු කරන්න.';
+  }
 }
