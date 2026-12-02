@@ -80,9 +80,14 @@ class _FormState extends ConsumerState<_Form> {
   late List<BusinessDay> _hours = widget.initial.hours;
   late String _currency = settingCode(widget.initial.currency);
   late String _timeZone = settingCode(widget.initial.timeZone);
-  late String _language = widget.initial.language.isEmpty
-      ? 'en'
-      : widget.initial.language;
+
+  /// The phone's own language wins over the server's `language` (web now
+  /// keeps `salon_pos_lng` locally). Saving changes the app language only
+  /// when the user picked a different one here.
+  late String _language =
+      ref.read(localeProvider)?.languageCode ??
+      (widget.initial.language.isEmpty ? 'en' : widget.initial.language);
+  bool _languageTouched = false;
   late String _logoUrl = widget.initial.logoUrl;
   bool _showErrors = false;
   bool _saving = false;
@@ -145,8 +150,9 @@ class _FormState extends ConsumerState<_Form> {
           ),
     );
     if (!ok || !mounted) return;
-    // Web: the language setting also switches the UI language.
-    ref.read(localeProvider.notifier).setLocale(Locale(_language));
+    if (_languageTouched) {
+      ref.read(localeProvider.notifier).setLocale(Locale(_language));
+    }
     AppSnack.success(context, t.settingsSaved);
   }
 
@@ -233,11 +239,15 @@ class _FormState extends ConsumerState<_Form> {
   Widget _languagePicker(AppLocalizations t) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      _dropdown(t.language, _language, const {
-        'en': 'English',
-        'si': 'සිංහල',
-        'ta': 'தமிழ்',
-      }, (v) => setState(() => _language = v)),
+      _dropdown(
+        t.language,
+        _language,
+        const {'en': 'English', 'si': 'සිංහල', 'ta': 'தமிழ்'},
+        (v) => setState(() {
+          _language = v;
+          _languageTouched = true;
+        }),
+      ),
       const SizedBox(height: AppSpacing.xs),
       Text(
         t.gsLanguageNote,
