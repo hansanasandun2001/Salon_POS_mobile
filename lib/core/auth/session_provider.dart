@@ -34,7 +34,17 @@ class SessionController extends AsyncNotifier<Session?> {
       refreshToken: refreshToken,
     );
     await _store.saveSession(session);
+    // New login / new business: drop the local cache of the previous one.
+    await _wipeLocalCache();
     state = AsyncData(session);
+  }
+
+  Future<void> _wipeLocalCache() async {
+    try {
+      await ref.read(appDatabaseProvider).wipe();
+    } catch (e, st) {
+      AppLogger.e('Could not wipe local DB', error: e, stackTrace: st);
+    }
   }
 
   /// Update role/permissions (e.g. after `/auth/me`) without touching tokens.
@@ -49,11 +59,7 @@ class SessionController extends AsyncNotifier<Session?> {
   /// user never sees this business's data.
   Future<void> signOut() async {
     await _store.clear();
-    try {
-      await ref.read(appDatabaseProvider).wipe();
-    } catch (e, st) {
-      AppLogger.e('Could not wipe local DB', error: e, stackTrace: st);
-    }
+    await _wipeLocalCache();
     state = const AsyncData(null);
   }
 }

@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/auth/session_expired_notice.dart';
 import 'package:pos/core/auth/session_provider.dart';
+import 'package:pos/core/auth/session_scope.dart';
 import 'package:pos/core/config/env.dart';
 import 'package:pos/core/network/api_exception.dart';
 import 'package:pos/core/network/token_store.dart';
@@ -219,8 +220,11 @@ final tokenStoreProvider = Provider<TokenStore>(
   (ref) => ref.watch(secureStoreProvider),
 );
 
-final apiClientProvider = Provider<ApiClient>(
-  (ref) => ApiClient(
+/// Rebuilt when the user / business changes ([sessionScopeProvider]), which
+/// also rebuilds every repository and drops the old salon's cached data.
+final apiClientProvider = Provider<ApiClient>((ref) {
+  ref.watch(sessionScopeProvider);
+  return ApiClient(
     tokens: ref.watch(tokenStoreProvider),
     // Refresh was rejected → forget the session → router sends user to Login,
     // which shows "Your session has expired" (never a broken screen).
@@ -229,5 +233,5 @@ final apiClientProvider = Provider<ApiClient>(
       ref.read(sessionExpiredNoticeProvider.notifier).show();
       ref.read(sessionProvider.notifier).signOut();
     },
-  ),
-);
+  );
+});
