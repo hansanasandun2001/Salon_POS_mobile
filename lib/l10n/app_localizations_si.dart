@@ -1215,6 +1215,19 @@ class AppLocalizationsSi extends AppLocalizations {
   String get sharedWebLinkCopied => 'සබැඳිය පිටපත් කළා';
 
   @override
+  String get pressBackAgainToExit => 'ඉවත් වීමට නැවත back ඔබන්න';
+
+  @override
+  String get sharedWebStoreLink => 'පොදු වෙළඳසැල් සබැඳිය';
+
+  @override
+  String get sharedWebCopyLink => 'සබැඳිය පිටපත් කරන්න';
+
+  @override
+  String get sharedWebLinkDraftHint =>
+      'පිටුව publish කළාට පසු මෙම සබැඳිය ක්‍රියා කරයි.';
+
+  @override
   String get sharedWebPublish => 'පල කරන්න';
 
   @override

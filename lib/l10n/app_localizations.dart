@@ -2392,6 +2392,30 @@ abstract class AppLocalizations {
   /// **'Link copied'**
   String get sharedWebLinkCopied;
 
+  /// No description provided for @pressBackAgainToExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Press back again to exit'**
+  String get pressBackAgainToExit;
+
+  /// No description provided for @sharedWebStoreLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Public store link'**
+  String get sharedWebStoreLink;
+
+  /// No description provided for @sharedWebCopyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get sharedWebCopyLink;
+
+  /// No description provided for @sharedWebLinkDraftHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This link works after you publish the page.'**
+  String get sharedWebLinkDraftHint;
+
   /// No description provided for @sharedWebPublish.
   ///
   /// In en, this message translates to:

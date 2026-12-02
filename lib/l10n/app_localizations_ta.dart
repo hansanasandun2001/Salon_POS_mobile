@@ -1227,6 +1227,20 @@ class AppLocalizationsTa extends AppLocalizations {
   String get sharedWebLinkCopied => 'இணைப்பு நகலெடுக்கப்பட்டது';
 
   @override
+  String get pressBackAgainToExit =>
+      'வெளியேற மீண்டும் பின் பொத்தானை அழுத்தவும்';
+
+  @override
+  String get sharedWebStoreLink => 'பொது கடை இணைப்பு';
+
+  @override
+  String get sharedWebCopyLink => 'இணைப்பை நகலெடு';
+
+  @override
+  String get sharedWebLinkDraftHint =>
+      'பக்கத்தை வெளியிட்ட பிறகு இந்த இணைப்பு செயல்படும்.';
+
+  @override
   String get sharedWebPublish => 'வெளியிடு';
 
   @override

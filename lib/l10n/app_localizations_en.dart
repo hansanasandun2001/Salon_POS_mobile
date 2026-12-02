@@ -1228,6 +1228,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sharedWebLinkCopied => 'Link copied';
 
   @override
+  String get pressBackAgainToExit => 'Press back again to exit';
+
+  @override
+  String get sharedWebStoreLink => 'Public store link';
+
+  @override
+  String get sharedWebCopyLink => 'Copy link';
+
+  @override
+  String get sharedWebLinkDraftHint =>
+      'This link works after you publish the page.';
+
+  @override
   String get sharedWebPublish => 'Publish';
 
   @override
