@@ -100,8 +100,28 @@ Format: `- YYYY-MM-DD — decision. Why: reason.`
 - 2026-12-01: Errors show the backend's own reason for every 4xx (incl. 403 "Plan limit reached"); 5xx says "server problem (error N)". Why: the spec asks to show backend errors; the generic text hid real causes.
 - 2026-12-01: Biometric: every `local_auth` error = "not verified" (it throws `LocalAuthException` now); "Use password" always enabled; idle clock restarts on unlock / sign-in. Session that cannot be renewed → login with "Your session has expired".
 - 2026-12-01: Settings currency / time zone are sent as codes (`LKR`, `Asia/Colombo`, what the live server stores) and shown with the web labels. Logo: PNG/JPG/WEBP/GIF only (server rejects SVG).
-- 2026-12-01: Forgot password built (initiate → 6-digit code with resend cooldown → new password). "Create a salon account" opens the web registration page (`Env.saloraWebUrl`/register) until in-app sign-up is built.
+- 2026-12-01: Forgot password built (initiate → 6-digit code with resend cooldown → new password). ~~"Create a salon account" opens the web registration page~~ - REPLACED 2026-12-02 by in-app registration (web page only on 404/405).
 - 2026-12-01: Release APK for this hand-over is signed with the debug key (owner answer 4A). Play Store needs a real keystore later.
 
 - 2026-12-01: Lock only with a valid saved login. At start-up the session AND refresh token must both exist, otherwise all stored data (incl. the biometric flag) is wiped and Login shows. A fresh password login resets the biometric flag, so the user must turn it on again. allowBackup stays false; logout already clears the flag.
 - 2026-12-01: Release builds default API_BASE_URL to the live Azure URL when no dart-define is given (Android Studio / plain `flutter build apk` now work). Debug builds still have no default. A dart-define always wins.
+- 2026-12-02: v1.0.0 tagged on main. Release APK is signed with the upload keystore outside the repo (C:\Users\New\keys\salora-upload.jks) via android/key.properties (gitignored); without it the build falls back to the debug key. CI (GitHub Actions) runs analyze, test and a release APK build on PRs and pushes to main; its APK is debug-signed.
+
+## Final parity Dec 2 (branch `feat/final-parity-dec2`)
+- 2026-12-02: Owner rules for this task: one branch from `origin/chore/release-setup` (not merged yet), one commit per item, no stop between items. Offline checkout, Bluetooth printer, FCM and refunds are for the next release.
+- 2026-12-02: Password minimum is 6 everywhere (login, register, reset, staff login) via `Validators.minPasswordLength`. Why: same as the web and the server schema.
+- 2026-12-02: Every password field uses `AppPasswordField` (eye icon, translated tooltip, autofill hints). OTP codes use `OtpCodeField` (6 boxes over one real field, so paste and SMS autofill work).
+- 2026-12-02: In-app registration lives in `lib/platform/auth/register/` (POS-type neutral; the module's `registrationFields` are added to step 3). The session is saved when "Launch POS Dashboard" is tapped; if `register/complete` sends no refresh token the app logs in once with the same e-mail + password to get one.
+- 2026-12-02: Calls that send an OTP e-mail (initiate, resend, register complete) wait up to 90 s. Why: the live server took 16-40 s and the app timed out at 30 s.
+- 2026-12-02: District list = all 25 districts of Sri Lanka (the web file has 18). Terms text only, no link (owner).
+- 2026-12-02: `Env.saloraWebUrl` default = https://sribeessalora.netlify.app (owner). Version 1.1.0+2.
+- 2026-12-02: Sri Lankan phone rules (`core/utils/phone.dart`, `AppPhoneField`) on register, appointment, customer, staff and POS forms; numbers are sent as the normalized `0XXXXXXXXX` key; stored numbers are normalized when a form opens.
+- 2026-12-02: Web Orders = feature `orders/`, drawer + More after Products, permission `viewProducts`, plan keyword `web order`. Status changes are optimistic and roll back on error. Stat cards use the server `total` per status (exact).
+- 2026-12-02: Order checkout opens the POS Terminal as a pushed page (back = Web Orders) with the order items, customer, notes `Web Order #N - notes`, and sends `order_id` + `customer_id`.
+- 2026-12-02: Customers are merged by phone on the phone (web B5): up to 500 records (5 pages of 100); search / gender / sort run on the merged list; stat cards use the merged list.
+- 2026-12-02: Appointment "search by" narrows the server results on the phone; staff filter = server `staff_id`. Calendar = month grid (Sunday first) with the same filters, max 3 pages of 100 per month.
+- 2026-12-02: Global search = header icon from `PosModule.globalSearch` (platform never imports the module). Groups are permission- and plan-gated; one failing group never hides the others.
+- 2026-12-02: Salon data clean-up: `sessionScopeProvider` (user + business) rebuilds the API client, so every repository and data provider of the old salon is rebuilt; sign-in also wipes the local DB. Language and theme stay.
+- 2026-12-02: General Settings shows the phone's language and changes it only when the user edits that field.
+- 2026-12-02: New colour tokens `AppColors.info / infoBg` (blue, light + dark) for "Ready for Pickup"; `StatusKind.info`.
+- 2026-12-02: Placing a test web order on the live public store was blocked by the assistant's safety check; Mark Ready / Cancel / order Checkout wait for a real Pending order.

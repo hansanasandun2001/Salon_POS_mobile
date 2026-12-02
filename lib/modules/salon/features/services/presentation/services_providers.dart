@@ -36,7 +36,7 @@ class ServiceFiltersNotifier extends Notifier<ServiceFilters> {
 }
 
 final serviceFiltersProvider =
-    NotifierProvider<ServiceFiltersNotifier, ServiceFilters>(
+    NotifierProvider.autoDispose<ServiceFiltersNotifier, ServiceFilters>(
       ServiceFiltersNotifier.new,
     );
 

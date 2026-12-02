@@ -1,4 +1,5 @@
 import 'package:pos/core/data/json_read.dart';
+import 'package:pos/core/utils/day.dart';
 
 /// Backend status values (docs/WEB_REFERENCE.md §3.1).
 class AppointmentStatus {
@@ -116,6 +117,12 @@ class Appointment {
       !hasInvoice &&
       (status == AppointmentStatus.approved ||
           status == AppointmentStatus.inProgress);
+
+  /// Booked for a later day: it cannot be checked out yet (web rule).
+  bool isFutureDate([DateTime? now]) => Day.isFuture(date, now);
+
+  /// Checkout is allowed today (status + no invoice + not a future day).
+  bool canCheckoutNow([DateTime? now]) => canCheckout && !isFutureDate(now);
 
   int get durationMinutes =>
       services.fold(0, (a, s) => a + s.durationMinutes * s.quantity);

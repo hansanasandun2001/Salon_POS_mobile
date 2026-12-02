@@ -552,7 +552,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get staffPassword => 'கடவுச்சொல் (பணியாளர் உள்நுழைவு)';
 
   @override
-  String get staffPasswordShort => 'குறைந்தது 8 எழுத்துகள்';
+  String get staffPasswordShort => 'குறைந்தது 6 எழுத்துகள்';
 
   @override
   String get staffNone => 'இன்னும் பணியாளர்கள் இல்லை';
@@ -1908,7 +1908,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get resetConfirmPassword => 'புதிய கடவுச்சொல்லை உறுதிப்படுத்து';
 
   @override
-  String get resetPasswordShort => 'குறைந்தது 8 எழுத்துகள் பயன்படுத்தவும்.';
+  String get resetPasswordShort => 'குறைந்தது 6 எழுத்துகளைப் பயன்படுத்தவும்.';
 
   @override
   String get resetPasswordMismatch => 'கடவுச்சொற்கள் பொருந்தவில்லை.';
@@ -1926,4 +1926,487 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get errorTimeout =>
       'சர்வர் பதிலளிக்க தாமதமாகிறது. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get passwordShow => 'கடவுச்சொல்லைக் காட்டு';
+
+  @override
+  String get passwordHide => 'கடவுச்சொல்லை மறை';
+
+  @override
+  String get passwordTooShort =>
+      'கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்.';
+
+  @override
+  String get registerTitle => 'சலூன் கணக்கை உருவாக்கு';
+
+  @override
+  String get registerStepOwner => 'உரிமையாளர் விவரங்கள்';
+
+  @override
+  String get registerStepOtp => 'OTP சரிபார்ப்பு';
+
+  @override
+  String get registerStepSalon => 'சலூன் விவரங்கள்';
+
+  @override
+  String get registerStepDone => 'முடிந்தது';
+
+  @override
+  String registerStepOf(Object n, Object name) {
+    return 'படி $n / 4: $name';
+  }
+
+  @override
+  String get registerOwnerTitle => 'உரிமையாளர் விவரங்கள்';
+
+  @override
+  String get registerOwnerSubtitle =>
+      'உங்கள் சலூனைப் பதிவு செய்ய உரிமையாளர் விவரங்களை உள்ளிடவும்';
+
+  @override
+  String get registerFullName => 'முழுப் பெயர்';
+
+  @override
+  String get registerFullNameHint => 'எ.கா. கசுன் பெரேரா';
+
+  @override
+  String get registerFullNameError => 'உங்கள் முழுப் பெயரை உள்ளிடவும்.';
+
+  @override
+  String get registerEmail => 'மின்னஞ்சல் முகவரி';
+
+  @override
+  String get registerMobile => 'கைபேசி எண்';
+
+  @override
+  String get registerConfirmPassword => 'கடவுச்சொல்லை உறுதிப்படுத்து';
+
+  @override
+  String get registerReferral => 'பரிந்துரைக் குறியீடு';
+
+  @override
+  String get registerReferralHint => 'எ.கா. GLAM-7X9K2';
+
+  @override
+  String get registerReferralChecking => 'குறியீட்டைச் சரிபார்க்கிறது…';
+
+  @override
+  String registerReferredBy(Object name) {
+    return '$name பரிந்துரைத்தது';
+  }
+
+  @override
+  String get registerPartnerSalon => 'கூட்டாளர் சலூன்';
+
+  @override
+  String get registerReferralBonus => 'போனஸ் சேர்க்கப்பட்டது';
+
+  @override
+  String get registerReferralNotFound =>
+      'பரிந்துரைக் குறியீடு கிடைக்கவில்லை. அது இல்லாமலும் தொடரலாம்.';
+
+  @override
+  String get registerTerms =>
+      'சேவை விதிமுறைகள் மற்றும் தனியுரிமைக் கொள்கையை ஏற்கிறேன்.';
+
+  @override
+  String get registerTermsError => 'சேவை விதிமுறைகளை ஏற்கவும்.';
+
+  @override
+  String get registerContinueVerify => 'சரிபார்ப்புக்குத் தொடர்';
+
+  @override
+  String get registerSendingCode => 'குறியீட்டை அனுப்புகிறது...';
+
+  @override
+  String get registerHaveAccount => 'ஏற்கனவே கணக்கு உள்ளதா?';
+
+  @override
+  String get registerSignIn => 'உள்நுழை';
+
+  @override
+  String get registerOtpTitle => 'OTP சரிபார்ப்பு';
+
+  @override
+  String get registerOtpSubtitle =>
+      'உங்களைச் சரிபார்க்க அனுப்பிய 6 இலக்கக் குறியீட்டை உள்ளிடவும்';
+
+  @override
+  String get registerYourEmail => 'உங்கள் மின்னஞ்சல்';
+
+  @override
+  String get registerYourPhone => 'உங்கள் தொலைபேசி';
+
+  @override
+  String get registerOtpLabel => 'சரிபார்ப்புக் குறியீடு';
+
+  @override
+  String get registerVerify => 'சரிபார்த்துத் தொடர்';
+
+  @override
+  String get registerVerifying => 'சரிபார்க்கிறது...';
+
+  @override
+  String get registerEditDetails => 'விவரங்களைத் திருத்து';
+
+  @override
+  String get registerResend => 'குறியீட்டை மீண்டும் அனுப்பு';
+
+  @override
+  String get registerSalonTitle => 'சலூன் விவரங்கள்';
+
+  @override
+  String get registerSalonSubtitle =>
+      'உங்கள் சலூனின் இடம் மற்றும் அடிப்படை விவரங்களை அமைக்கவும்';
+
+  @override
+  String get registerSalonName => 'சலூன் பெயர்';
+
+  @override
+  String get registerSalonNameHint => 'எ.கா. Glamour Hair & Beauty Lounge';
+
+  @override
+  String get registerSalonNameError => 'சலூன் பெயரை உள்ளிடவும்.';
+
+  @override
+  String get registerSlug => 'பொது இணைப்புப் பெயர்';
+
+  @override
+  String get registerSlugChecking => 'இணைப்புப் பெயரைச் சரிபார்க்கிறது…';
+
+  @override
+  String get registerSlugFree => 'இந்த இணைப்புப் பெயர் கிடைக்கிறது.';
+
+  @override
+  String get registerSlugTaken =>
+      'இந்த இணைப்புப் பெயர் ஏற்கனவே பயன்பாட்டில் உள்ளது. வேறொன்றை முயலவும்.';
+
+  @override
+  String get registerAddress => 'தெரு முகவரி';
+
+  @override
+  String get registerAddressHint => 'எ.கா. 45 காலி வீதி, பம்பலப்பிட்டி';
+
+  @override
+  String get registerAddressError => 'சலூனின் தெரு முகவரியை உள்ளிடவும்.';
+
+  @override
+  String get registerCity => 'நகரம்';
+
+  @override
+  String get registerCityError => 'நகரத்தை உள்ளிடவும்.';
+
+  @override
+  String get registerDistrict => 'மாவட்டம்';
+
+  @override
+  String get registerSalonPhone => 'சலூன் தொலைபேசி';
+
+  @override
+  String get registerSalonEmail => 'சலூன் மின்னஞ்சல்';
+
+  @override
+  String get registerComplete => 'பதிவை முடி';
+
+  @override
+  String get registerCreating => 'சலூன் கணக்கை உருவாக்குகிறது...';
+
+  @override
+  String get registerBack => 'பின் செல்';
+
+  @override
+  String get registerDoneTitle => 'பதிவு வெற்றிகரமாக முடிந்தது';
+
+  @override
+  String registerDoneSubtitle(Object salon) {
+    return '$salon முன்பதிவுகளுக்கும் விற்பனைக்கும் தயார்.';
+  }
+
+  @override
+  String get registerAdmin => 'நிர்வாகி';
+
+  @override
+  String get registerShareEarn => 'பகிர்ந்து இலவச மாதங்களைப் பெறுங்கள்';
+
+  @override
+  String get registerYourReferral => 'உங்கள் பரிந்துரைக் குறியீடு';
+
+  @override
+  String get registerLaunch => 'POS Dashboard-ஐத் திற';
+
+  @override
+  String get registerDiscardTitle => 'பதிவைக் கைவிடவா?';
+
+  @override
+  String get registerDiscardMessage =>
+      'நீங்கள் உள்ளிட்ட விவரங்கள் இழக்கப்படும்.';
+
+  @override
+  String get registerDiscard => 'கைவிடு';
+
+  @override
+  String get phoneHint => 'எ.கா. 0711415147 அல்லது 711415147';
+
+  @override
+  String get phoneRequired => 'தொலைபேசி எண் தேவை.';
+
+  @override
+  String get phoneInvalid =>
+      'சரியான இலங்கை எண்ணை உள்ளிடவும் (எ.கா. 0711415147 அல்லது 711415147).';
+
+  @override
+  String get navWebOrders => 'இணைய ஆர்டர்கள்';
+
+  @override
+  String get orderAll => 'அனைத்து ஆர்டர்கள்';
+
+  @override
+  String get orderPending => 'நிலுவையில்';
+
+  @override
+  String get orderReady => 'எடுக்கத் தயார்';
+
+  @override
+  String get orderCompleted => 'முடிந்தது';
+
+  @override
+  String get orderCancelled => 'ரத்து செய்யப்பட்டது';
+
+  @override
+  String get orderStatTotal => 'மொத்த ஆர்டர்கள்';
+
+  @override
+  String get orderSearch => 'இணைய ஆர்டர்களைத் தேடு...';
+
+  @override
+  String get orderNone => 'இணைய ஆர்டர்கள் இல்லை';
+
+  @override
+  String get orderNoneMessage =>
+      'உங்கள் Share Web கடையில் வாடிக்கையாளர்கள் செய்யும் ஆர்டர்கள் இங்கே தோன்றும்.';
+
+  @override
+  String orderItemsCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count பொருட்கள்',
+      one: '1 பொருள்',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderMarkReady => 'தயார் எனக் குறி';
+
+  @override
+  String get orderMarkReadyFull => 'எடுக்கத் தயார் எனக் குறி';
+
+  @override
+  String get orderProceedCheckout => 'Checkout-க்குத் தொடர்';
+
+  @override
+  String get orderPrintBill => 'பில் அச்சிடு';
+
+  @override
+  String get orderPrintShare => 'பில் அச்சிடு / பகிர்';
+
+  @override
+  String get orderCancel => 'ஆர்டரை ரத்து செய்';
+
+  @override
+  String orderCancelTitle(Object number) {
+    return '#$number ஆர்டரை ரத்து செய்யவா?';
+  }
+
+  @override
+  String get orderCancelMessage =>
+      'வாடிக்கையாளரின் ஆர்டர் ரத்து எனக் குறிக்கப்படும்.';
+
+  @override
+  String orderMarkedAs(Object number, Object status) {
+    return '$number ஆர்டர் $status எனக் குறிக்கப்பட்டது.';
+  }
+
+  @override
+  String orderTitle(Object number) {
+    return 'ஆர்டர் #$number';
+  }
+
+  @override
+  String get orderCustomer => 'வாடிக்கையாளர்';
+
+  @override
+  String get orderTotalAmount => 'மொத்தத் தொகை';
+
+  @override
+  String get orderPickupTitle => 'இணைய ஆர்டர் பெறுதல்';
+
+  @override
+  String orderItemsLoaded(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count பொருட்கள் கூடையில் சேர்க்கப்பட்டன',
+      one: '1 பொருள் கூடையில் சேர்க்கப்பட்டது',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderSwitchWalkIn => 'Walk-in விற்பனைக்கு மாறு';
+
+  @override
+  String orderAlreadyDone(Object number) {
+    return 'இணைய ஆர்டர் #$number ஏற்கனவே checkout செய்து முடிந்தது.';
+  }
+
+  @override
+  String orderWasCancelled(Object number) {
+    return 'இணைய ஆர்டர் #$number ரத்து செய்யப்பட்டதால் checkout செய்ய முடியாது.';
+  }
+
+  @override
+  String get notesTitle => 'சிகிச்சை / ஒவ்வாமைக் குறிப்புகள்';
+
+  @override
+  String get notesHint =>
+      'எ.கா. முடிச் சாயத்தால் சிறிது சிவப்பு, வாசனைக்கு ஒவ்வாமை, அடுத்த முறை மென்மையான கலவை...';
+
+  @override
+  String get notesPresetAllergy => 'ஒவ்வாமை எதிர்வினை குறிக்கப்பட்டது';
+
+  @override
+  String get notesPresetSensitive => 'உணர்திறன் உச்சந்தலை / தோல்';
+
+  @override
+  String get notesPresetAmmoniaFree => 'அமோனியா இல்லாத கலவையைப் பயன்படுத்து';
+
+  @override
+  String get notesPresetPatchTest => 'அடுத்த முறை patch test தேவை';
+
+  @override
+  String apptScheduledRefuse(Object date) {
+    return 'இந்த முன்பதிவு $date க்கு திட்டமிடப்பட்டுள்ளது. Checkout செய்யும் முன் இன்றைக்கு மாற்றவும்.';
+  }
+
+  @override
+  String apptScheduledOn(Object date) {
+    return 'திட்டமிடப்பட்டது ($date)';
+  }
+
+  @override
+  String get calList => 'பட்டியல்';
+
+  @override
+  String get calCalendar => 'நாட்காட்டி';
+
+  @override
+  String get calPrevMonth => 'முந்தைய மாதம்';
+
+  @override
+  String get calNextMonth => 'அடுத்த மாதம்';
+
+  @override
+  String get calToday => 'இன்று';
+
+  @override
+  String calMonthTotal(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'இந்த மாதம் $count முன்பதிவுகள்',
+      one: 'இந்த மாதம் 1 முன்பதிவு',
+      zero: 'இந்த மாதம் முன்பதிவுகள் இல்லை',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count முன்பதிவுகள்',
+      one: '1 முன்பதிவு',
+      zero: 'முன்பதிவுகள் இல்லை',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calNoAppointments => 'இந்த நாளில் முன்பதிவுகள் இல்லை.';
+
+  @override
+  String get searchBy => 'தேடல் வகை';
+
+  @override
+  String get searchFieldAll => 'அனைத்து புலங்கள்';
+
+  @override
+  String get searchFieldOrderId => 'ஆர்டர் எண்';
+
+  @override
+  String get searchFieldClient => 'வாடிக்கையாளர் பெயர்';
+
+  @override
+  String get searchFieldService => 'சேவை';
+
+  @override
+  String get searchFieldSpecialist => 'நிபுணர்';
+
+  @override
+  String get apptPrint => 'பில் அச்சிடு / பகிர்';
+
+  @override
+  String get customerSortRecent => 'சமீபத்திய';
+
+  @override
+  String get customerSortVisits => 'வருகைகள்';
+
+  @override
+  String get customerSortSpent => 'செலவு';
+
+  @override
+  String get customerSortName => 'பெயர்';
+
+  @override
+  String get commonSortBy => 'வரிசைப்படுத்து';
+
+  @override
+  String customerAlso(Object names) {
+    return 'மேலும்: $names';
+  }
+
+  @override
+  String get customerAlsoKnownAs => 'இப்படியும் சேமிக்கப்பட்டது';
+
+  @override
+  String get searchTitle => 'தேடு';
+
+  @override
+  String get searchHint => 'முன்பதிவு, வாடிக்கையாளர், ஆர்டர் தேடு…';
+
+  @override
+  String get searchClear => 'தேடலை அழி';
+
+  @override
+  String get searchQuickPages => 'விரைவுப் பக்கங்கள்';
+
+  @override
+  String get searchMinChars => 'தேட குறைந்தது 2 எழுத்துகளை உள்ளிடவும்.';
+
+  @override
+  String searchNoResults(Object query) {
+    return '\"$query\" க்கு முடிவுகள் இல்லை.';
+  }
+
+  @override
+  String get dashLowStockTitle => 'குறைந்த இருப்பு எச்சரிக்கை';
+
+  @override
+  String dashLowStockBody(Object low, Object out) {
+    return 'குறைவு $low · இருப்பு இல்லை $out. நிரப்பத் தட்டவும்.';
+  }
 }

@@ -1111,7 +1111,7 @@ abstract class AppLocalizations {
   /// No description provided for @staffPasswordShort.
   ///
   /// In en, this message translates to:
-  /// **'At least 8 characters'**
+  /// **'At least 6 characters'**
   String get staffPasswordShort;
 
   /// No description provided for @staffNone.
@@ -3661,7 +3661,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetPasswordShort.
   ///
   /// In en, this message translates to:
-  /// **'Use at least 8 characters.'**
+  /// **'Use at least 6 characters.'**
   String get resetPasswordShort;
 
   /// No description provided for @resetPasswordMismatch.
@@ -3693,6 +3693,828 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The server is slow to answer. Please try again in a moment.'**
   String get errorTimeout;
+
+  /// No description provided for @passwordShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get passwordShow;
+
+  /// No description provided for @passwordHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get passwordHide;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters.'**
+  String get passwordTooShort;
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a salon account'**
+  String get registerTitle;
+
+  /// No description provided for @registerStepOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner Details'**
+  String get registerStepOwner;
+
+  /// No description provided for @registerStepOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP Verification'**
+  String get registerStepOtp;
+
+  /// No description provided for @registerStepSalon.
+  ///
+  /// In en, this message translates to:
+  /// **'Salon Details'**
+  String get registerStepSalon;
+
+  /// No description provided for @registerStepDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get registerStepDone;
+
+  /// No description provided for @registerStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n} of 4: {name}'**
+  String registerStepOf(Object n, Object name);
+
+  /// No description provided for @registerOwnerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner Details'**
+  String get registerOwnerTitle;
+
+  /// No description provided for @registerOwnerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your owner details to register your salon'**
+  String get registerOwnerSubtitle;
+
+  /// No description provided for @registerFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get registerFullName;
+
+  /// No description provided for @registerFullNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Kasun Perera'**
+  String get registerFullNameHint;
+
+  /// No description provided for @registerFullNameError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your full name.'**
+  String get registerFullNameError;
+
+  /// No description provided for @registerEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get registerEmail;
+
+  /// No description provided for @registerMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Phone'**
+  String get registerMobile;
+
+  /// No description provided for @registerConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get registerConfirmPassword;
+
+  /// No description provided for @registerReferral.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral Code'**
+  String get registerReferral;
+
+  /// No description provided for @registerReferralHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. GLAM-7X9K2'**
+  String get registerReferralHint;
+
+  /// No description provided for @registerReferralChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking code…'**
+  String get registerReferralChecking;
+
+  /// No description provided for @registerReferredBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Referred by {name}'**
+  String registerReferredBy(Object name);
+
+  /// No description provided for @registerPartnerSalon.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner Salon'**
+  String get registerPartnerSalon;
+
+  /// No description provided for @registerReferralBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus Applied'**
+  String get registerReferralBonus;
+
+  /// No description provided for @registerReferralNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral code not found. You can proceed without one.'**
+  String get registerReferralNotFound;
+
+  /// No description provided for @registerTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the Terms of Service & Privacy Policy.'**
+  String get registerTerms;
+
+  /// No description provided for @registerTermsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please agree to the Terms of Service.'**
+  String get registerTermsError;
+
+  /// No description provided for @registerContinueVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to Verification'**
+  String get registerContinueVerify;
+
+  /// No description provided for @registerSendingCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending Code...'**
+  String get registerSendingCode;
+
+  /// No description provided for @registerHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get registerHaveAccount;
+
+  /// No description provided for @registerSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get registerSignIn;
+
+  /// No description provided for @registerOtpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP Verification'**
+  String get registerOtpTitle;
+
+  /// No description provided for @registerOtpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code sent to verify your identity'**
+  String get registerOtpSubtitle;
+
+  /// No description provided for @registerYourEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'your email'**
+  String get registerYourEmail;
+
+  /// No description provided for @registerYourPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'your phone'**
+  String get registerYourPhone;
+
+  /// No description provided for @registerOtpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification Code'**
+  String get registerOtpLabel;
+
+  /// No description provided for @registerVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify & Continue'**
+  String get registerVerify;
+
+  /// No description provided for @registerVerifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying...'**
+  String get registerVerifying;
+
+  /// No description provided for @registerEditDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit details'**
+  String get registerEditDetails;
+
+  /// No description provided for @registerResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend Code'**
+  String get registerResend;
+
+  /// No description provided for @registerSalonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Salon Details'**
+  String get registerSalonTitle;
+
+  /// No description provided for @registerSalonSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your salon location and basic details'**
+  String get registerSalonSubtitle;
+
+  /// No description provided for @registerSalonName.
+  ///
+  /// In en, this message translates to:
+  /// **'Salon Name'**
+  String get registerSalonName;
+
+  /// No description provided for @registerSalonNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Glamour Hair & Beauty Lounge'**
+  String get registerSalonNameHint;
+
+  /// No description provided for @registerSalonNameError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your salon name.'**
+  String get registerSalonNameError;
+
+  /// No description provided for @registerSlug.
+  ///
+  /// In en, this message translates to:
+  /// **'Public link name'**
+  String get registerSlug;
+
+  /// No description provided for @registerSlugChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking link name…'**
+  String get registerSlugChecking;
+
+  /// No description provided for @registerSlugFree.
+  ///
+  /// In en, this message translates to:
+  /// **'This link name is available.'**
+  String get registerSlugFree;
+
+  /// No description provided for @registerSlugTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This link name is already taken. Try another.'**
+  String get registerSlugTaken;
+
+  /// No description provided for @registerAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Street Address'**
+  String get registerAddress;
+
+  /// No description provided for @registerAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 45 Galle Road, Bambalapitiya'**
+  String get registerAddressHint;
+
+  /// No description provided for @registerAddressError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the salon\'s street address.'**
+  String get registerAddressError;
+
+  /// No description provided for @registerCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City / Town'**
+  String get registerCity;
+
+  /// No description provided for @registerCityError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your city/town.'**
+  String get registerCityError;
+
+  /// No description provided for @registerDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get registerDistrict;
+
+  /// No description provided for @registerSalonPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Salon Phone'**
+  String get registerSalonPhone;
+
+  /// No description provided for @registerSalonEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Salon Email'**
+  String get registerSalonEmail;
+
+  /// No description provided for @registerComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Registration'**
+  String get registerComplete;
+
+  /// No description provided for @registerCreating.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating Salon Workspace...'**
+  String get registerCreating;
+
+  /// No description provided for @registerBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get registerBack;
+
+  /// No description provided for @registerDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration Completed Successfully'**
+  String get registerDoneTitle;
+
+  /// No description provided for @registerDoneSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{salon} is ready to take bookings and sales.'**
+  String registerDoneSubtitle(Object salon);
+
+  /// No description provided for @registerAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get registerAdmin;
+
+  /// No description provided for @registerShareEarn.
+  ///
+  /// In en, this message translates to:
+  /// **'Share & Earn Free SaaS Months'**
+  String get registerShareEarn;
+
+  /// No description provided for @registerYourReferral.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Referral Code'**
+  String get registerYourReferral;
+
+  /// No description provided for @registerLaunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Launch POS Dashboard'**
+  String get registerLaunch;
+
+  /// No description provided for @registerDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard registration?'**
+  String get registerDiscardTitle;
+
+  /// No description provided for @registerDiscardMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The details you typed will be lost.'**
+  String get registerDiscardMessage;
+
+  /// No description provided for @registerDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get registerDiscard;
+
+  /// No description provided for @phoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 0711415147 or 711415147'**
+  String get phoneHint;
+
+  /// No description provided for @phoneRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number is required.'**
+  String get phoneRequired;
+
+  /// No description provided for @phoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid Sri Lankan number (e.g. 0711415147 or 711415147).'**
+  String get phoneInvalid;
+
+  /// No description provided for @navWebOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Web Orders'**
+  String get navWebOrders;
+
+  /// No description provided for @orderAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All Orders'**
+  String get orderAll;
+
+  /// No description provided for @orderPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get orderPending;
+
+  /// No description provided for @orderReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for Pickup'**
+  String get orderReady;
+
+  /// No description provided for @orderCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get orderCompleted;
+
+  /// No description provided for @orderCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get orderCancelled;
+
+  /// No description provided for @orderStatTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Orders'**
+  String get orderStatTotal;
+
+  /// No description provided for @orderSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search web orders...'**
+  String get orderSearch;
+
+  /// No description provided for @orderNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No web orders found'**
+  String get orderNone;
+
+  /// No description provided for @orderNoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Product orders placed by customers on your Share Web store will appear here.'**
+  String get orderNoneMessage;
+
+  /// No description provided for @orderItemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String orderItemsCount(num count);
+
+  /// No description provided for @orderMarkReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark Ready'**
+  String get orderMarkReady;
+
+  /// No description provided for @orderMarkReadyFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark Ready for Pickup'**
+  String get orderMarkReadyFull;
+
+  /// No description provided for @orderProceedCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Proceed to Checkout'**
+  String get orderProceedCheckout;
+
+  /// No description provided for @orderPrintBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Print Bill'**
+  String get orderPrintBill;
+
+  /// No description provided for @orderPrintShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Print / Share Bill'**
+  String get orderPrintShare;
+
+  /// No description provided for @orderCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get orderCancel;
+
+  /// No description provided for @orderCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order #{number}?'**
+  String orderCancelTitle(Object number);
+
+  /// No description provided for @orderCancelMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer\'s order will be marked as Cancelled.'**
+  String get orderCancelMessage;
+
+  /// No description provided for @orderMarkedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number} marked as {status}.'**
+  String orderMarkedAs(Object number, Object status);
+
+  /// No description provided for @orderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order #{number}'**
+  String orderTitle(Object number);
+
+  /// No description provided for @orderCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get orderCustomer;
+
+  /// No description provided for @orderTotalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Amount'**
+  String get orderTotalAmount;
+
+  /// No description provided for @orderPickupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Web Order Pickup'**
+  String get orderPickupTitle;
+
+  /// No description provided for @orderItemsLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item loaded into cart} other{{count} items loaded into cart}}'**
+  String orderItemsLoaded(num count);
+
+  /// No description provided for @orderSwitchWalkIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Walk-in Sale'**
+  String get orderSwitchWalkIn;
+
+  /// No description provided for @orderAlreadyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Web Order #{number} has already been checked out and completed.'**
+  String orderAlreadyDone(Object number);
+
+  /// No description provided for @orderWasCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Web Order #{number} was cancelled and cannot be checked out.'**
+  String orderWasCancelled(Object number);
+
+  /// No description provided for @notesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Treatment / Allergy Notes'**
+  String get notesTitle;
+
+  /// No description provided for @notesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Mild redness with hair dye, allergic to fragrance, use sensitive formula next visit...'**
+  String get notesHint;
+
+  /// No description provided for @notesPresetAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergy reaction noted'**
+  String get notesPresetAllergy;
+
+  /// No description provided for @notesPresetSensitive.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive scalp / skin'**
+  String get notesPresetSensitive;
+
+  /// No description provided for @notesPresetAmmoniaFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Use ammonia-free formula'**
+  String get notesPresetAmmoniaFree;
+
+  /// No description provided for @notesPresetPatchTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Patch test required next visit'**
+  String get notesPresetPatchTest;
+
+  /// No description provided for @apptScheduledRefuse.
+  ///
+  /// In en, this message translates to:
+  /// **'This appointment is scheduled for {date}. Please reschedule it to today before checking out.'**
+  String apptScheduledRefuse(Object date);
+
+  /// No description provided for @apptScheduledOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled ({date})'**
+  String apptScheduledOn(Object date);
+
+  /// No description provided for @calList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get calList;
+
+  /// No description provided for @calCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calCalendar;
+
+  /// No description provided for @calPrevMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get calPrevMonth;
+
+  /// No description provided for @calNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get calNextMonth;
+
+  /// No description provided for @calToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get calToday;
+
+  /// No description provided for @calMonthTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No appointments this month} =1{1 appointment this month} other{{count} appointments this month}}'**
+  String calMonthTotal(num count);
+
+  /// No description provided for @calCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no appointments} =1{1 appointment} other{{count} appointments}}'**
+  String calCount(num count);
+
+  /// No description provided for @calNoAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'No appointments on this day.'**
+  String get calNoAppointments;
+
+  /// No description provided for @searchBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by'**
+  String get searchBy;
+
+  /// No description provided for @searchFieldAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All Fields'**
+  String get searchFieldAll;
+
+  /// No description provided for @searchFieldOrderId.
+  ///
+  /// In en, this message translates to:
+  /// **'Order ID'**
+  String get searchFieldOrderId;
+
+  /// No description provided for @searchFieldClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Client Name'**
+  String get searchFieldClient;
+
+  /// No description provided for @searchFieldService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get searchFieldService;
+
+  /// No description provided for @searchFieldSpecialist.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialist'**
+  String get searchFieldSpecialist;
+
+  /// No description provided for @apptPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print / Share Bill'**
+  String get apptPrint;
+
+  /// No description provided for @customerSortRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get customerSortRecent;
+
+  /// No description provided for @customerSortVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits'**
+  String get customerSortVisits;
+
+  /// No description provided for @customerSortSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get customerSortSpent;
+
+  /// No description provided for @customerSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get customerSortName;
+
+  /// No description provided for @commonSortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get commonSortBy;
+
+  /// No description provided for @customerAlso.
+  ///
+  /// In en, this message translates to:
+  /// **'Also: {names}'**
+  String customerAlso(Object names);
+
+  /// No description provided for @customerAlsoKnownAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Also saved as'**
+  String get customerAlsoKnownAs;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchTitle;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search appointments, customers, orders…'**
+  String get searchHint;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get searchClear;
+
+  /// No description provided for @searchQuickPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick pages'**
+  String get searchQuickPages;
+
+  /// No description provided for @searchMinChars.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 2 characters to search.'**
+  String get searchMinChars;
+
+  /// No description provided for @searchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results for \"{query}\".'**
+  String searchNoResults(Object query);
+
+  /// No description provided for @dashLowStockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock alert'**
+  String get dashLowStockTitle;
+
+  /// No description provided for @dashLowStockBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{low} low · {out} out of stock. Tap to restock.'**
+  String dashLowStockBody(Object low, Object out);
 }
 
 class _AppLocalizationsDelegate

@@ -26,11 +26,36 @@ import 'package:pos/platform/shell/shell_header_bar.dart';
 
 /// Products page: search, stock filter, list. Staff with only `viewProducts`
 /// can look; add / edit / stock needs `manageInventory`.
-class ProductsScreen extends ConsumerWidget {
-  const ProductsScreen({super.key});
+class ProductsScreen extends ConsumerStatefulWidget {
+  const ProductsScreen({
+    super.key,
+    this.initialQuery = '',
+    this.lowStockOnly = false,
+  });
+
+  /// Deep links: global search (`products?q=`) and the Dashboard low-stock
+  /// card (`products?stock=low`).
+  final String initialQuery;
+  final bool lowStockOnly;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ProductsScreen> createState() => _ProductsScreenState();
+}
+
+class _ProductsScreenState extends ConsumerState<ProductsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.initialQuery.isEmpty && !widget.lowStockOnly) return;
+    Future.microtask(() {
+      final n = ref.read(productFiltersProvider.notifier);
+      if (widget.initialQuery.isNotEmpty) n.setSearch(widget.initialQuery);
+      if (widget.lowStockOnly) n.setStock(2);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final list = ref.watch(productsProvider);
     final notifier = ref.read(productsProvider.notifier);
@@ -129,6 +154,7 @@ class ProductsScreen extends ConsumerWidget {
               const SizedBox(height: AppSpacing.md),
               DebouncedSearch(
                 hint: t.productSearch,
+                initialValue: widget.initialQuery,
                 onChanged: ref.read(productFiltersProvider.notifier).setSearch,
               ),
               const SizedBox(height: AppSpacing.md),

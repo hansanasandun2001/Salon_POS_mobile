@@ -20,11 +20,31 @@ import 'package:pos/modules/salon/features/services/presentation/services_provid
 import 'package:pos/platform/shell/shell_header_bar.dart';
 
 /// Services page (needs `manageServices`, so every button here is allowed).
-class ServicesScreen extends ConsumerWidget {
-  const ServicesScreen({super.key});
+class ServicesScreen extends ConsumerStatefulWidget {
+  const ServicesScreen({super.key, this.initialQuery = ''});
+
+  /// Global search deep link (`services?q=`).
+  final String initialQuery;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ServicesScreen> createState() => _ServicesScreenState();
+}
+
+class _ServicesScreenState extends ConsumerState<ServicesScreen> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.initialQuery.isNotEmpty) {
+      Future.microtask(
+        () => ref
+            .read(serviceFiltersProvider.notifier)
+            .setSearch(widget.initialQuery),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final list = ref.watch(servicesProvider);
     final notifier = ref.read(servicesProvider.notifier);
@@ -99,6 +119,7 @@ class ServicesScreen extends ConsumerWidget {
               const SizedBox(height: AppSpacing.md),
               DebouncedSearch(
                 hint: t.serviceSearch,
+                initialValue: widget.initialQuery,
                 onChanged: ref.read(serviceFiltersProvider.notifier).setSearch,
               ),
               const SizedBox(height: AppSpacing.md),

@@ -31,7 +31,9 @@ class HeroAmountCard extends StatelessWidget {
         children: [
           Text(
             label,
-            style: AppTextStyles.bodySmall.copyWith(color: AppColors.onBrandMuted),
+            style: AppTextStyles.bodySmall.copyWith(
+              color: AppColors.onBrandMuted,
+            ),
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
@@ -42,7 +44,9 @@ class HeroAmountCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.xs),
             Text(
               caption!,
-              style: AppTextStyles.label.copyWith(color: AppColors.onBrandMuted),
+              style: AppTextStyles.label.copyWith(
+                color: AppColors.onBrandMuted,
+              ),
             ),
           ],
         ],

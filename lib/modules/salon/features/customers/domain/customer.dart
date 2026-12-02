@@ -13,6 +13,8 @@ class Customer {
     this.totalVisits = 0,
     this.totalSpent = 0,
     this.lastVisit,
+    this.otherIds = const [],
+    this.otherNames = const [],
   });
 
   final String id;
@@ -23,6 +25,14 @@ class Customer {
   final int totalVisits;
   final num totalSpent;
   final String? lastVisit;
+
+  /// Duplicate records (same phone) merged into this row (web B5).
+  final List<String> otherIds;
+
+  /// Their names, shown as "Also: ..." under the name.
+  final List<String> otherNames;
+
+  List<String> get allIds => [id, ...otherIds];
 
   factory Customer.fromJson(Map<String, dynamic> j) => Customer(
     id: J.str(j, ['id']),
@@ -88,6 +98,7 @@ class CustomerVisit {
     this.staff = '',
     this.price = 0,
     this.status = '',
+    this.notes = '',
   });
 
   final String id;
@@ -98,13 +109,22 @@ class CustomerVisit {
   final num price;
   final String status;
 
+  /// Treatment / allergy notes saved at checkout (shown under the line).
+  final String notes;
+
   factory CustomerVisit.fromJson(Map<String, dynamic> j) => CustomerVisit(
     id: J.str(j, ['id', 'appointmentId', 'appointment_id']),
-    number: J.str(j, ['appointmentNumber', 'appointment_number', 'invoiceNumber', 'invoice_number']),
+    number: J.str(j, [
+      'appointmentNumber',
+      'appointment_number',
+      'invoiceNumber',
+      'invoice_number',
+    ]),
     date: J.date(j, ['date']),
     service: J.str(j, ['serviceName', 'service_name']),
     staff: J.str(j, ['staffName', 'staff_name']),
     price: J.number(j, ['price']),
     status: J.str(j, ['status']),
+    notes: J.str(j, ['notes', 'treatmentNotes', 'treatment_notes']),
   );
 }

@@ -7,7 +7,9 @@ import 'package:pos/core/l10n/locale_provider.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
+import 'package:pos/core/utils/regional_options.dart';
 import 'package:pos/core/utils/validators.dart';
+export 'package:pos/core/utils/regional_options.dart';
 import 'package:pos/core/widgets/app_button.dart';
 import 'package:pos/core/widgets/app_header_bar.dart';
 import 'package:pos/core/widgets/app_text_field.dart';
@@ -20,26 +22,6 @@ import 'package:pos/modules/salon/features/settings/data/settings_repository.dar
 import 'package:pos/modules/salon/features/settings/presentation/widgets/business_hours_editor.dart';
 import 'package:pos/modules/salon/features/settings/presentation/widgets/logo_picker_row.dart';
 import 'package:pos/modules/salon/features/settings/presentation/widgets/settings_tabs_page.dart';
-
-/// Currency codes the backend stores (`LKR`) with the web labels.
-const generalCurrencies = {
-  'LKR': 'LKR (Rs.)',
-  'USD': r'USD ($)',
-  'EUR': 'EUR (€)',
-  'GBP': 'GBP (£)',
-};
-
-/// Time zones the backend stores (`Asia/Colombo`) with the web labels.
-const generalTimeZones = {
-  'Asia/Colombo': 'Asia/Colombo (GMT+5:30)',
-  'Asia/Dubai': 'Asia/Dubai (GMT+4:00)',
-  'Asia/Singapore': 'Asia/Singapore (GMT+8:00)',
-  'UTC': 'UTC (GMT+0:00)',
-};
-
-/// The web saves the label ("LKR (Rs.)"), the live server has the code
-/// ("LKR"): both become the code.
-String settingCode(String v) => v.trim().split(' ').first;
 
 /// Backend allows only these (live check 2026-12-01: SVG is rejected).
 const logoExtensions = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
@@ -98,9 +80,14 @@ class _FormState extends ConsumerState<_Form> {
   late List<BusinessDay> _hours = widget.initial.hours;
   late String _currency = settingCode(widget.initial.currency);
   late String _timeZone = settingCode(widget.initial.timeZone);
-  late String _language = widget.initial.language.isEmpty
-      ? 'en'
-      : widget.initial.language;
+
+  /// The phone's own language wins over the server's `language` (web now
+  /// keeps `salon_pos_lng` locally). Saving changes the app language only
+  /// when the user picked a different one here.
+  late String _language =
+      ref.read(localeProvider)?.languageCode ??
+      (widget.initial.language.isEmpty ? 'en' : widget.initial.language);
+  bool _languageTouched = false;
   late String _logoUrl = widget.initial.logoUrl;
   bool _showErrors = false;
   bool _saving = false;
@@ -163,8 +150,9 @@ class _FormState extends ConsumerState<_Form> {
           ),
     );
     if (!ok || !mounted) return;
-    // Web: the language setting also switches the UI language.
-    ref.read(localeProvider.notifier).setLocale(Locale(_language));
+    if (_languageTouched) {
+      ref.read(localeProvider.notifier).setLocale(Locale(_language));
+    }
     AppSnack.success(context, t.settingsSaved);
   }
 
@@ -251,11 +239,15 @@ class _FormState extends ConsumerState<_Form> {
   Widget _languagePicker(AppLocalizations t) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      _dropdown(t.language, _language, const {
-        'en': 'English',
-        'si': 'සිංහල',
-        'ta': 'தமிழ்',
-      }, (v) => setState(() => _language = v)),
+      _dropdown(
+        t.language,
+        _language,
+        const {'en': 'English', 'si': 'සිංහල', 'ta': 'தமிழ்'},
+        (v) => setState(() {
+          _language = v;
+          _languageTouched = true;
+        }),
+      ),
       const SizedBox(height: AppSpacing.xs),
       Text(
         t.gsLanguageNote,

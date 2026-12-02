@@ -5,7 +5,8 @@ import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/core/utils/money.dart';
-import 'package:pos/core/utils/validators.dart';
+import 'package:pos/core/utils/phone.dart';
+import 'package:pos/core/widgets/app_phone_field.dart';
 import 'package:pos/core/widgets/app_text_field.dart';
 import 'package:pos/core/widgets/lists/app_form_page.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
@@ -39,8 +40,11 @@ class _AppointmentFormPageState extends ConsumerState<AppointmentFormPage> {
   late String? _staffId = widget.appointment?.staffId;
   late DateTime _date =
       DateTime.tryParse(widget.appointment?.date ?? '') ?? DateTime.now();
+
+  /// New bookings start at 10:00 AM (the web default was 12:00 AM).
   late TimeOfDay _time =
-      _parseTime(widget.appointment?.startTime) ?? TimeOfDay.now();
+      _parseTime(widget.appointment?.startTime) ??
+      const TimeOfDay(hour: 10, minute: 0);
   bool _showErrors = false;
   bool _saving = false;
 
@@ -70,7 +74,7 @@ class _AppointmentFormPageState extends ConsumerState<AppointmentFormPage> {
   bool get _valid =>
       _services.isNotEmpty &&
       (_editing ||
-          (_name.text.trim().isNotEmpty && Validators.phone(_phone.text)));
+          (_name.text.trim().isNotEmpty && AppPhoneField.isOk(_phone.text)));
 
   String _hms(TimeOfDay t) =>
       '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}:00';
@@ -112,7 +116,7 @@ class _AppointmentFormPageState extends ConsumerState<AppointmentFormPage> {
     setState(() => _saving = true);
     final input = AppointmentInput(
       customerName: _name.text.trim(),
-      customerPhone: _phone.text.trim(),
+      customerPhone: Phone.formatCleanPhone(_phone.text),
       services: _services,
       date: DateFormat('yyyy-MM-dd').format(_date),
       startTime: _hms(_time),
@@ -157,14 +161,11 @@ class _AppointmentFormPageState extends ConsumerState<AppointmentFormPage> {
               : null,
           onChanged: (_) => setState(() {}),
         ),
-        AppTextField(
+        AppPhoneField(
           label: t.commonPhone,
           controller: _phone,
-          keyboardType: TextInputType.phone,
           enabled: !_saving && !_editing,
-          errorText: _showErrors && !_editing && !Validators.phone(_phone.text)
-              ? t.commonInvalidPhone
-              : null,
+          showErrors: _showErrors && !_editing,
           onChanged: (_) => setState(() {}),
         ),
         // Services

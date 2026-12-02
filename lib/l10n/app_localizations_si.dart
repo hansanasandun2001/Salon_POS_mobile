@@ -547,7 +547,7 @@ class AppLocalizationsSi extends AppLocalizations {
   String get staffPassword => 'මුරපදය (කාර්ය මණ්ඩල පිවිසුම)';
 
   @override
-  String get staffPasswordShort => 'අවම වශයෙන් අකුරු 8ක්';
+  String get staffPasswordShort => 'අවම වශයෙන් අකුරු 6ක්';
 
   @override
   String get staffNone => 'තවම කාර්ය මණ්ඩලය නැත';
@@ -1891,7 +1891,7 @@ class AppLocalizationsSi extends AppLocalizations {
   String get resetConfirmPassword => 'අලුත් මුරපදය තහවුරු කරන්න';
 
   @override
-  String get resetPasswordShort => 'අවම අකුරු 8 ක් භාවිත කරන්න.';
+  String get resetPasswordShort => 'අවම වශයෙන් අකුරු 6ක් භාවිත කරන්න.';
 
   @override
   String get resetPasswordMismatch => 'මුරපද ගැළපෙන්නේ නැත.';
@@ -1908,4 +1908,485 @@ class AppLocalizationsSi extends AppLocalizations {
   @override
   String get errorTimeout =>
       'සර්වරය පිළිතුරු දීමට ප්‍රමාදයි. මොහොතකින් නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get passwordShow => 'මුරපදය පෙන්වන්න';
+
+  @override
+  String get passwordHide => 'මුරපදය සඟවන්න';
+
+  @override
+  String get passwordTooShort => 'මුරපදයේ අවම වශයෙන් අකුරු 6ක් තිබිය යුතුයි.';
+
+  @override
+  String get registerTitle => 'සැලූන් ගිණුමක් සාදන්න';
+
+  @override
+  String get registerStepOwner => 'හිමිකරුගේ විස්තර';
+
+  @override
+  String get registerStepOtp => 'OTP තහවුරු කිරීම';
+
+  @override
+  String get registerStepSalon => 'සැලූන් විස්තර';
+
+  @override
+  String get registerStepDone => 'සම්පූර්ණයි';
+
+  @override
+  String registerStepOf(Object n, Object name) {
+    return 'පියවර 4න් $n: $name';
+  }
+
+  @override
+  String get registerOwnerTitle => 'හිමිකරුගේ විස්තර';
+
+  @override
+  String get registerOwnerSubtitle =>
+      'ඔබේ සැලූන් ලියාපදිංචි කිරීමට හිමිකරුගේ විස්තර ඇතුළත් කරන්න';
+
+  @override
+  String get registerFullName => 'සම්පූර්ණ නම';
+
+  @override
+  String get registerFullNameHint => 'උදා. කසුන් පෙරේරා';
+
+  @override
+  String get registerFullNameError => 'කරුණාකර ඔබේ සම්පූර්ණ නම ඇතුළත් කරන්න.';
+
+  @override
+  String get registerEmail => 'ඊමේල් ලිපිනය';
+
+  @override
+  String get registerMobile => 'ජංගම දුරකථනය';
+
+  @override
+  String get registerConfirmPassword => 'මුරපදය තහවුරු කරන්න';
+
+  @override
+  String get registerReferral => 'යොමු කේතය';
+
+  @override
+  String get registerReferralHint => 'උදා. GLAM-7X9K2';
+
+  @override
+  String get registerReferralChecking => 'කේතය පරීක්ෂා කරමින්…';
+
+  @override
+  String registerReferredBy(Object name) {
+    return '$name විසින් යොමු කළා';
+  }
+
+  @override
+  String get registerPartnerSalon => 'හවුල්කාර සැලූනය';
+
+  @override
+  String get registerReferralBonus => 'ප්‍රසාදය එකතු කළා';
+
+  @override
+  String get registerReferralNotFound =>
+      'යොමු කේතය හමු නොවුණා. කේතයක් නැතිව ඉදිරියට යා හැක.';
+
+  @override
+  String get registerTerms =>
+      'සේවා කොන්දේසි සහ රහස්‍යතා ප්‍රතිපත්තියට මම එකඟ වෙමි.';
+
+  @override
+  String get registerTermsError => 'කරුණාකර සේවා කොන්දේසිවලට එකඟ වන්න.';
+
+  @override
+  String get registerContinueVerify => 'තහවුරු කිරීමට යන්න';
+
+  @override
+  String get registerSendingCode => 'කේතය යවමින්...';
+
+  @override
+  String get registerHaveAccount => 'දැනටමත් ගිණුමක් තිබේද?';
+
+  @override
+  String get registerSignIn => 'පිවිසෙන්න';
+
+  @override
+  String get registerOtpTitle => 'OTP තහවුරු කිරීම';
+
+  @override
+  String get registerOtpSubtitle =>
+      'ඔබව තහවුරු කිරීමට යැවූ ඉලක්කම් 6 කේතය ඇතුළත් කරන්න';
+
+  @override
+  String get registerYourEmail => 'ඔබේ ඊමේල්';
+
+  @override
+  String get registerYourPhone => 'ඔබේ දුරකථනය';
+
+  @override
+  String get registerOtpLabel => 'තහවුරු කිරීමේ කේතය';
+
+  @override
+  String get registerVerify => 'තහවුරු කර ඉදිරියට';
+
+  @override
+  String get registerVerifying => 'තහවුරු කරමින්...';
+
+  @override
+  String get registerEditDetails => 'විස්තර වෙනස් කරන්න';
+
+  @override
+  String get registerResend => 'කේතය නැවත යවන්න';
+
+  @override
+  String get registerSalonTitle => 'සැලූන් විස්තර';
+
+  @override
+  String get registerSalonSubtitle =>
+      'ඔබේ සැලූනයේ ස්ථානය සහ මූලික විස්තර සකසන්න';
+
+  @override
+  String get registerSalonName => 'සැලූනයේ නම';
+
+  @override
+  String get registerSalonNameHint => 'උදා. Glamour Hair & Beauty Lounge';
+
+  @override
+  String get registerSalonNameError => 'කරුණාකර සැලූනයේ නම ඇතුළත් කරන්න.';
+
+  @override
+  String get registerSlug => 'පොදු සබැඳියේ නම';
+
+  @override
+  String get registerSlugChecking => 'සබැඳි නම පරීක්ෂා කරමින්…';
+
+  @override
+  String get registerSlugFree => 'මෙම සබැඳි නම ලබා ගත හැක.';
+
+  @override
+  String get registerSlugTaken =>
+      'මෙම සබැඳි නම දැනටමත් භාවිතයේ ඇත. වෙනත් එකක් උත්සාහ කරන්න.';
+
+  @override
+  String get registerAddress => 'වීදි ලිපිනය';
+
+  @override
+  String get registerAddressHint => 'උදා. 45 ගාලු පාර, බම්බලපිටිය';
+
+  @override
+  String get registerAddressError =>
+      'කරුණාකර සැලූනයේ වීදි ලිපිනය ඇතුළත් කරන්න.';
+
+  @override
+  String get registerCity => 'නගරය';
+
+  @override
+  String get registerCityError => 'කරුණාකර නගරය ඇතුළත් කරන්න.';
+
+  @override
+  String get registerDistrict => 'දිස්ත්‍රික්කය';
+
+  @override
+  String get registerSalonPhone => 'සැලූනයේ දුරකථනය';
+
+  @override
+  String get registerSalonEmail => 'සැලූනයේ ඊමේල්';
+
+  @override
+  String get registerComplete => 'ලියාපදිංචිය සම්පූර්ණ කරන්න';
+
+  @override
+  String get registerCreating => 'සැලූන් ගිණුම සාදමින්...';
+
+  @override
+  String get registerBack => 'ආපසු';
+
+  @override
+  String get registerDoneTitle => 'ලියාපදිංචිය සාර්ථකව අවසන්';
+
+  @override
+  String registerDoneSubtitle(Object salon) {
+    return '$salon දැන් වෙන්කිරීම් සහ විකුණුම් සඳහා සූදානම්.';
+  }
+
+  @override
+  String get registerAdmin => 'පරිපාලක';
+
+  @override
+  String get registerShareEarn => 'බෙදාගෙන නොමිලේ මාස ලබාගන්න';
+
+  @override
+  String get registerYourReferral => 'ඔබේ යොමු කේතය';
+
+  @override
+  String get registerLaunch => 'POS Dashboard විවෘත කරන්න';
+
+  @override
+  String get registerDiscardTitle => 'ලියාපදිංචිය අත්හරින්නද?';
+
+  @override
+  String get registerDiscardMessage => 'ඔබ ටයිප් කළ විස්තර නැති වේ.';
+
+  @override
+  String get registerDiscard => 'අත්හරින්න';
+
+  @override
+  String get phoneHint => 'උදා. 0711415147 හෝ 711415147';
+
+  @override
+  String get phoneRequired => 'දුරකථන අංකය අවශ්‍යයි.';
+
+  @override
+  String get phoneInvalid =>
+      'වලංගු ශ්‍රී ලංකා අංකයක් ඇතුළත් කරන්න (උදා. 0711415147 හෝ 711415147).';
+
+  @override
+  String get navWebOrders => 'වෙබ් ඇණවුම්';
+
+  @override
+  String get orderAll => 'සියලු ඇණවුම්';
+
+  @override
+  String get orderPending => 'පොරොත්තුවෙන්';
+
+  @override
+  String get orderReady => 'ලබාගැනීමට සූදානම්';
+
+  @override
+  String get orderCompleted => 'සම්පූර්ණයි';
+
+  @override
+  String get orderCancelled => 'අවලංගුයි';
+
+  @override
+  String get orderStatTotal => 'මුළු ඇණවුම්';
+
+  @override
+  String get orderSearch => 'වෙබ් ඇණවුම් සොයන්න...';
+
+  @override
+  String get orderNone => 'වෙබ් ඇණවුම් හමු නොවුණා';
+
+  @override
+  String get orderNoneMessage =>
+      'ඔබේ Share Web වෙළඳසැලෙන් පාරිභෝගිකයින් කරන ඇණවුම් මෙහි පෙනේ.';
+
+  @override
+  String orderItemsCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'අයිතම $count',
+      one: 'අයිතම 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderMarkReady => 'සූදානම් ලෙස සලකුණු කරන්න';
+
+  @override
+  String get orderMarkReadyFull => 'ලබාගැනීමට සූදානම් ලෙස සලකුණු කරන්න';
+
+  @override
+  String get orderProceedCheckout => 'Checkout වෙත යන්න';
+
+  @override
+  String get orderPrintBill => 'බිල්පත මුද්‍රණය';
+
+  @override
+  String get orderPrintShare => 'බිල්පත මුද්‍රණය / බෙදාගන්න';
+
+  @override
+  String get orderCancel => 'ඇණවුම අවලංගු කරන්න';
+
+  @override
+  String orderCancelTitle(Object number) {
+    return '#$number ඇණවුම අවලංගු කරන්නද?';
+  }
+
+  @override
+  String get orderCancelMessage => 'පාරිභෝගිකයාගේ ඇණවුම අවලංගු ලෙස සලකුණු වේ.';
+
+  @override
+  String orderMarkedAs(Object number, Object status) {
+    return '$number ඇණවුම $status ලෙස සලකුණු කළා.';
+  }
+
+  @override
+  String orderTitle(Object number) {
+    return 'ඇණවුම #$number';
+  }
+
+  @override
+  String get orderCustomer => 'පාරිභෝගිකයා';
+
+  @override
+  String get orderTotalAmount => 'මුළු මුදල';
+
+  @override
+  String get orderPickupTitle => 'වෙබ් ඇණවුම් ලබාගැනීම';
+
+  @override
+  String orderItemsLoaded(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'අයිතම $countක් කරත්තයට එක් කළා',
+      one: 'අයිතම 1ක් කරත්තයට එක් කළා',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderSwitchWalkIn => 'Walk-in විකුණුමට මාරු වන්න';
+
+  @override
+  String orderAlreadyDone(Object number) {
+    return 'වෙබ් ඇණවුම #$number දැනටමත් checkout කර අවසන්.';
+  }
+
+  @override
+  String orderWasCancelled(Object number) {
+    return 'වෙබ් ඇණවුම #$number අවලංගු කර ඇති නිසා checkout කළ නොහැක.';
+  }
+
+  @override
+  String get notesTitle => 'ප්‍රතිකාර / අසාත්මිකතා සටහන්';
+
+  @override
+  String get notesHint =>
+      'උදා. කොණ්ඩ සායමෙන් සුළු රතුවීම, සුවඳට අසාත්මිකයි, ඊළඟ වතාවේ සංවේදී සූත්‍රය භාවිත කරන්න...';
+
+  @override
+  String get notesPresetAllergy => 'අසාත්මිකතා ප්‍රතික්‍රියාවක් දැකගත්තා';
+
+  @override
+  String get notesPresetSensitive => 'සංවේදී හිස්කබල / සම';
+
+  @override
+  String get notesPresetAmmoniaFree => 'ඇමෝනියා රහිත සූත්‍රය භාවිත කරන්න';
+
+  @override
+  String get notesPresetPatchTest => 'ඊළඟ වතාවේ patch test අවශ්‍යයි';
+
+  @override
+  String apptScheduledRefuse(Object date) {
+    return 'මෙම වෙන්කිරීම $date දිනට නියමයි. Checkout කිරීමට පෙර එය අද දිනට වෙනස් කරන්න.';
+  }
+
+  @override
+  String apptScheduledOn(Object date) {
+    return 'නියමිතයි ($date)';
+  }
+
+  @override
+  String get calList => 'ලැයිස්තුව';
+
+  @override
+  String get calCalendar => 'දින දර්ශනය';
+
+  @override
+  String get calPrevMonth => 'පෙර මාසය';
+
+  @override
+  String get calNextMonth => 'ඊළඟ මාසය';
+
+  @override
+  String get calToday => 'අද';
+
+  @override
+  String calMonthTotal(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'මේ මාසයේ වෙන්කිරීම් $count',
+      one: 'මේ මාසයේ වෙන්කිරීම් 1',
+      zero: 'මේ මාසයේ වෙන්කිරීම් නැත',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'වෙන්කිරීම් $count',
+      one: 'වෙන්කිරීම් 1',
+      zero: 'වෙන්කිරීම් නැත',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calNoAppointments => 'මේ දිනයේ වෙන්කිරීම් නැත.';
+
+  @override
+  String get searchBy => 'සොයන්නේ';
+
+  @override
+  String get searchFieldAll => 'සියලු ක්ෂේත්‍ර';
+
+  @override
+  String get searchFieldOrderId => 'ඇණවුම් අංකය';
+
+  @override
+  String get searchFieldClient => 'පාරිභෝගික නම';
+
+  @override
+  String get searchFieldService => 'සේවාව';
+
+  @override
+  String get searchFieldSpecialist => 'විශේෂඥයා';
+
+  @override
+  String get apptPrint => 'බිල්පත මුද්‍රණය / බෙදාගන්න';
+
+  @override
+  String get customerSortRecent => 'මෑත';
+
+  @override
+  String get customerSortVisits => 'පැමිණීම්';
+
+  @override
+  String get customerSortSpent => 'වියදම';
+
+  @override
+  String get customerSortName => 'නම';
+
+  @override
+  String get commonSortBy => 'පිළිවෙළ';
+
+  @override
+  String customerAlso(Object names) {
+    return 'තවද: $names';
+  }
+
+  @override
+  String get customerAlsoKnownAs => 'මෙලෙසද සුරැකී ඇත';
+
+  @override
+  String get searchTitle => 'සොයන්න';
+
+  @override
+  String get searchHint => 'වෙන්කිරීම්, පාරිභෝගිකයින්, ඇණවුම් සොයන්න…';
+
+  @override
+  String get searchClear => 'සෙවීම මකන්න';
+
+  @override
+  String get searchQuickPages => 'ඉක්මන් පිටු';
+
+  @override
+  String get searchMinChars => 'සෙවීමට අවම අකුරු 2ක් ටයිප් කරන්න.';
+
+  @override
+  String searchNoResults(Object query) {
+    return '\"$query\" සඳහා ප්‍රතිඵල නැත.';
+  }
+
+  @override
+  String get dashLowStockTitle => 'අඩු තොග අනතුරු ඇඟවීම';
+
+  @override
+  String dashLowStockBody(Object low, Object out) {
+    return 'අඩු $low · අවසන් $out. නැවත පිරවීමට තට්ටු කරන්න.';
+  }
 }

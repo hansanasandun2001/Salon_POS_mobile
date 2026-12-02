@@ -258,3 +258,28 @@ Hi team. We tested every Settings option of the mobile app against the live serv
 7. Password reset: POST /auth/password-reset/initiate works (same answer for unknown e-mails - good). Please confirm
    the OTP e-mail is really sent on production (we did not test with a real inbox).
 ```
+
+### Part 7 - live test 2026-12-02 (final parity task, app v1.1.0)
+```
+Hi team. Mobile app v1.1.0 was tested against the live server. Results:
+
+1. Registration works end to end (initiate -> OTP e-mail -> verify -> complete). TEST DATA TO DELETE:
+   salon "QA Test Salon Dec2" (slug qa-test-salon-dec2), owner e-mail hansanasandun2001@gmail.com,
+   owner "QA Test Owner", phone 0771234567. Please delete it when you are done.
+   Please also send one real register/complete JSON (does it always include refresh_token?).
+2. Slow OTP calls: POST auth/password-reset/initiate took 16 s (once > 30 s) and register/initiate ~40 s.
+   The app now waits 90 s. Can the e-mail be sent in the background so the call answers fast?
+3. Password reset: for an unknown e-mail, initiate answers success (good) but verify / resend then say
+   "Password reset session not found". Fine for privacy; just confirm. A full reset with a real inbox was
+   not tested (Part 6 item 7 still open).
+4. Web Orders: GET salon/orders and GET salon/invoices/{id} work. PATCH salon/orders/{id}/status was NOT
+   tested (no Pending order on our test salon). Please confirm the PATCH answer {success, status, message}
+   and that checkout with order_id marks the order Completed and links invoice_id.
+5. POST salon/invoices/checkout now gets `notes` (treatment / allergy notes) and, for web orders,
+   `order_id` + `customer_id`. Please confirm notes are saved and returned in GET customers/{id}/history
+   (we read `notes`).
+6. GET salon/customers accepts gender and sort_by, but sort_by=visits returns names Z-A, not visits.
+   Please list the real sort_by values. The app sorts on the phone for now.
+7. Still open from Part 6: DELETE staff/roles/{id} -> 500; uploaded logos lost on restart; currency /
+   time zone codes vs labels; staff test account; dashboard "payments" is money; "today" in UTC.
+```

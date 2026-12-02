@@ -90,6 +90,32 @@ class StaffScreen extends ConsumerWidget {
                 selected: filters.status,
                 onChanged: ref.read(staffFiltersProvider.notifier).setStatus,
               ),
+              const SizedBox(height: AppSpacing.sm),
+              DropdownButtonFormField<StaffSort>(
+                initialValue: filters.sort,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: t.commonSortBy,
+                  isDense: true,
+                ),
+                items: [
+                  DropdownMenuItem(
+                    value: StaffSort.name,
+                    child: Text(t.customerSortName),
+                  ),
+                  DropdownMenuItem(
+                    value: StaffSort.appointments,
+                    child: Text(t.navAppointments),
+                  ),
+                  DropdownMenuItem(
+                    value: StaffSort.commission,
+                    child: Text(t.staffCommission),
+                  ),
+                ],
+                onChanged: (v) => ref
+                    .read(staffFiltersProvider.notifier)
+                    .setSort(v ?? StaffSort.name),
+              ),
             ],
           ),
         ),

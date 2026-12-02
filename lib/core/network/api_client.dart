@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/auth/session_expired_notice.dart';
 import 'package:pos/core/auth/session_provider.dart';
+import 'package:pos/core/auth/session_scope.dart';
 import 'package:pos/core/config/env.dart';
 import 'package:pos/core/network/api_exception.dart';
 import 'package:pos/core/network/token_store.dart';
@@ -32,7 +33,8 @@ class ApiClient {
   }) : _dio = dio ?? Dio() {
     _dio.options
       ..baseUrl = baseUrl ?? Env.apiBaseUrl
-      ..connectTimeout = const Duration(seconds: 30) // Azure cold start
+      ..connectTimeout =
+          const Duration(seconds: 30) // Azure cold start
       ..receiveTimeout = const Duration(seconds: 30)
       ..headers['Accept'] = 'application/json';
     _dio.interceptors.add(
@@ -69,17 +71,23 @@ class ApiClient {
         ),
       );
 
+  /// [receiveTimeout] overrides the default 30 s, e.g. for calls where the
+  /// server sends an e-mail before it answers (OTP codes).
   Future<T> post<T>(
     String path, {
     Object? data,
     Map<String, dynamic>? headers,
+    Duration? receiveTimeout,
   }) => _send<T>(
     () => _dio.post<T>(
       path,
       data: data,
-      options: Options(headers: headers),
+      options: Options(headers: headers, receiveTimeout: receiveTimeout),
     ),
   );
+
+  /// Wait time for calls that send an OTP e-mail / SMS (live server: 16–40 s).
+  static const otpTimeout = Duration(seconds: 90);
 
   Future<T> put<T>(String path, {Object? data}) =>
       _send<T>(() => _dio.put<T>(path, data: data));
@@ -212,8 +220,11 @@ final tokenStoreProvider = Provider<TokenStore>(
   (ref) => ref.watch(secureStoreProvider),
 );
 
-final apiClientProvider = Provider<ApiClient>(
-  (ref) => ApiClient(
+/// Rebuilt when the user / business changes ([sessionScopeProvider]), which
+/// also rebuilds every repository and drops the old salon's cached data.
+final apiClientProvider = Provider<ApiClient>((ref) {
+  ref.watch(sessionScopeProvider);
+  return ApiClient(
     tokens: ref.watch(tokenStoreProvider),
     // Refresh was rejected → forget the session → router sends user to Login,
     // which shows "Your session has expired" (never a broken screen).
@@ -222,5 +233,5 @@ final apiClientProvider = Provider<ApiClient>(
       ref.read(sessionExpiredNoticeProvider.notifier).show();
       ref.read(sessionProvider.notifier).signOut();
     },
-  ),
-);
+  );
+});

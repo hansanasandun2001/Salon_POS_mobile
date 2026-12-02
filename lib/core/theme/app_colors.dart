@@ -54,6 +54,12 @@ class AppColors {
   static Color get errorBg =>
       _dark ? const Color(0xFF3D1512) : const Color(0xFFFEE4E2);
 
+  /// Informational status, e.g. web order "Ready for Pickup" (blue).
+  static Color get info =>
+      _dark ? const Color(0xFF93C5FD) : const Color(0xFF1D4ED8);
+  static Color get infoBg =>
+      _dark ? const Color(0xFF13233F) : const Color(0xFFDBEAFE);
+
   /// Always-white text / icons on brand colours (rose buttons, plum header).
   static const Color onBrand = Color(0xFFFFFFFF);
 

@@ -31,7 +31,7 @@ class Env {
   /// `--dart-define=SALORA_WEB_URL=...`.
   static const String saloraWebUrl = String.fromEnvironment(
     'SALORA_WEB_URL',
-    defaultValue: 'https://salora.lk',
+    defaultValue: 'https://sribeessalora.netlify.app',
   );
 
   /// Web registration page (the referral link uses the same path).

@@ -107,6 +107,10 @@ abstract class PosModule {
   /// Page of the header bell (notifications). `null` = no bell.
   String? get notificationsPath => null;
 
+  /// Full-screen global search of this POS type (header search icon).
+  /// `null` = no search icon.
+  Widget Function()? get globalSearch => null;
+
   /// Number shown on the bell (unread notifications). Default: none.
   ProviderListenable<int> get unreadBadge => _noBadge;
 

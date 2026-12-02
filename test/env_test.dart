@@ -9,11 +9,27 @@ void main() {
   });
 
   test('base URL must be https (http only when allowed)', () {
-    expect(Env.isSafeBaseUrl('https://a.example.com', allowHttp: false), isTrue);
-    expect(Env.isSafeBaseUrl('http://a.example.com', allowHttp: false), isFalse);
+    expect(
+      Env.isSafeBaseUrl('https://a.example.com', allowHttp: false),
+      isTrue,
+    );
+    expect(
+      Env.isSafeBaseUrl('http://a.example.com', allowHttp: false),
+      isFalse,
+    );
     expect(Env.isSafeBaseUrl('http://10.0.2.2:8000', allowHttp: true), isTrue);
     expect(Env.isSafeBaseUrl('ftp://a.com', allowHttp: true), isFalse);
     expect(Env.isSafeBaseUrl('', allowHttp: true), isFalse);
+  });
+
+  test('Salora web URL defaults to the live web (register / referral links)', () {
+    expect(Env.saloraWebUrl, 'https://sribeessalora.netlify.app');
+    expect(Env.registerUrl, 'https://sribeessalora.netlify.app/register');
+  });
+
+  test('password minimum is 6 (same as the web)', () {
+    expect(Validators.password('12345'), isFalse);
+    expect(Validators.password('123456'), isTrue);
   });
 
   test('validators', () {

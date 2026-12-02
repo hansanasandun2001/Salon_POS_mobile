@@ -170,6 +170,68 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('bad phone blocks Complete; note chips append once', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_app(overrides: _data()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('+ Add').first);
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    PosBottomBar bar() => tester.widget(find.byType(PosBottomBar));
+    Future<void> tapVisible(Finder f) async {
+      // Centre it: away from the header and the sticky bottom bar.
+      await Scrollable.ensureVisible(tester.element(f), alignment: 0.5);
+      await tester.pumpAndSettle();
+      await tester.tap(f);
+      await tester.pumpAndSettle();
+    }
+
+    // Notes chips: "; " separator, no duplicates.
+    await tester.scrollUntilVisible(
+      find.text('Patch test required next visit'),
+      200,
+      scrollable: _page,
+    );
+    await tapVisible(find.widgetWithText(ActionChip, 'Allergy reaction noted'));
+    await tapVisible(
+      find.widgetWithText(ActionChip, 'Patch test required next visit'),
+    );
+    await tapVisible(find.widgetWithText(ActionChip, 'Allergy reaction noted'));
+    await tester.pump();
+    final notes = tester
+        .widgetList<TextField>(find.byType(TextField))
+        .map((f) => f.controller?.text ?? '')
+        .firstWhere((s) => s.contains('Allergy'));
+    expect(notes, 'Allergy reaction noted; Patch test required next visit');
+
+    // Pay in full, then type a bad phone: Complete is disabled.
+    await tester.scrollUntilVisible(
+      find.text('Cash Full'),
+      200,
+      scrollable: _page,
+    );
+    await tapVisible(find.text('Cash Full'));
+    expect(bar().onComplete, isNotNull);
+    await tester.scrollUntilVisible(
+      find.textContaining('WhatsApp receipt'),
+      -200,
+      scrollable: _page,
+    );
+    final phone = find.ancestor(
+      of: find.textContaining('WhatsApp receipt'),
+      matching: find.byType(TextField),
+    );
+    await tester.enterText(phone, '123');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('valid Sri Lankan number'), findsOneWidget);
+    expect(bar().onComplete, isNull);
+    await tester.enterText(phone, '0711415147');
+    await tester.pumpAndSettle();
+    expect(bar().onComplete, isNotNull);
+  });
+
   testWidgets('search by SKU filters the list', (tester) async {
     await tester.pumpWidget(_app(overrides: _data()));
     await tester.pumpAndSettle();

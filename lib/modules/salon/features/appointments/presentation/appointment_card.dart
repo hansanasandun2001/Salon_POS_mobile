@@ -16,15 +16,23 @@ import 'package:pos/modules/salon/features/appointments/presentation/appointment
 import 'package:pos/modules/salon/features/appointments/presentation/appointment_status_ui.dart';
 import 'package:pos/modules/salon/features/appointments/presentation/appointments_providers.dart';
 import 'package:pos/modules/salon/features/checkout/presentation/checkout_page.dart';
+import 'package:pos/modules/salon/features/checkout/presentation/open_receipt.dart';
 import 'package:pos/modules/salon/salon_permissions.dart';
 
 /// Appointment card like the web mobile card (WEB_REFERENCE C9 / §3.1):
 /// number, date + time, status, client, price, service, specialist and the
 /// buttons Approve (when pending), Checkout, View, Edit.
 class AppointmentCard extends ConsumerWidget {
-  const AppointmentCard({super.key, required this.appointment});
+  const AppointmentCard({
+    super.key,
+    required this.appointment,
+    this.tinted = false,
+  });
 
   final Appointment appointment;
+
+  /// Every other date group gets a light rose background (web list).
+  final bool tinted;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -62,10 +70,7 @@ class AppointmentCard extends ConsumerWidget {
     }
 
     Future<void> edit() async {
-      if (await pushPage<bool>(
-            context,
-            AppointmentFormPage(appointment: a),
-          ) ==
+      if (await pushPage<bool>(context, AppointmentFormPage(appointment: a)) ==
           true) {
         notifier.refresh();
       }
@@ -82,8 +87,18 @@ class AppointmentCard extends ConsumerWidget {
       if (a.canCheckout && perms.can(SalonPermissions.checkoutCreate))
         FilledButton.tonal(
           style: FilledButton.styleFrom(visualDensity: VisualDensity.compact),
-          onPressed: checkout,
-          child: Text(t.apptCheckout),
+          // Future bookings cannot be paid yet (web date.helper rule).
+          onPressed: a.isFutureDate() ? null : checkout,
+          child: Text(
+            a.isFutureDate() ? t.apptScheduledOn(a.date) : t.apptCheckout,
+          ),
+        ),
+      if (a.hasInvoice)
+        OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(visualDensity: VisualDensity.compact),
+          onPressed: () => openInvoiceReceipt(context, ref, a.invoiceId!),
+          icon: const Icon(Icons.print_outlined, size: 18),
+          label: Text(t.apptPrint),
         ),
       OutlinedButton(
         style: OutlinedButton.styleFrom(visualDensity: VisualDensity.compact),
@@ -101,6 +116,7 @@ class AppointmentCard extends ConsumerWidget {
     final muted = AppTextStyles.bodySmall.copyWith(color: AppColors.inkMuted);
     return AppCard(
       onTap: view,
+      color: tinted ? AppColors.petal.withValues(alpha: 0.5) : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -121,10 +137,7 @@ class AppointmentCard extends ConsumerWidget {
               ),
             ],
           ),
-          Text(
-            '${a.date} ${formatApiTime(a.startTime)}'.trim(),
-            style: muted,
-          ),
+          Text('${a.date} ${formatApiTime(a.startTime)}'.trim(), style: muted),
           const SizedBox(height: AppSpacing.xs),
           Row(
             children: [
@@ -147,7 +160,11 @@ class AppointmentCard extends ConsumerWidget {
             Text(a.services.map((s) => s.name).join(', '), style: muted),
           if (a.staffName.isNotEmpty) Text(a.staffName, style: muted),
           const SizedBox(height: AppSpacing.sm),
-          Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.xs, children: buttons),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.xs,
+            children: buttons,
+          ),
         ],
       ),
     );

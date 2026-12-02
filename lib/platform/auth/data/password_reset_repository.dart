@@ -35,6 +35,7 @@ class PasswordResetRepository {
   Future<ResetCodeSent> initiate(String email) async => ResetCodeSent.fromJson(
     await _client.post<Map<String, dynamic>>(
       '$_base/initiate',
+      receiveTimeout: ApiClient.otpTimeout,
       data: {'email': email},
     ),
   );
@@ -43,6 +44,7 @@ class PasswordResetRepository {
       ResetCodeSent.fromJson(
         await _client.post<Map<String, dynamic>>(
           '$_base/resend-otp',
+          receiveTimeout: ApiClient.otpTimeout,
           data: {'session_id': sessionId, 'email': email},
         ),
       );

@@ -20,7 +20,16 @@ class AppTextField extends StatelessWidget {
     this.inputFormatters,
     this.textInputAction,
     this.maxLines = 1,
+    this.autofillHints,
+    this.hintText,
+    this.maxLength,
+    this.onSubmitted,
   });
+
+  final Iterable<String>? autofillHints;
+  final String? hintText;
+  final int? maxLength;
+  final ValueChanged<String>? onSubmitted;
 
   final String label;
   final TextEditingController? controller;
@@ -50,10 +59,15 @@ class AppTextField extends StatelessWidget {
       inputFormatters: inputFormatters,
       textInputAction: textInputAction,
       maxLines: maxLines,
+      maxLength: maxLength,
+      autofillHints: autofillHints,
+      onSubmitted: onSubmitted,
       style: AppTextStyles.body,
       cursorColor: AppColors.rose,
       decoration: InputDecoration(
         labelText: label,
+        hintText: hintText,
+        hintStyle: AppTextStyles.bodySmall.copyWith(color: AppColors.inkMuted),
         labelStyle: AppTextStyles.bodySmall.copyWith(color: AppColors.inkMuted),
         floatingLabelStyle: AppTextStyles.label.copyWith(
           color: AppColors.inkMuted,

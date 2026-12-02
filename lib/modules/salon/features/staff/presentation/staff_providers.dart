@@ -10,10 +10,34 @@ final staffRepositoryProvider = Provider<StaffRepository>(
 );
 
 /// Search text + status filter (0 = all, 1 = active, 2 = inactive).
+/// Web staff sorts we have data for (rating / revenue are not in the API).
+enum StaffSort { name, appointments, commission }
+
+/// Sorts on the phone (the staff list is small: one page of 100).
+List<StaffMember> sortStaff(List<StaffMember> list, StaffSort s) {
+  final out = [...list];
+  switch (s) {
+    case StaffSort.name:
+      out.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+    case StaffSort.appointments:
+      out.sort(
+        (a, b) => b.completedAppointments.compareTo(a.completedAppointments),
+      );
+    case StaffSort.commission:
+      out.sort((a, b) => b.commissionRate.compareTo(a.commissionRate));
+  }
+  return out;
+}
+
 class StaffFilters {
-  const StaffFilters({this.search = '', this.status = 0});
+  const StaffFilters({
+    this.search = '',
+    this.status = 0,
+    this.sort = StaffSort.name,
+  });
   final String search;
   final int status;
+  final StaffSort sort;
 
   String? get apiStatus => switch (status) {
     1 => 'active',
@@ -21,10 +45,12 @@ class StaffFilters {
     _ => null,
   };
 
-  StaffFilters copyWith({String? search, int? status}) => StaffFilters(
-    search: search ?? this.search,
-    status: status ?? this.status,
-  );
+  StaffFilters copyWith({String? search, int? status, StaffSort? sort}) =>
+      StaffFilters(
+        search: search ?? this.search,
+        status: status ?? this.status,
+        sort: sort ?? this.sort,
+      );
 }
 
 class StaffFiltersNotifier extends Notifier<StaffFilters> {
@@ -32,10 +58,11 @@ class StaffFiltersNotifier extends Notifier<StaffFilters> {
   StaffFilters build() => const StaffFilters();
   void setSearch(String v) => state = state.copyWith(search: v);
   void setStatus(int v) => state = state.copyWith(status: v);
+  void setSort(StaffSort v) => state = state.copyWith(sort: v);
 }
 
 final staffFiltersProvider =
-    NotifierProvider<StaffFiltersNotifier, StaffFilters>(
+    NotifierProvider.autoDispose<StaffFiltersNotifier, StaffFilters>(
       StaffFiltersNotifier.new,
     );
 
@@ -46,10 +73,14 @@ class StaffNotifier extends PagedNotifier<StaffMember> {
     return super.build();
   }
 
+  /// Staff lists are small (plan limit): one page, sorted on the phone.
   @override
-  Future<PageData<StaffMember>> fetch(int page) {
+  int get pageSize => 100;
+
+  @override
+  Future<PageData<StaffMember>> fetch(int page) async {
     final f = ref.read(staffFiltersProvider);
-    return ref
+    final d = await ref
         .read(staffRepositoryProvider)
         .list(
           page: page,
@@ -57,6 +88,7 @@ class StaffNotifier extends PagedNotifier<StaffMember> {
           search: f.search,
           status: f.apiStatus,
         );
+    return PageData(items: sortStaff(d.items, f.sort), total: d.total);
   }
 
   @override

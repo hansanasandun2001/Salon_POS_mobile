@@ -53,9 +53,8 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     // selected.
     final Widget bar = AppNavBar(
       selectedIndex: inactive ? null : index,
-      onSelected: (i) => i < items.length
-          ? context.go(items[i].path)
-          : showMoreSheet(context),
+      onSelected: (i) =>
+          i < items.length ? context.go(items[i].path) : showMoreSheet(context),
       items: [
         for (final item in items)
           AppNavItem(
