@@ -15,7 +15,7 @@ import 'package:pos/core/widgets/info_banner.dart';
 import 'package:pos/core/widgets/lists/push_page.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/platform/auth/forgot_password_page.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:pos/platform/auth/register/presentation/register_flow_page.dart';
 import 'package:pos/platform/auth/presentation/login_controller.dart';
 import 'package:pos/platform/auth/presentation/widgets/login_brand_card.dart';
 import 'package:pos/platform/auth/presentation/widgets/login_dev_tools.dart';
@@ -70,11 +70,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     AppSnack.success(context, AppLocalizations.of(context).resetDone);
   }
 
-  /// In-app sign-up is not built yet: open the web registration page.
-  void _register() => launchUrl(
-    Uri.parse(Env.registerUrl),
-    mode: LaunchMode.externalApplication,
-  );
+  /// In-app 4-step sign-up (it falls back to the web page by itself when
+  /// the server has no sign-up endpoint).
+  void _register() => pushPage<void>(context, const RegisterFlowPage());
 
   String? _requiredError(String text, AppLocalizations l10n) =>
       _showErrors && text.trim().isEmpty ? l10n.loginFieldRequired : null;

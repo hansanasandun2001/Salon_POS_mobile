@@ -1936,4 +1936,222 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get passwordTooShort =>
       'கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்.';
+
+  @override
+  String get registerTitle => 'சலூன் கணக்கை உருவாக்கு';
+
+  @override
+  String get registerStepOwner => 'உரிமையாளர் விவரங்கள்';
+
+  @override
+  String get registerStepOtp => 'OTP சரிபார்ப்பு';
+
+  @override
+  String get registerStepSalon => 'சலூன் விவரங்கள்';
+
+  @override
+  String get registerStepDone => 'முடிந்தது';
+
+  @override
+  String registerStepOf(Object n, Object name) {
+    return 'படி $n / 4: $name';
+  }
+
+  @override
+  String get registerOwnerTitle => 'உரிமையாளர் விவரங்கள்';
+
+  @override
+  String get registerOwnerSubtitle =>
+      'உங்கள் சலூனைப் பதிவு செய்ய உரிமையாளர் விவரங்களை உள்ளிடவும்';
+
+  @override
+  String get registerFullName => 'முழுப் பெயர்';
+
+  @override
+  String get registerFullNameHint => 'எ.கா. கசுன் பெரேரா';
+
+  @override
+  String get registerFullNameError => 'உங்கள் முழுப் பெயரை உள்ளிடவும்.';
+
+  @override
+  String get registerEmail => 'மின்னஞ்சல் முகவரி';
+
+  @override
+  String get registerMobile => 'கைபேசி எண்';
+
+  @override
+  String get registerConfirmPassword => 'கடவுச்சொல்லை உறுதிப்படுத்து';
+
+  @override
+  String get registerReferral => 'பரிந்துரைக் குறியீடு';
+
+  @override
+  String get registerReferralHint => 'எ.கா. GLAM-7X9K2';
+
+  @override
+  String get registerReferralChecking => 'குறியீட்டைச் சரிபார்க்கிறது…';
+
+  @override
+  String registerReferredBy(Object name) {
+    return '$name பரிந்துரைத்தது';
+  }
+
+  @override
+  String get registerPartnerSalon => 'கூட்டாளர் சலூன்';
+
+  @override
+  String get registerReferralBonus => 'போனஸ் சேர்க்கப்பட்டது';
+
+  @override
+  String get registerReferralNotFound =>
+      'பரிந்துரைக் குறியீடு கிடைக்கவில்லை. அது இல்லாமலும் தொடரலாம்.';
+
+  @override
+  String get registerTerms =>
+      'சேவை விதிமுறைகள் மற்றும் தனியுரிமைக் கொள்கையை ஏற்கிறேன்.';
+
+  @override
+  String get registerTermsError => 'சேவை விதிமுறைகளை ஏற்கவும்.';
+
+  @override
+  String get registerContinueVerify => 'சரிபார்ப்புக்குத் தொடர்';
+
+  @override
+  String get registerSendingCode => 'குறியீட்டை அனுப்புகிறது...';
+
+  @override
+  String get registerHaveAccount => 'ஏற்கனவே கணக்கு உள்ளதா?';
+
+  @override
+  String get registerSignIn => 'உள்நுழை';
+
+  @override
+  String get registerOtpTitle => 'OTP சரிபார்ப்பு';
+
+  @override
+  String get registerOtpSubtitle =>
+      'உங்களைச் சரிபார்க்க அனுப்பிய 6 இலக்கக் குறியீட்டை உள்ளிடவும்';
+
+  @override
+  String get registerYourEmail => 'உங்கள் மின்னஞ்சல்';
+
+  @override
+  String get registerYourPhone => 'உங்கள் தொலைபேசி';
+
+  @override
+  String get registerOtpLabel => 'சரிபார்ப்புக் குறியீடு';
+
+  @override
+  String get registerVerify => 'சரிபார்த்துத் தொடர்';
+
+  @override
+  String get registerVerifying => 'சரிபார்க்கிறது...';
+
+  @override
+  String get registerEditDetails => 'விவரங்களைத் திருத்து';
+
+  @override
+  String get registerResend => 'குறியீட்டை மீண்டும் அனுப்பு';
+
+  @override
+  String get registerSalonTitle => 'சலூன் விவரங்கள்';
+
+  @override
+  String get registerSalonSubtitle =>
+      'உங்கள் சலூனின் இடம் மற்றும் அடிப்படை விவரங்களை அமைக்கவும்';
+
+  @override
+  String get registerSalonName => 'சலூன் பெயர்';
+
+  @override
+  String get registerSalonNameHint => 'எ.கா. Glamour Hair & Beauty Lounge';
+
+  @override
+  String get registerSalonNameError => 'சலூன் பெயரை உள்ளிடவும்.';
+
+  @override
+  String get registerSlug => 'பொது இணைப்புப் பெயர்';
+
+  @override
+  String get registerSlugChecking => 'இணைப்புப் பெயரைச் சரிபார்க்கிறது…';
+
+  @override
+  String get registerSlugFree => 'இந்த இணைப்புப் பெயர் கிடைக்கிறது.';
+
+  @override
+  String get registerSlugTaken =>
+      'இந்த இணைப்புப் பெயர் ஏற்கனவே பயன்பாட்டில் உள்ளது. வேறொன்றை முயலவும்.';
+
+  @override
+  String get registerAddress => 'தெரு முகவரி';
+
+  @override
+  String get registerAddressHint => 'எ.கா. 45 காலி வீதி, பம்பலப்பிட்டி';
+
+  @override
+  String get registerAddressError => 'சலூனின் தெரு முகவரியை உள்ளிடவும்.';
+
+  @override
+  String get registerCity => 'நகரம்';
+
+  @override
+  String get registerCityError => 'நகரத்தை உள்ளிடவும்.';
+
+  @override
+  String get registerDistrict => 'மாவட்டம்';
+
+  @override
+  String get registerSalonPhone => 'சலூன் தொலைபேசி';
+
+  @override
+  String get registerSalonEmail => 'சலூன் மின்னஞ்சல்';
+
+  @override
+  String get registerComplete => 'பதிவை முடி';
+
+  @override
+  String get registerCreating => 'சலூன் கணக்கை உருவாக்குகிறது...';
+
+  @override
+  String get registerBack => 'பின் செல்';
+
+  @override
+  String get registerDoneTitle => 'பதிவு வெற்றிகரமாக முடிந்தது';
+
+  @override
+  String registerDoneSubtitle(Object salon) {
+    return '$salon முன்பதிவுகளுக்கும் விற்பனைக்கும் தயார்.';
+  }
+
+  @override
+  String get registerAdmin => 'நிர்வாகி';
+
+  @override
+  String get registerShareEarn => 'பகிர்ந்து இலவச மாதங்களைப் பெறுங்கள்';
+
+  @override
+  String get registerYourReferral => 'உங்கள் பரிந்துரைக் குறியீடு';
+
+  @override
+  String get registerLaunch => 'POS Dashboard-ஐத் திற';
+
+  @override
+  String get registerDiscardTitle => 'பதிவைக் கைவிடவா?';
+
+  @override
+  String get registerDiscardMessage =>
+      'நீங்கள் உள்ளிட்ட விவரங்கள் இழக்கப்படும்.';
+
+  @override
+  String get registerDiscard => 'கைவிடு';
+
+  @override
+  String get phoneHint => 'எ.கா. 0711415147 அல்லது 711415147';
+
+  @override
+  String get phoneRequired => 'தொலைபேசி எண் தேவை.';
+
+  @override
+  String get phoneInvalid =>
+      'சரியான இலங்கை எண்ணை உள்ளிடவும் (எ.கா. 0711415147 அல்லது 711415147).';
 }

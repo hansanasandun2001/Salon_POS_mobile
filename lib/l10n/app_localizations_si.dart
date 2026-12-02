@@ -1917,4 +1917,222 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get passwordTooShort => 'මුරපදයේ අවම වශයෙන් අකුරු 6ක් තිබිය යුතුයි.';
+
+  @override
+  String get registerTitle => 'සැලූන් ගිණුමක් සාදන්න';
+
+  @override
+  String get registerStepOwner => 'හිමිකරුගේ විස්තර';
+
+  @override
+  String get registerStepOtp => 'OTP තහවුරු කිරීම';
+
+  @override
+  String get registerStepSalon => 'සැලූන් විස්තර';
+
+  @override
+  String get registerStepDone => 'සම්පූර්ණයි';
+
+  @override
+  String registerStepOf(Object n, Object name) {
+    return 'පියවර 4න් $n: $name';
+  }
+
+  @override
+  String get registerOwnerTitle => 'හිමිකරුගේ විස්තර';
+
+  @override
+  String get registerOwnerSubtitle =>
+      'ඔබේ සැලූන් ලියාපදිංචි කිරීමට හිමිකරුගේ විස්තර ඇතුළත් කරන්න';
+
+  @override
+  String get registerFullName => 'සම්පූර්ණ නම';
+
+  @override
+  String get registerFullNameHint => 'උදා. කසුන් පෙරේරා';
+
+  @override
+  String get registerFullNameError => 'කරුණාකර ඔබේ සම්පූර්ණ නම ඇතුළත් කරන්න.';
+
+  @override
+  String get registerEmail => 'ඊමේල් ලිපිනය';
+
+  @override
+  String get registerMobile => 'ජංගම දුරකථනය';
+
+  @override
+  String get registerConfirmPassword => 'මුරපදය තහවුරු කරන්න';
+
+  @override
+  String get registerReferral => 'යොමු කේතය';
+
+  @override
+  String get registerReferralHint => 'උදා. GLAM-7X9K2';
+
+  @override
+  String get registerReferralChecking => 'කේතය පරීක්ෂා කරමින්…';
+
+  @override
+  String registerReferredBy(Object name) {
+    return '$name විසින් යොමු කළා';
+  }
+
+  @override
+  String get registerPartnerSalon => 'හවුල්කාර සැලූනය';
+
+  @override
+  String get registerReferralBonus => 'ප්‍රසාදය එකතු කළා';
+
+  @override
+  String get registerReferralNotFound =>
+      'යොමු කේතය හමු නොවුණා. කේතයක් නැතිව ඉදිරියට යා හැක.';
+
+  @override
+  String get registerTerms =>
+      'සේවා කොන්දේසි සහ රහස්‍යතා ප්‍රතිපත්තියට මම එකඟ වෙමි.';
+
+  @override
+  String get registerTermsError => 'කරුණාකර සේවා කොන්දේසිවලට එකඟ වන්න.';
+
+  @override
+  String get registerContinueVerify => 'තහවුරු කිරීමට යන්න';
+
+  @override
+  String get registerSendingCode => 'කේතය යවමින්...';
+
+  @override
+  String get registerHaveAccount => 'දැනටමත් ගිණුමක් තිබේද?';
+
+  @override
+  String get registerSignIn => 'පිවිසෙන්න';
+
+  @override
+  String get registerOtpTitle => 'OTP තහවුරු කිරීම';
+
+  @override
+  String get registerOtpSubtitle =>
+      'ඔබව තහවුරු කිරීමට යැවූ ඉලක්කම් 6 කේතය ඇතුළත් කරන්න';
+
+  @override
+  String get registerYourEmail => 'ඔබේ ඊමේල්';
+
+  @override
+  String get registerYourPhone => 'ඔබේ දුරකථනය';
+
+  @override
+  String get registerOtpLabel => 'තහවුරු කිරීමේ කේතය';
+
+  @override
+  String get registerVerify => 'තහවුරු කර ඉදිරියට';
+
+  @override
+  String get registerVerifying => 'තහවුරු කරමින්...';
+
+  @override
+  String get registerEditDetails => 'විස්තර වෙනස් කරන්න';
+
+  @override
+  String get registerResend => 'කේතය නැවත යවන්න';
+
+  @override
+  String get registerSalonTitle => 'සැලූන් විස්තර';
+
+  @override
+  String get registerSalonSubtitle =>
+      'ඔබේ සැලූනයේ ස්ථානය සහ මූලික විස්තර සකසන්න';
+
+  @override
+  String get registerSalonName => 'සැලූනයේ නම';
+
+  @override
+  String get registerSalonNameHint => 'උදා. Glamour Hair & Beauty Lounge';
+
+  @override
+  String get registerSalonNameError => 'කරුණාකර සැලූනයේ නම ඇතුළත් කරන්න.';
+
+  @override
+  String get registerSlug => 'පොදු සබැඳියේ නම';
+
+  @override
+  String get registerSlugChecking => 'සබැඳි නම පරීක්ෂා කරමින්…';
+
+  @override
+  String get registerSlugFree => 'මෙම සබැඳි නම ලබා ගත හැක.';
+
+  @override
+  String get registerSlugTaken =>
+      'මෙම සබැඳි නම දැනටමත් භාවිතයේ ඇත. වෙනත් එකක් උත්සාහ කරන්න.';
+
+  @override
+  String get registerAddress => 'වීදි ලිපිනය';
+
+  @override
+  String get registerAddressHint => 'උදා. 45 ගාලු පාර, බම්බලපිටිය';
+
+  @override
+  String get registerAddressError =>
+      'කරුණාකර සැලූනයේ වීදි ලිපිනය ඇතුළත් කරන්න.';
+
+  @override
+  String get registerCity => 'නගරය';
+
+  @override
+  String get registerCityError => 'කරුණාකර නගරය ඇතුළත් කරන්න.';
+
+  @override
+  String get registerDistrict => 'දිස්ත්‍රික්කය';
+
+  @override
+  String get registerSalonPhone => 'සැලූනයේ දුරකථනය';
+
+  @override
+  String get registerSalonEmail => 'සැලූනයේ ඊමේල්';
+
+  @override
+  String get registerComplete => 'ලියාපදිංචිය සම්පූර්ණ කරන්න';
+
+  @override
+  String get registerCreating => 'සැලූන් ගිණුම සාදමින්...';
+
+  @override
+  String get registerBack => 'ආපසු';
+
+  @override
+  String get registerDoneTitle => 'ලියාපදිංචිය සාර්ථකව අවසන්';
+
+  @override
+  String registerDoneSubtitle(Object salon) {
+    return '$salon දැන් වෙන්කිරීම් සහ විකුණුම් සඳහා සූදානම්.';
+  }
+
+  @override
+  String get registerAdmin => 'පරිපාලක';
+
+  @override
+  String get registerShareEarn => 'බෙදාගෙන නොමිලේ මාස ලබාගන්න';
+
+  @override
+  String get registerYourReferral => 'ඔබේ යොමු කේතය';
+
+  @override
+  String get registerLaunch => 'POS Dashboard විවෘත කරන්න';
+
+  @override
+  String get registerDiscardTitle => 'ලියාපදිංචිය අත්හරින්නද?';
+
+  @override
+  String get registerDiscardMessage => 'ඔබ ටයිප් කළ විස්තර නැති වේ.';
+
+  @override
+  String get registerDiscard => 'අත්හරින්න';
+
+  @override
+  String get phoneHint => 'උදා. 0711415147 හෝ 711415147';
+
+  @override
+  String get phoneRequired => 'දුරකථන අංකය අවශ්‍යයි.';
+
+  @override
+  String get phoneInvalid =>
+      'වලංගු ශ්‍රී ලංකා අංකයක් ඇතුළත් කරන්න (උදා. 0711415147 හෝ 711415147).';
 }

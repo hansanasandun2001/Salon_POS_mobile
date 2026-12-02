@@ -32,7 +32,8 @@ class ApiClient {
   }) : _dio = dio ?? Dio() {
     _dio.options
       ..baseUrl = baseUrl ?? Env.apiBaseUrl
-      ..connectTimeout = const Duration(seconds: 30) // Azure cold start
+      ..connectTimeout =
+          const Duration(seconds: 30) // Azure cold start
       ..receiveTimeout = const Duration(seconds: 30)
       ..headers['Accept'] = 'application/json';
     _dio.interceptors.add(
@@ -69,17 +70,23 @@ class ApiClient {
         ),
       );
 
+  /// [receiveTimeout] overrides the default 30 s, e.g. for calls where the
+  /// server sends an e-mail before it answers (OTP codes).
   Future<T> post<T>(
     String path, {
     Object? data,
     Map<String, dynamic>? headers,
+    Duration? receiveTimeout,
   }) => _send<T>(
     () => _dio.post<T>(
       path,
       data: data,
-      options: Options(headers: headers),
+      options: Options(headers: headers, receiveTimeout: receiveTimeout),
     ),
   );
+
+  /// Wait time for calls that send an OTP e-mail / SMS (live server: 16–40 s).
+  static const otpTimeout = Duration(seconds: 90);
 
   Future<T> put<T>(String path, {Object? data}) =>
       _send<T>(() => _dio.put<T>(path, data: data));

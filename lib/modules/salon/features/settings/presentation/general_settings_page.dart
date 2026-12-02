@@ -7,7 +7,9 @@ import 'package:pos/core/l10n/locale_provider.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
+import 'package:pos/core/utils/regional_options.dart';
 import 'package:pos/core/utils/validators.dart';
+export 'package:pos/core/utils/regional_options.dart';
 import 'package:pos/core/widgets/app_button.dart';
 import 'package:pos/core/widgets/app_header_bar.dart';
 import 'package:pos/core/widgets/app_text_field.dart';
@@ -20,26 +22,6 @@ import 'package:pos/modules/salon/features/settings/data/settings_repository.dar
 import 'package:pos/modules/salon/features/settings/presentation/widgets/business_hours_editor.dart';
 import 'package:pos/modules/salon/features/settings/presentation/widgets/logo_picker_row.dart';
 import 'package:pos/modules/salon/features/settings/presentation/widgets/settings_tabs_page.dart';
-
-/// Currency codes the backend stores (`LKR`) with the web labels.
-const generalCurrencies = {
-  'LKR': 'LKR (Rs.)',
-  'USD': r'USD ($)',
-  'EUR': 'EUR (€)',
-  'GBP': 'GBP (£)',
-};
-
-/// Time zones the backend stores (`Asia/Colombo`) with the web labels.
-const generalTimeZones = {
-  'Asia/Colombo': 'Asia/Colombo (GMT+5:30)',
-  'Asia/Dubai': 'Asia/Dubai (GMT+4:00)',
-  'Asia/Singapore': 'Asia/Singapore (GMT+8:00)',
-  'UTC': 'UTC (GMT+0:00)',
-};
-
-/// The web saves the label ("LKR (Rs.)"), the live server has the code
-/// ("LKR"): both become the code.
-String settingCode(String v) => v.trim().split(' ').first;
 
 /// Backend allows only these (live check 2026-12-01: SVG is rejected).
 const logoExtensions = ['png', 'jpg', 'jpeg', 'webp', 'gif'];

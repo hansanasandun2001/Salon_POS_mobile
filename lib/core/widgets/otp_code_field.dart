@@ -119,8 +119,9 @@ class _OtpCodeFieldState extends State<OtpCodeField> {
                     ),
                     onChanged: (v) {
                       widget.onChanged?.call(v);
-                      if (v.length == widget.length)
+                      if (v.length == widget.length) {
                         widget.onCompleted?.call(v);
+                      }
                     },
                   ),
                 ),

@@ -3711,6 +3711,414 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password must be at least 6 characters.'**
   String get passwordTooShort;
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a salon account'**
+  String get registerTitle;
+
+  /// No description provided for @registerStepOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner Details'**
+  String get registerStepOwner;
+
+  /// No description provided for @registerStepOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP Verification'**
+  String get registerStepOtp;
+
+  /// No description provided for @registerStepSalon.
+  ///
+  /// In en, this message translates to:
+  /// **'Salon Details'**
+  String get registerStepSalon;
+
+  /// No description provided for @registerStepDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get registerStepDone;
+
+  /// No description provided for @registerStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n} of 4: {name}'**
+  String registerStepOf(Object n, Object name);
+
+  /// No description provided for @registerOwnerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner Details'**
+  String get registerOwnerTitle;
+
+  /// No description provided for @registerOwnerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your owner details to register your salon'**
+  String get registerOwnerSubtitle;
+
+  /// No description provided for @registerFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get registerFullName;
+
+  /// No description provided for @registerFullNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Kasun Perera'**
+  String get registerFullNameHint;
+
+  /// No description provided for @registerFullNameError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your full name.'**
+  String get registerFullNameError;
+
+  /// No description provided for @registerEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get registerEmail;
+
+  /// No description provided for @registerMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Phone'**
+  String get registerMobile;
+
+  /// No description provided for @registerConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get registerConfirmPassword;
+
+  /// No description provided for @registerReferral.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral Code'**
+  String get registerReferral;
+
+  /// No description provided for @registerReferralHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. GLAM-7X9K2'**
+  String get registerReferralHint;
+
+  /// No description provided for @registerReferralChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking code…'**
+  String get registerReferralChecking;
+
+  /// No description provided for @registerReferredBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Referred by {name}'**
+  String registerReferredBy(Object name);
+
+  /// No description provided for @registerPartnerSalon.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner Salon'**
+  String get registerPartnerSalon;
+
+  /// No description provided for @registerReferralBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus Applied'**
+  String get registerReferralBonus;
+
+  /// No description provided for @registerReferralNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral code not found. You can proceed without one.'**
+  String get registerReferralNotFound;
+
+  /// No description provided for @registerTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the Terms of Service & Privacy Policy.'**
+  String get registerTerms;
+
+  /// No description provided for @registerTermsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please agree to the Terms of Service.'**
+  String get registerTermsError;
+
+  /// No description provided for @registerContinueVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to Verification'**
+  String get registerContinueVerify;
+
+  /// No description provided for @registerSendingCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending Code...'**
+  String get registerSendingCode;
+
+  /// No description provided for @registerHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get registerHaveAccount;
+
+  /// No description provided for @registerSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get registerSignIn;
+
+  /// No description provided for @registerOtpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP Verification'**
+  String get registerOtpTitle;
+
+  /// No description provided for @registerOtpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code sent to verify your identity'**
+  String get registerOtpSubtitle;
+
+  /// No description provided for @registerYourEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'your email'**
+  String get registerYourEmail;
+
+  /// No description provided for @registerYourPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'your phone'**
+  String get registerYourPhone;
+
+  /// No description provided for @registerOtpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification Code'**
+  String get registerOtpLabel;
+
+  /// No description provided for @registerVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify & Continue'**
+  String get registerVerify;
+
+  /// No description provided for @registerVerifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying...'**
+  String get registerVerifying;
+
+  /// No description provided for @registerEditDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit details'**
+  String get registerEditDetails;
+
+  /// No description provided for @registerResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend Code'**
+  String get registerResend;
+
+  /// No description provided for @registerSalonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Salon Details'**
+  String get registerSalonTitle;
+
+  /// No description provided for @registerSalonSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your salon location and basic details'**
+  String get registerSalonSubtitle;
+
+  /// No description provided for @registerSalonName.
+  ///
+  /// In en, this message translates to:
+  /// **'Salon Name'**
+  String get registerSalonName;
+
+  /// No description provided for @registerSalonNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Glamour Hair & Beauty Lounge'**
+  String get registerSalonNameHint;
+
+  /// No description provided for @registerSalonNameError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your salon name.'**
+  String get registerSalonNameError;
+
+  /// No description provided for @registerSlug.
+  ///
+  /// In en, this message translates to:
+  /// **'Public link name'**
+  String get registerSlug;
+
+  /// No description provided for @registerSlugChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking link name…'**
+  String get registerSlugChecking;
+
+  /// No description provided for @registerSlugFree.
+  ///
+  /// In en, this message translates to:
+  /// **'This link name is available.'**
+  String get registerSlugFree;
+
+  /// No description provided for @registerSlugTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This link name is already taken. Try another.'**
+  String get registerSlugTaken;
+
+  /// No description provided for @registerAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Street Address'**
+  String get registerAddress;
+
+  /// No description provided for @registerAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 45 Galle Road, Bambalapitiya'**
+  String get registerAddressHint;
+
+  /// No description provided for @registerAddressError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the salon\'s street address.'**
+  String get registerAddressError;
+
+  /// No description provided for @registerCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City / Town'**
+  String get registerCity;
+
+  /// No description provided for @registerCityError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your city/town.'**
+  String get registerCityError;
+
+  /// No description provided for @registerDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get registerDistrict;
+
+  /// No description provided for @registerSalonPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Salon Phone'**
+  String get registerSalonPhone;
+
+  /// No description provided for @registerSalonEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Salon Email'**
+  String get registerSalonEmail;
+
+  /// No description provided for @registerComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Registration'**
+  String get registerComplete;
+
+  /// No description provided for @registerCreating.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating Salon Workspace...'**
+  String get registerCreating;
+
+  /// No description provided for @registerBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get registerBack;
+
+  /// No description provided for @registerDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration Completed Successfully'**
+  String get registerDoneTitle;
+
+  /// No description provided for @registerDoneSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{salon} is ready to take bookings and sales.'**
+  String registerDoneSubtitle(Object salon);
+
+  /// No description provided for @registerAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get registerAdmin;
+
+  /// No description provided for @registerShareEarn.
+  ///
+  /// In en, this message translates to:
+  /// **'Share & Earn Free SaaS Months'**
+  String get registerShareEarn;
+
+  /// No description provided for @registerYourReferral.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Referral Code'**
+  String get registerYourReferral;
+
+  /// No description provided for @registerLaunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Launch POS Dashboard'**
+  String get registerLaunch;
+
+  /// No description provided for @registerDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard registration?'**
+  String get registerDiscardTitle;
+
+  /// No description provided for @registerDiscardMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The details you typed will be lost.'**
+  String get registerDiscardMessage;
+
+  /// No description provided for @registerDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get registerDiscard;
+
+  /// No description provided for @phoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 0711415147 or 711415147'**
+  String get phoneHint;
+
+  /// No description provided for @phoneRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number is required.'**
+  String get phoneRequired;
+
+  /// No description provided for @phoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid Sri Lankan number (e.g. 0711415147 or 711415147).'**
+  String get phoneInvalid;
 }
 
 class _AppLocalizationsDelegate
