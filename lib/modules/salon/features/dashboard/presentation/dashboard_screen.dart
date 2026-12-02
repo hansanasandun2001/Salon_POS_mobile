@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/modules/salon/features/dashboard/presentation/widgets/low_stock_card.dart';
+import 'package:pos/modules/salon/features/products/presentation/products_providers.dart';
 import 'package:intl/intl.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
@@ -58,6 +60,7 @@ class _Sections extends ConsumerWidget {
         ref.invalidate(topServicesProvider);
         ref.invalidate(topProductsProvider);
         ref.invalidate(paymentTypesProvider);
+        ref.invalidate(productStatsProvider);
         await ref
             .read(dashboardSummaryProvider.future)
             .then((_) {})
@@ -77,6 +80,7 @@ class _Sections extends ConsumerWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           SummaryCards(access: access),
+          if (access.products) const LowStockCard(),
           if (access.appointments) ...[
             gap,
             OrdersChartSection(
