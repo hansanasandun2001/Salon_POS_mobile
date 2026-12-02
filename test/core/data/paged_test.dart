@@ -26,12 +26,7 @@ class _Notifier extends PagedNotifier<int> {
 
 void main() {
   test('parsePage accepts a bare list and {items,total}', () {
-    expect(
-      parsePage([
-        {'a': 1},
-      ], (j) => j['a']).items,
-      [1],
-    );
+    expect(parsePage([{'a': 1}], (j) => j['a']).items, [1]);
     final p = parsePage({
       'items': [
         {'a': 2},
@@ -56,7 +51,9 @@ void main() {
       [3, 4],
       [3, 4], // server ignores `page` and repeats
     ]);
-    final provider = AsyncNotifierProvider<_Notifier, PagedState<int>>(() => n);
+    final provider = AsyncNotifierProvider<_Notifier, PagedState<int>>(
+      () => n,
+    );
     final c = ProviderContainer();
     addTearDown(c.dispose);
     await c.read(provider.future);
