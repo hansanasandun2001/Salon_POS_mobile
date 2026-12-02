@@ -105,3 +105,4 @@ Format: `- YYYY-MM-DD — decision. Why: reason.`
 
 - 2026-12-01: Lock only with a valid saved login. At start-up the session AND refresh token must both exist, otherwise all stored data (incl. the biometric flag) is wiped and Login shows. A fresh password login resets the biometric flag, so the user must turn it on again. allowBackup stays false; logout already clears the flag.
 - 2026-12-01: Release builds default API_BASE_URL to the live Azure URL when no dart-define is given (Android Studio / plain `flutter build apk` now work). Debug builds still have no default. A dart-define always wins.
+- 2026-12-02: v1.0.0 tagged on main. Release APK is signed with the upload keystore outside the repo (C:\Users\New\keys\salora-upload.jks) via android/key.properties (gitignored); without it the build falls back to the debug key. CI (GitHub Actions) runs analyze, test and a release APK build on PRs and pushes to main; its APK is debug-signed.
