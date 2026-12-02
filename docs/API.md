@@ -241,3 +241,17 @@ Checked with a logged-in call: login, appointments (list), customers (list, stat
 - Broken: `DELETE staff/roles/{id}` → 500; old uploaded logo file → 404 (storage lost). See BACKEND_QUESTIONS Part 6.
 - `POST salon/staff` → 403 `{"detail":"Plan limit reached: ..."}` when the plan's `max_staff` is reached.
 - `POST auth/password-reset/initiate {email}` → `{success, session_id, masked_email, masked_phone, expires_in, cooldown_seconds, message}`; `verify-otp {session_id,email,otp}` → `{verification_token}`; `resend-otp {session_id,email}`; `confirm {verification_token,email,new_password}`.
+
+---
+## Added 2026-12-02 (final parity, live-checked unless noted)
+- Registration (no token): `POST auth/register/initiate {full_name,email,phone,password,referral_code?}` -> `{success,session_id,masked_email,masked_phone,expires_in,cooldown_seconds,message}`;
+  `POST auth/register/verify-otp {session_id,email,otp}` -> `{verified,verification_token}`; `POST auth/register/resend-otp {session_id,email}` -> new `session_id`;
+  `GET auth/register/check-slug?slug=` -> `{available,slug,message}`; `GET auth/referral/validate?code=` -> `{valid,referral_code,referrer_name?,reward_hint?,message}`;
+  `POST auth/register/complete {verification_token, full_name, email, phone, password, referral_code?, salon_name, slug?, salon_phone?, salon_email?, address?, city?, district?, salon_type?, currency, timezone}`
+  -> `{access_token, refresh_token?, user{id,email,full_name,role}, salon{id,name,slug,referral_code,currency,timezone}}`. Live: works; OTP calls are slow (16-40 s).
+- Web orders: `GET salon/orders?status=&search=&page=&page_size=` -> `{items,total,page,page_size}` (item: `id, order_number, customer_id, customer_name, customer_phone, customer_email?, invoice_id, total_amount, status Pending|Ready|Completed|Cancelled, notes, items_count, items[{product_id,product_name,quantity,unit_price,line_total}], created_at "YYYY-MM-DD HH:MM"`);
+  `GET salon/orders/{order_ref}`; `PATCH salon/orders/{order_id}/status {status}` (not live-tested).
+- Checkout body also takes `order_id`, `customer_id`, `notes` (max 1000) (openapi `UnifiedCheckoutRequest`).
+- `GET salon/invoices/{id}` is used for "Print / Share bill" on appointments and web orders.
+- Customers list: `gender` filter works; `sort_by` accepted but its order is unclear (app sorts on the phone).
+- Appointments list: `date_to` and `staff_id` are sent (calendar month, staff filter).

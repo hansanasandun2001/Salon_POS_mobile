@@ -29,9 +29,9 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 - [x] [S] Token refresh interceptor (`/auth/refresh`) + logout.
 - [x] [S] Animated splash (logo fade+scale, plum→rose gradient) → first-run language picker → login. Keep language switcher on login.
 - [ ] [S] Welcome screen + POS picker grid (from registry).
-- [ ] [S] Register step 1 owner details + `/register/initiate`.
-- [ ] [S] Register step 2 OTP (+ resend with cooldown).
-- [ ] [S] Register step 3 business details (common + module fields, slug check) + `/register/complete`.
+- [x] [S] Register step 1 owner details + `/register/initiate`. (2026-12-02, in-app 4-step flow)
+- [x] [S] Register step 2 OTP (+ resend with cooldown).
+- [x] [S] Register step 3 business details (common + module fields, slug check) + `/register/complete`. Live-tested: "QA Test Salon Dec2".
 - [x] [S] Forgot password (initiate → OTP → confirm). (2026-12-01)
 - [ ] [S] `/auth/me` on start-up + business switcher (`/auth/switch-salon`).
 
@@ -108,8 +108,8 @@ Still missing or different (needs owner OK, a new package or a backend answer):
 - [x] Plan-feature page locking ("PackageLockedView" by `features[]` keywords). Needs the exact feature strings from the backend (asked).
 - [x] Staff roles / permission matrix editor (`salon/staff/roles` POST/PUT/DELETE). Big screen; list + dropdown exist.
 - [x] Logo upload (`POST settings/logo`). Needs an image picker package (ask owner).
-- [ ] Customers: gender filter + sort (recent / visits / spent / name) and staff list sort. Server `sort_by` values not confirmed (asked).
-- [ ] Appointments: search-by field modes, staff filter, client-side time-conflict warning (web only; backend answer asked).
+- [x] Customers: gender filter + sort (recent / visits / spent / name) and staff list sort. Done on the phone (server `sort_by` order unclear). (2026-12-02)
+- [x] Appointments: search-by field modes, staff filter (2026-12-02). Time-conflict warning still open.
 - [ ] Refund screen (`POST invoices/{id}/refund`, permission `processRefunds`). The web has NO refund screen; rules asked.
 - [x] Services "Share" public catalog link. Needs the public web URL (asked).
 - [ ] Web-only settings (staff policies, invoice layout, notification settings) live in the browser only: nothing to show.
@@ -123,10 +123,10 @@ Suggested next (ordered):
 3. [ ] PIN app lock for phones without biometrics (same lock screen).
 4. [ ] Push notifications (FCM) for new bookings / low stock - needs backend device-token endpoint.
 5. [x] Dark mode (all colours are tokens, but screens use light-only surfaces; do after QA).
-6. [ ] Low-stock alert card on the Dashboard (uses `products/stats` low count).
+6. [x] Low-stock alert card on the Dashboard (uses `products/stats` low count). (2026-12-02)
 7. [ ] Daily closing report (cash drawer count) - needs backend.
 8. [ ] Customer birthday / "inactive customer" reminders - needs backend.
-9. [ ] Calendar view per staff (day timeline) for appointments.
+9. [ ] Calendar view per staff (day timeline) for appointments. (Month calendar done 2026-12-02; per-staff timeline still open)
 10. [ ] Barcode / SKU scan in POS (camera package).
 
 ## Phase 10 - Web parity Dec 2026 (branch `feat/web-parity-dec`, WEB_REFERENCE d424053)
@@ -185,11 +185,35 @@ Tested on the Android emulator (Pixel 6a, API 36) against the LIVE backend with 
 | D2 | Bottom nav differs from the web (C15) | FIXED | Dashboard, Appt, POS, Products, More (sheet + Logout) – owner answer 6A |
 | D3 | Staff with few permissions not tested on a device | NOT DONE – backend | salon is at its plan limit (10/10 staff): creating a test staff → 403. Covered by unit tests (router, More sheet, permissions). Asked for a staff test account |
 | D4 | Forgot password = "Coming soon" | FIXED | 3-step reset (code e-mail not tested with a real inbox) |
-| D5 | Create a salon account = "Coming soon" | PARTLY | opens the web sign-up page; in-app registration not built |
+| D5 | Create a salon account = "Coming soon" | FIXED 2026-12-02 | in-app 4-step registration; web page only as fallback on 404/405 |
 | D6 | Profile name "-" | FIXED | name made from the e-mail like the web |
 | D7 | Dashboard card title "Appointme / nts" | FIXED | one line, shrinks to fit |
 | D8 | Floating "Add" buttons purple (Material default) | FIXED | brand rose |
 | D9 | Language picker said "change this on the login screen" | FIXED | "...later in Settings" |
 | D10 | Revenues card "Total Count: 2,200" is money, not a count | NOT FIXED – backend | same as the web (`payments`); asked again (P6-6) |
-| D11 | Appointment card "Print" button | NOT DONE | receipt page has Share PDF; needs an invoice fetch per card |
+| D11 | Appointment card "Print" button | FIXED 2026-12-02 | Print / Share bill on invoiced cards + View (loads the invoice on tap) |
 | D12 | FCM push, offline checkout + outbox, Bluetooth printer, refund screen | NOT DONE | owner decision / older roadmap items / web has no refund screen |
+
+## Phase 10 - Final parity Dec 2 (branch `feat/final-parity-dec2`, web `1612806`, v1.1.0+2)
+Tested on the emulator (Pixel, API 36) against the LIVE backend unless the row says otherwise.
+
+| # | Item | Status | Notes |
+|---|---|---|---|
+| A1 | Eye icon on every password field (`AppPasswordField`) | DONE + emulator | login, reset, register, staff form; widget test |
+| A2 | Forgot password fixes (6 chars, back per step, paste, email back to Login) | DONE + emulator | unknown e-mail, wrong code, resend, back checked; success path needs a real inbox |
+| A3 | In-app registration (4 steps) | DONE + live | test salon "QA Test Salon Dec2" created, lands on Dashboard; OTP e-mail arrived |
+| B1 | Web Orders + POS pickup checkout | DONE, PARTLY tested | list, stats, filters, Print bill tested live. Mark Ready / Cancel / order Checkout NOT tested: no Pending order on the live salon |
+| B2 | Treatment / Allergy notes on checkout + customer history | DONE | widget test; live sale with notes not done |
+| B3 | Appointments: calendar, future lock, edit hidden for cancelled, alternating colours, 10:00 time, deep link | DONE + emulator | |
+| B4 | Sri Lankan phone rules | DONE | unit + widget tests, register live |
+| B5 | Customers merged by phone, search, stats | DONE | unit tests; the live salon has no duplicate phones |
+| B6 | Global search | DONE + emulator | |
+| B7 | Clean salon data on login / register / switch / logout | DONE | API client rebuilt per user + business, local DB wiped; switch not tried live (test login has one salon) |
+| B8 | Device language wins over server language | DONE | |
+| C1 | POS blank screen | PARTLY | not reproducible; `ErrorWidget.builder` kept |
+| C2 | Print on invoiced appointments / completed web orders | DONE + live (order) | |
+| C3 | Customers gender + sort, staff sort, appointments staff filter + search-by | DONE | |
+| C4 | Low-stock card | DONE | |
+| C5 | QA: 360x640, Sinhala, font 1.3, dark | DONE (main screens) | no overflow in the log; Tamil not clicked through |
+| C6 | `Env.saloraWebUrl` = https://sribeessalora.netlify.app | DONE | |
+| C7 | v1.1.0+2, changelog | DONE | |
