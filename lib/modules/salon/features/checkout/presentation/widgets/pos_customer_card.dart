@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pos/core/theme/app_spacing.dart';
+import 'package:pos/core/widgets/app_phone_field.dart';
 import 'package:pos/core/widgets/app_text_field.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/salon/features/checkout/presentation/widgets/pos_section_card.dart';
@@ -12,7 +13,10 @@ class PosCustomerCard extends StatelessWidget {
     required this.name,
     required this.phone,
     required this.enabled,
+    this.onPhoneChanged,
   });
+
+  final ValueChanged<String>? onPhoneChanged;
 
   final TextEditingController name;
   final TextEditingController phone;
@@ -34,11 +38,15 @@ class PosCustomerCard extends StatelessWidget {
             textInputAction: TextInputAction.next,
           ),
           const SizedBox(height: AppSpacing.md),
-          AppTextField(
-            label: t.coWhatsAppPhone,
+          // Optional, but a typed number must be a valid Sri Lankan one
+          // (WhatsApp receipt goes to +94 + the number without the 0).
+          AppPhoneField(
+            label: '${t.coWhatsAppPhone} (${t.commonOptional})',
             controller: phone,
-            keyboardType: TextInputType.phone,
+            required: false,
+            showErrors: true,
             enabled: enabled,
+            onChanged: onPhoneChanged,
           ),
         ],
       ),

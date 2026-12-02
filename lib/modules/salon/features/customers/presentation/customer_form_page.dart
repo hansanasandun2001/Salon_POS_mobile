@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/utils/validators.dart';
+import 'package:pos/core/utils/phone.dart';
+import 'package:pos/core/widgets/app_phone_field.dart';
 import 'package:pos/core/widgets/app_text_field.dart';
 import 'package:pos/core/widgets/lists/app_form_page.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
@@ -20,7 +22,11 @@ class CustomerFormPage extends ConsumerStatefulWidget {
 
 class _CustomerFormPageState extends ConsumerState<CustomerFormPage> {
   late final _name = TextEditingController(text: widget.customer?.name);
-  late final _phone = TextEditingController(text: widget.customer?.phone);
+  late final _phone = TextEditingController(
+    text: Phone.sanitizePhoneInput(
+      Phone.normalizePhoneKey(widget.customer?.phone),
+    ),
+  );
   late final _email = TextEditingController(text: widget.customer?.email);
   late String _gender = customerGenders.contains(widget.customer?.gender)
       ? widget.customer!.gender
@@ -45,7 +51,7 @@ class _CustomerFormPageState extends ConsumerState<CustomerFormPage> {
 
   bool get _valid =>
       _name.text.trim().isNotEmpty &&
-      Validators.phone(_phone.text) &&
+      AppPhoneField.isOk(_phone.text) &&
       (_email.text.trim().isEmpty || Validators.email(_email.text));
 
   Future<void> _save() async {
@@ -55,7 +61,7 @@ class _CustomerFormPageState extends ConsumerState<CustomerFormPage> {
     final repo = ref.read(customersRepositoryProvider);
     final input = CustomerInput(
       name: _name.text.trim(),
-      phone: _phone.text.trim(),
+      phone: Phone.formatCleanPhone(_phone.text),
       email: _email.text.trim(),
       gender: _gender,
     );
@@ -93,14 +99,11 @@ class _CustomerFormPageState extends ConsumerState<CustomerFormPage> {
               : null,
           onChanged: (_) => setState(() {}),
         ),
-        AppTextField(
+        AppPhoneField(
           label: t.commonPhone,
           controller: _phone,
-          keyboardType: TextInputType.phone,
           enabled: !_saving,
-          errorText: _showErrors && !Validators.phone(_phone.text)
-              ? t.commonInvalidPhone
-              : null,
+          showErrors: _showErrors,
           onChanged: (_) => setState(() {}),
         ),
         AppTextField(
