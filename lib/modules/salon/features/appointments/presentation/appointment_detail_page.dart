@@ -17,6 +17,7 @@ import 'package:pos/modules/salon/features/appointments/presentation/appointment
 import 'package:pos/modules/salon/features/appointments/presentation/appointment_status_ui.dart';
 import 'package:pos/modules/salon/features/appointments/presentation/appointments_providers.dart';
 import 'package:pos/modules/salon/features/checkout/presentation/checkout_page.dart';
+import 'package:pos/modules/salon/features/checkout/presentation/open_receipt.dart';
 import 'package:pos/modules/salon/salon_permissions.dart';
 
 /// One appointment: details + the actions allowed for its status and for the
@@ -121,8 +122,8 @@ class _AppointmentDetailPageState extends ConsumerState<AppointmentDetailPage> {
     if (a.canCheckout && canCheckoutPerm) {
       add(
         AppButton(
-          label: t.apptCheckout,
-          onPressed: _busy
+          label: a.isFutureDate() ? t.apptScheduledOn(a.date) : t.apptCheckout,
+          onPressed: _busy || a.isFutureDate()
               ? null
               : () async {
                   final done = await pushPage<bool>(
@@ -133,6 +134,17 @@ class _AppointmentDetailPageState extends ConsumerState<AppointmentDetailPage> {
                     Navigator.of(this.context).pop(true);
                   }
                 },
+        ),
+      );
+    }
+    if (a.hasInvoice) {
+      add(
+        AppButton(
+          label: t.apptPrint,
+          variant: AppButtonVariant.secondary,
+          onPressed: _busy
+              ? null
+              : () => openInvoiceReceipt(context, ref, a.invoiceId!),
         ),
       );
     }
