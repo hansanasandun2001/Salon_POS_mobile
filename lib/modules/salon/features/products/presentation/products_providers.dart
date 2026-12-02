@@ -46,7 +46,7 @@ class ProductFiltersNotifier extends Notifier<ProductFilters> {
 }
 
 final productFiltersProvider =
-    NotifierProvider<ProductFiltersNotifier, ProductFilters>(
+    NotifierProvider.autoDispose<ProductFiltersNotifier, ProductFilters>(
       ProductFiltersNotifier.new,
     );
 

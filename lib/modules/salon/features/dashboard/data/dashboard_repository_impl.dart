@@ -24,17 +24,17 @@ class DashboardRepositoryImpl implements DashboardRepository {
 
   @override
   Future<List<RankedItem>> topServices(DashboardPeriod period) async =>
-      (await _api.chart(
-        'top-services',
-        {...period.query(), 'limit': '5'},
-      )).map(RankedItem.fromJson).toList();
+      (await _api.chart('top-services', {
+        ...period.query(),
+        'limit': '5',
+      })).map(RankedItem.fromJson).toList();
 
   @override
   Future<List<RankedItem>> topProducts(DashboardPeriod period) async =>
-      (await _api.chart(
-        'top-products',
-        {...period.query(), 'limit': '5'},
-      )).map(RankedItem.fromJson).toList();
+      (await _api.chart('top-products', {
+        ...period.query(),
+        'limit': '5',
+      })).map(RankedItem.fromJson).toList();
 
   @override
   Future<List<PaymentSlice>> paymentTypes(DashboardPeriod period) async =>

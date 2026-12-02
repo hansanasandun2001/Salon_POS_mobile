@@ -66,8 +66,7 @@ class SecureStore implements TokenStore {
       _storage.write(key: _kBiometric, value: on ? 'on' : 'off');
 
   /// Forget the biometric choice (never asked again state).
-  Future<void> saveBiometricChoiceReset() =>
-      _storage.delete(key: _kBiometric);
+  Future<void> saveBiometricChoiceReset() => _storage.delete(key: _kBiometric);
 
   /// Device-only settings (idle lock time, staff policies). They are not
   /// secrets, but secure storage is the one local store we already have.

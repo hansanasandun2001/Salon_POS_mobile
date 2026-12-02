@@ -76,17 +76,20 @@ void main() {
       expect(go('/'), SalonModule.dashboardPath);
     });
 
-    test('${user.key}: logout from Profile, login again -> Dashboard', () async {
-      final c = await _container(user.value);
-      addTearDown(c.dispose);
-      final go = c.read(_redirect);
-      expect(go(AppPaths.more), isNull);
-      final s = c.read(sessionProvider.notifier) as _Session;
-      s.set(null);
-      expect(go(AppPaths.more), AppPaths.login);
-      s.set(user.value);
-      expect(go(AppPaths.login), SalonModule.dashboardPath);
-    });
+    test(
+      '${user.key}: logout from Profile, login again -> Dashboard',
+      () async {
+        final c = await _container(user.value);
+        addTearDown(c.dispose);
+        final go = c.read(_redirect);
+        expect(go(AppPaths.more), isNull);
+        final s = c.read(sessionProvider.notifier) as _Session;
+        s.set(null);
+        expect(go(AppPaths.more), AppPaths.login);
+        s.set(user.value);
+        expect(go(AppPaths.login), SalonModule.dashboardPath);
+      },
+    );
 
     test('${user.key}: biometric unlock -> Dashboard', () async {
       final c = await _container(user.value);

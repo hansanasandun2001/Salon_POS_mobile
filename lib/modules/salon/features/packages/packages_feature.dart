@@ -299,11 +299,7 @@ class _PlanCard extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(
-                    Icons.check_rounded,
-                    size: 18,
-                    color: AppColors.success,
-                  ),
+                  Icon(Icons.check_rounded, size: 18, color: AppColors.success),
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(child: Text(f, style: AppTextStyles.bodySmall)),
                 ],

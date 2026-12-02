@@ -9,8 +9,14 @@ void main() {
   });
 
   test('base URL must be https (http only when allowed)', () {
-    expect(Env.isSafeBaseUrl('https://a.example.com', allowHttp: false), isTrue);
-    expect(Env.isSafeBaseUrl('http://a.example.com', allowHttp: false), isFalse);
+    expect(
+      Env.isSafeBaseUrl('https://a.example.com', allowHttp: false),
+      isTrue,
+    );
+    expect(
+      Env.isSafeBaseUrl('http://a.example.com', allowHttp: false),
+      isFalse,
+    );
     expect(Env.isSafeBaseUrl('http://10.0.2.2:8000', allowHttp: true), isTrue);
     expect(Env.isSafeBaseUrl('ftp://a.com', allowHttp: true), isFalse);
     expect(Env.isSafeBaseUrl('', allowHttp: true), isFalse);

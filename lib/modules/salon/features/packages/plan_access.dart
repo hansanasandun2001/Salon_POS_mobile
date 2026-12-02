@@ -18,6 +18,8 @@ enum PlanFeature {
   appointments(['appointment']),
   pos(['pos', 'terminal', 'checkout']),
   services(['service']),
+  // Checked BEFORE products on the web ("order" pages need "web order").
+  webOrders(['web order']),
   products(['product', 'inventory']),
   customers(['customer', 'client']),
   staff(['staff & stylist', 'staff management', 'stylist management']),

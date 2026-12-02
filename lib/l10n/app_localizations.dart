@@ -4119,6 +4119,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a valid Sri Lankan number (e.g. 0711415147 or 711415147).'**
   String get phoneInvalid;
+
+  /// No description provided for @navWebOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Web Orders'**
+  String get navWebOrders;
+
+  /// No description provided for @orderAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All Orders'**
+  String get orderAll;
+
+  /// No description provided for @orderPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get orderPending;
+
+  /// No description provided for @orderReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for Pickup'**
+  String get orderReady;
+
+  /// No description provided for @orderCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get orderCompleted;
+
+  /// No description provided for @orderCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get orderCancelled;
+
+  /// No description provided for @orderStatTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Orders'**
+  String get orderStatTotal;
+
+  /// No description provided for @orderSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search web orders...'**
+  String get orderSearch;
+
+  /// No description provided for @orderNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No web orders found'**
+  String get orderNone;
+
+  /// No description provided for @orderNoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Product orders placed by customers on your Share Web store will appear here.'**
+  String get orderNoneMessage;
+
+  /// No description provided for @orderItemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String orderItemsCount(num count);
+
+  /// No description provided for @orderMarkReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark Ready'**
+  String get orderMarkReady;
+
+  /// No description provided for @orderMarkReadyFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark Ready for Pickup'**
+  String get orderMarkReadyFull;
+
+  /// No description provided for @orderProceedCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Proceed to Checkout'**
+  String get orderProceedCheckout;
+
+  /// No description provided for @orderPrintBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Print Bill'**
+  String get orderPrintBill;
+
+  /// No description provided for @orderPrintShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Print / Share Bill'**
+  String get orderPrintShare;
+
+  /// No description provided for @orderCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get orderCancel;
+
+  /// No description provided for @orderCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order #{number}?'**
+  String orderCancelTitle(Object number);
+
+  /// No description provided for @orderCancelMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer\'s order will be marked as Cancelled.'**
+  String get orderCancelMessage;
+
+  /// No description provided for @orderMarkedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number} marked as {status}.'**
+  String orderMarkedAs(Object number, Object status);
+
+  /// No description provided for @orderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order #{number}'**
+  String orderTitle(Object number);
+
+  /// No description provided for @orderCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get orderCustomer;
+
+  /// No description provided for @orderTotalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Amount'**
+  String get orderTotalAmount;
+
+  /// No description provided for @orderPickupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Web Order Pickup'**
+  String get orderPickupTitle;
+
+  /// No description provided for @orderItemsLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item loaded into cart} other{{count} items loaded into cart}}'**
+  String orderItemsLoaded(num count);
+
+  /// No description provided for @orderSwitchWalkIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Walk-in Sale'**
+  String get orderSwitchWalkIn;
+
+  /// No description provided for @orderAlreadyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Web Order #{number} has already been checked out and completed.'**
+  String orderAlreadyDone(Object number);
+
+  /// No description provided for @orderWasCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Web Order #{number} was cancelled and cannot be checked out.'**
+  String orderWasCancelled(Object number);
+
+  /// No description provided for @notesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Treatment / Allergy Notes'**
+  String get notesTitle;
+
+  /// No description provided for @notesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Mild redness with hair dye, allergic to fragrance, use sensitive formula next visit...'**
+  String get notesHint;
+
+  /// No description provided for @notesPresetAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergy reaction noted'**
+  String get notesPresetAllergy;
+
+  /// No description provided for @notesPresetSensitive.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive scalp / skin'**
+  String get notesPresetSensitive;
+
+  /// No description provided for @notesPresetAmmoniaFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Use ammonia-free formula'**
+  String get notesPresetAmmoniaFree;
+
+  /// No description provided for @notesPresetPatchTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Patch test required next visit'**
+  String get notesPresetPatchTest;
+
+  /// No description provided for @apptScheduledRefuse.
+  ///
+  /// In en, this message translates to:
+  /// **'This appointment is scheduled for {date}. Please reschedule it to today before checking out.'**
+  String apptScheduledRefuse(Object date);
+
+  /// No description provided for @apptScheduledOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled ({date})'**
+  String apptScheduledOn(Object date);
+
+  /// No description provided for @calList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get calList;
+
+  /// No description provided for @calCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calCalendar;
+
+  /// No description provided for @calPrevMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get calPrevMonth;
+
+  /// No description provided for @calNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get calNextMonth;
+
+  /// No description provided for @calToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get calToday;
+
+  /// No description provided for @calMonthTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No appointments this month} =1{1 appointment this month} other{{count} appointments this month}}'**
+  String calMonthTotal(num count);
+
+  /// No description provided for @calCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no appointments} =1{1 appointment} other{{count} appointments}}'**
+  String calCount(num count);
+
+  /// No description provided for @calNoAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'No appointments on this day.'**
+  String get calNoAppointments;
+
+  /// No description provided for @searchBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by'**
+  String get searchBy;
+
+  /// No description provided for @searchFieldAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All Fields'**
+  String get searchFieldAll;
+
+  /// No description provided for @searchFieldOrderId.
+  ///
+  /// In en, this message translates to:
+  /// **'Order ID'**
+  String get searchFieldOrderId;
+
+  /// No description provided for @searchFieldClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Client Name'**
+  String get searchFieldClient;
+
+  /// No description provided for @searchFieldService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get searchFieldService;
+
+  /// No description provided for @searchFieldSpecialist.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialist'**
+  String get searchFieldSpecialist;
+
+  /// No description provided for @apptPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print / Share Bill'**
+  String get apptPrint;
+
+  /// No description provided for @customerSortRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get customerSortRecent;
+
+  /// No description provided for @customerSortVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits'**
+  String get customerSortVisits;
+
+  /// No description provided for @customerSortSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get customerSortSpent;
+
+  /// No description provided for @customerSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get customerSortName;
+
+  /// No description provided for @commonSortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get commonSortBy;
+
+  /// No description provided for @customerAlso.
+  ///
+  /// In en, this message translates to:
+  /// **'Also: {names}'**
+  String customerAlso(Object names);
+
+  /// No description provided for @customerAlsoKnownAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Also saved as'**
+  String get customerAlsoKnownAs;
 }
 
 class _AppLocalizationsDelegate

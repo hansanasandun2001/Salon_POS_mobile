@@ -8,6 +8,7 @@ import 'package:pos/modules/salon/features/checkout/presentation/checkout_page.d
 import 'package:pos/modules/salon/features/customers/presentation/customers_screen.dart';
 import 'package:pos/modules/salon/features/notifications/notifications_feature.dart';
 import 'package:pos/modules/salon/features/packages/packages_feature.dart';
+import 'package:pos/modules/salon/features/orders/presentation/orders_screen.dart';
 import 'package:pos/modules/salon/features/packages/plan_access.dart';
 import 'package:pos/modules/salon/features/settings/presentation/settings_screen.dart';
 import 'package:pos/modules/salon/features/dashboard/presentation/dashboard_screen.dart';
@@ -29,6 +30,7 @@ class SalonModule extends PosModule {
   static const servicesPath = '/salon/services';
   static const staffPath = '/salon/staff';
   static const productsPath = '/salon/products';
+  static const ordersPath = '/salon/orders';
   static const ledgerPath = '/salon/ledger';
   static const incomePath = '/salon/ledger/income';
   static const expensesPath = '/salon/ledger/expenses';
@@ -140,6 +142,12 @@ class SalonModule extends PosModule {
       permission: SalonPermissions.productsView,
     ),
     DrawerItem(
+      path: ordersPath,
+      icon: Icons.shopping_bag_outlined,
+      label: (c) => AppLocalizations.of(c).navWebOrders,
+      permission: SalonPermissions.productsView,
+    ),
+    DrawerItem(
       path: ledgerPath,
       icon: Icons.menu_book_outlined,
       label: (c) => AppLocalizations.of(c).navLedger,
@@ -200,21 +208,42 @@ class SalonModule extends PosModule {
   }
 
   /// Pages that have a real screen. Add one line per finished feature.
-  static final Map<String, Widget Function()> _screens = {
-    dashboardPath: () => const DashboardScreen(),
-    customersPath: () => const CustomersScreen(),
-    settingsPath: () => const SettingsScreen(),
-    packagesPath: () => const PackagesScreen(),
-    notificationsRoute: () => const NotificationsScreen(),
-    appointmentsPath: () => const AppointmentsScreen(),
-    checkoutPath: () => const CheckoutPage(embedded: true),
-    ledgerPath: () => const IncomeScreen(),
-    incomePath: () => const IncomeScreen(),
-    expensesPath: () => const ExpensesScreen(),
-    transactionsPath: () => const TransactionsScreen(),
-    productsPath: () => const ProductsScreen(),
-    staffPath: () => const StaffScreen(),
-    servicesPath: () => const ServicesScreen(),
+  /// Query parameters are deep links (global search): `q` = search text,
+  /// `viewId` = open that record, `stock=low` = low-stock products.
+  static final Map<String, Widget Function(Map<String, String> q)> _screens = {
+    dashboardPath: (_) => const DashboardScreen(),
+    customersPath: (q) => CustomersScreen(
+      key: ValueKey('cust${q['q']}'),
+      initialQuery: q['q'] ?? '',
+    ),
+    settingsPath: (_) => const SettingsScreen(),
+    packagesPath: (_) => const PackagesScreen(),
+    notificationsRoute: (_) => const NotificationsScreen(),
+    appointmentsPath: (q) => AppointmentsScreen(
+      key: ValueKey('appt${q['q']}${q['viewId']}'),
+      initialQuery: q['q'] ?? '',
+      viewId: q['viewId'],
+    ),
+    checkoutPath: (_) => const CheckoutPage(embedded: true),
+    ledgerPath: (_) => const IncomeScreen(),
+    incomePath: (_) => const IncomeScreen(),
+    expensesPath: (_) => const ExpensesScreen(),
+    transactionsPath: (_) => const TransactionsScreen(),
+    productsPath: (q) => ProductsScreen(
+      key: ValueKey('prod${q['q']}${q['stock']}'),
+      initialQuery: q['q'] ?? '',
+      lowStockOnly: q['stock'] == 'low',
+    ),
+    ordersPath: (q) => OrdersScreen(
+      key: ValueKey('ord${q['q']}${q['viewId']}'),
+      initialQuery: q['q'] ?? '',
+      viewId: q['viewId'],
+    ),
+    staffPath: (_) => const StaffScreen(),
+    servicesPath: (q) => ServicesScreen(
+      key: ValueKey('svc${q['q']}'),
+      initialQuery: q['q'] ?? '',
+    ),
   };
 
   /// Pages the subscription plan can lock (web rules, WEB_REFERENCE §2.5).
@@ -224,6 +253,7 @@ class SalonModule extends PosModule {
     checkoutPath: PlanFeature.pos,
     servicesPath: PlanFeature.services,
     productsPath: PlanFeature.products,
+    ordersPath: PlanFeature.webOrders,
     customersPath: PlanFeature.customers,
     staffPath: PlanFeature.staff,
     ledgerPath: PlanFeature.ledger,
@@ -241,8 +271,11 @@ class SalonModule extends PosModule {
           final feature = _planFeature[e.key];
           return NoTransitionPage(
             child: feature == null
-                ? e.value()
-                : PlanGate(feature: feature, child: e.value()),
+                ? e.value(state.uri.queryParameters)
+                : PlanGate(
+                    feature: feature,
+                    child: e.value(state.uri.queryParameters),
+                  ),
           );
         },
       ),

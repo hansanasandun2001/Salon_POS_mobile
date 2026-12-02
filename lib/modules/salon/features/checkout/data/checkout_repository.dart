@@ -18,7 +18,15 @@ class CheckoutRepository {
     query: {'download': true, 'template': template},
   );
 
-  /// Sells the cart. With [appointmentId] it checks that booking out.
+  /// One saved invoice (re-print / share from an appointment or web order).
+  Future<Invoice> invoice(String invoiceId) async => Invoice.fromJson(
+    await _client.get<Map<String, dynamic>>(
+      '/api/v1/salon/invoices/$invoiceId',
+    ),
+  );
+
+  /// Sells the cart. With [appointmentId] it checks that booking out; a
+  /// web order adds [orderId] (+ its [customerId]).
   Future<Invoice> submit({
     String? appointmentId,
     String customerName = '',
@@ -30,9 +38,14 @@ class CheckoutRepository {
     required String method,
     required num paid,
     String? notes,
+    String? orderId,
+    String? customerId,
   }) async {
+    final n = notes?.trim() ?? '';
     final body = {
       'appointment_id': ?appointmentId,
+      'order_id': ?orderId,
+      'customer_id': ?customerId,
       if (customerName.isNotEmpty) 'customer_name': customerName,
       if (customerPhone.isNotEmpty) 'customer_phone': customerPhone,
       'include_appointment_services': includeAppointmentServices,
@@ -47,7 +60,7 @@ class CheckoutRepository {
       'payments': [
         if (paid > 0) {'method': method, 'amount': paid},
       ],
-      'notes': ?notes,
+      if (n.isNotEmpty) 'notes': n.length > 1000 ? n.substring(0, 1000) : n,
     };
     final path = appointmentId == null
         ? '/api/v1/salon/invoices/checkout'

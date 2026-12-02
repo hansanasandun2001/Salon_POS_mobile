@@ -16,9 +16,7 @@ void main() {
     ),
   ];
 
-  testWidgets('shows every label and reports taps', (
-    tester,
-  ) async {
+  testWidgets('shows every label and reports taps', (tester) async {
     var tapped = -1;
     await tester.pumpWidget(
       MaterialApp(
@@ -37,7 +35,9 @@ void main() {
     expect(tapped, 1);
   });
 
-  testWidgets('no tab selected still shows labels, none selected', (tester) async {
+  testWidgets('no tab selected still shows labels, none selected', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(

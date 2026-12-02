@@ -121,7 +121,11 @@ void main() {
 
   group('always lands on the Dashboard', () {
     const noPerms = Session(role: UserRole.staff); // staff with no keys at all
-    final users = {'owner': owner, 'staff': staff, 'no-permission staff': noPerms};
+    final users = {
+      'owner': owner,
+      'staff': staff,
+      'no-permission staff': noPerms,
+    };
 
     for (final e in users.entries) {
       final s = AsyncData<Session?>(e.value);

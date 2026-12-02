@@ -23,25 +23,28 @@ Future<HttpServer> _server(int refreshStatus) async {
 
 void main() {
   for (final status in [500, 401]) {
-    test('expired token + refresh $status -> session expired, no hang', () async {
-      final server = await _server(status);
-      addTearDown(() => server.close(force: true));
-      final tokens = MemoryTokenStore();
-      await tokens.saveTokens(accessToken: 'old', refreshToken: 'r1');
-      var expiredCalls = 0;
-      final client = ApiClient(
-        tokens: tokens,
-        baseUrl: 'http://127.0.0.1:${server.port}',
-        onSessionExpired: () => expiredCalls++,
-      );
+    test(
+      'expired token + refresh $status -> session expired, no hang',
+      () async {
+        final server = await _server(status);
+        addTearDown(() => server.close(force: true));
+        final tokens = MemoryTokenStore();
+        await tokens.saveTokens(accessToken: 'old', refreshToken: 'r1');
+        var expiredCalls = 0;
+        final client = ApiClient(
+          tokens: tokens,
+          baseUrl: 'http://127.0.0.1:${server.port}',
+          onSessionExpired: () => expiredCalls++,
+        );
 
-      await expectLater(
-        client.get<dynamic>('/api/v1/salon/dashboard/summary'),
-        throwsA(isA<ApiException>()),
-      );
-      // The app is told to sign out (login screen shows "session expired").
-      expect(expiredCalls, 1);
-      expect(await tokens.readRefreshToken(), isNull);
-    });
+        await expectLater(
+          client.get<dynamic>('/api/v1/salon/dashboard/summary'),
+          throwsA(isA<ApiException>()),
+        );
+        // The app is told to sign out (login screen shows "session expired").
+        expect(expiredCalls, 1);
+        expect(await tokens.readRefreshToken(), isNull);
+      },
+    );
   }
 }

@@ -2149,4 +2149,231 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get phoneInvalid =>
       'Enter a valid Sri Lankan number (e.g. 0711415147 or 711415147).';
+
+  @override
+  String get navWebOrders => 'Web Orders';
+
+  @override
+  String get orderAll => 'All Orders';
+
+  @override
+  String get orderPending => 'Pending';
+
+  @override
+  String get orderReady => 'Ready for Pickup';
+
+  @override
+  String get orderCompleted => 'Completed';
+
+  @override
+  String get orderCancelled => 'Cancelled';
+
+  @override
+  String get orderStatTotal => 'Total Orders';
+
+  @override
+  String get orderSearch => 'Search web orders...';
+
+  @override
+  String get orderNone => 'No web orders found';
+
+  @override
+  String get orderNoneMessage =>
+      'Product orders placed by customers on your Share Web store will appear here.';
+
+  @override
+  String orderItemsCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderMarkReady => 'Mark Ready';
+
+  @override
+  String get orderMarkReadyFull => 'Mark Ready for Pickup';
+
+  @override
+  String get orderProceedCheckout => 'Proceed to Checkout';
+
+  @override
+  String get orderPrintBill => 'Print Bill';
+
+  @override
+  String get orderPrintShare => 'Print / Share Bill';
+
+  @override
+  String get orderCancel => 'Cancel order';
+
+  @override
+  String orderCancelTitle(Object number) {
+    return 'Cancel order #$number?';
+  }
+
+  @override
+  String get orderCancelMessage =>
+      'The customer\'s order will be marked as Cancelled.';
+
+  @override
+  String orderMarkedAs(Object number, Object status) {
+    return 'Order $number marked as $status.';
+  }
+
+  @override
+  String orderTitle(Object number) {
+    return 'Order #$number';
+  }
+
+  @override
+  String get orderCustomer => 'Customer';
+
+  @override
+  String get orderTotalAmount => 'Total Amount';
+
+  @override
+  String get orderPickupTitle => 'Web Order Pickup';
+
+  @override
+  String orderItemsLoaded(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items loaded into cart',
+      one: '1 item loaded into cart',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderSwitchWalkIn => 'Switch to Walk-in Sale';
+
+  @override
+  String orderAlreadyDone(Object number) {
+    return 'Web Order #$number has already been checked out and completed.';
+  }
+
+  @override
+  String orderWasCancelled(Object number) {
+    return 'Web Order #$number was cancelled and cannot be checked out.';
+  }
+
+  @override
+  String get notesTitle => 'Treatment / Allergy Notes';
+
+  @override
+  String get notesHint =>
+      'e.g. Mild redness with hair dye, allergic to fragrance, use sensitive formula next visit...';
+
+  @override
+  String get notesPresetAllergy => 'Allergy reaction noted';
+
+  @override
+  String get notesPresetSensitive => 'Sensitive scalp / skin';
+
+  @override
+  String get notesPresetAmmoniaFree => 'Use ammonia-free formula';
+
+  @override
+  String get notesPresetPatchTest => 'Patch test required next visit';
+
+  @override
+  String apptScheduledRefuse(Object date) {
+    return 'This appointment is scheduled for $date. Please reschedule it to today before checking out.';
+  }
+
+  @override
+  String apptScheduledOn(Object date) {
+    return 'Scheduled ($date)';
+  }
+
+  @override
+  String get calList => 'List';
+
+  @override
+  String get calCalendar => 'Calendar';
+
+  @override
+  String get calPrevMonth => 'Previous month';
+
+  @override
+  String get calNextMonth => 'Next month';
+
+  @override
+  String get calToday => 'Today';
+
+  @override
+  String calMonthTotal(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count appointments this month',
+      one: '1 appointment this month',
+      zero: 'No appointments this month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count appointments',
+      one: '1 appointment',
+      zero: 'no appointments',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calNoAppointments => 'No appointments on this day.';
+
+  @override
+  String get searchBy => 'Search by';
+
+  @override
+  String get searchFieldAll => 'All Fields';
+
+  @override
+  String get searchFieldOrderId => 'Order ID';
+
+  @override
+  String get searchFieldClient => 'Client Name';
+
+  @override
+  String get searchFieldService => 'Service';
+
+  @override
+  String get searchFieldSpecialist => 'Specialist';
+
+  @override
+  String get apptPrint => 'Print / Share Bill';
+
+  @override
+  String get customerSortRecent => 'Recent';
+
+  @override
+  String get customerSortVisits => 'Visits';
+
+  @override
+  String get customerSortSpent => 'Spent';
+
+  @override
+  String get customerSortName => 'Name';
+
+  @override
+  String get commonSortBy => 'Sort by';
+
+  @override
+  String customerAlso(Object names) {
+    return 'Also: $names';
+  }
+
+  @override
+  String get customerAlsoKnownAs => 'Also saved as';
 }

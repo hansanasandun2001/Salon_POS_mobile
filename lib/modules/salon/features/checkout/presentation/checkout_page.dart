@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/sync/connectivity.dart';
 import 'package:pos/core/theme/app_spacing.dart';
+import 'package:pos/core/utils/phone.dart';
+import 'package:pos/core/widgets/app_phone_field.dart';
 import 'package:pos/core/widgets/app_header_bar.dart';
 import 'package:pos/core/widgets/info_banner.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
@@ -20,7 +22,10 @@ import 'package:pos/modules/salon/features/checkout/presentation/widgets/pos_bil
 import 'package:pos/modules/salon/features/checkout/presentation/widgets/pos_bottom_bar.dart';
 import 'package:pos/modules/salon/features/checkout/presentation/widgets/pos_cart_card.dart';
 import 'package:pos/modules/salon/features/checkout/presentation/widgets/pos_mode_card.dart';
+import 'package:pos/modules/salon/features/checkout/presentation/widgets/pos_notes_card.dart';
+import 'package:pos/modules/salon/features/checkout/presentation/widgets/pos_order_mode_card.dart';
 import 'package:pos/modules/salon/features/checkout/presentation/widgets/pos_payments_card.dart';
+import 'package:pos/modules/salon/features/orders/domain/web_order.dart';
 import 'package:pos/modules/salon/salon_permissions.dart';
 import 'package:pos/modules/salon/shared/catalog_providers.dart';
 import 'package:pos/platform/shell/shell_header_bar.dart';
@@ -34,9 +39,17 @@ export 'package:pos/modules/salon/features/checkout/presentation/pos_providers.d
 /// Phone layout: one scrolling column + sticky Grand Total / Complete bar.
 /// Online only (offline shows the real network error, never a fake invoice).
 class CheckoutPage extends ConsumerStatefulWidget {
-  const CheckoutPage({super.key, this.appointment, this.embedded = false});
+  const CheckoutPage({
+    super.key,
+    this.appointment,
+    this.webOrder,
+    this.embedded = false,
+  });
 
   final Appointment? appointment;
+
+  /// Opened from Web Orders: the order's items are put in the cart.
+  final WebOrder? webOrder;
   final bool embedded;
 
   @override
@@ -48,7 +61,9 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
   final _phone = TextEditingController();
   final _discount = TextEditingController();
   final _paid = TextEditingController();
+  final _notes = TextEditingController();
   List<CartLine> _lines = [];
+  WebOrder? _order;
   bool _includeAppointment = true;
   String _method = 'cash';
   bool _submitting = false;
@@ -61,6 +76,56 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
     super.initState();
     final a = _appt;
     if (a != null) _fillCustomer(a);
+    final o = widget.webOrder;
+    if (o != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _bindOrder(o));
+    }
+  }
+
+  /// Web order → cart (web use-checkout.ts `bindOrder`). Refuses completed
+  /// / cancelled orders with the web's messages.
+  Future<void> _bindOrder(WebOrder o) async {
+    final t = AppLocalizations.of(context);
+    if (o.status == WebOrderStatus.completed) {
+      AppSnack.success(context, t.orderAlreadyDone(o.number));
+      return;
+    }
+    if (o.status == WebOrderStatus.cancelled) {
+      AppSnack.success(context, t.orderWasCancelled(o.number));
+      return;
+    }
+    List<CartLine> stock = const [];
+    try {
+      stock = await ref.read(productLinesProvider.future);
+    } catch (_) {
+      // Prices come from the order; only SKU / stock limits are missing.
+    }
+    if (!mounted) return;
+    setState(() {
+      _picked = null;
+      _order = o;
+      _name.text = o.customerName;
+      _phone.text = Phone.sanitizePhoneInput(
+        Phone.normalizePhoneKey(o.customerPhone),
+      );
+      _notes.text = webOrderCheckoutNotes(o);
+      _lines = [
+        for (final i in o.items)
+          () {
+            final p = stock.where((l) => l.id == i.productId).firstOrNull;
+            return CartLine(
+              id: i.productId,
+              name: i.name,
+              unitPrice: i.unitPrice > 0 ? i.unitPrice : (p?.unitPrice ?? 0),
+              isProduct: true,
+              quantity: i.quantity,
+              maxQuantity: p?.maxQuantity,
+              category: p?.category ?? '',
+              sku: p?.sku ?? '',
+            );
+          }(),
+      ];
+    });
   }
 
   @override
@@ -69,6 +134,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
     _phone.dispose();
     _discount.dispose();
     _paid.dispose();
+    _notes.dispose();
     super.dispose();
   }
 
@@ -76,6 +142,9 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
     _name.text = a.customerName;
     _phone.text = a.customerPhone;
   }
+
+  /// The phone is optional, but a typed one must be a Sri Lankan number.
+  bool get _phoneOk => AppPhoneField.isOk(_phone.text, required: false);
 
   static num _parse(TextEditingController c) =>
       num.tryParse(c.text.replaceAll(',', '').trim()) ?? 0;
@@ -119,8 +188,16 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
   Future<void> _loadAppointment() async {
     final a = await pickOpenAppointment(context);
     if (a == null || !mounted) return;
+    if (a.isFutureDate()) {
+      AppSnack.success(
+        context,
+        AppLocalizations.of(context).apptScheduledRefuse(a.date),
+      );
+      return;
+    }
     setState(() {
       _picked = a;
+      _order = null;
       _includeAppointment = true;
       _fillCustomer(a);
     });
@@ -129,11 +206,12 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
 
   void _clearAll() => setState(() {
     _picked = null;
+    _order = null;
     _includeAppointment = true;
     _lines = [];
     _method = 'cash';
     _submitting = false;
-    for (final c in [_discount, _paid, _name, _phone]) {
+    for (final c in [_discount, _paid, _name, _phone, _notes]) {
       c.clear();
     }
   });
@@ -151,7 +229,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
 
   Future<void> _submit() async {
     final totals = _totals;
-    if (!totals.canComplete || _submitting) return;
+    if (!totals.canComplete || !_phoneOk || _submitting) return;
     setState(() => _submitting = true);
     try {
       final invoice = await ref
@@ -159,18 +237,22 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
           .submit(
             appointmentId: _appt?.id,
             customerName: _name.text.trim(),
-            customerPhone: _phone.text.trim(),
+            customerPhone: Phone.formatCleanPhone(_phone.text),
             includeAppointmentServices: _appt != null && _includeAppointment,
             services: _lines.where((l) => !l.isProduct).toList(),
             products: _lines.where((l) => l.isProduct).toList(),
             discount: totals.discount,
             method: _method,
             paid: totals.paid,
+            notes: _notes.text,
+            orderId: _order?.id,
+            customerId: _order?.customerId,
           );
       // Stock and open appointments changed on the server.
       ref
         ..invalidate(sellableProductsProvider)
         ..invalidate(openAppointmentsProvider);
+      final fromOrder = widget.webOrder != null && _order != null;
       if (!mounted) return;
       final fromAppointment = widget.appointment != null;
       await pushPage<void>(
@@ -178,11 +260,11 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
         ReceiptPage(
           invoice: invoice,
           change: totals.change,
-          fromPos: !fromAppointment,
+          fromPos: !fromAppointment && !fromOrder,
         ),
       );
       if (!mounted) return;
-      if (fromAppointment) {
+      if (fromAppointment || fromOrder) {
         Navigator.of(context).pop(true);
       } else {
         _clearAll();
@@ -202,13 +284,14 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
     final totals = _totals;
     final enabled = !_submitting;
     final fixedAppt = widget.appointment != null;
+    final order = _order;
     const gap = SizedBox(height: AppSpacing.md);
 
     return Scaffold(
       appBar: widget.embedded
           ? ShellHeaderBar(title: t.navCheckout)
           : AppHeaderBar(
-              title: t.apptCheckout,
+              title: widget.webOrder != null ? t.navCheckout : t.apptCheckout,
               leading: IconButton(
                 icon: const Icon(Icons.arrow_back_rounded),
                 onPressed: () => Navigator.of(context).maybePop(),
@@ -217,7 +300,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
       bottomNavigationBar: PosBottomBar(
         grandTotal: totals.grandTotal,
         submitting: _submitting,
-        onComplete: totals.canComplete && online ? _submit : null,
+        onComplete: totals.canComplete && _phoneOk && online ? _submit : null,
       ),
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.screenPadding),
@@ -226,20 +309,33 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
             InfoBanner(message: t.coOnlineOnly, kind: BannerKind.warning),
             gap,
           ],
-          PosModeCard(
-            appointment: _appt,
-            includeServices: _includeAppointment,
-            enabled: enabled,
-            onLoad: fixedAppt ? null : _loadAppointment,
-            onClear: fixedAppt
-                ? null
-                : () => setState(() {
-                    _picked = null;
-                    _name.clear();
-                    _phone.clear();
-                  }),
-            onIncludeChanged: (v) => setState(() => _includeAppointment = v),
-          ),
+          if (order != null)
+            PosOrderModeCard(
+              order: order,
+              enabled: enabled,
+              onWalkIn: () => setState(() {
+                _order = null;
+                _lines = [];
+                _name.clear();
+                _phone.clear();
+                _notes.clear();
+              }),
+            )
+          else
+            PosModeCard(
+              appointment: _appt,
+              includeServices: _includeAppointment,
+              enabled: enabled,
+              onLoad: fixedAppt ? null : _loadAppointment,
+              onClear: fixedAppt
+                  ? null
+                  : () => setState(() {
+                      _picked = null;
+                      _name.clear();
+                      _phone.clear();
+                    }),
+              onIncludeChanged: (v) => setState(() => _includeAppointment = v),
+            ),
           gap,
           CatalogInline(
             enabled: enabled,
@@ -253,6 +349,13 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
             name: _name,
             phone: _phone,
             enabled: enabled && _appt == null,
+            onPhoneChanged: (_) => setState(() {}),
+          ),
+          gap,
+          PosNotesCard(
+            controller: _notes,
+            enabled: enabled,
+            onChanged: () => setState(() {}),
           ),
           gap,
           PosBillingCard(

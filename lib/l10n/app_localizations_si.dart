@@ -2135,4 +2135,230 @@ class AppLocalizationsSi extends AppLocalizations {
   @override
   String get phoneInvalid =>
       'වලංගු ශ්‍රී ලංකා අංකයක් ඇතුළත් කරන්න (උදා. 0711415147 හෝ 711415147).';
+
+  @override
+  String get navWebOrders => 'වෙබ් ඇණවුම්';
+
+  @override
+  String get orderAll => 'සියලු ඇණවුම්';
+
+  @override
+  String get orderPending => 'පොරොත්තුවෙන්';
+
+  @override
+  String get orderReady => 'ලබාගැනීමට සූදානම්';
+
+  @override
+  String get orderCompleted => 'සම්පූර්ණයි';
+
+  @override
+  String get orderCancelled => 'අවලංගුයි';
+
+  @override
+  String get orderStatTotal => 'මුළු ඇණවුම්';
+
+  @override
+  String get orderSearch => 'වෙබ් ඇණවුම් සොයන්න...';
+
+  @override
+  String get orderNone => 'වෙබ් ඇණවුම් හමු නොවුණා';
+
+  @override
+  String get orderNoneMessage =>
+      'ඔබේ Share Web වෙළඳසැලෙන් පාරිභෝගිකයින් කරන ඇණවුම් මෙහි පෙනේ.';
+
+  @override
+  String orderItemsCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'අයිතම $count',
+      one: 'අයිතම 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderMarkReady => 'සූදානම් ලෙස සලකුණු කරන්න';
+
+  @override
+  String get orderMarkReadyFull => 'ලබාගැනීමට සූදානම් ලෙස සලකුණු කරන්න';
+
+  @override
+  String get orderProceedCheckout => 'Checkout වෙත යන්න';
+
+  @override
+  String get orderPrintBill => 'බිල්පත මුද්‍රණය';
+
+  @override
+  String get orderPrintShare => 'බිල්පත මුද්‍රණය / බෙදාගන්න';
+
+  @override
+  String get orderCancel => 'ඇණවුම අවලංගු කරන්න';
+
+  @override
+  String orderCancelTitle(Object number) {
+    return '#$number ඇණවුම අවලංගු කරන්නද?';
+  }
+
+  @override
+  String get orderCancelMessage => 'පාරිභෝගිකයාගේ ඇණවුම අවලංගු ලෙස සලකුණු වේ.';
+
+  @override
+  String orderMarkedAs(Object number, Object status) {
+    return '$number ඇණවුම $status ලෙස සලකුණු කළා.';
+  }
+
+  @override
+  String orderTitle(Object number) {
+    return 'ඇණවුම #$number';
+  }
+
+  @override
+  String get orderCustomer => 'පාරිභෝගිකයා';
+
+  @override
+  String get orderTotalAmount => 'මුළු මුදල';
+
+  @override
+  String get orderPickupTitle => 'වෙබ් ඇණවුම් ලබාගැනීම';
+
+  @override
+  String orderItemsLoaded(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'අයිතම $countක් කරත්තයට එක් කළා',
+      one: 'අයිතම 1ක් කරත්තයට එක් කළා',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderSwitchWalkIn => 'Walk-in විකුණුමට මාරු වන්න';
+
+  @override
+  String orderAlreadyDone(Object number) {
+    return 'වෙබ් ඇණවුම #$number දැනටමත් checkout කර අවසන්.';
+  }
+
+  @override
+  String orderWasCancelled(Object number) {
+    return 'වෙබ් ඇණවුම #$number අවලංගු කර ඇති නිසා checkout කළ නොහැක.';
+  }
+
+  @override
+  String get notesTitle => 'ප්‍රතිකාර / අසාත්මිකතා සටහන්';
+
+  @override
+  String get notesHint =>
+      'උදා. කොණ්ඩ සායමෙන් සුළු රතුවීම, සුවඳට අසාත්මිකයි, ඊළඟ වතාවේ සංවේදී සූත්‍රය භාවිත කරන්න...';
+
+  @override
+  String get notesPresetAllergy => 'අසාත්මිකතා ප්‍රතික්‍රියාවක් දැකගත්තා';
+
+  @override
+  String get notesPresetSensitive => 'සංවේදී හිස්කබල / සම';
+
+  @override
+  String get notesPresetAmmoniaFree => 'ඇමෝනියා රහිත සූත්‍රය භාවිත කරන්න';
+
+  @override
+  String get notesPresetPatchTest => 'ඊළඟ වතාවේ patch test අවශ්‍යයි';
+
+  @override
+  String apptScheduledRefuse(Object date) {
+    return 'මෙම වෙන්කිරීම $date දිනට නියමයි. Checkout කිරීමට පෙර එය අද දිනට වෙනස් කරන්න.';
+  }
+
+  @override
+  String apptScheduledOn(Object date) {
+    return 'නියමිතයි ($date)';
+  }
+
+  @override
+  String get calList => 'ලැයිස්තුව';
+
+  @override
+  String get calCalendar => 'දින දර්ශනය';
+
+  @override
+  String get calPrevMonth => 'පෙර මාසය';
+
+  @override
+  String get calNextMonth => 'ඊළඟ මාසය';
+
+  @override
+  String get calToday => 'අද';
+
+  @override
+  String calMonthTotal(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'මේ මාසයේ වෙන්කිරීම් $count',
+      one: 'මේ මාසයේ වෙන්කිරීම් 1',
+      zero: 'මේ මාසයේ වෙන්කිරීම් නැත',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'වෙන්කිරීම් $count',
+      one: 'වෙන්කිරීම් 1',
+      zero: 'වෙන්කිරීම් නැත',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calNoAppointments => 'මේ දිනයේ වෙන්කිරීම් නැත.';
+
+  @override
+  String get searchBy => 'සොයන්නේ';
+
+  @override
+  String get searchFieldAll => 'සියලු ක්ෂේත්‍ර';
+
+  @override
+  String get searchFieldOrderId => 'ඇණවුම් අංකය';
+
+  @override
+  String get searchFieldClient => 'පාරිභෝගික නම';
+
+  @override
+  String get searchFieldService => 'සේවාව';
+
+  @override
+  String get searchFieldSpecialist => 'විශේෂඥයා';
+
+  @override
+  String get apptPrint => 'බිල්පත මුද්‍රණය / බෙදාගන්න';
+
+  @override
+  String get customerSortRecent => 'මෑත';
+
+  @override
+  String get customerSortVisits => 'පැමිණීම්';
+
+  @override
+  String get customerSortSpent => 'වියදම';
+
+  @override
+  String get customerSortName => 'නම';
+
+  @override
+  String get commonSortBy => 'පිළිවෙළ';
+
+  @override
+  String customerAlso(Object names) {
+    return 'තවද: $names';
+  }
+
+  @override
+  String get customerAlsoKnownAs => 'මෙලෙසද සුරැකී ඇත';
 }

@@ -4,7 +4,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 
-enum StatusKind { success, warning, error, neutral }
+enum StatusKind { success, warning, error, info, neutral }
 
 /// Small pill: always color + text (never color alone).
 class StatusChip extends StatelessWidget {
@@ -19,6 +19,7 @@ class StatusChip extends StatelessWidget {
       StatusKind.success => (AppColors.success, AppColors.successBg),
       StatusKind.warning => (AppColors.warning, AppColors.warningBg),
       StatusKind.error => (AppColors.error, AppColors.errorBg),
+      StatusKind.info => (AppColors.info, AppColors.infoBg),
       StatusKind.neutral => (AppColors.onPetal, AppColors.petal),
     };
     return Container(

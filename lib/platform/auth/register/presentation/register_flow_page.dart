@@ -51,6 +51,10 @@ class _RegisterFlowPageState extends ConsumerState<RegisterFlowPage> {
   String? _error;
   RegisterCodeSent? _sent;
   String _token = '';
+
+  /// Code that produced [_token]: going back to step 2 and on again with
+  /// the same code must not verify it twice (the server uses it up).
+  String _verifiedCode = '';
   RegisterResult? _result;
   int _wait = 0;
   Timer? _timer;
@@ -102,6 +106,7 @@ class _RegisterFlowPageState extends ConsumerState<RegisterFlowPage> {
     try {
       final s = await _repo.initiate(_d.toForm());
       _sent = s;
+      _token = '';
       _code.clear();
       _d.prefillSalonContacts();
       _cooldown(s.cooldownSeconds);
@@ -120,7 +125,10 @@ class _RegisterFlowPageState extends ConsumerState<RegisterFlowPage> {
   });
 
   Future<void> _verify() => _run(() async {
-    _token = await _repo.verify(_sent!.sessionId, _d.email.text, _code.text);
+    if (_token.isEmpty || _verifiedCode != _code.text) {
+      _token = await _repo.verify(_sent!.sessionId, _d.email.text, _code.text);
+      _verifiedCode = _code.text;
+    }
     _go(2);
   });
 
@@ -136,6 +144,7 @@ class _RegisterFlowPageState extends ConsumerState<RegisterFlowPage> {
           : _sent!.maskedPhone,
       cooldownSeconds: s.cooldownSeconds,
     );
+    _token = '';
     _code.clear();
     _cooldown(s.cooldownSeconds);
     if (mounted) {
@@ -212,7 +221,7 @@ class _RegisterFlowPageState extends ConsumerState<RegisterFlowPage> {
         appBar: AppHeaderBar(
           title: t.registerTitle,
           leading: _step == 3
-              ? null
+              ? const SizedBox.shrink()
               : IconButton(
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   icon: const Icon(Icons.arrow_back_rounded),

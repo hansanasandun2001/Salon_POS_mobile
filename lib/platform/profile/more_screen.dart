@@ -81,10 +81,7 @@ class MoreScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(AppSpacing.screenPadding),
         children: [
           if (session != null) ...[
-            DisplayRow(
-              label: t.profileName,
-              value: displayName(session),
-            ),
+            DisplayRow(label: t.profileName, value: displayName(session)),
             if (session.userEmail.isNotEmpty)
               DisplayRow(label: t.profileEmail, value: session.userEmail),
             DisplayRow(
