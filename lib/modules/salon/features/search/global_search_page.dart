@@ -84,10 +84,17 @@ class _GlobalSearchPageState extends ConsumerState<GlobalSearchPage> {
           autofocus: true,
           onChanged: _onChanged,
           textInputAction: TextInputAction.search,
-          style: AppTextStyles.body,
+          // The header is plum in light and dark mode: white text.
+          style: AppTextStyles.body.copyWith(color: AppColors.onBrand),
+          cursorColor: AppColors.onBrand,
           decoration: InputDecoration(
             hintText: t.searchHint,
+            hintStyle: AppTextStyles.body.copyWith(
+              color: AppColors.onBrandMuted,
+            ),
             border: InputBorder.none,
+            enabledBorder: InputBorder.none,
+            focusedBorder: InputBorder.none,
             filled: false,
           ),
         ),
