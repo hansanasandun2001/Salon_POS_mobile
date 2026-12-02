@@ -29,7 +29,9 @@ class CustomerDetailPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
-    final history = ref.watch(customerHistoryProvider(customer.id));
+    // Merged rows (same phone) show the history of every record.
+    final ids = customer.allIds.join(',');
+    final history = ref.watch(customerHistoryProvider(ids));
     final canManage = ref
         .watch(permissionsProvider)
         .can(SalonPermissions.customersManage);
@@ -59,6 +61,11 @@ class CustomerDetailPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.screenPadding),
         children: [
+          if (customer.otherNames.isNotEmpty)
+            DisplayRow(
+              label: t.customerAlsoKnownAs,
+              value: customer.otherNames.join(', '),
+            ),
           DisplayRow(label: t.commonPhone, value: customer.phone),
           if (customer.email != null)
             DisplayRow(label: t.commonEmail, value: customer.email!),
@@ -102,8 +109,7 @@ class CustomerDetailPage extends ConsumerWidget {
               child: ErrorView(
                 message: errorText(context, e),
                 retryLabel: t.retry,
-                onRetry: () =>
-                    ref.invalidate(customerHistoryProvider(customer.id)),
+                onRetry: () => ref.invalidate(customerHistoryProvider(ids)),
               ),
             ),
             data: (rows) => rows.isEmpty
@@ -119,9 +125,14 @@ class CustomerDetailPage extends ConsumerWidget {
                         ListRowCard(
                           title: v.service.isEmpty ? v.number : v.service,
                           subtitle: [
-                            v.date,
-                            v.staff,
-                          ].where((s) => s.isNotEmpty).join(' · '),
+                            [
+                              v.date,
+                              v.staff,
+                            ].where((s) => s.isNotEmpty).join(' · '),
+                            // Treatment / allergy notes from checkout (B2).
+                            if (v.notes.isNotEmpty)
+                              '${t.notesTitle}: ${v.notes}',
+                          ].where((s) => s.isNotEmpty).join('\n'),
                           trailing: Text(
                             Money.format(v.price),
                             style: AppTextStyles.body,
