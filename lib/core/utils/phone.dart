@@ -10,6 +10,20 @@ class Phone {
 
   static String digits(String? raw) => (raw ?? '').replaceAll(_nonDigit, '');
 
+  static final _letter = RegExp(r'[^\d\s+\-()]');
+
+  /// Minimum digits before a search query is matched against phone numbers.
+  static const minSearchDigits = 6;
+
+  /// True when a search query looks like a phone number: at least
+  /// [minSearchDigits] digits and nothing but digits, spaces, `+ - ( )`.
+  /// "ORD-001", "INV-2026-0004" or "APT-020" are NOT phone queries, so they
+  /// never match a phone that happens to contain "001".
+  static bool isPhoneQuery(String? query) {
+    final q = (query ?? '').trim();
+    return !_letter.hasMatch(q) && digits(q).length >= minSearchDigits;
+  }
+
   /// Canonical key used to compare and to send to the API.
   static String normalizePhoneKey(String? phone) {
     final trimmed = (phone ?? '').trim();

@@ -21,10 +21,11 @@ const _top = 5;
 
 bool _has(String v, String q) => v.toLowerCase().contains(q);
 
-/// Phone match on the normalized Sri Lankan key (from 3 digits).
+/// Phone match on the normalized Sri Lankan key, only for phone-like queries
+/// (see [Phone.isPhoneQuery]): "ORD-001" never matches a phone with "001".
 bool _phoneHit(String phone, String q) {
+  if (!Phone.isPhoneQuery(q)) return false;
   final d = Phone.digits(q);
-  if (d.length < 3) return false;
   final key = Phone.normalizePhoneKey(phone);
   return key.contains(d) || key.contains(Phone.normalizePhoneKey(d));
 }
