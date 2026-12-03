@@ -3658,17 +3658,35 @@ abstract class AppLocalizations {
   /// **'No fingerprint or face is set up on this phone. Add one in the phone\'s Settings to use biometric login.'**
   String get bioNotSetUp;
 
-  /// No description provided for @navApptShort.
+  /// Bottom nav label. Keep it ONE short word (fits 1/5 of a 360 dp phone).
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get navDashboardShort;
+
+  /// Bottom nav label, one short word.
   ///
   /// In en, this message translates to:
   /// **'Appt'**
-  String get navApptShort;
+  String get navAppointmentsShort;
 
   /// No description provided for @navPosShort.
   ///
   /// In en, this message translates to:
   /// **'POS'**
   String get navPosShort;
+
+  /// Bottom nav label, one short word.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get navProductsShort;
+
+  /// Bottom nav label, one short word.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get navMoreShort;
 
   /// No description provided for @resetTitle.
   ///

@@ -1901,10 +1901,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'No fingerprint or face is set up on this phone. Add one in the phone\'s Settings to use biometric login.';
 
   @override
-  String get navApptShort => 'Appt';
+  String get navDashboardShort => 'Dashboard';
+
+  @override
+  String get navAppointmentsShort => 'Appt';
 
   @override
   String get navPosShort => 'POS';
+
+  @override
+  String get navProductsShort => 'Products';
+
+  @override
+  String get navMoreShort => 'More';
 
   @override
   String get resetTitle => 'Reset password';

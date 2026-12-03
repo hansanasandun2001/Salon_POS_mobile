@@ -1906,10 +1906,19 @@ class AppLocalizationsTa extends AppLocalizations {
       'இந்த தொலைபேசியில் கைரேகை அல்லது முகம் அமைக்கப்படவில்லை. biometric login பயன்படுத்த தொலைபேசி Settings இல் ஒன்றைச் சேர்க்கவும்.';
 
   @override
-  String get navApptShort => 'முன்பதிவு';
+  String get navDashboardShort => 'முகப்பு';
+
+  @override
+  String get navAppointmentsShort => 'முன்பதிவு';
 
   @override
   String get navPosShort => 'POS';
+
+  @override
+  String get navProductsShort => 'பொருட்கள்';
+
+  @override
+  String get navMoreShort => 'மேலும்';
 
   @override
   String get resetTitle => 'கடவுச்சொல்லை மீட்டமை';

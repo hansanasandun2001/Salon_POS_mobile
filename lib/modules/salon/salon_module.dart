@@ -61,7 +61,7 @@ class SalonModule extends PosModule {
       path: dashboardPath,
       icon: Icons.dashboard_outlined,
       selectedIcon: Icons.dashboard_rounded,
-      label: (c) => AppLocalizations.of(c).navDashboard,
+      label: (c) => AppLocalizations.of(c).navDashboardShort,
       permission: SalonPermissions.dashboardView,
     ),
     // Web mobile bottom nav (C15): Dashboard, Appt, (POS: the app keeps it
@@ -71,7 +71,7 @@ class SalonModule extends PosModule {
       path: appointmentsPath,
       icon: Icons.event_outlined,
       selectedIcon: Icons.event_rounded,
-      label: (c) => AppLocalizations.of(c).navApptShort,
+      label: (c) => AppLocalizations.of(c).navAppointmentsShort,
       permission: SalonPermissions.appointmentsView,
     ),
     NavItem(
@@ -85,7 +85,7 @@ class SalonModule extends PosModule {
       path: productsPath,
       icon: Icons.inventory_2_outlined,
       selectedIcon: Icons.inventory_2_rounded,
-      label: (c) => AppLocalizations.of(c).navProducts,
+      label: (c) => AppLocalizations.of(c).navProductsShort,
       permission: SalonPermissions.productsView,
     ),
   ];

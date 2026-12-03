@@ -1887,10 +1887,19 @@ class AppLocalizationsSi extends AppLocalizations {
       'මෙම දුරකථනයේ ඇඟිලි සලකුණක් හෝ මුහුණක් සකසා නැත. biometric login භාවිතයට දුරකථන Settings වල එකක් එකතු කරන්න.';
 
   @override
-  String get navApptShort => 'වෙන්කිරීම්';
+  String get navDashboardShort => 'මුල් පිටුව';
+
+  @override
+  String get navAppointmentsShort => 'හමුවීම්';
 
   @override
   String get navPosShort => 'POS';
+
+  @override
+  String get navProductsShort => 'භාණ්ඩ';
+
+  @override
+  String get navMoreShort => 'තවත්';
 
   @override
   String get resetTitle => 'මුරපදය යළි සකසන්න';

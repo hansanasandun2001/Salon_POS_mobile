@@ -97,7 +97,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         AppNavItem(
           icon: Icons.menu_rounded,
           selectedIcon: Icons.menu_rounded,
-          label: AppLocalizations.of(context).navMore,
+          label: AppLocalizations.of(context).navMoreShort,
         ),
       ],
     );
