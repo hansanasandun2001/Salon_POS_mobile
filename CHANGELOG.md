@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0+3 (2026-12-03)
+
+- Dashboard % change vs previous period on every summary card (+18% / -5%, "vs yesterday / last week / last month ..."), from the server or computed on the phone.
+- Edge-to-edge fix: the app no longer shrinks with black borders on a back swipe; back on a tab goes to the Dashboard, and on the Dashboard "press back again to exit".
+- Pages whose first load fails now show the error + Retry instead of loading forever (e.g. Settings > Shared Web); Shared Web shows the public store link with Copy link.
+- "Server is slow, please wait..." after 8 s on OTP calls and search; global search shows each group as soon as it arrives.
+- Tamil / large font: no more cut-off titles, tab labels or list names on small phones.
+- Android 14 and older: the bottom bar now reaches the bottom of the screen (no light strip).
+- CI pinned to Flutter 3.47.5.
+
 ## 1.1.0 (2026-12-02)
 
 Web parity with the web app of 2026-12-02 (`1612806`).

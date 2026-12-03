@@ -217,3 +217,21 @@ Tested on the emulator (Pixel, API 36) against the LIVE backend unless the row s
 | C5 | QA: 360x640, Sinhala, font 1.3, dark | DONE (main screens) | no overflow in the log; Tamil not clicked through |
 | C6 | `Env.saloraWebUrl` = https://sribeessalora.netlify.app | DONE | |
 | C7 | v1.1.0+2, changelog | DONE | |
+
+## Phase 10 - Release 1.1.0 last fixes (2026-12-02/03, branch `feat/final-parity-dec2`, web `c7fe7d7`, v1.1.0+3)
+Emulator: Pixel 6a API 37 (debug + release APK) against the LIVE backend.
+
+| # | Item | Status | Notes |
+|---|---|---|---|
+| D1 | CI: Flutter pinned 3.47.5, `analyze --no-fatal-infos` | DONE | on `chore/release-setup` (PR #1) and merged into this branch |
+| D2 | Dashboard % change vs previous period | DONE + live | server sends `*_change_pct` for every period; phone fallback tested (19 tests); Today on the emulator: +196% / +100% / +200% / +100%, same as the API |
+| D3 | Shared Web stuck on the skeleton | DONE + emulator | cause: Riverpod 3 auto-retry hid every error; retry off app-wide. Offline -> error + Retry; Copy link works |
+| D4 | App shrinks with black borders | DONE + emulator | Android 16 predictive back-to-home on the Dashboard; shell handles back now (press back again to exit) |
+| D4b | Light strip under the bottom nav on Android 14 | DONE + emulator (API 34) | system nav bar transparent |
+| D5 | Slow server hint + global search per group + 60 s cache | DONE + emulator | widget test for the hint; search by phone shows appointment, customer and web order #ORD-001 |
+| D6 | Web Orders actions live test | WAITING | needs the 2 order numbers + which store (the QA salon has only ORD-001 Completed) |
+| D7 | Forgot password end-to-end with a real inbox | WAITING | needs the code from the owner's inbox |
+| D8 | Tamil pass (360x640, font 1.3, light + dark) | DONE + emulator (release APK) | Dashboard, Appointments, POS, Products, Customers, Web Orders, Settings, More, search, login, biometric dialog; fixes listed in DECISIONS 2026-12-03 |
+| D10 | Phone checklist | DONE | `docs/PHONE_CHECKLIST.md` |
+| D9 | v1.1.0+3, changelog | DONE | |
+- [ ] Migrate off deprecated `material.dart` (to `material_ui`) when we upgrade Flutter (CI is pinned to 3.47.5 until then).
