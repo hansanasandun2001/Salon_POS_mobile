@@ -26,7 +26,9 @@ $common = @('--release', '--obfuscate', "--split-debug-info=$symbols", '--tree-s
 flutter build apk @common
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 if (-not $ApkOnly) {
-  flutter build apk @common --split-per-abi --target-platform android-arm64
+  # Same versionCode as the universal APK (Flutter adds 2000 for arm64 otherwise,
+  # and a phone with that APK would refuse the next universal APK as a downgrade).
+  flutter build apk @common --split-per-abi --target-platform android-arm64 --android-project-arg=force-version-code-ignoring-abi=true
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   flutter build appbundle @common
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

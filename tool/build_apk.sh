@@ -27,8 +27,9 @@ flutter build apk $COMMON
 case " $* " in
   *" --apk-only "*) ;;
   *)
+    # Same versionCode as the universal APK (no +2000 for arm64).
     # shellcheck disable=SC2086
-    flutter build apk $COMMON --split-per-abi --target-platform android-arm64
+    flutter build apk $COMMON --split-per-abi --target-platform android-arm64 --android-project-arg=force-version-code-ignoring-abi=true
     # shellcheck disable=SC2086
     flutter build appbundle $COMMON
     ;;
