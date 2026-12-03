@@ -1,7 +1,6 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/auth/permissions.dart';
+import 'package:pos/core/state/keep_alive_for.dart';
 import 'package:pos/core/utils/phone.dart';
 import 'package:pos/modules/salon/features/appointments/domain/appointment.dart';
 import 'package:pos/modules/salon/features/appointments/presentation/appointments_providers.dart';
@@ -55,9 +54,7 @@ FutureProvider<List<T>> _cachedList<T>(
   Future<List<T>> Function(Ref ref) load,
 ) => FutureProvider.autoDispose<List<T>>((ref) async {
   final items = await load(ref);
-  final link = ref.keepAlive();
-  final timer = Timer(searchCacheFor, link.close);
-  ref.onDispose(timer.cancel);
+  ref.keepAliveFor(searchCacheFor);
   return items;
 });
 
