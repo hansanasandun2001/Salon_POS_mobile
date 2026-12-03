@@ -71,3 +71,6 @@ GoogleService-Info.plist
 # Build config with real URLs (copy env/prod.example.json)
 env/*.json
 !env/*.example.json
+
+# Kotlin compiler cache (Android build)
+android/.kotlin/
