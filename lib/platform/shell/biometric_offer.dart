@@ -13,6 +13,8 @@ Future<void> offerBiometricLogin(BuildContext context, WidgetRef ref) async {
   if (ref.read(sessionProvider).value == null) return;
   final store = ref.read(secureStoreProvider);
   if (await store.readBiometricChoice() != null) return;
+  // The shell may be gone after the wait (logout, session expired).
+  if (!context.mounted) return;
   final bio = ref.read(biometricServiceProvider);
   if (!await bio.isAvailable()) return;
   if (!context.mounted) return;
@@ -37,6 +39,7 @@ Future<void> offerBiometricLogin(BuildContext context, WidgetRef ref) async {
       ],
     ),
   );
+  if (!context.mounted) return;
   final lock = ref.read(appLockProvider.notifier);
   if (yes == true && await bio.authenticate(t.bioReasonEnable)) {
     await lock.setEnabled(true);
