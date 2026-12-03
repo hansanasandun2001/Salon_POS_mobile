@@ -57,9 +57,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorNetwork => 'No internet connection.';
 
   @override
-  String get emptyList => 'Nothing here yet';
-
-  @override
   String get noAccessTitle => 'No access';
 
   @override
@@ -95,9 +92,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navMore => 'More';
-
-  @override
-  String get loginTitle => 'Sign in';
 
   @override
   String get logout => 'Logout';
@@ -139,12 +133,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginSubtitle => 'Sign in to your salon workspace.';
 
   @override
-  String get loginShow => 'Show';
-
-  @override
-  String get loginHide => 'Hide';
-
-  @override
   String get loginForgot => 'Forgot password?';
 
   @override
@@ -175,19 +163,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashRevenue => 'Revenues';
 
   @override
-  String get dashRevenueCaption => 'From completed sales';
-
-  @override
-  String get dashPayments => 'Payments received';
-
-  @override
   String get dashAppointments => 'Appointments';
-
-  @override
-  String get dashCancelled => 'Cancelled';
-
-  @override
-  String get dashBookingRate => 'Booking rate';
 
   @override
   String get dashCustomers => 'Customers';
@@ -206,13 +182,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashPaymentTypes => 'Payment Types';
-
-  @override
-  String get dashEmptyTitle => 'No activity yet';
-
-  @override
-  String get dashEmptyMessage =>
-      'Sales and bookings for this period will show here.';
 
   @override
   String get dashNoAccessTitle => 'Nothing to show';
@@ -313,9 +282,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dashRingRate => 'Appointment rate';
-
-  @override
   String dashAppointmentRateValue(int pct) {
     return 'Appointment rate: $pct%';
   }
@@ -349,9 +315,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonDelete => 'Delete';
-
-  @override
-  String get commonClose => 'Close';
 
   @override
   String get commonSaved => 'Saved';
@@ -390,12 +353,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonAmount => 'Amount';
 
   @override
-  String get commonTotal => 'Total';
-
-  @override
-  String get commonStatus => 'Status';
-
-  @override
   String get commonCategory => 'Category';
 
   @override
@@ -423,26 +380,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorForbidden => 'You do not have permission for this.';
 
   @override
-  String get errorSaveFailed => 'Could not save. Please try again.';
-
-  @override
-  String get needsInternet => 'You need internet for this.';
-
-  @override
-  String get notAvailableTitle => 'Not available yet';
-
-  @override
-  String get notAvailableMessage =>
-      'The server does not support this yet. The backend team has been told.';
-
-  @override
   String get confirmDeleteTitle => 'Delete this item?';
 
   @override
   String get confirmDeleteMessage => 'This cannot be undone.';
-
-  @override
-  String get commonYes => 'Yes';
 
   @override
   String get commonOptional => 'Optional';
@@ -543,12 +484,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get serviceStatCategories => 'Categories';
-
-  @override
-  String get serviceStatActive => 'Active';
-
-  @override
-  String get serviceStatInactive => 'Inactive';
 
   @override
   String get categoryNone => 'No category';
@@ -670,12 +605,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String productStockUnits(String n) {
     return '$n in stock';
   }
-
-  @override
-  String get productMovements => 'Stock history';
-
-  @override
-  String get productNoMovements => 'No stock changes yet';
 
   @override
   String get navTransactions => 'Transactions';
@@ -865,25 +794,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not load the list of services or staff.';
 
   @override
-  String get apptCannotEdit =>
-      'Completed or paid appointments cannot be edited.';
-
-  @override
-  String get apptInvoice => 'Invoice';
-
-  @override
-  String get coAddService => 'Add service';
-
-  @override
-  String get coAddProduct => 'Add product';
-
-  @override
-  String get coItems => 'Items';
-
-  @override
-  String get coEmptyCart => 'Add at least one service or product.';
-
-  @override
   String get coIncludeAppt => 'Include the appointment services';
 
   @override
@@ -899,13 +809,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coGrandTotal => 'Grand Total';
 
   @override
-  String get coPayment => 'Payment';
-
-  @override
   String get coPaidAmount => 'Amount paid';
-
-  @override
-  String get coFullAmount => 'Full amount';
 
   @override
   String get coBalance => 'Balance due';
@@ -930,9 +834,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String coOnlyUnits(String n) {
     return 'Only $n units available';
   }
-
-  @override
-  String get coCustomerOptional => 'Client name (optional)';
 
   @override
   String get coReceipt => 'Receipt';
@@ -963,9 +864,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coPickEmpty => 'Nothing to pick.';
-
-  @override
-  String get coPickFailed => 'Could not load the list.';
 
   @override
   String get profileEmail => 'Email';
@@ -1009,11 +907,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifMarkAll => 'Mark all as read';
 
   @override
-  String notifUnread(String n) {
-    return '$n unread';
-  }
-
-  @override
   String get packagesTitle => 'Packages';
 
   @override
@@ -1044,11 +937,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get packagesNone => 'No plans available';
 
   @override
-  String packagesLimits(String staff, String services) {
-    return 'Up to $staff staff · $services services';
-  }
-
-  @override
   String get packagesNotes => 'Note for us (optional)';
 
   @override
@@ -1073,9 +961,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Share your referral code, invite fellow salons, and earn free monthly subscriptions.';
 
   @override
-  String get settingsLanguageSub => 'App language on this phone.';
-
-  @override
   String get settingsSalonName => 'Salon Business Name';
 
   @override
@@ -1093,9 +978,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsClosing => 'Standard Closing Time';
-
-  @override
-  String get settingsNotAllowed => 'Only the owner can open Settings.';
 
   @override
   String get categoriesService => 'Service categories';
@@ -1120,24 +1002,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get referralCode => 'Your referral code';
-
-  @override
-  String get referralShare => 'Share link';
-
-  @override
-  String get referralTotal => 'Referrals';
-
-  @override
-  String get referralSuccessful => 'Successful';
-
-  @override
-  String get referralFreeMonths => 'Free months earned';
-
-  @override
-  String get referralRecent => 'Recent referrals';
-
-  @override
-  String get coPickAppt => 'Select an appointment (optional)';
 
   @override
   String get coPickApptTitle => 'Open appointments';
@@ -1271,9 +1135,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coTabServices => 'Extra Services';
 
   @override
-  String get coSearchCatalog => 'Search by name';
-
-  @override
   String get packagesSwitch => 'Switch to this plan';
 
   @override
@@ -1318,12 +1179,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coSharePdf => 'Share PDF';
-
-  @override
-  String get coWalkIn => 'Walk-in';
-
-  @override
-  String get coFromAppointment => 'Appointment';
 
   @override
   String get coCategoryAll => 'All';
@@ -1783,9 +1638,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAppearance => 'Appearance';
 
   @override
-  String get settingsAppearanceSub => 'Light, dark, or follow the phone.';
-
-  @override
   String get themeLight => 'Light';
 
   @override
@@ -1954,9 +1806,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetConfirmPassword => 'Confirm new password';
-
-  @override
-  String get resetPasswordShort => 'Use at least 6 characters.';
 
   @override
   String get resetPasswordMismatch => 'The passwords do not match.';

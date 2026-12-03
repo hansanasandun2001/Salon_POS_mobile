@@ -178,12 +178,6 @@ abstract class AppLocalizations {
   /// **'No internet connection.'**
   String get errorNetwork;
 
-  /// No description provided for @emptyList.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing here yet'**
-  String get emptyList;
-
   /// No description provided for @noAccessTitle.
   ///
   /// In en, this message translates to:
@@ -255,12 +249,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More'**
   String get navMore;
-
-  /// No description provided for @loginTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in'**
-  String get loginTitle;
 
   /// No description provided for @logout.
   ///
@@ -340,18 +328,6 @@ abstract class AppLocalizations {
   /// **'Sign in to your salon workspace.'**
   String get loginSubtitle;
 
-  /// No description provided for @loginShow.
-  ///
-  /// In en, this message translates to:
-  /// **'Show'**
-  String get loginShow;
-
-  /// No description provided for @loginHide.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide'**
-  String get loginHide;
-
   /// No description provided for @loginForgot.
   ///
   /// In en, this message translates to:
@@ -412,35 +388,11 @@ abstract class AppLocalizations {
   /// **'Revenues'**
   String get dashRevenue;
 
-  /// No description provided for @dashRevenueCaption.
-  ///
-  /// In en, this message translates to:
-  /// **'From completed sales'**
-  String get dashRevenueCaption;
-
-  /// No description provided for @dashPayments.
-  ///
-  /// In en, this message translates to:
-  /// **'Payments received'**
-  String get dashPayments;
-
   /// No description provided for @dashAppointments.
   ///
   /// In en, this message translates to:
   /// **'Appointments'**
   String get dashAppointments;
-
-  /// No description provided for @dashCancelled.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancelled'**
-  String get dashCancelled;
-
-  /// No description provided for @dashBookingRate.
-  ///
-  /// In en, this message translates to:
-  /// **'Booking rate'**
-  String get dashBookingRate;
 
   /// No description provided for @dashCustomers.
   ///
@@ -477,18 +429,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment Types'**
   String get dashPaymentTypes;
-
-  /// No description provided for @dashEmptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No activity yet'**
-  String get dashEmptyTitle;
-
-  /// No description provided for @dashEmptyMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Sales and bookings for this period will show here.'**
-  String get dashEmptyMessage;
 
   /// No description provided for @dashNoAccessTitle.
   ///
@@ -646,12 +586,6 @@ abstract class AppLocalizations {
   /// **'Total: {count, plural, =1{1 sale} other{{count} sales}}'**
   String dashTotalSales(int count);
 
-  /// No description provided for @dashRingRate.
-  ///
-  /// In en, this message translates to:
-  /// **'Appointment rate'**
-  String get dashRingRate;
-
   /// No description provided for @dashAppointmentRateValue.
   ///
   /// In en, this message translates to:
@@ -717,12 +651,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get commonDelete;
-
-  /// No description provided for @commonClose.
-  ///
-  /// In en, this message translates to:
-  /// **'Close'**
-  String get commonClose;
 
   /// No description provided for @commonSaved.
   ///
@@ -796,18 +724,6 @@ abstract class AppLocalizations {
   /// **'Amount'**
   String get commonAmount;
 
-  /// No description provided for @commonTotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Total'**
-  String get commonTotal;
-
-  /// No description provided for @commonStatus.
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get commonStatus;
-
   /// No description provided for @commonCategory.
   ///
   /// In en, this message translates to:
@@ -862,30 +778,6 @@ abstract class AppLocalizations {
   /// **'You do not have permission for this.'**
   String get errorForbidden;
 
-  /// No description provided for @errorSaveFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not save. Please try again.'**
-  String get errorSaveFailed;
-
-  /// No description provided for @needsInternet.
-  ///
-  /// In en, this message translates to:
-  /// **'You need internet for this.'**
-  String get needsInternet;
-
-  /// No description provided for @notAvailableTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Not available yet'**
-  String get notAvailableTitle;
-
-  /// No description provided for @notAvailableMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'The server does not support this yet. The backend team has been told.'**
-  String get notAvailableMessage;
-
   /// No description provided for @confirmDeleteTitle.
   ///
   /// In en, this message translates to:
@@ -897,12 +789,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This cannot be undone.'**
   String get confirmDeleteMessage;
-
-  /// No description provided for @commonYes.
-  ///
-  /// In en, this message translates to:
-  /// **'Yes'**
-  String get commonYes;
 
   /// No description provided for @commonOptional.
   ///
@@ -1095,18 +981,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Categories'**
   String get serviceStatCategories;
-
-  /// No description provided for @serviceStatActive.
-  ///
-  /// In en, this message translates to:
-  /// **'Active'**
-  String get serviceStatActive;
-
-  /// No description provided for @serviceStatInactive.
-  ///
-  /// In en, this message translates to:
-  /// **'Inactive'**
-  String get serviceStatInactive;
 
   /// No description provided for @categoryNone.
   ///
@@ -1341,18 +1215,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} in stock'**
   String productStockUnits(String n);
-
-  /// No description provided for @productMovements.
-  ///
-  /// In en, this message translates to:
-  /// **'Stock history'**
-  String get productMovements;
-
-  /// No description provided for @productNoMovements.
-  ///
-  /// In en, this message translates to:
-  /// **'No stock changes yet'**
-  String get productNoMovements;
 
   /// No description provided for @navTransactions.
   ///
@@ -1720,42 +1582,6 @@ abstract class AppLocalizations {
   /// **'Could not load the list of services or staff.'**
   String get apptListLoadFailed;
 
-  /// No description provided for @apptCannotEdit.
-  ///
-  /// In en, this message translates to:
-  /// **'Completed or paid appointments cannot be edited.'**
-  String get apptCannotEdit;
-
-  /// No description provided for @apptInvoice.
-  ///
-  /// In en, this message translates to:
-  /// **'Invoice'**
-  String get apptInvoice;
-
-  /// No description provided for @coAddService.
-  ///
-  /// In en, this message translates to:
-  /// **'Add service'**
-  String get coAddService;
-
-  /// No description provided for @coAddProduct.
-  ///
-  /// In en, this message translates to:
-  /// **'Add product'**
-  String get coAddProduct;
-
-  /// No description provided for @coItems.
-  ///
-  /// In en, this message translates to:
-  /// **'Items'**
-  String get coItems;
-
-  /// No description provided for @coEmptyCart.
-  ///
-  /// In en, this message translates to:
-  /// **'Add at least one service or product.'**
-  String get coEmptyCart;
-
   /// No description provided for @coIncludeAppt.
   ///
   /// In en, this message translates to:
@@ -1786,23 +1612,11 @@ abstract class AppLocalizations {
   /// **'Grand Total'**
   String get coGrandTotal;
 
-  /// No description provided for @coPayment.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment'**
-  String get coPayment;
-
   /// No description provided for @coPaidAmount.
   ///
   /// In en, this message translates to:
   /// **'Amount paid'**
   String get coPaidAmount;
-
-  /// No description provided for @coFullAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'Full amount'**
-  String get coFullAmount;
 
   /// No description provided for @coBalance.
   ///
@@ -1845,12 +1659,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only {n} units available'**
   String coOnlyUnits(String n);
-
-  /// No description provided for @coCustomerOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Client name (optional)'**
-  String get coCustomerOptional;
 
   /// No description provided for @coReceipt.
   ///
@@ -1911,12 +1719,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing to pick.'**
   String get coPickEmpty;
-
-  /// No description provided for @coPickFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load the list.'**
-  String get coPickFailed;
 
   /// No description provided for @profileEmail.
   ///
@@ -1996,12 +1798,6 @@ abstract class AppLocalizations {
   /// **'Mark all as read'**
   String get notifMarkAll;
 
-  /// No description provided for @notifUnread.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} unread'**
-  String notifUnread(String n);
-
   /// No description provided for @packagesTitle.
   ///
   /// In en, this message translates to:
@@ -2062,12 +1858,6 @@ abstract class AppLocalizations {
   /// **'No plans available'**
   String get packagesNone;
 
-  /// No description provided for @packagesLimits.
-  ///
-  /// In en, this message translates to:
-  /// **'Up to {staff} staff · {services} services'**
-  String packagesLimits(String staff, String services);
-
   /// No description provided for @packagesNotes.
   ///
   /// In en, this message translates to:
@@ -2110,12 +1900,6 @@ abstract class AppLocalizations {
   /// **'Share your referral code, invite fellow salons, and earn free monthly subscriptions.'**
   String get settingsReferralsSub;
 
-  /// No description provided for @settingsLanguageSub.
-  ///
-  /// In en, this message translates to:
-  /// **'App language on this phone.'**
-  String get settingsLanguageSub;
-
   /// No description provided for @settingsSalonName.
   ///
   /// In en, this message translates to:
@@ -2151,12 +1935,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Standard Closing Time'**
   String get settingsClosing;
-
-  /// No description provided for @settingsNotAllowed.
-  ///
-  /// In en, this message translates to:
-  /// **'Only the owner can open Settings.'**
-  String get settingsNotAllowed;
 
   /// No description provided for @categoriesService.
   ///
@@ -2205,42 +1983,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your referral code'**
   String get referralCode;
-
-  /// No description provided for @referralShare.
-  ///
-  /// In en, this message translates to:
-  /// **'Share link'**
-  String get referralShare;
-
-  /// No description provided for @referralTotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Referrals'**
-  String get referralTotal;
-
-  /// No description provided for @referralSuccessful.
-  ///
-  /// In en, this message translates to:
-  /// **'Successful'**
-  String get referralSuccessful;
-
-  /// No description provided for @referralFreeMonths.
-  ///
-  /// In en, this message translates to:
-  /// **'Free months earned'**
-  String get referralFreeMonths;
-
-  /// No description provided for @referralRecent.
-  ///
-  /// In en, this message translates to:
-  /// **'Recent referrals'**
-  String get referralRecent;
-
-  /// No description provided for @coPickAppt.
-  ///
-  /// In en, this message translates to:
-  /// **'Select an appointment (optional)'**
-  String get coPickAppt;
 
   /// No description provided for @coPickApptTitle.
   ///
@@ -2476,12 +2218,6 @@ abstract class AppLocalizations {
   /// **'Extra Services'**
   String get coTabServices;
 
-  /// No description provided for @coSearchCatalog.
-  ///
-  /// In en, this message translates to:
-  /// **'Search by name'**
-  String get coSearchCatalog;
-
   /// No description provided for @packagesSwitch.
   ///
   /// In en, this message translates to:
@@ -2571,18 +2307,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share PDF'**
   String get coSharePdf;
-
-  /// No description provided for @coWalkIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Walk-in'**
-  String get coWalkIn;
-
-  /// No description provided for @coFromAppointment.
-  ///
-  /// In en, this message translates to:
-  /// **'Appointment'**
-  String get coFromAppointment;
 
   /// No description provided for @coCategoryAll.
   ///
@@ -3448,12 +3172,6 @@ abstract class AppLocalizations {
   /// **'Appearance'**
   String get settingsAppearance;
 
-  /// No description provided for @settingsAppearanceSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Light, dark, or follow the phone.'**
-  String get settingsAppearanceSub;
-
   /// No description provided for @themeLight.
   ///
   /// In en, this message translates to:
@@ -3753,12 +3471,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm new password'**
   String get resetConfirmPassword;
-
-  /// No description provided for @resetPasswordShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Use at least 6 characters.'**
-  String get resetPasswordShort;
 
   /// No description provided for @resetPasswordMismatch.
   ///

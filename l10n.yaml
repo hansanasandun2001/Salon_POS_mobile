@@ -3,3 +3,5 @@ template-arb-file: app_en.arb
 output-localization-file: app_localizations.dart
 output-class: AppLocalizations
 nullable-getter: false
+# Lists keys missing in si / ta (must stay empty: release check).
+untranslated-messages-file: build/untranslated_messages.json

@@ -57,9 +57,6 @@ class AppLocalizationsSi extends AppLocalizations {
   String get errorNetwork => 'අන්තර්ජාල සම්බන්ධතාවක් නැත.';
 
   @override
-  String get emptyList => 'තවම කිසිවක් නැත';
-
-  @override
   String get noAccessTitle => 'ප්‍රවේශය නැත';
 
   @override
@@ -95,9 +92,6 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get navMore => 'තවත්';
-
-  @override
-  String get loginTitle => 'පිවිසෙන්න';
 
   @override
   String get logout => 'ඉවත් වන්න';
@@ -139,12 +133,6 @@ class AppLocalizationsSi extends AppLocalizations {
   String get loginSubtitle => 'ඔබේ සැලෝන් වැඩබිමට පිවිසෙන්න.';
 
   @override
-  String get loginShow => 'පෙන්වන්න';
-
-  @override
-  String get loginHide => 'සඟවන්න';
-
-  @override
   String get loginForgot => 'මුරපදය අමතකද?';
 
   @override
@@ -175,19 +163,7 @@ class AppLocalizationsSi extends AppLocalizations {
   String get dashRevenue => 'ආදායම';
 
   @override
-  String get dashRevenueCaption => 'සම්පූර්ණ කළ විකුණුම් වලින්';
-
-  @override
-  String get dashPayments => 'ලැබූ ගෙවීම්';
-
-  @override
   String get dashAppointments => 'හමුවීම්';
-
-  @override
-  String get dashCancelled => 'අවලංගු කළ';
-
-  @override
-  String get dashBookingRate => 'වෙන්කිරීම් අනුපාතය';
 
   @override
   String get dashCustomers => 'පාරිභෝගිකයින්';
@@ -206,13 +182,6 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get dashPaymentTypes => 'ගෙවීම් වර්ග';
-
-  @override
-  String get dashEmptyTitle => 'තවම ක්‍රියාකාරකමක් නැත';
-
-  @override
-  String get dashEmptyMessage =>
-      'මෙම කාලයේ විකුණුම් සහ වෙන්කිරීම් මෙහි පෙන්වයි.';
 
   @override
   String get dashNoAccessTitle => 'පෙන්වීමට කිසිවක් නැත';
@@ -311,9 +280,6 @@ class AppLocalizationsSi extends AppLocalizations {
   }
 
   @override
-  String get dashRingRate => 'හමුවීම් අනුපාතය';
-
-  @override
   String dashAppointmentRateValue(int pct) {
     return 'හමුවීම් අනුපාතය: $pct%';
   }
@@ -347,9 +313,6 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get commonDelete => 'මකන්න';
-
-  @override
-  String get commonClose => 'වසන්න';
 
   @override
   String get commonSaved => 'සුරකින ලදී';
@@ -388,12 +351,6 @@ class AppLocalizationsSi extends AppLocalizations {
   String get commonAmount => 'මුදල';
 
   @override
-  String get commonTotal => 'එකතුව';
-
-  @override
-  String get commonStatus => 'තත්ත්වය';
-
-  @override
   String get commonCategory => 'කාණ්ඩය';
 
   @override
@@ -422,26 +379,10 @@ class AppLocalizationsSi extends AppLocalizations {
   String get errorForbidden => 'මේ සඳහා ඔබට අවසර නැත.';
 
   @override
-  String get errorSaveFailed => 'සුරැකිය නොහැකි විය. නැවත උත්සාහ කරන්න.';
-
-  @override
-  String get needsInternet => 'මේ සඳහා අන්තර්ජාලය අවශ්‍යයි.';
-
-  @override
-  String get notAvailableTitle => 'තවම ලබා ගත නොහැක';
-
-  @override
-  String get notAvailableMessage =>
-      'සේවාදායකය තවම මෙයට සහාය නොදක්වයි. Backend කණ්ඩායමට දැනුම් දී ඇත.';
-
-  @override
   String get confirmDeleteTitle => 'මෙය මකන්නද?';
 
   @override
   String get confirmDeleteMessage => 'මෙය ආපසු හැරවිය නොහැක.';
-
-  @override
-  String get commonYes => 'ඔව්';
 
   @override
   String get commonOptional => 'විකල්ප';
@@ -541,12 +482,6 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get serviceStatCategories => 'ප්‍රවර්ග';
-
-  @override
-  String get serviceStatActive => 'සක්‍රීය';
-
-  @override
-  String get serviceStatInactive => 'අක්‍රීය';
 
   @override
   String get categoryNone => 'කාණ්ඩයක් නැත';
@@ -667,12 +602,6 @@ class AppLocalizationsSi extends AppLocalizations {
   String productStockUnits(String n) {
     return 'තොගයේ $nක්';
   }
-
-  @override
-  String get productMovements => 'තොග ඉතිහාසය';
-
-  @override
-  String get productNoMovements => 'තවම තොග වෙනස්කම් නැත';
 
   @override
   String get navTransactions => 'ගනුදෙනු';
@@ -826,7 +755,7 @@ class AppLocalizationsSi extends AppLocalizations {
   String get apptKeep => 'තබා ගන්න';
 
   @override
-  String get apptCheckout => 'Checkout';
+  String get apptCheckout => 'චෙක්අවුට්';
 
   @override
   String get apptServices => 'සේවා';
@@ -860,24 +789,6 @@ class AppLocalizationsSi extends AppLocalizations {
       'සේවා හෝ කාර්ය මණ්ඩල ලැයිස්තුව පූරණය කළ නොහැක.';
 
   @override
-  String get apptCannotEdit => 'සම්පූර්ණ හෝ ගෙවූ හමුවීම් සංස්කරණය කළ නොහැක.';
-
-  @override
-  String get apptInvoice => 'ඉන්වොයිසිය';
-
-  @override
-  String get coAddService => 'සේවාවක් එක් කරන්න';
-
-  @override
-  String get coAddProduct => 'නිෂ්පාදනයක් එක් කරන්න';
-
-  @override
-  String get coItems => 'අයිතම';
-
-  @override
-  String get coEmptyCart => 'අවම වශයෙන් සේවාවක් හෝ නිෂ්පාදනයක් එක් කරන්න.';
-
-  @override
   String get coIncludeAppt => 'හමුවීමේ සේවා ඇතුළත් කරන්න';
 
   @override
@@ -893,13 +804,7 @@ class AppLocalizationsSi extends AppLocalizations {
   String get coGrandTotal => 'මුළු එකතුව';
 
   @override
-  String get coPayment => 'ගෙවීම';
-
-  @override
   String get coPaidAmount => 'ගෙවූ මුදල';
-
-  @override
-  String get coFullAmount => 'සම්පූර්ණ මුදල';
 
   @override
   String get coBalance => 'ගෙවීමට ඉතිරි';
@@ -924,9 +829,6 @@ class AppLocalizationsSi extends AppLocalizations {
   String coOnlyUnits(String n) {
     return 'ඒකක $nක් පමණක් ඇත';
   }
-
-  @override
-  String get coCustomerOptional => 'සේවාලාභියාගේ නම (විකල්ප)';
 
   @override
   String get coReceipt => 'රිසිට්පත';
@@ -957,9 +859,6 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get coPickEmpty => 'තෝරා ගැනීමට කිසිවක් නැත.';
-
-  @override
-  String get coPickFailed => 'ලැයිස්තුව පූරණය කළ නොහැක.';
 
   @override
   String get profileEmail => 'ඊමේල්';
@@ -1003,11 +902,6 @@ class AppLocalizationsSi extends AppLocalizations {
   String get notifMarkAll => 'සියල්ල කියවූ ලෙස සලකුණු කරන්න';
 
   @override
-  String notifUnread(String n) {
-    return 'නොකියවූ $n';
-  }
-
-  @override
   String get packagesTitle => 'පැකේජ';
 
   @override
@@ -1038,11 +932,6 @@ class AppLocalizationsSi extends AppLocalizations {
   String get packagesNone => 'සැලසුම් නැත';
 
   @override
-  String packagesLimits(String staff, String services) {
-    return 'කාර්ය මණ්ඩල $staff · සේවා $services දක්වා';
-  }
-
-  @override
   String get packagesNotes => 'අපට සටහනක් (විකල්ප)';
 
   @override
@@ -1066,9 +955,6 @@ class AppLocalizationsSi extends AppLocalizations {
       'ඔබේ යොමු කේතය බෙදාගෙන, වෙනත් සැලෝන් ආරාධනා කර නොමිලේ මාසික දායකත්ව ලබාගන්න.';
 
   @override
-  String get settingsLanguageSub => 'මෙම දුරකථනයේ app භාෂාව.';
-
-  @override
   String get settingsSalonName => 'සැලෝන් ව්‍යාපාර නම';
 
   @override
@@ -1086,9 +972,6 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get settingsClosing => 'සාමාන්‍ය වසන වේලාව';
-
-  @override
-  String get settingsNotAllowed => 'Settings විවෘත කළ හැක්කේ හිමිකරුට පමණි.';
 
   @override
   String get categoriesService => 'සේවා කාණ්ඩ';
@@ -1113,24 +996,6 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get referralCode => 'ඔබේ නිර්දේශ කේතය';
-
-  @override
-  String get referralShare => 'සබැඳිය බෙදාගන්න';
-
-  @override
-  String get referralTotal => 'නිර්දේශ';
-
-  @override
-  String get referralSuccessful => 'සාර්ථක';
-
-  @override
-  String get referralFreeMonths => 'උපයාගත් නොමිලේ මාස';
-
-  @override
-  String get referralRecent => 'මෑත නිර්දේශ';
-
-  @override
-  String get coPickAppt => 'වෙන්කිරීමක් තෝරන්න (අමතර)';
 
   @override
   String get coPickApptTitle => 'විවෘත වෙන්කිරීම්';
@@ -1199,7 +1064,7 @@ class AppLocalizationsSi extends AppLocalizations {
   String get notifNoUnread => 'නොකියවූ දැනුම්දීම් නැත';
 
   @override
-  String get settingsSharedWeb => 'Shared Web';
+  String get settingsSharedWeb => 'හවුල් වෙබ් අඩවිය';
 
   @override
   String get settingsSharedWebSub =>
@@ -1258,9 +1123,6 @@ class AppLocalizationsSi extends AppLocalizations {
   String get coTabServices => 'සේවා';
 
   @override
-  String get coSearchCatalog => 'නමින් සොයන්න';
-
-  @override
   String get packagesSwitch => 'මේ package එකට මාරු වන්න';
 
   @override
@@ -1305,12 +1167,6 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get coSharePdf => 'PDF බෙදාගන්න';
-
-  @override
-  String get coWalkIn => 'සෘජුවම පැමිණි (Walk-in)';
-
-  @override
-  String get coFromAppointment => 'වෙන්කිරීමක්';
 
   @override
   String get coCategoryAll => 'සියල්ල';
@@ -1768,9 +1624,6 @@ class AppLocalizationsSi extends AppLocalizations {
   String get settingsAppearance => 'පෙනුම';
 
   @override
-  String get settingsAppearanceSub => 'ආලෝක, අඳුරු හෝ දුරකථනය අනුව.';
-
-  @override
   String get themeLight => 'ආලෝක';
 
   @override
@@ -1940,9 +1793,6 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get resetConfirmPassword => 'අලුත් මුරපදය තහවුරු කරන්න';
-
-  @override
-  String get resetPasswordShort => 'අවම වශයෙන් අකුරු 6ක් භාවිත කරන්න.';
 
   @override
   String get resetPasswordMismatch => 'මුරපද ගැළපෙන්නේ නැත.';
