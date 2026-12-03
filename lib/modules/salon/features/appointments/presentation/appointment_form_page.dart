@@ -197,6 +197,7 @@ class _AppointmentFormPageState extends ConsumerState<AppointmentFormPage> {
             style: AppTextStyles.section,
           ),
         DropdownButtonFormField<String?>(
+          isExpanded: true,
           initialValue: staff.any((s) => s.id == _staffId) ? _staffId : null,
           decoration: InputDecoration(labelText: t.apptStaff),
           items: [

@@ -120,6 +120,7 @@ class _CustomerFormPageState extends ConsumerState<CustomerFormPage> {
           onChanged: (_) => setState(() {}),
         ),
         DropdownButtonFormField<String>(
+          isExpanded: true,
           initialValue: _gender,
           decoration: InputDecoration(labelText: t.customerGender),
           items: [

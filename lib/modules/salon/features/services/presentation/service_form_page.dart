@@ -96,6 +96,7 @@ class _ServiceFormPageState extends ConsumerState<ServiceFormPage> {
           onChanged: (_) => setState(() {}),
         ),
         DropdownButtonFormField<String>(
+          isExpanded: true,
           initialValue: values.contains(_category) ? _category : '',
           decoration: InputDecoration(labelText: t.commonCategory),
           items: [

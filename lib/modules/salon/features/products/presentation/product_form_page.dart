@@ -146,6 +146,7 @@ class _ProductFormPageState extends ConsumerState<ProductFormPage> {
           onChanged: (_) => setState(() {}),
         ),
         DropdownButtonFormField<String>(
+          isExpanded: true,
           initialValue: values.contains(_category) ? _category : '',
           decoration: InputDecoration(labelText: t.commonCategory),
           items: [

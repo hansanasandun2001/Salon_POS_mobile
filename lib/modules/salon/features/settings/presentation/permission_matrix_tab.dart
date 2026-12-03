@@ -77,6 +77,7 @@ class _State extends ConsumerState<PermissionMatrixTab> {
               padding: const EdgeInsets.all(AppSpacing.screenPadding),
               children: [
                 DropdownButtonFormField<String>(
+                  isExpanded: true,
                   initialValue: role?.key,
                   decoration: InputDecoration(labelText: t.ssPickRole),
                   items: [
