@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Login: after "too many attempts" (HTTP 429, or the server's lock error after 5 wrong passwords) the app shows "Too many attempts. Try again in 4:09 minutes" (en / si / ta) with a live countdown, and the Sign in button and the keyboard Done key stay disabled until it ends. The wait comes from the server's `Retry-After` header or the text of the error; if neither is there: 5 minutes for a lock, 1 minute for a plain 429.
+
 ## 1.1.0+4 (2026-12-03) - release 1.1.0 final
 
 Fixes from the owner's phone

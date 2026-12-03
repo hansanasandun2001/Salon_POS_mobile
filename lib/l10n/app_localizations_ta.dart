@@ -1744,10 +1744,6 @@ class AppLocalizationsTa extends AppLocalizations {
       'உங்கள் கணக்கிற்கு அணுகல் அனுமதி இல்லை. சலூன் உரிமையாளரைத் தொடர்பு கொள்ளவும்.';
 
   @override
-  String get loginTooMany =>
-      'அதிகமான உள்நுழைவு முயற்சிகள். சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.';
-
-  @override
   String get sessionExpired =>
       'உங்கள் அமர்வு காலாவதியானது. மீண்டும் உள்நுழையவும்.';
 
@@ -2313,5 +2309,15 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String apptConflict(String staff, String time, String number) {
     return '$staff க்கு $time மணிக்கு ஏற்கனவே முன்பதிவு உள்ளது ($number). வேறு நேரம் அல்லது ஊழியரைத் தேர்ந்தெடுக்கவும்.';
+  }
+
+  @override
+  String loginLockedMinutes(String time) {
+    return 'அதிகமான முயற்சிகள். $time நிமிடங்களில் மீண்டும் முயற்சிக்கவும்.';
+  }
+
+  @override
+  String loginLockedSeconds(String seconds) {
+    return 'அதிகமான முயற்சிகள். $seconds வினாடிகளில் மீண்டும் முயற்சிக்கவும்.';
   }
 }

@@ -317,3 +317,16 @@ Hi team. Mobile app 1.1.0 (final) is ready. New findings and what is still open:
    a role the staff app follows. Please confirm /auth/me always returns the CURRENT permissions of the
    role (not the ones at login time).
 ```
+
+### Part 9 - login rate limit (2026-12-03)
+```
+Hi team. The app now handles the login limits (5 wrong passwords = 5 min lock per e-mail + IP,
+20 login requests / min per IP) with a countdown. Please confirm the exact answer so the countdown is exact:
+
+1. Status code and JSON of the 5-minute lock (429? 423? 403? 401 with a text?). We treat 429 and any
+   401 / 403 / 423 whose text contains "too many", "locked", "lockout" or "rate limit" as a lock.
+2. Please send a `Retry-After: <seconds>` header (or "try again in N minutes" in `detail`) with every
+   429 / lock. Without it the app guesses: 5 min for a lock text, 1 min for a plain 429.
+3. A fake e-mail (not registered) gets 401 forever (7 tries, no lock). Intended? (Good for privacy.)
+4. Does a correct login reset the wrong-password counter? Does the lock also count staff logins?
+```

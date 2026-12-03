@@ -17,6 +17,7 @@ import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/platform/auth/forgot_password_page.dart';
 import 'package:pos/platform/auth/register/presentation/register_flow_page.dart';
 import 'package:pos/platform/auth/presentation/login_controller.dart';
+import 'package:pos/platform/auth/presentation/login_lock.dart';
 import 'package:pos/platform/auth/presentation/widgets/login_brand_card.dart';
 import 'package:pos/platform/auth/presentation/widgets/login_dev_tools.dart';
 
@@ -50,6 +51,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   void _submit() {
+    // Locked after too many attempts: the button is disabled, and so is the
+    // keyboard's Done key.
+    if (ref.read(loginLockProvider) != null) return;
     _trimEmail();
     setState(() => _showErrors = true);
     if (_email.text.trim().isEmpty ||
@@ -86,6 +90,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   String? _requiredError(String text, AppLocalizations l10n) =>
       _showErrors && text.trim().isEmpty ? l10n.loginFieldRequired : null;
 
+  /// "Too many attempts. Try again in 4:09 minutes" (under a minute: seconds).
+  String _lockText(Duration left, AppLocalizations l10n) =>
+      lockSecondsLeft(left) < 60
+      ? l10n.loginLockedSeconds('${lockSecondsLeft(left)}')
+      : l10n.loginLockedMinutes(lockMinutesText(left));
+
   /// Same messages as the web login (WEB_REFERENCE §0).
   String _errorText(Object error, AppLocalizations l10n) {
     if (error is ApiException) {
@@ -93,7 +103,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       if (error.isOffline) return l10n.loginOffline;
       if (error.type == ApiErrorType.server) return l10n.loginServerError;
       if (error.type == ApiErrorType.forbidden) return l10n.loginForbidden;
-      if (error.statusCode == 429) return l10n.loginTooMany;
       if (error.type == ApiErrorType.unauthorized ||
           error.type == ApiErrorType.validation) {
         return l10n.loginInvalidCredentials;
@@ -107,6 +116,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final l10n = AppLocalizations.of(context);
     final login = ref.watch(loginControllerProvider);
     final expired = ref.watch(sessionExpiredNoticeProvider);
+    final locked = ref.watch(loginLockProvider);
+    // When the lock ends, the old "too many attempts" text goes away.
+    ref.listen(loginLockProvider, (prev, next) {
+      if (prev != null && next == null) {
+        ref.read(loginControllerProvider.notifier).reset();
+      }
+    });
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -171,7 +187,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     onPressed: _forgot,
                   ),
                 ),
-                if (login.hasError) ...[
+                if (locked != null) ...[
+                  Text(
+                    _lockText(locked, l10n),
+                    key: const Key('loginLockText'),
+                    style: AppTextStyles.label.copyWith(color: AppColors.error),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                ] else if (login.hasError) ...[
                   Text(
                     _errorText(login.error!, l10n),
                     style: AppTextStyles.label.copyWith(color: AppColors.error),
@@ -181,7 +204,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 AppButton(
                   label: l10n.loginButton,
                   isLoading: login.isLoading,
-                  onPressed: _submit,
+                  // Disabled while locked (the countdown above shows why).
+                  onPressed: locked != null ? null : _submit,
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 AppButton(
