@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pos/core/auth/permissions.dart';
+import 'package:pos/core/state/deferred_start.dart';
 import 'package:pos/core/widgets/app_nav_bar.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
 import 'package:pos/modules/module_registry.dart';
+import 'package:pos/platform/auth/data/auth_repository.dart';
 import 'package:pos/platform/shell/app_drawer.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/platform/shell/biometric_offer.dart';
@@ -32,6 +34,14 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   bool _exitArmed = false;
   Timer? _exitTimer;
   static const _exitWindow = Duration(seconds: 2);
+
+  /// Once per shell (app start / sign-in), after the first screen's own
+  /// calls: newest role + permissions from `/auth/me`.
+  Future<void> _refreshProfile() async {
+    await ref.read(deferredStartProvider.future);
+    if (!mounted) return;
+    await ref.read(authRepositoryProvider).refreshProfile();
+  }
 
   @override
   void dispose() {
@@ -60,6 +70,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   @override
   void initState() {
     super.initState();
+    unawaited(_refreshProfile());
     // First login on this phone: offer fingerprint / face login (once).
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) offerBiometricLogin(context, ref);

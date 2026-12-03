@@ -68,6 +68,25 @@ class AuthRepository {
     }
   }
 
+  /// App start with a saved session: reads `/auth/me` once so a changed name,
+  /// role or permission set (owner edited the staff role) applies without a
+  /// new login. Any failure keeps the saved session (offline start works).
+  Future<void> refreshProfile() async {
+    final current = _ref.read(sessionProvider).value;
+    if (current == null) return;
+    try {
+      final me = await _api.me();
+      final now = _ref.read(sessionProvider).value;
+      // Logged out or switched business while the call ran: do nothing.
+      if (now == null || now.businessId != current.businessId) return;
+      await _ref
+          .read(sessionProvider.notifier)
+          .replaceSession(now.withProfile(me));
+    } on ApiException {
+      // Keep the saved session.
+    }
+  }
+
   /// Moves the user to another business: new token + session, and the local
   /// cache of the old business is wiped first.
   Future<void> switchBusiness(String salonId) async {
