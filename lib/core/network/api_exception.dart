@@ -1,6 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:pos/core/network/retry_after.dart';
 
+/// Wait shown for a 429 / lock when the server gives no time.
+const defaultRateLimitWait = Duration(minutes: 5);
+
 enum ApiErrorType {
   /// No internet / DNS / connection refused.
   network,
@@ -56,13 +59,10 @@ class ApiException implements Exception {
   /// for [ApiErrorType.rateLimited]. `null` = the server gave none.
   final Duration? retryAfter;
 
-  /// [retryAfter], else a safe guess: 5 minutes for a "locked" text (the
-  /// server's wrong-password lock), 1 minute for a plain 429 (20 requests / min).
-  Duration get retryAfterOrDefault =>
-      retryAfter ??
-      (looksRateLimited(message)
-          ? const Duration(minutes: 5)
-          : const Duration(minutes: 1));
+  /// [retryAfter], else 5 minutes. The backend confirmed (2026-12-03) that
+  /// the wrong-password lock and the login rate limit both answer 429 with no
+  /// `Retry-After` header, so 5 minutes is the agreed default.
+  Duration get retryAfterOrDefault => retryAfter ?? defaultRateLimitWait;
 
   bool get isOffline =>
       type == ApiErrorType.network || type == ApiErrorType.timeout;

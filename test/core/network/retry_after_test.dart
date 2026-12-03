@@ -99,11 +99,19 @@ void main() {
       expect(e.retryAfterOrDefault, const Duration(seconds: 90));
     });
 
-    test('plain 429 without a time: one minute (20 requests / min per IP)', () {
+    test('plain 429 without a time or header: 5 minutes (backend answer)', () {
       final e = ApiException.fromDio(_bad(429, {'detail': 'Slow down'}));
       expect(e.type, ApiErrorType.rateLimited);
       expect(e.retryAfter, isNull);
-      expect(e.retryAfterOrDefault, const Duration(minutes: 1));
+      expect(e.retryAfterOrDefault, const Duration(minutes: 5));
+      expect(e.retryAfterOrDefault, defaultRateLimitWait);
+    });
+
+    test('429 whose message gives a time uses that time', () {
+      final e = ApiException.fromDio(
+        _bad(429, {'detail': 'Too many requests. Try again in 2 minutes.'}),
+      );
+      expect(e.retryAfterOrDefault, const Duration(minutes: 2));
     });
 
     test('lock error (401 / 403 / 423 with "locked") is rate limited', () {

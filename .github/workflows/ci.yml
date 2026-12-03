@@ -24,6 +24,22 @@ jobs:
           channel: stable
           cache: true
 
+      # Gradle + the pinned Android NDK are cached: the first PR #5 build failed
+      # while the runner was downloading the NDK (no network error is retried
+      # by Gradle). The NDK version is pinned in android/app/build.gradle*.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*', 'android/gradle/wrapper/gradle-wrapper.properties', 'pubspec.lock') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - uses: actions/cache@v4
+        with:
+          path: /usr/local/lib/android/sdk/ndk/28.2.13676358
+          key: android-ndk-28.2.13676358
+
       - run: flutter pub get
 
       - name: Format check
@@ -43,7 +59,12 @@ jobs:
       # No key.properties in CI, so this APK is debug-signed (for checking only).
       # Release builds use the live backend URL by default (see Env).
       # Same hardening as tool/build_apk.*: obfuscated Dart + R8.
-      - run: flutter build apk --release --obfuscate --split-debug-info=build/debug-info
+      # One retry: a failed download of the NDK / Gradle files is a runner
+      # network problem, not a code problem.
+      - name: Release build
+        run: |
+          build() { flutter build apk --release --obfuscate --split-debug-info=build/debug-info; }
+          build || { echo "::warning::release build failed, retrying once"; sleep 20; build; }
 
       - uses: actions/upload-artifact@v4
         with:

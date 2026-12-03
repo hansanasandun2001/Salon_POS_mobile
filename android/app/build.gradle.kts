@@ -17,7 +17,8 @@ plugins {
 android {
     namespace = "lk.salora.pos"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    // Pinned = Flutter 3.47.5 default. CI caches exactly this NDK (.github/workflows/ci.yml).
+    ndkVersion = "28.2.13676358"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
