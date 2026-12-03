@@ -25,56 +25,59 @@ class BarChartView extends StatelessWidget {
   Widget build(BuildContext context) {
     final maxY = values.fold<double>(1, (m, v) => v > m ? v : m);
     final step = (values.length / 5).ceil().clamp(1, 1000);
-    return SizedBox(
-      height: height,
-      child: BarChart(
-        BarChartData(
-          maxY: maxY * 1.2,
-          gridData: const FlGridData(show: false),
-          borderData: FlBorderData(show: false),
-          barTouchData: BarTouchData(enabled: false),
-          titlesData: FlTitlesData(
-            topTitles: const AxisTitles(),
-            rightTitles: const AxisTitles(),
-            leftTitles: const AxisTitles(),
-            bottomTitles: AxisTitles(
-              sideTitles: SideTitles(
-                showTitles: true,
-                reservedSize: 24,
-                getTitlesWidget: (value, meta) {
-                  final i = value.toInt();
-                  if (i < 0 || i >= labels.length || i % step != 0) {
-                    return const SizedBox.shrink();
-                  }
-                  return Padding(
-                    padding: const EdgeInsets.only(top: AppSpacing.xs),
-                    child: Text(
-                      labels[i],
-                      style: AppTextStyles.label.copyWith(
-                        color: AppColors.inkMuted,
+    // Own layer: scrolling the Dashboard moves the chart, never repaints it.
+    return RepaintBoundary(
+      child: SizedBox(
+        height: height,
+        child: BarChart(
+          BarChartData(
+            maxY: maxY * 1.2,
+            gridData: const FlGridData(show: false),
+            borderData: FlBorderData(show: false),
+            barTouchData: BarTouchData(enabled: false),
+            titlesData: FlTitlesData(
+              topTitles: const AxisTitles(),
+              rightTitles: const AxisTitles(),
+              leftTitles: const AxisTitles(),
+              bottomTitles: AxisTitles(
+                sideTitles: SideTitles(
+                  showTitles: true,
+                  reservedSize: 24,
+                  getTitlesWidget: (value, meta) {
+                    final i = value.toInt();
+                    if (i < 0 || i >= labels.length || i % step != 0) {
+                      return const SizedBox.shrink();
+                    }
+                    return Padding(
+                      padding: const EdgeInsets.only(top: AppSpacing.xs),
+                      child: Text(
+                        labels[i],
+                        style: AppTextStyles.label.copyWith(
+                          color: AppColors.inkMuted,
+                        ),
                       ),
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
             ),
-          ),
-          barGroups: [
-            for (var i = 0; i < values.length; i++)
-              BarChartGroupData(
-                x: i,
-                barRods: [
-                  BarChartRodData(
-                    toY: values[i],
-                    color: color,
-                    width: values.length > 14 ? 6 : 14,
-                    borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(4),
+            barGroups: [
+              for (var i = 0; i < values.length; i++)
+                BarChartGroupData(
+                  x: i,
+                  barRods: [
+                    BarChartRodData(
+                      toY: values[i],
+                      color: color,
+                      width: values.length > 14 ? 6 : 14,
+                      borderRadius: const BorderRadius.vertical(
+                        top: Radius.circular(4),
+                      ),
                     ),
-                  ),
-                ],
-              ),
-          ],
+                  ],
+                ),
+            ],
+          ),
         ),
       ),
     );
