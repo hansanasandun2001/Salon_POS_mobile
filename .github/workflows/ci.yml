@@ -51,7 +51,7 @@ jobs:
       - name: Tests with coverage
         run: flutter test --coverage
 
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: coverage-lcov
           path: coverage/lcov.info
@@ -66,7 +66,7 @@ jobs:
           build() { flutter build apk --release --obfuscate --split-debug-info=build/debug-info; }
           build || { echo "::warning::release build failed, retrying once"; sleep 20; build; }
 
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: app-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
