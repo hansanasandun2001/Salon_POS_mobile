@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
+import '../theme/app_theme.dart';
 import '../theme/app_text_styles.dart';
 
 /// One tab of [AppNavBar].
@@ -35,28 +36,33 @@ class AppNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: const BoxDecoration(color: AppColors.plum),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 64,
-          child: Row(
-            children: [
-              for (var i = 0; i < items.length; i++)
-                Expanded(
-                  child: _Tab(
-                    item: items[i],
-                    selected: i == selectedIndex,
-                    onTap: () {
-                      if (i != selectedIndex) {
-                        HapticFeedback.selectionClick();
-                        onSelected(i);
-                      }
-                    },
+    // The plum fills the system gesture area too (edge-to-edge); light
+    // system icons on it.
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: AppTheme.onDarkHeader,
+      child: DecoratedBox(
+        decoration: const BoxDecoration(color: AppColors.plum),
+        child: SafeArea(
+          top: false,
+          child: SizedBox(
+            height: 64,
+            child: Row(
+              children: [
+                for (var i = 0; i < items.length; i++)
+                  Expanded(
+                    child: _Tab(
+                      item: items[i],
+                      selected: i == selectedIndex,
+                      onTap: () {
+                        if (i != selectedIndex) {
+                          HapticFeedback.selectionClick();
+                          onSelected(i);
+                        }
+                      },
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
