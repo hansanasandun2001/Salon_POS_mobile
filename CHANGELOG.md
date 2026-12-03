@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.1.0+4 (2026-12-03) - release 1.1.0 final
+
+Fixes from the owner's phone
+- Never letterboxed on tall (20:9) phones: resizeable activity, max aspect 2.4, drawing into the camera cutout; language / theme changes only redraw (no restart). Phone-side "full screen apps" settings are in `docs/PHONE_CHECKLIST.md`.
+- Bottom nav: short labels per language (Tamil முகப்பு · முன்பதிவு · POS · பொருட்கள் · மேலும்) that never touch, tested at 360 dp and font 1.3.
+- Lists with an "+ Add" button: the last card scrolls fully above the button.
+- Dropdowns use the full field width (no "அனை…").
+- Login: e-mail keyboard with autofill, Next jumps to the password, spaces trimmed.
+- Dashboard chart cards: title and chip share a row only when the title fits (max 2 lines), else the chip goes under it - same in every language.
+- Global search: order / invoice numbers ("ORD-001") no longer match a phone number; phone search starts at 6 digits.
+
+New
+- Appointments: a staff member cannot be double-booked (same day, overlapping time), like the web.
+- Role / permission changes apply after the next app start (no new login needed).
+- Lock screen blocks screenshots and the Recents preview.
+
+Faster
+- Logo file 389 KB → 169 KB and decoded at display size; charts on their own layer.
+- Service / staff / product picker lists kept for 2 minutes (refreshed at once after any change or sale).
+- Notifications and platform notices load 3 s after start, so the Dashboard loads first.
+- Release: arm64 APK for WhatsApp sharing and an AAB for Google Play next to the universal APK.
+
+Safer
+- HTTPS-only network security config (system CAs only); no cloud backup or device transfer of app data.
+- R8 keep rules for every plugin; obfuscated build with symbols zipped outside git; every text field has a length limit.
+- Whole git history scanned: no secrets ever committed.
+
+Project
+- README, CONTRIBUTING, LICENSE (proprietary), `.editorconfig`, docs index, PR / issue templates, CODEOWNERS, Dependabot.
+- CI: format check, coverage artifact, obfuscated release build. Integration smoke test and frame-time test.
+- 48 unused translation keys removed; 0 untranslated si / ta messages.
+
 ## 1.1.0+3 (2026-12-03)
 
 - Dashboard % change vs previous period on every summary card (+18% / -5%, "vs yesterday / last week / last month ..."), from the server or computed on the phone.
