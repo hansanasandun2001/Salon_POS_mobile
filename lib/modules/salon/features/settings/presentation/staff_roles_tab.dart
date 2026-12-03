@@ -106,7 +106,7 @@ class StaffRolesTab extends ConsumerWidget {
                     AppSpacing.screenPadding,
                     AppSpacing.screenPadding,
                     AppSpacing.screenPadding,
-                    96,
+                    AppSizes.fabClearance,
                   ),
                   children: [
                     for (final r in roles)
