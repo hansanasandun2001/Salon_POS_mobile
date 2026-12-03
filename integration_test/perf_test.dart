@@ -6,6 +6,7 @@
 //     --dart-define=QA_EMAIL=... --dart-define=QA_PASSWORD=...
 // Writes build/perf/<screen>.json (frame build / raster times, missed frames).
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:pos/core/widgets/app_nav_bar.dart';
@@ -24,11 +25,21 @@ void main() {
     await app.main();
     await reachLogin(tester);
 
+    // On a device the test keyboard is not registered: set the text through
+    // the fields' controllers (the form reads them on Sign in).
     final fields = find.byType(TextField);
-    await tester.enterText(fields.at(0), _email);
-    await tester.enterText(fields.at(1), _password);
-    await tester.testTextInput.receiveAction(TextInputAction.done);
-    await pumpUntil(tester, find.byType(AppNavBar));
+    tester.widget<TextField>(fields.at(0)).controller!.text = _email;
+    tester.widget<TextField>(fields.at(1)).controller!.text = _password;
+    await tester.pump();
+    final signIn = find.text('Sign in');
+    await tester.ensureVisible(signIn);
+    await tester.tap(signIn);
+    // The live server can take a while on a cold start.
+    await pumpUntil(
+      tester,
+      find.byType(AppNavBar),
+      timeout: const Duration(seconds: 120),
+    );
     final notNow = find.text('Not now');
     await pumpFor(tester, const Duration(seconds: 2));
     if (notNow.evaluate().isNotEmpty) await tester.tap(notNow);
@@ -45,11 +56,20 @@ void main() {
       }
     }
 
+    // Frame timings straight from the engine (watchPerformance needs a VM
+    // service connection from the device, which emulators refuse).
+    final report = <String, dynamic>{};
     Future<void> measure(String key, Future<void> Function() open) async {
       await open();
       // Let the screen load its data from the server first.
       await pumpFor(tester, const Duration(seconds: 12));
-      await binding.watchPerformance(scroll, reportKey: key);
+      final timings = <FrameTiming>[];
+      void collect(List<FrameTiming> t) => timings.addAll(t);
+      SchedulerBinding.instance.addTimingsCallback(collect);
+      await scroll();
+      await pumpFor(tester, const Duration(milliseconds: 500));
+      SchedulerBinding.instance.removeTimingsCallback(collect);
+      report[key] = frameSummary(timings);
     }
 
     Future<void> tab(String label) async {
@@ -66,5 +86,31 @@ void main() {
       await pumpFor(tester, const Duration(seconds: 1));
       await tester.tap(find.text('Customers').last);
     });
+    binding.reportData = report;
   });
+}
+
+/// Build / raster times in ms (avg, p90, p99) and frames over the 16.7 ms
+/// budget of a 60 Hz screen.
+Map<String, num> frameSummary(List<FrameTiming> t) {
+  double ms(Duration d) => d.inMicroseconds / 1000;
+  List<double> sorted(Iterable<double> v) => v.toList()..sort();
+  final build = sorted(t.map((f) => ms(f.buildDuration)));
+  final raster = sorted(t.map((f) => ms(f.rasterDuration)));
+  double pct(List<double> v, double q) =>
+      v.isEmpty ? 0 : v[((v.length - 1) * q).round()];
+  double avg(List<double> v) =>
+      v.isEmpty ? 0 : v.reduce((a, b) => a + b) / v.length;
+  const budget = 1000 / 60;
+  return {
+    'frames': t.length,
+    'build_avg_ms': avg(build),
+    'build_p90_ms': pct(build, .9),
+    'build_p99_ms': pct(build, .99),
+    'raster_avg_ms': avg(raster),
+    'raster_p90_ms': pct(raster, .9),
+    'raster_p99_ms': pct(raster, .99),
+    'missed_build': build.where((v) => v > budget).length,
+    'missed_raster': raster.where((v) => v > budget).length,
+  };
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pos/platform/auth/login_screen.dart';
 
@@ -13,7 +14,15 @@ Future<void> pumpUntil(
     await tester.pump(const Duration(milliseconds: 100));
     if (finder.evaluate().isNotEmpty) return;
   }
-  throw TestFailure('Timed out waiting for $finder');
+  // Say what WAS on screen (error text, dialog ...), to make a failure clear.
+  final texts = find
+      .byType(Text)
+      .evaluate()
+      .map((e) => (e.widget as Text).data)
+      .whereType<String>()
+      .take(30)
+      .join(' | ');
+  throw TestFailure('Timed out waiting for $finder. On screen: $texts');
 }
 
 /// Pumps for a fixed time (lets data load; never waits for "settle",
