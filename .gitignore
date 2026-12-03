@@ -47,12 +47,26 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
+# Debug symbols of obfuscated builds (keep them next to the keystore backup)
+debug-info/
+**/debug-info/
+*.symbols
+
+# Built apps (share from build/ or CI artifacts, never commit)
+*.apk
+*.aab
+
 # Secrets (never commit)
 .env
+*.env
 *.jks
 *.keystore
+*.p12
+*.pem
 key.properties
+android/key.properties
 google-services.json
+GoogleService-Info.plist
 
 # Build config with real URLs (copy env/prod.example.json)
 env/*.json
