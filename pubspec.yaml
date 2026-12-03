@@ -56,6 +56,12 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  # Both ship with the Flutter SDK (no pub.dev download): app smoke test and
+  # the frame-time measurement in integration_test/ (owner OK 2026-12-03).
+  integration_test:
+    sdk: flutter
+  flutter_driver:
+    sdk: flutter
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
