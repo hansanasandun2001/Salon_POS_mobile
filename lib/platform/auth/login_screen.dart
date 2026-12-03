@@ -32,16 +32,25 @@ class LoginScreen extends ConsumerStatefulWidget {
 class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _email = TextEditingController();
   final _password = TextEditingController();
+  final _passwordFocus = FocusNode();
   bool _showErrors = false;
 
   @override
   void dispose() {
     _email.dispose();
     _password.dispose();
+    _passwordFocus.dispose();
     super.dispose();
   }
 
+  /// Spaces are never part of an e-mail (paste / autofill can add them).
+  void _trimEmail() {
+    final trimmed = _email.text.trim();
+    if (trimmed != _email.text) _email.text = trimmed;
+  }
+
   void _submit() {
+    _trimEmail();
     setState(() => _showErrors = true);
     if (_email.text.trim().isEmpty ||
         !Validators.email(_email.text) ||
@@ -102,81 +111,90 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.screenPadding),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const LoginBrandCard(),
-              const SizedBox(height: AppSpacing.xl),
-              Text(l10n.loginWelcome, style: AppTextStyles.display),
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                l10n.loginSubtitle,
-                style: AppTextStyles.bodySmall.copyWith(
-                  color: AppColors.inkMuted,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xl),
-              if (expired) ...[
-                InfoBanner(
-                  message: l10n.sessionExpired,
-                  kind: BannerKind.warning,
-                ),
-                const SizedBox(height: AppSpacing.md),
-              ],
-              AppTextField(
-                label: l10n.loginEmail,
-                controller: _email,
-                keyboardType: TextInputType.emailAddress,
-                textInputAction: TextInputAction.next,
-                enabled: !login.isLoading,
-                errorText:
-                    _requiredError(_email.text, l10n) ??
-                    (_showErrors && !Validators.email(_email.text)
-                        ? l10n.fieldEmailInvalid
-                        : null),
-                onChanged: (_) => setState(() {}),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              AppPasswordField(
-                label: l10n.loginPassword,
-                controller: _password,
-                textInputAction: TextInputAction.done,
-                enabled: !login.isLoading,
-                errorText: _requiredError(_password.text, l10n),
-                onChanged: (_) => setState(() {}),
-                onSubmitted: (_) => _submit(),
-              ),
-              Align(
-                alignment: Alignment.centerRight,
-                child: AppButton(
-                  label: l10n.loginForgot,
-                  variant: AppButtonVariant.text,
-                  onPressed: _forgot,
-                ),
-              ),
-              if (login.hasError) ...[
-                Text(
-                  _errorText(login.error!, l10n),
-                  style: AppTextStyles.label.copyWith(color: AppColors.error),
-                ),
-                const SizedBox(height: AppSpacing.md),
-              ],
-              AppButton(
-                label: l10n.loginButton,
-                isLoading: login.isLoading,
-                onPressed: _submit,
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              AppButton(
-                label: l10n.loginCreateAccount,
-                variant: AppButtonVariant.secondary,
-                onPressed: _register,
-              ),
-              if (Env.devTools) ...[
+          // One autofill group: the phone fills e-mail + password together.
+          child: AutofillGroup(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const LoginBrandCard(),
                 const SizedBox(height: AppSpacing.xl),
-                const LoginDevTools(),
+                Text(l10n.loginWelcome, style: AppTextStyles.display),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  l10n.loginSubtitle,
+                  style: AppTextStyles.bodySmall.copyWith(
+                    color: AppColors.inkMuted,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xl),
+                if (expired) ...[
+                  InfoBanner(
+                    message: l10n.sessionExpired,
+                    kind: BannerKind.warning,
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                ],
+                AppTextField(
+                  label: l10n.loginEmail,
+                  controller: _email,
+                  keyboardType: TextInputType.emailAddress,
+                  autofillHints: const [AutofillHints.email],
+                  textInputAction: TextInputAction.next,
+                  onSubmitted: (_) {
+                    _trimEmail();
+                    _passwordFocus.requestFocus();
+                  },
+                  enabled: !login.isLoading,
+                  errorText:
+                      _requiredError(_email.text, l10n) ??
+                      (_showErrors && !Validators.email(_email.text)
+                          ? l10n.fieldEmailInvalid
+                          : null),
+                  onChanged: (_) => setState(() {}),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                AppPasswordField(
+                  label: l10n.loginPassword,
+                  controller: _password,
+                  focusNode: _passwordFocus,
+                  textInputAction: TextInputAction.done,
+                  enabled: !login.isLoading,
+                  errorText: _requiredError(_password.text, l10n),
+                  onChanged: (_) => setState(() {}),
+                  onSubmitted: (_) => _submit(),
+                ),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: AppButton(
+                    label: l10n.loginForgot,
+                    variant: AppButtonVariant.text,
+                    onPressed: _forgot,
+                  ),
+                ),
+                if (login.hasError) ...[
+                  Text(
+                    _errorText(login.error!, l10n),
+                    style: AppTextStyles.label.copyWith(color: AppColors.error),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                ],
+                AppButton(
+                  label: l10n.loginButton,
+                  isLoading: login.isLoading,
+                  onPressed: _submit,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                AppButton(
+                  label: l10n.loginCreateAccount,
+                  variant: AppButtonVariant.secondary,
+                  onPressed: _register,
+                ),
+                if (Env.devTools) ...[
+                  const SizedBox(height: AppSpacing.xl),
+                  const LoginDevTools(),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),

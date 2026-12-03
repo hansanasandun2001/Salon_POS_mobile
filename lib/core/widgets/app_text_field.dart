@@ -24,12 +24,14 @@ class AppTextField extends StatelessWidget {
     this.hintText,
     this.maxLength,
     this.onSubmitted,
+    this.focusNode,
   });
 
   final Iterable<String>? autofillHints;
   final String? hintText;
   final int? maxLength;
   final ValueChanged<String>? onSubmitted;
+  final FocusNode? focusNode;
 
   final String label;
   final TextEditingController? controller;
@@ -52,6 +54,7 @@ class AppTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextField(
       controller: controller,
+      focusNode: focusNode,
       keyboardType: keyboardType,
       obscureText: obscureText,
       enabled: enabled,
