@@ -32,12 +32,25 @@ class StatStrip extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: Text(b.value, style: AppTextStyles.section),
         ),
-        Text(
-          b.label,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: AppTextStyles.label.copyWith(color: AppColors.inkMuted),
-        ),
+        // One long word (Tamil "வாடிக்கையாளர்கள்") shrinks on one line instead
+        // of breaking in the middle; several words wrap to 2 lines.
+        if (b.label.trim().contains(' '))
+          Text(
+            b.label,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.label.copyWith(color: AppColors.inkMuted),
+          )
+        else
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              b.label,
+              maxLines: 1,
+              style: AppTextStyles.label.copyWith(color: AppColors.inkMuted),
+            ),
+          ),
       ],
     ),
   );

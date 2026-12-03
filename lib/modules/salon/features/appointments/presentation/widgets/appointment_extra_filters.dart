@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/widgets/fitted_dropdown.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/salon/features/appointments/presentation/appointments_providers.dart';
@@ -27,6 +28,7 @@ class AppointmentExtraFilters extends ConsumerWidget {
     final field = DropdownButtonFormField<ApptSearchField>(
       initialValue: f.field,
       isExpanded: true,
+      selectedItemBuilder: fittedSelected(fieldLabels.values.toList()),
       decoration: InputDecoration(labelText: t.searchBy, isDense: true),
       items: [
         for (final e in fieldLabels.entries)
@@ -48,6 +50,10 @@ class AppointmentExtraFilters extends ConsumerWidget {
                 ? f.staffId
                 : null,
             isExpanded: true,
+            selectedItemBuilder: fittedSelected([
+              t.commonAll,
+              for (final s in staff) s.name,
+            ]),
             decoration: InputDecoration(labelText: t.apptStaff, isDense: true),
             items: [
               DropdownMenuItem(value: null, child: Text(t.commonAll)),

@@ -20,6 +20,8 @@ Future<void> offerBiometricLogin(BuildContext context, WidgetRef ref) async {
   final yes = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
+      // Tamil at font 1.3 on a small phone is taller than the screen.
+      scrollable: true,
       icon: const Icon(Icons.fingerprint_rounded, size: 40),
       title: Text(t.bioOfferTitle),
       content: Text(t.bioOfferMessage),

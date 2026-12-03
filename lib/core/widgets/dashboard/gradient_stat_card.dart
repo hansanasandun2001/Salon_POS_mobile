@@ -133,11 +133,16 @@ class GradientStatCard extends StatelessWidget {
                       color: Colors.black.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(AppRadius.pill),
                     ),
-                    child: Text(
-                      totalCountText!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.label.copyWith(color: Colors.white),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        totalCountText!,
+                        maxLines: 1,
+                        style: AppTextStyles.label.copyWith(
+                          color: Colors.white,
+                        ),
+                      ),
                     ),
                   ),
                 ],
