@@ -1,8 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.1.1+5 (2026-12-03)
 
-- Login: after "too many attempts" (HTTP 429, or the server's lock error after 5 wrong passwords) the app shows "Too many attempts. Try again in 4:09 minutes" (en / si / ta) with a live countdown, and the Sign in button and the keyboard Done key stay disabled until it ends. The wait comes from the server's `Retry-After` header or the text of the error; if neither is there: 5 minutes for a lock, 1 minute for a plain 429.
+- Login lock: a 429 with no time now waits 5 minutes (was 1 minute for a plain 429); tests updated.
+- CI: Android NDK pinned (28.2.13676358), Gradle + NDK cached, the release build retries once. The first PR #5 build had failed while downloading the NDK.
+- Dependencies: go_router 18.1.5, local_auth_android 2.3.1 (the other upgrades were tried and reverted, see docs/DECISIONS.md).
+- Web Orders live test skipped (web store bug), see docs/TEST_REPORT_2026-12-03.md.
+- Login (from PR #5): after "too many attempts" (HTTP 429, or the server's lock error after 5 wrong passwords) the app shows "Too many attempts. Try again in 4:09 minutes" (en / si / ta) with a live countdown, and the Sign in button and the keyboard Done key stay disabled until it ends. The wait comes from the server's `Retry-After` header or the text of the error; if neither is there: 5 minutes (the backend confirmed: lock and rate limit both answer 429 with no `Retry-After`).
 
 ## 1.1.0+4 (2026-12-03) - release 1.1.0 final
 

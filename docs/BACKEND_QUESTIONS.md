@@ -318,7 +318,7 @@ Hi team. Mobile app 1.1.0 (final) is ready. New findings and what is still open:
    role (not the ones at login time).
 ```
 
-### Part 9 - login rate limit (2026-12-03)
+### Part 9 - login rate limit (2026-12-03) - ANSWERED: 429 for both the 5-wrong-password lock and the 20 / min limit, no `Retry-After` header (items 1-2). App waits 5 min. Items 3-4 still open
 ```
 Hi team. The app now handles the login limits (5 wrong passwords = 5 min lock per e-mail + IP,
 20 login requests / min per IP) with a countdown. Please confirm the exact answer so the countdown is exact:
@@ -329,4 +329,18 @@ Hi team. The app now handles the login limits (5 wrong passwords = 5 min lock pe
    429 / lock. Without it the app guesses: 5 min for a lock text, 1 min for a plain 429.
 3. A fake e-mail (not registered) gets 401 forever (7 tries, no lock). Intended? (Good for privacy.)
 4. Does a correct login reset the wrong-password counter? Does the lock also count staff logins?
+```
+
+### Part 10 - release 1.1.1 (2026-12-03)
+```
+Hi team. Short list from mobile app 1.1.1:
+
+1. Login lock: thanks for the answer (429 for the lock and the rate limit, no Retry-After). The app now waits 5 minutes
+   on every login 429. If you can, please add `Retry-After: <seconds>` (or "try again in N minutes" in `detail`) so the
+   countdown is exact (the rate limit is 1 minute, the lock 5 minutes).
+2. Admin account e-mail: please change the e-mail of the admin account (admin@gmail.com) to a real, owned address.
+   The mobile developer does not use or change that account; QA uses its own account.
+3. Web Orders (web store): the public store's "Add to in-store bag" button does nothing, so no ORD order can be
+   created from the store (reported to the web developer). Until then Mark Ready / Cancel / checkout with order_id
+   (Part 7 item 4) stay untested on the live server.
 ```
