@@ -813,5 +813,20 @@
   "searchMinChars": "Type at least 2 characters to search.",
   "searchNoResults": "No results for \"{query}\".",
   "dashLowStockTitle": "Low stock alert",
-  "dashLowStockBody": "{low} low · {out} out of stock. Tap to restock."
+  "dashLowStockBody": "{low} low · {out} out of stock. Tap to restock.",
+  "apptConflict": "{staff} already has a booking at {time} ({number}). Choose another time or staff member.",
+  "@apptConflict": {
+    "description": "Booking form: same staff, overlapping time (web rule).",
+    "placeholders": {
+      "staff": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  }
 }

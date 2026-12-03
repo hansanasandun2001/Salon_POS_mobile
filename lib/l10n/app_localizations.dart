@@ -4323,6 +4323,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{low} low · {out} out of stock. Tap to restock.'**
   String dashLowStockBody(Object low, Object out);
+
+  /// Booking form: same staff, overlapping time (web rule).
+  ///
+  /// In en, this message translates to:
+  /// **'{staff} already has a booking at {time} ({number}). Choose another time or staff member.'**
+  String apptConflict(String staff, String time, String number);
 }
 
 class _AppLocalizationsDelegate

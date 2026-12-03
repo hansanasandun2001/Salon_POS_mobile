@@ -2304,4 +2304,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String dashLowStockBody(Object low, Object out) {
     return '$low low · $out out of stock. Tap to restock.';
   }
+
+  @override
+  String apptConflict(String staff, String time, String number) {
+    return '$staff already has a booking at $time ($number). Choose another time or staff member.';
+  }
 }

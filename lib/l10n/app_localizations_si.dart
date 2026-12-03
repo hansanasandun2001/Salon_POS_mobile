@@ -2290,4 +2290,9 @@ class AppLocalizationsSi extends AppLocalizations {
   String dashLowStockBody(Object low, Object out) {
     return 'අඩු $low · අවසන් $out. නැවත පිරවීමට තට්ටු කරන්න.';
   }
+
+  @override
+  String apptConflict(String staff, String time, String number) {
+    return '$staff ට $time ට දැනටමත් වෙන්කිරීමක් ඇත ($number). වෙනත් වේලාවක් හෝ සේවකයෙක් තෝරන්න.';
+  }
 }

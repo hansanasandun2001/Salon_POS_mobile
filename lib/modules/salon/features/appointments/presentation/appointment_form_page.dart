@@ -12,6 +12,7 @@ import 'package:pos/core/widgets/lists/app_form_page.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/salon/features/appointments/domain/appointment.dart';
+import 'package:pos/modules/salon/features/appointments/domain/booking_conflict.dart';
 import 'package:pos/modules/salon/features/appointments/presentation/appointment_status_ui.dart';
 import 'package:pos/modules/salon/features/appointments/presentation/appointments_providers.dart';
 import 'package:pos/modules/salon/shared/catalog_providers.dart';
@@ -110,10 +111,47 @@ class _AppointmentFormPageState extends ConsumerState<AppointmentFormPage> {
     });
   }
 
+  /// Same staff, same day, overlapping time (web rule). Only checked when a
+  /// staff member is chosen. If the day's list cannot be loaded the booking
+  /// is still sent (the server decides).
+  Future<Appointment?> _conflict() async {
+    final staffId = _staffId;
+    if (staffId == null) return null;
+    final date = DateFormat('yyyy-MM-dd').format(_date);
+    try {
+      final page = await ref
+          .read(appointmentsRepositoryProvider)
+          .list(page: 1, pageSize: 100, date: date, staffId: staffId);
+      return findBookingConflict(
+        sameDay: page.items.where((a) => a.staffId == staffId).toList(),
+        date: date,
+        startTime: _hms(_time),
+        durationMinutes: _minutes,
+        excludeId: widget.appointment?.id,
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> _save() async {
     setState(() => _showErrors = true);
     if (!_valid) return;
     setState(() => _saving = true);
+    final clash = await _conflict();
+    if (!mounted) return;
+    if (clash != null) {
+      setState(() => _saving = false);
+      AppSnack.info(
+        context,
+        AppLocalizations.of(context).apptConflict(
+          clash.staffName.isEmpty ? '-' : clash.staffName,
+          formatApiTime(clash.startTime),
+          clash.number,
+        ),
+      );
+      return;
+    }
     final input = AppointmentInput(
       customerName: _name.text.trim(),
       customerPhone: Phone.formatCleanPhone(_phone.text),

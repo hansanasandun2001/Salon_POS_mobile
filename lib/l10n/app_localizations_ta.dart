@@ -2309,4 +2309,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String dashLowStockBody(Object low, Object out) {
     return 'குறைவு $low · இருப்பு இல்லை $out. நிரப்பத் தட்டவும்.';
   }
+
+  @override
+  String apptConflict(String staff, String time, String number) {
+    return '$staff க்கு $time மணிக்கு ஏற்கனவே முன்பதிவு உள்ளது ($number). வேறு நேரம் அல்லது ஊழியரைத் தேர்ந்தெடுக்கவும்.';
+  }
 }
