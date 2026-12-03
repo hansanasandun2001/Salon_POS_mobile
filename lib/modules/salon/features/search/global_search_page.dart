@@ -9,7 +9,14 @@ import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/core/utils/money.dart';
 import 'package:pos/core/widgets/list_row_card.dart';
+import 'package:pos/core/widgets/lists/app_snack.dart';
+import 'package:pos/core/widgets/slow_server_hint.dart';
 import 'package:pos/l10n/app_localizations.dart';
+import 'package:pos/modules/salon/features/appointments/domain/appointment.dart';
+import 'package:pos/modules/salon/features/customers/domain/customer.dart';
+import 'package:pos/modules/salon/features/orders/domain/web_order.dart';
+import 'package:pos/modules/salon/features/products/domain/product.dart';
+import 'package:pos/modules/salon/features/services/domain/service_item.dart';
 import 'package:pos/modules/salon/features/packages/plan_access.dart';
 import 'package:pos/modules/salon/features/search/search_providers.dart';
 import 'package:pos/modules/salon/salon_module.dart';
@@ -137,114 +144,118 @@ class _GlobalSearchPageState extends ConsumerState<GlobalSearchPage> {
     );
   }
 
+  /// Every allowed group loads on its own and appears as soon as it is
+  /// ready; a thin bar + "server is slow" hint while any is still loading.
   Widget _results(AppLocalizations t) {
-    final async = ref.watch(globalSearchProvider(_q));
-    return async.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => Center(child: Text(t.errorGeneric)),
-      data: (r) {
-        if (r.isEmpty) {
-          return Padding(
+    final groups = SearchGroup.values
+        .where((g) => ref.watch(searchGroupAllowedProvider(g)))
+        .toList();
+    final values = {
+      for (final g in groups) g: ref.watch(searchGroupProvider((g, _q))),
+    };
+    final loading = values.values.any((v) => v.isLoading);
+    final nothing = values.values.every((v) => (v.value ?? const []).isEmpty);
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.screenPadding),
+      children: [
+        if (loading) const LinearProgressIndicator(),
+        SlowServerHint(waiting: loading, message: t.serverSlowWait),
+        for (final g in groups) ..._group(t, g, values[g]!),
+        if (!loading && nothing)
+          Padding(
             padding: const EdgeInsets.all(AppSpacing.xl),
             child: Text(
               t.searchNoResults(_q),
               textAlign: TextAlign.center,
               style: AppTextStyles.body.copyWith(color: AppColors.inkMuted),
             ),
-          );
-        }
-        Widget row(
-          String title,
-          String subtitle,
-          String trailing,
-          VoidCallback onTap,
-        ) => Padding(
+          ),
+      ],
+    );
+  }
+
+  List<Widget> _group(
+    AppLocalizations t,
+    SearchGroup g,
+    AsyncValue<List<Object>> v,
+  ) {
+    final label = switch (g) {
+      SearchGroup.appointments => t.navAppointments,
+      SearchGroup.customers => t.navCustomers,
+      SearchGroup.orders => t.navWebOrders,
+      SearchGroup.products => t.navProducts,
+      SearchGroup.services => t.navServices,
+    };
+    Widget header() => Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.md, bottom: AppSpacing.sm),
+      child: Text(label, style: AppTextStyles.section),
+    );
+    // A failed group says so; the others still show.
+    if (v.hasError && !v.hasValue) {
+      return [
+        header(),
+        Text(
+          errorText(context, v.error!),
+          style: AppTextStyles.bodySmall.copyWith(color: AppColors.inkMuted),
+        ),
+      ];
+    }
+    final items = v.value ?? const <Object>[];
+    if (items.isEmpty) return const [];
+    return [header(), for (final item in items) _row(t, item)];
+  }
+
+  Widget _row(AppLocalizations t, Object item) {
+    Widget row(String title, String sub, String trailing, VoidCallback tap) =>
+        Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.sm),
           child: ListRowCard(
             title: title,
-            subtitle: subtitle,
+            subtitle: sub,
             trailing: trailing.isEmpty ? null : Text(trailing),
-            onTap: onTap,
+            onTap: tap,
           ),
         );
-        List<Widget> group(String label, List<Widget> rows) => rows.isEmpty
-            ? const []
-            : [
-                Padding(
-                  padding: const EdgeInsets.only(
-                    top: AppSpacing.md,
-                    bottom: AppSpacing.sm,
-                  ),
-                  child: Text(label, style: AppTextStyles.section),
-                ),
-                ...rows,
-              ];
-        return ListView(
-          padding: const EdgeInsets.all(AppSpacing.screenPadding),
-          children: [
-            ...group(t.navAppointments, [
-              for (final a in r.appointments ?? const [])
-                row(
-                  '${a.number} · ${a.customerName}',
-                  [
-                    a.date,
-                    a.customerPhone,
-                  ].where((e) => e.isNotEmpty).join(' · '),
-                  a.total > 0 ? Money.format(a.total) : '',
-                  () => _open(SalonModule.appointmentsPath, {
-                    'q': a.number.isNotEmpty ? a.number : a.customerName,
-                    'viewId': a.id,
-                  }),
-                ),
-            ]),
-            ...group(t.navCustomers, [
-              for (final c in r.customers ?? const [])
-                row(
-                  c.name,
-                  [
-                    c.phone,
-                    if (c.otherNames.isNotEmpty)
-                      t.customerAlso(c.otherNames.join(', ')),
-                  ].where((e) => e.isNotEmpty).join(' · '),
-                  '',
-                  () => _open(SalonModule.customersPath, {
-                    'q': c.phone.isNotEmpty ? c.phone : c.name,
-                  }),
-                ),
-            ]),
-            ...group(t.navWebOrders, [
-              for (final o in r.orders ?? const [])
-                row(
-                  '#${o.number} · ${o.customerName}',
-                  o.customerPhone,
-                  Money.format(o.total),
-                  () => _open(SalonModule.ordersPath, {
-                    'q': o.number,
-                    'viewId': o.id,
-                  }),
-                ),
-            ]),
-            ...group(t.navProducts, [
-              for (final p in r.products ?? const [])
-                row(
-                  p.name,
-                  p.sku,
-                  Money.format(p.sellingPrice),
-                  () => _open(SalonModule.productsPath, {'q': p.name}),
-                ),
-            ]),
-            ...group(t.navServices, [
-              for (final s in r.services ?? const [])
-                row(
-                  s.name,
-                  s.category,
-                  Money.format(s.price),
-                  () => _open(SalonModule.servicesPath, {'q': s.name}),
-                ),
-            ]),
-          ],
-        );
-      },
-    );
+    return switch (item) {
+      Appointment a => row(
+        '${a.number} · ${a.customerName}',
+        [a.date, a.customerPhone].where((e) => e.isNotEmpty).join(' · '),
+        a.total > 0 ? Money.format(a.total) : '',
+        () => _open(SalonModule.appointmentsPath, {
+          'q': a.number.isNotEmpty ? a.number : a.customerName,
+          'viewId': a.id,
+        }),
+      ),
+      Customer c => row(
+        c.name,
+        [
+          c.phone,
+          if (c.otherNames.isNotEmpty) t.customerAlso(c.otherNames.join(', ')),
+        ].where((e) => e.isNotEmpty).join(' · '),
+        '',
+        () => _open(SalonModule.customersPath, {
+          'q': c.phone.isNotEmpty ? c.phone : c.name,
+        }),
+      ),
+      WebOrder o => row(
+        '#${o.number} · ${o.customerName}',
+        o.customerPhone,
+        Money.format(o.total),
+        () => _open(SalonModule.ordersPath, {'q': o.number, 'viewId': o.id}),
+      ),
+      Product p => row(
+        p.name,
+        p.sku,
+        Money.format(p.sellingPrice),
+        () => _open(SalonModule.productsPath, {'q': p.name}),
+      ),
+      ServiceItem s => row(
+        s.name,
+        s.category,
+        Money.format(s.price),
+        () => _open(SalonModule.servicesPath, {'q': s.name}),
+      ),
+      _ => const SizedBox.shrink(),
+    };
   }
 }

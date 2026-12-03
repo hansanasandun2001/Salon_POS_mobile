@@ -1231,6 +1231,10 @@ class AppLocalizationsTa extends AppLocalizations {
       'வெளியேற மீண்டும் பின் பொத்தானை அழுத்தவும்';
 
   @override
+  String get serverSlowWait =>
+      'சேவையகம் மெதுவாக உள்ளது, தயவுசெய்து காத்திருக்கவும்…';
+
+  @override
   String get sharedWebStoreLink => 'பொது கடை இணைப்பு';
 
   @override

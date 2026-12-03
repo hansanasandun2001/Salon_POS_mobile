@@ -1231,6 +1231,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pressBackAgainToExit => 'Press back again to exit';
 
   @override
+  String get serverSlowWait => 'Server is slow, please wait…';
+
+  @override
   String get sharedWebStoreLink => 'Public store link';
 
   @override

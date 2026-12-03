@@ -1218,6 +1218,9 @@ class AppLocalizationsSi extends AppLocalizations {
   String get pressBackAgainToExit => 'ඉවත් වීමට නැවත back ඔබන්න';
 
   @override
+  String get serverSlowWait => 'Server එක මන්දගාමීයි, කරුණාකර රැඳී සිටින්න…';
+
+  @override
   String get sharedWebStoreLink => 'පොදු වෙළඳසැල් සබැඳිය';
 
   @override

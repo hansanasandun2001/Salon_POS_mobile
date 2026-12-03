@@ -383,6 +383,7 @@
   "sharedWebDraft": "පල කර නැත",
   "sharedWebLinkCopied": "සබැඳිය පිටපත් කළා",
   "pressBackAgainToExit": "ඉවත් වීමට නැවත back ඔබන්න",
+  "serverSlowWait": "Server එක මන්දගාමීයි, කරුණාකර රැඳී සිටින්න…",
   "sharedWebStoreLink": "පොදු වෙළඳසැල් සබැඳිය",
   "sharedWebCopyLink": "සබැඳිය පිටපත් කරන්න",
   "sharedWebLinkDraftHint": "පිටුව publish කළාට පසු මෙම සබැඳිය ක්‍රියා කරයි.",

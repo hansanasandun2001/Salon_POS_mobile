@@ -2398,6 +2398,12 @@ abstract class AppLocalizations {
   /// **'Press back again to exit'**
   String get pressBackAgainToExit;
 
+  /// No description provided for @serverSlowWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Server is slow, please wait…'**
+  String get serverSlowWait;
+
   /// No description provided for @sharedWebStoreLink.
   ///
   /// In en, this message translates to:

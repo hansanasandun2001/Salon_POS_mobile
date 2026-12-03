@@ -7,6 +7,7 @@ import 'package:pos/core/network/api_exception.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/widgets/app_header_bar.dart';
 import 'package:pos/core/widgets/info_banner.dart';
+import 'package:pos/core/widgets/slow_server_hint.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
 import 'package:pos/core/widgets/lists/confirm_dialog.dart';
 import 'package:pos/l10n/app_localizations.dart';
@@ -240,6 +241,8 @@ class _RegisterFlowPageState extends ConsumerState<RegisterFlowPage> {
                 const SizedBox(height: AppSpacing.md),
               ],
               _body(),
+              // OTP e-mails take 16-40 s on the live server.
+              SlowServerHint(waiting: _busy, message: t.serverSlowWait),
             ],
           ),
         ),

@@ -289,4 +289,8 @@ Hi team. Mobile app v1.1.0 was tested against the live server. Results:
    When the previous period is 0 you return 100 (e.g. from=to=2026-11-29 -> revenue_change_pct 100 while
    28 Nov had no revenue). The app cannot tell "+100%" from "new". Please send null (or a flag) in that case.
    period=this_year and period=yesterday return 422; the app uses from/to for those.
+9. Speed: on 2 Dec, OTP calls took 16-40 s and the header search (5 list calls) ~25 s. On 3 Dec (warm server)
+   the same list calls took 0.2 s each, login 2-11 s, dashboard summary 3-6 s. So it looks like a cold start
+   (Azure App Service sleeping?). Can "Always On" be enabled, and can the OTP e-mail be sent in the background?
+   The app now shows "Server is slow, please wait..." after 8 s and loads each search group on its own.
 ```
