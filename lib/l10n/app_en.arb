@@ -20,7 +20,6 @@
   },
   "errorGeneric": "Something went wrong. Please try again.",
   "errorNetwork": "No internet connection.",
-  "emptyList": "Nothing here yet",
   "noAccessTitle": "No access",
   "noAccessMessage": "You do not have permission to open this page. Ask the owner.",
   "posSalon": "Salon",
@@ -33,7 +32,6 @@
   "navCheckout": "POS Terminal",
   "navCustomers": "Customers",
   "navMore": "More",
-  "loginTitle": "Sign in",
   "logout": "Logout",
   "profileName": "Name",
   "profileBusiness": "Business",
@@ -47,8 +45,6 @@
   "loginFailed": "Could not sign in. Please try again.",
   "loginWelcome": "Welcome back",
   "loginSubtitle": "Sign in to your salon workspace.",
-  "loginShow": "Show",
-  "loginHide": "Hide",
   "loginForgot": "Forgot password?",
   "loginCreateAccount": "Create a salon account",
   "loginServerError": "Server problem. Please try again later.",
@@ -59,19 +55,13 @@
   "dashThisWeek": "This Week",
   "dashThisMonth": "This Month",
   "dashRevenue": "Revenues",
-  "dashRevenueCaption": "From completed sales",
-  "dashPayments": "Payments received",
   "dashAppointments": "Appointments",
-  "dashCancelled": "Cancelled",
-  "dashBookingRate": "Booking rate",
   "dashCustomers": "Customers",
   "dashSoldProducts": "Sold Products",
   "dashOrdersChart": "Orders Based on Services",
   "dashTopServices": "Top Services",
   "dashTopProducts": "Top Products",
   "dashPaymentTypes": "Payment Types",
-  "dashEmptyTitle": "No activity yet",
-  "dashEmptyMessage": "Sales and bookings for this period will show here.",
   "dashNoAccessTitle": "Nothing to show",
   "dashNoAccessMessage": "Your account cannot see dashboard numbers. Ask the owner.",
   "dashProductOrdersChart": "Orders Based on Products",
@@ -119,7 +109,6 @@
       }
     }
   },
-  "dashRingRate": "Appointment rate",
   "dashAppointmentRateValue": "Appointment rate: {pct}%",
   "@dashAppointmentRateValue": {
     "placeholders": {
@@ -138,7 +127,6 @@
   "commonAdd": "Add",
   "commonEdit": "Edit",
   "commonDelete": "Delete",
-  "commonClose": "Close",
   "commonSaved": "Saved",
   "commonDeleted": "Deleted",
   "commonActive": "Active",
@@ -151,8 +139,6 @@
   "commonDate": "Date",
   "commonTime": "Time",
   "commonAmount": "Amount",
-  "commonTotal": "Total",
-  "commonStatus": "Status",
   "commonCategory": "Category",
   "commonDescription": "Description",
   "commonRequired": "This field is required",
@@ -162,13 +148,8 @@
   "commonNoResultsMessage": "Try a different search or filter.",
   "commonLoadMoreFailed": "Could not load more. Tap to retry.",
   "errorForbidden": "You do not have permission for this.",
-  "errorSaveFailed": "Could not save. Please try again.",
-  "needsInternet": "You need internet for this.",
-  "notAvailableTitle": "Not available yet",
-  "notAvailableMessage": "The server does not support this yet. The backend team has been told.",
   "confirmDeleteTitle": "Delete this item?",
   "confirmDeleteMessage": "This cannot be undone.",
-  "commonYes": "Yes",
   "commonOptional": "Optional",
   "customerAdd": "Add customer",
   "customerEdit": "Edit customer",
@@ -208,8 +189,6 @@
   },
   "serviceStatTotal": "Total services",
   "serviceStatCategories": "Categories",
-  "serviceStatActive": "Active",
-  "serviceStatInactive": "Inactive",
   "categoryNone": "No category",
   "staffAdd": "Add staff",
   "staffEdit": "Edit staff",
@@ -256,8 +235,6 @@
       }
     }
   },
-  "productMovements": "Stock history",
-  "productNoMovements": "No stock changes yet",
   "navTransactions": "Transactions",
   "ledgerSearch": "Search",
   "ledgerDateRange": "Date range",
@@ -319,20 +296,12 @@
   "apptAnyDay": "All days",
   "apptPickDay": "Pick a day",
   "apptListLoadFailed": "Could not load the list of services or staff.",
-  "apptCannotEdit": "Completed or paid appointments cannot be edited.",
-  "apptInvoice": "Invoice",
-  "coAddService": "Add service",
-  "coAddProduct": "Add product",
-  "coItems": "Items",
-  "coEmptyCart": "Add at least one service or product.",
   "coIncludeAppt": "Include the appointment services",
   "coSubtotal": "Subtotal",
   "coDiscount": "Discount (Rs.)",
   "coDiscountTooBig": "Discount cannot be more than the subtotal.",
   "coGrandTotal": "Grand Total",
-  "coPayment": "Payment",
   "coPaidAmount": "Amount paid",
-  "coFullAmount": "Full amount",
   "coBalance": "Balance due",
   "coChange": "Change to return",
   "coComplete": "Complete Checkout",
@@ -347,7 +316,6 @@
       }
     }
   },
-  "coCustomerOptional": "Client name (optional)",
   "coReceipt": "Receipt",
   "coInvoiceNumber": "Invoice",
   "coPaidStatus": "Paid",
@@ -358,7 +326,6 @@
   "coNewSale": "New sale",
   "coDone": "Done",
   "coPickEmpty": "Nothing to pick.",
-  "coPickFailed": "Could not load the list.",
   "profileEmail": "Email",
   "profileRole": "Role",
   "profileBusinesses": "My businesses",
@@ -379,14 +346,6 @@
   "notifNone": "No notifications",
   "notifNoneMessage": "You are all caught up.",
   "notifMarkAll": "Mark all as read",
-  "notifUnread": "{n} unread",
-  "@notifUnread": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
   "packagesTitle": "Packages",
   "packagesCurrent": "Your plan",
   "packagesMonthly": "Monthly",
@@ -397,17 +356,6 @@
   "packagesRequest": "Request upgrade",
   "packagesRequestSent": "Request sent. We will contact you.",
   "packagesNone": "No plans available",
-  "packagesLimits": "Up to {staff} staff · {services} services",
-  "@packagesLimits": {
-    "placeholders": {
-      "staff": {
-        "type": "String"
-      },
-      "services": {
-        "type": "String"
-      }
-    }
-  },
   "packagesNotes": "Note for us (optional)",
   "settingsGeneral": "General Settings",
   "settingsGeneralSub": "Salon profile, operating hours, currency, tax rates, and regional format.",
@@ -415,14 +363,12 @@
   "settingsCategoriesSub": "Manage product categories and salon service categories, classifications, and active states.",
   "settingsReferrals": "Referrals & Rewards",
   "settingsReferralsSub": "Share your referral code, invite fellow salons, and earn free monthly subscriptions.",
-  "settingsLanguageSub": "App language on this phone.",
   "settingsSalonName": "Salon Business Name",
   "settingsAddress": "Physical Address / Branch",
   "settingsTaxRate": "Default Service Tax (%)",
   "settingsTaxNote": "Saved, but POS Terminal does not add tax yet (same as the web).",
   "settingsOpening": "Standard Opening Time",
   "settingsClosing": "Standard Closing Time",
-  "settingsNotAllowed": "Only the owner can open Settings.",
   "categoriesService": "Service categories",
   "categoriesProduct": "Product categories",
   "categoriesExpense": "Expense categories",
@@ -431,12 +377,6 @@
   "categoryLabel": "Category name",
   "categoryNoneYet": "No categories yet",
   "referralCode": "Your referral code",
-  "referralShare": "Share link",
-  "referralTotal": "Referrals",
-  "referralSuccessful": "Successful",
-  "referralFreeMonths": "Free months earned",
-  "referralRecent": "Recent referrals",
-  "coPickAppt": "Select an appointment (optional)",
   "coPickApptTitle": "Open appointments",
   "coNoOpenAppts": "No appointments waiting for checkout.",
   "coClearAppt": "Remove appointment",
@@ -497,7 +437,6 @@
   "sharedWebDescription": "Description",
   "coTabProducts": "Retail Products",
   "coTabServices": "Extra Services",
-  "coSearchCatalog": "Search by name",
   "packagesSwitch": "Switch to this plan",
   "bioOfferTitle": "Enable biometric login?",
   "bioOfferMessage": "Open the app with your fingerprint or face next time. Your password is never saved on this phone.",
@@ -513,8 +452,6 @@
   "unlockButton": "Unlock",
   "unlockUsePassword": "Use password instead",
   "coSharePdf": "Share PDF",
-  "coWalkIn": "Walk-in",
-  "coFromAppointment": "Appointment",
   "coCategoryAll": "All",
   "coCashFull": "Cash Full",
   "coCardFull": "Card Full",
@@ -673,7 +610,6 @@
   "logoRemoved": "Logo removed",
   "gsLanguageNote": "Also changes the app language on this phone.",
   "settingsAppearance": "Appearance",
-  "settingsAppearanceSub": "Light, dark, or follow the phone.",
   "themeLight": "Light",
   "themeDark": "Dark",
   "themeSystem": "System",
@@ -708,8 +644,23 @@
   "loginTooMany": "Too many login attempts. Please wait a moment and try again.",
   "sessionExpired": "Your session has expired. Please sign in again.",
   "bioNotSetUp": "No fingerprint or face is set up on this phone. Add one in the phone's Settings to use biometric login.",
-  "navApptShort": "Appt",
+  "navDashboardShort": "Dashboard",
+  "@navDashboardShort": {
+    "description": "Bottom nav label. Keep it ONE short word (fits 1/5 of a 360 dp phone)."
+  },
+  "navAppointmentsShort": "Appt",
+  "@navAppointmentsShort": {
+    "description": "Bottom nav label, one short word."
+  },
   "navPosShort": "POS",
+  "navProductsShort": "Products",
+  "@navProductsShort": {
+    "description": "Bottom nav label, one short word."
+  },
+  "navMoreShort": "More",
+  "@navMoreShort": {
+    "description": "Bottom nav label, one short word."
+  },
   "resetTitle": "Reset password",
   "resetStep": "Step {n} of 3",
   "resetEmailHint": "Enter your account e-mail. We will send a 6-digit code.",
@@ -721,7 +672,6 @@
   "resetResent": "A new code was sent.",
   "resetNewPassword": "New password",
   "resetConfirmPassword": "Confirm new password",
-  "resetPasswordShort": "Use at least 6 characters.",
   "resetPasswordMismatch": "The passwords do not match.",
   "resetContinue": "Continue",
   "resetSave": "Save new password",
@@ -863,5 +813,20 @@
   "searchMinChars": "Type at least 2 characters to search.",
   "searchNoResults": "No results for \"{query}\".",
   "dashLowStockTitle": "Low stock alert",
-  "dashLowStockBody": "{low} low · {out} out of stock. Tap to restock."
+  "dashLowStockBody": "{low} low · {out} out of stock. Tap to restock.",
+  "apptConflict": "{staff} already has a booking at {time} ({number}). Choose another time or staff member.",
+  "@apptConflict": {
+    "description": "Booking form: same staff, overlapping time (web rule).",
+    "placeholders": {
+      "staff": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -38,4 +38,8 @@ class AppSizes {
   static const double bottomNavHeight = 64;
   static const double icon = 24;
   static const double iconInRow = 20;
+
+  /// Bottom padding of a list under a floating "Add" button: FAB height 56
+  /// + FAB margin 16 + 16 gap, so the last item scrolls fully above it.
+  static const double fabClearance = 56 + 16 + 16;
 }

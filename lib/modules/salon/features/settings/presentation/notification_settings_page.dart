@@ -139,6 +139,7 @@ class _FormState extends ConsumerState<_Form> {
           (v) => setState(() => _p = _p.copyWith(reminderSms: v)),
         ),
         DropdownButtonFormField<int>(
+          isExpanded: true,
           initialValue:
               NotificationPrefs.reminderChoices.contains(_p.reminderHours)
               ? _p.reminderHours

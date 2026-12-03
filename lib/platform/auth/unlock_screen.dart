@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/auth/app_lock.dart';
 import 'package:pos/core/auth/biometric_service.dart';
 import 'package:pos/core/auth/session_provider.dart';
+import 'package:pos/core/platform/secure_screen.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
@@ -26,8 +27,16 @@ class _UnlockScreenState extends ConsumerState<UnlockScreen> {
   @override
   void initState() {
     super.initState();
+    // No screenshots / Recents preview of the locked app.
+    SecureScreen.set(true);
     // Ask straight away, like every banking app.
     WidgetsBinding.instance.addPostFrameCallback((_) => _unlock());
+  }
+
+  @override
+  void dispose() {
+    SecureScreen.set(false);
+    super.dispose();
   }
 
   Future<void> _unlock() async {

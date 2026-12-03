@@ -60,7 +60,13 @@ class _AppointmentCalendarState extends ConsumerState<AppointmentCalendar> {
     return RefreshIndicator(
       onRefresh: () async => ref.invalidate(monthAppointmentsProvider(_month)),
       child: ListView(
-        padding: const EdgeInsets.all(AppSpacing.screenPadding),
+        // Bottom: room for the "Add" button over the last card.
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.screenPadding,
+          AppSpacing.screenPadding,
+          AppSpacing.screenPadding,
+          AppSizes.fabClearance,
+        ),
         children: [
           if (widget.header != null) ...[
             widget.header!,

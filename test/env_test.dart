@@ -22,10 +22,13 @@ void main() {
     expect(Env.isSafeBaseUrl('', allowHttp: true), isFalse);
   });
 
-  test('Salora web URL defaults to the live web (register / referral links)', () {
-    expect(Env.saloraWebUrl, 'https://sribeessalora.netlify.app');
-    expect(Env.registerUrl, 'https://sribeessalora.netlify.app/register');
-  });
+  test(
+    'Salora web URL defaults to the live web (register / referral links)',
+    () {
+      expect(Env.saloraWebUrl, 'https://sribeessalora.netlify.app');
+      expect(Env.registerUrl, 'https://sribeessalora.netlify.app/register');
+    },
+  );
 
   test('password minimum is 6 (same as the web)', () {
     expect(Validators.password('12345'), isFalse);

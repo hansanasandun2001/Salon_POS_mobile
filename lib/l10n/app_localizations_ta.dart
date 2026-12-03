@@ -57,9 +57,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get errorNetwork => 'இணைய இணைப்பு இல்லை.';
 
   @override
-  String get emptyList => 'இன்னும் எதுவும் இல்லை';
-
-  @override
   String get noAccessTitle => 'அணுகல் இல்லை';
 
   @override
@@ -95,9 +92,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get navMore => 'மேலும்';
-
-  @override
-  String get loginTitle => 'உள்நுழைக';
 
   @override
   String get logout => 'வெளியேறு';
@@ -139,12 +133,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get loginSubtitle => 'உங்கள் சலூன் பணியிடத்தில் உள்நுழையுங்கள்.';
 
   @override
-  String get loginShow => 'காட்டு';
-
-  @override
-  String get loginHide => 'மறை';
-
-  @override
   String get loginForgot => 'கடவுச்சொல் மறந்துவிட்டதா?';
 
   @override
@@ -175,19 +163,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get dashRevenue => 'வருவாய்';
 
   @override
-  String get dashRevenueCaption => 'முடிந்த விற்பனையிலிருந்து';
-
-  @override
-  String get dashPayments => 'பெற்ற கட்டணங்கள்';
-
-  @override
   String get dashAppointments => 'முன்பதிவுகள்';
-
-  @override
-  String get dashCancelled => 'ரத்து செய்யப்பட்டவை';
-
-  @override
-  String get dashBookingRate => 'முன்பதிவு விகிதம்';
 
   @override
   String get dashCustomers => 'வாடிக்கையாளர்கள்';
@@ -206,13 +182,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get dashPaymentTypes => 'கட்டண வகைகள்';
-
-  @override
-  String get dashEmptyTitle => 'இன்னும் செயல்பாடு இல்லை';
-
-  @override
-  String get dashEmptyMessage =>
-      'இந்தக் காலத்தின் விற்பனையும் முன்பதிவுகளும் இங்கே தெரியும்.';
 
   @override
   String get dashNoAccessTitle => 'காட்ட எதுவும் இல்லை';
@@ -313,9 +282,6 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get dashRingRate => 'முன்பதிவு விகிதம்';
-
-  @override
   String dashAppointmentRateValue(int pct) {
     return 'முன்பதிவு விகிதம்: $pct%';
   }
@@ -349,9 +315,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get commonDelete => 'நீக்கு';
-
-  @override
-  String get commonClose => 'மூடு';
 
   @override
   String get commonSaved => 'சேமிக்கப்பட்டது';
@@ -390,12 +353,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get commonAmount => 'தொகை';
 
   @override
-  String get commonTotal => 'மொத்தம்';
-
-  @override
-  String get commonStatus => 'நிலை';
-
-  @override
   String get commonCategory => 'வகை';
 
   @override
@@ -425,26 +382,10 @@ class AppLocalizationsTa extends AppLocalizations {
   String get errorForbidden => 'இதற்கு உங்களுக்கு அனுமதி இல்லை.';
 
   @override
-  String get errorSaveFailed => 'சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.';
-
-  @override
-  String get needsInternet => 'இதற்கு இணையம் தேவை.';
-
-  @override
-  String get notAvailableTitle => 'இன்னும் கிடைக்கவில்லை';
-
-  @override
-  String get notAvailableMessage =>
-      'சேவையகம் இதை இன்னும் ஆதரிக்கவில்லை. Backend குழுவுக்கு தெரிவிக்கப்பட்டுள்ளது.';
-
-  @override
   String get confirmDeleteTitle => 'இதை நீக்கவா?';
 
   @override
   String get confirmDeleteMessage => 'இதை மீட்க முடியாது.';
-
-  @override
-  String get commonYes => 'ஆம்';
 
   @override
   String get commonOptional => 'விருப்பம்';
@@ -546,12 +487,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get serviceStatCategories => 'வகைகள்';
-
-  @override
-  String get serviceStatActive => 'செயலில்';
-
-  @override
-  String get serviceStatInactive => 'செயலற்றவை';
 
   @override
   String get categoryNone => 'வகை இல்லை';
@@ -674,12 +609,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String productStockUnits(String n) {
     return 'இருப்பு $n';
   }
-
-  @override
-  String get productMovements => 'இருப்பு வரலாறு';
-
-  @override
-  String get productNoMovements => 'இன்னும் இருப்பு மாற்றங்கள் இல்லை';
 
   @override
   String get navTransactions => 'பரிவர்த்தனைகள்';
@@ -867,25 +796,6 @@ class AppLocalizationsTa extends AppLocalizations {
       'சேவை அல்லது பணியாளர் பட்டியலை ஏற்ற முடியவில்லை.';
 
   @override
-  String get apptCannotEdit =>
-      'முடிந்த அல்லது பணம் செலுத்திய நியமனங்களைத் திருத்த முடியாது.';
-
-  @override
-  String get apptInvoice => 'விலைப்பட்டியல்';
-
-  @override
-  String get coAddService => 'சேவையைச் சேர்';
-
-  @override
-  String get coAddProduct => 'பொருளைச் சேர்';
-
-  @override
-  String get coItems => 'பொருட்கள்';
-
-  @override
-  String get coEmptyCart => 'குறைந்தது ஒரு சேவை அல்லது பொருளைச் சேர்க்கவும்.';
-
-  @override
   String get coIncludeAppt => 'நியமன சேவைகளைச் சேர்';
 
   @override
@@ -902,13 +812,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get coGrandTotal => 'மொத்தத் தொகை';
 
   @override
-  String get coPayment => 'கட்டணம்';
-
-  @override
   String get coPaidAmount => 'செலுத்திய தொகை';
-
-  @override
-  String get coFullAmount => 'முழுத் தொகை';
 
   @override
   String get coBalance => 'நிலுவைத் தொகை';
@@ -933,9 +837,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String coOnlyUnits(String n) {
     return '$n அலகுகள் மட்டுமே உள்ளன';
   }
-
-  @override
-  String get coCustomerOptional => 'வாடிக்கையாளர் பெயர் (விருப்பம்)';
 
   @override
   String get coReceipt => 'ரசீது';
@@ -966,9 +867,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get coPickEmpty => 'தேர்ந்தெடுக்க எதுவும் இல்லை.';
-
-  @override
-  String get coPickFailed => 'பட்டியலை ஏற்ற முடியவில்லை.';
 
   @override
   String get profileEmail => 'மின்னஞ்சல்';
@@ -1012,11 +910,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get notifMarkAll => 'அனைத்தையும் படித்ததாகக் குறி';
 
   @override
-  String notifUnread(String n) {
-    return '$n படிக்காதவை';
-  }
-
-  @override
   String get packagesTitle => 'தொகுப்புகள்';
 
   @override
@@ -1048,11 +941,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get packagesNone => 'திட்டங்கள் இல்லை';
 
   @override
-  String packagesLimits(String staff, String services) {
-    return '$staff பணியாளர்கள் · $services சேவைகள் வரை';
-  }
-
-  @override
   String get packagesNotes => 'எங்களுக்கான குறிப்பு (விருப்பம்)';
 
   @override
@@ -1077,9 +965,6 @@ class AppLocalizationsTa extends AppLocalizations {
       'உங்கள் பரிந்துரைக் குறியீட்டைப் பகிர்ந்து, மற்ற சலூன்களை அழைத்து இலவச மாதச் சந்தாக்களைப் பெறுங்கள்.';
 
   @override
-  String get settingsLanguageSub => 'இந்த தொலைபேசியில் app மொழி.';
-
-  @override
   String get settingsSalonName => 'சலூன் வணிகப் பெயர்';
 
   @override
@@ -1097,10 +982,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get settingsClosing => 'வழக்கமான மூடும் நேரம்';
-
-  @override
-  String get settingsNotAllowed =>
-      'உரிமையாளர் மட்டுமே அமைப்புகளைத் திறக்க முடியும்.';
 
   @override
   String get categoriesService => 'சேவை வகைகள்';
@@ -1125,24 +1006,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get referralCode => 'உங்கள் பரிந்துரைக் குறியீடு';
-
-  @override
-  String get referralShare => 'இணைப்பைப் பகிர்';
-
-  @override
-  String get referralTotal => 'பரிந்துரைகள்';
-
-  @override
-  String get referralSuccessful => 'வெற்றிகரமான';
-
-  @override
-  String get referralFreeMonths => 'பெற்ற இலவச மாதங்கள்';
-
-  @override
-  String get referralRecent => 'சமீபத்திய பரிந்துரைகள்';
-
-  @override
-  String get coPickAppt => 'முன்பதிவைத் தேர்ந்தெடுக்கவும் (விருப்பம்)';
 
   @override
   String get coPickApptTitle => 'திறந்த முன்பதிவுகள்';
@@ -1211,7 +1074,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get notifNoUnread => 'படிக்காத அறிவிப்புகள் இல்லை';
 
   @override
-  String get settingsSharedWeb => 'Shared Web';
+  String get settingsSharedWeb => 'பகிரப்பட்ட இணையதளம்';
 
   @override
   String get settingsSharedWebSub =>
@@ -1272,9 +1135,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get coTabServices => 'சேவைகள்';
 
   @override
-  String get coSearchCatalog => 'பெயரால் தேடு';
-
-  @override
   String get packagesSwitch => 'இந்த திட்டத்திற்கு மாறு';
 
   @override
@@ -1319,12 +1179,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get coSharePdf => 'PDF பகிர்';
-
-  @override
-  String get coWalkIn => 'நேரடி வருகை (Walk-in)';
-
-  @override
-  String get coFromAppointment => 'முன்பதிவு';
 
   @override
   String get coCategoryAll => 'அனைத்தும்';
@@ -1785,10 +1639,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get settingsAppearance => 'தோற்றம்';
 
   @override
-  String get settingsAppearanceSub =>
-      'வெளிர், இருண்ட அல்லது தொலைபேசியைப் பின்பற்று.';
-
-  @override
   String get themeLight => 'வெளிர்';
 
   @override
@@ -1906,10 +1756,19 @@ class AppLocalizationsTa extends AppLocalizations {
       'இந்த தொலைபேசியில் கைரேகை அல்லது முகம் அமைக்கப்படவில்லை. biometric login பயன்படுத்த தொலைபேசி Settings இல் ஒன்றைச் சேர்க்கவும்.';
 
   @override
-  String get navApptShort => 'முன்பதிவு';
+  String get navDashboardShort => 'முகப்பு';
+
+  @override
+  String get navAppointmentsShort => 'முன்பதிவு';
 
   @override
   String get navPosShort => 'POS';
+
+  @override
+  String get navProductsShort => 'பொருட்கள்';
+
+  @override
+  String get navMoreShort => 'மேலும்';
 
   @override
   String get resetTitle => 'கடவுச்சொல்லை மீட்டமை';
@@ -1950,9 +1809,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get resetConfirmPassword => 'புதிய கடவுச்சொல்லை உறுதிப்படுத்து';
-
-  @override
-  String get resetPasswordShort => 'குறைந்தது 6 எழுத்துகளைப் பயன்படுத்தவும்.';
 
   @override
   String get resetPasswordMismatch => 'கடவுச்சொற்கள் பொருந்தவில்லை.';
@@ -2452,5 +2308,10 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String dashLowStockBody(Object low, Object out) {
     return 'குறைவு $low · இருப்பு இல்லை $out. நிரப்பத் தட்டவும்.';
+  }
+
+  @override
+  String apptConflict(String staff, String time, String number) {
+    return '$staff க்கு $time மணிக்கு ஏற்கனவே முன்பதிவு உள்ளது ($number). வேறு நேரம் அல்லது ஊழியரைத் தேர்ந்தெடுக்கவும்.';
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/state/deferred_start.dart';
 import 'package:pos/core/data/json_read.dart';
 import 'package:pos/core/network/api_client.dart';
 import 'package:pos/core/theme/app_colors.dart';
@@ -57,6 +58,8 @@ class PlatformConfig {
 /// Loaded once per app run. A failure shows no banner (it is only a notice,
 /// the app must work without it).
 final platformConfigProvider = FutureProvider<PlatformConfig>((ref) async {
+  // Only a notice: let the first screen's calls go first.
+  await ref.watch(deferredStartProvider.future);
   try {
     final raw = await ref
         .read(apiClientProvider)

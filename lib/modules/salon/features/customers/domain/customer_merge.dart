@@ -73,8 +73,10 @@ bool customerMatches(Customer c, String query) {
   if (c.otherNames.any((n) => n.toLowerCase().contains(q))) return true;
   if ((c.email ?? '').toLowerCase().contains(q)) return true;
   if (c.phone.toLowerCase().contains(q)) return true;
-  final digits = Phone.digits(q);
-  if (digits.length >= 3) {
+  // Normalized phone match only for phone-like queries (>= 6 digits, no
+  // letters); the plain substring check above still finds "0771".
+  if (Phone.isPhoneQuery(q)) {
+    final digits = Phone.digits(q);
     final key = Phone.normalizePhoneKey(c.phone);
     final qKey = Phone.normalizePhoneKey(digits);
     return key.contains(digits) || key.contains(qKey);

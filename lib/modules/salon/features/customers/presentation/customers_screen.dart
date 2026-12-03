@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/widgets/fitted_dropdown.dart';
 import 'package:pos/core/auth/permissions.dart';
-import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
-import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/core/utils/money.dart';
 import 'package:pos/core/widgets/list_row_card.dart';
 import 'package:pos/core/widgets/lists/debounced_search.dart';
@@ -177,26 +175,19 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
         ),
         itemBuilder: (context, c) => ListRowCard(
           title: c.name,
+          // One fact per line and no right-hand column: on a 360 dp phone
+          // with big Tamil text the e-mail was broken in the middle.
           subtitle: [
             if (c.otherNames.isNotEmpty)
               t.customerAlso(c.otherNames.join(', ')),
             c.phone,
             if (c.email != null) c.email!,
-            if (c.lastVisit != null) '${t.customerLastVisit}: ${c.lastVisit}',
-          ].where((e) => e.isNotEmpty).join(' · '),
-          trailing: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              if (c.totalSpent > 0) Text(Money.format(c.totalSpent)),
-              Text(
-                t.customerVisitCount(c.totalVisits),
-                style: AppTextStyles.bodySmall.copyWith(
-                  color: AppColors.inkMuted,
-                ),
-              ),
-            ],
-          ),
+            [
+              if (c.lastVisit != null) '${t.customerLastVisit}: ${c.lastVisit}',
+              t.customerVisitCount(c.totalVisits),
+              if (c.totalSpent > 0) Money.format(c.totalSpent),
+            ].join(' · '),
+          ].where((e) => e.isNotEmpty).join('\n'),
           onTap: () async {
             if (await pushPage<bool>(
                   context,

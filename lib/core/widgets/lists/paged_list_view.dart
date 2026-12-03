@@ -26,7 +26,7 @@ class PagedListView<T> extends StatelessWidget {
       AppSpacing.screenPadding,
       AppSpacing.sm,
       AppSpacing.screenPadding,
-      AppSpacing.xl * 3,
+      AppSizes.fabClearance,
     ),
   });
 

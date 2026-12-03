@@ -31,6 +31,7 @@ class SecuritySettingsPage extends ConsumerWidget {
           const BiometricTile(),
           const SizedBox(height: AppSpacing.md),
           DropdownButtonFormField<int>(
+            isExpanded: true,
             initialValue: minutes,
             decoration: InputDecoration(labelText: t.secIdleTitle),
             items: [

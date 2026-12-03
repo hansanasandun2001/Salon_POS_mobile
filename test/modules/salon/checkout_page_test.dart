@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pos/core/auth/session.dart';
 import 'package:pos/core/auth/session_provider.dart';
+import 'package:pos/core/state/deferred_start.dart';
 import 'package:pos/core/sync/connectivity.dart';
 import 'package:pos/core/theme/app_theme.dart';
 import 'package:pos/core/theme/palette_scope.dart';
@@ -55,6 +56,8 @@ Widget _app({
   overrides: [
     sessionProvider.overrideWith(_Owner.new),
     isOnlineProvider.overrideWith((ref) => Stream.value(online)),
+    // No 3 s start-up wait (and no pending timer) in widget tests.
+    deferredStartProvider.overrideWith((ref) => Future.value()),
     ...overrides,
   ],
   child: MaterialApp(

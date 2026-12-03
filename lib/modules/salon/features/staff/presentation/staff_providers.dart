@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/data/option_item.dart';
 import 'package:pos/core/data/paged.dart';
 import 'package:pos/core/network/api_client.dart';
+import 'package:pos/core/state/keep_alive_for.dart';
 import 'package:pos/modules/salon/features/staff/data/staff_repository.dart';
 import 'package:pos/modules/salon/features/staff/domain/staff_member.dart';
 
@@ -93,7 +94,26 @@ class StaffNotifier extends PagedNotifier<StaffMember> {
 
   @override
   String idOf(StaffMember item) => item.id;
+
+  /// Add / edit / toggle ends with a refresh: drop the cached picker list.
+  @override
+  Future<void> refresh() {
+    ref.invalidate(activeStaffProvider);
+    return super.refresh();
+  }
 }
+
+/// Active staff (first 100) for the booking form and filters. Kept for
+/// [catalogCacheFor]; refreshed by [StaffNotifier.refresh].
+final activeStaffProvider = FutureProvider.autoDispose<List<StaffMember>>((
+  ref,
+) async {
+  final page = await ref
+      .watch(staffRepositoryProvider)
+      .list(page: 1, pageSize: 100, status: 'active');
+  ref.keepAliveFor(catalogCacheFor);
+  return page.items;
+});
 
 final staffListProvider =
     AsyncNotifierProvider.autoDispose<StaffNotifier, PagedState<StaffMember>>(

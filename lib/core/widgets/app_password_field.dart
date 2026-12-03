@@ -17,8 +17,10 @@ class AppPasswordField extends StatefulWidget {
     this.onSubmitted,
     this.textInputAction,
     this.isNewPassword = false,
+    this.focusNode,
   });
 
+  final FocusNode? focusNode;
   final String label;
   final TextEditingController? controller;
   final String? errorText;
@@ -44,6 +46,7 @@ class _AppPasswordFieldState extends State<AppPasswordField> {
     return AppTextField(
       label: widget.label,
       controller: widget.controller,
+      focusNode: widget.focusNode,
       errorText: widget.errorText,
       enabled: widget.enabled,
       obscureText: _hidden,

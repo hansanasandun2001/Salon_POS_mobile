@@ -107,6 +107,7 @@ class _ExpenseFormPageState extends ConsumerState<ExpenseFormPage> {
           onChanged: (_) => setState(() {}),
         ),
         DropdownButtonFormField<String>(
+          isExpanded: true,
           initialValue: _category.isEmpty ? null : _category,
           decoration: InputDecoration(
             labelText: t.commonCategory,
@@ -133,6 +134,7 @@ class _ExpenseFormPageState extends ConsumerState<ExpenseFormPage> {
           onChanged: (_) => setState(() {}),
         ),
         DropdownButtonFormField<String>(
+          isExpanded: true,
           initialValue: _method,
           decoration: InputDecoration(labelText: t.expensePayment),
           items: [

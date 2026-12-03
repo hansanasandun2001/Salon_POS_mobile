@@ -3,6 +3,7 @@ import 'package:pos/core/data/json_read.dart';
 import 'package:pos/core/data/option_item.dart';
 import 'package:pos/core/data/paged.dart';
 import 'package:pos/core/network/api_client.dart';
+import 'package:pos/core/state/keep_alive_for.dart';
 import 'package:pos/modules/salon/features/products/data/products_repository.dart';
 import 'package:pos/modules/salon/features/products/domain/product.dart';
 
@@ -72,7 +73,27 @@ class ProductsNotifier extends PagedNotifier<Product> {
 
   @override
   String idOf(Product item) => item.id;
+
+  /// Add / edit / stock change ends with a refresh: drop the cached POS list.
+  @override
+  Future<void> refresh() {
+    ref.invalidate(sellableProductsProvider);
+    return super.refresh();
+  }
 }
+
+/// Active products (first 100) for the POS Terminal. Kept for
+/// [catalogCacheFor]; refreshed by [ProductsNotifier.refresh] and after every
+/// sale (stock changed).
+final sellableProductsProvider = FutureProvider.autoDispose<List<Product>>((
+  ref,
+) async {
+  final page = await ref
+      .watch(productsRepositoryProvider)
+      .list(page: 1, pageSize: 100);
+  ref.keepAliveFor(catalogCacheFor);
+  return page.items.where((p) => p.isActive).toList();
+});
 
 final productsProvider =
     AsyncNotifierProvider.autoDispose<ProductsNotifier, PagedState<Product>>(

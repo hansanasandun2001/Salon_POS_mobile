@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:pos/core/widgets/brand_logo.dart';
 import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/auth/session_provider.dart';
 import 'package:pos/core/theme/app_colors.dart';
@@ -47,7 +48,7 @@ class AppDrawer extends ConsumerWidget {
               ),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: Image.asset('assets/images/logo.png', height: 44),
+                child: const BrandLogo(height: 44),
               ),
             ),
             Expanded(

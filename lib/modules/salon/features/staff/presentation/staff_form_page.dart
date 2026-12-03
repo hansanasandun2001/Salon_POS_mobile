@@ -121,6 +121,7 @@ class _StaffFormPageState extends ConsumerState<StaffFormPage> {
           onChanged: (_) => setState(() {}),
         ),
         DropdownButtonFormField<String>(
+          isExpanded: true,
           initialValue: values.contains(_role) ? _role : null,
           decoration: InputDecoration(labelText: t.staffRole),
           items: [

@@ -112,9 +112,10 @@ class _Tab extends StatelessWidget {
                   color: color,
                 ),
                 const SizedBox(height: 2),
-                // Shrink a long label (Tamil, font 1.3) instead of "Dash…".
+                // Short ARB label (nav*Short), one line. A label that is still
+                // too wide shrinks inside its own equal-width slot, so two
+                // labels never touch (min gap = 2 x AppSpacing.xs).
                 Padding(
-                  // Keeps a gap between two shrunk labels.
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.xs,
                   ),
@@ -123,6 +124,8 @@ class _Tab extends StatelessWidget {
                     child: Text(
                       item.label,
                       maxLines: 1,
+                      softWrap: false,
+                      overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.label.copyWith(
                         color: color,
                         fontWeight: selected

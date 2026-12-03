@@ -46,7 +46,7 @@ void main() {
       expect(row.allIds, ['b', 'a']);
     });
 
-    test('search matches other names and phone digits (>= 3)', () {
+    test('search matches other names, raw phone text and full numbers', () {
       final row = mergeCustomersByPhone([a, b]).first;
       expect(customerMatches(row, 'anjula'), isTrue);
       expect(customerMatches(row, '906'), isTrue);

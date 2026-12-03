@@ -109,6 +109,7 @@ class _StockDialogState extends State<_StockDialog> {
             const SizedBox(height: 12),
             if (widget.adjust) ...[
               DropdownButtonFormField<String>(
+                isExpanded: true,
                 initialValue: _type,
                 items: [
                   DropdownMenuItem(

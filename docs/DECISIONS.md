@@ -137,3 +137,20 @@ Format: `- YYYY-MM-DD — decision. Why: reason.`
 - 2026-12-03: Long text never shows "…" or breaks inside a word (Tamil pass, 360x640 dp, font 1.3): header titles, nav labels, Total Count pill, narrow filter dropdowns (`fittedSelected`) and one-word stat labels shrink to fit; `ListRowCard` trailing is at most 40% of the row; `ChartCard` puts the chip under the title when the title needs more than ~55% of the width (so English on phones also shows the chip below). Tamil uses "செக்அவுட்" (not English "Checkout").
 - 2026-12-03: The system navigation bar is transparent in every overlay style (edge-to-edge on all Android versions); the bottom nav sets light system icons. Why: Android 14 painted a light strip under the plum nav (checked on a new API 34 emulator, `Pixel_API34_QA`).
 - 2026-12-03: Owner phone checklist lives in `docs/PHONE_CHECKLIST.md`.
+
+## Release 1.1.0 final (branch `release/1.1.0-final`, 2026-12-03)
+- 2026-12-03: Owner answers: 1A FLAG_SECURE on the lock screen only; 2A proprietary LICENSE; 3A `integration_test` + `flutter_driver` (Flutter SDK) for the smoke and frame-time tests; 4A delete the merged remote branches.
+- 2026-12-03: Global search phone-matches only "phone-like" queries (>= 6 digits, nothing but digits / spaces / `+ - ( )`), so `ORD-001`, `INV-…`, `APT-…` never match a phone. Customers' plain substring match stays (typing "0771" still finds them).
+- 2026-12-03: Chart card title + chip: `TitleChipLayout` measures the real chip; the title goes beside it only if it fits in 2 lines without breaking a word, else the chip goes under. Replaces the "title < 55 % of the width" guess.
+- 2026-12-03: Bottom nav uses separate `nav*Short` ARB keys (one short word per tab, per language); the full words stay in the drawer / titles. Labels shrink inside equal slots, never ellipsis-glued.
+- 2026-12-03: Letterboxing: app side = `resizeableActivity`, `android.max_aspect` 2.4, cutout `shortEdges`, full `configChanges`; language / theme never recreate the activity. Remaining black bars are the phone's per-app "full screen" setting (PHONE_CHECKLIST).
+- 2026-12-03: Every list under a FAB ends with `AppSizes.fabClearance` (FAB 56 + margin 16 + 16).
+- 2026-12-03: `AppTextField` limits input to 200 / 1000 (multi-line) characters by default.
+- 2026-12-03: No certificate pinning (Azure rotates the certificate); HTTPS + system CAs only. Backup and device transfer excluded via `dataExtractionRules`.
+- 2026-12-03: Release outputs = universal APK + arm64-v8a APK (WhatsApp) + AAB (Play); Dart symbols zipped per version to `%USERPROFILE%\keys\symbols`.
+- 2026-12-03: Picker lists (active services / staff / sellable products) live in their feature, cached 2 min (`catalogCacheFor`) and dropped by that feature's list refresh and after a sale. Categories are not cached (edited from Settings).
+- 2026-12-03: Non-critical start-up calls (notifications, platform config, `/auth/me` refresh) wait 3 s (`deferredStartProvider`); widget tests override it.
+- 2026-12-03: The shell reads `/auth/me` once after start and updates role / permissions (owner edits apply without a new login); failures keep the saved session.
+- 2026-12-03: Appointment form blocks a double booking of the same staff member (web rule; no service time = 45 min). If the day's list cannot be loaded the server decides.
+- 2026-12-03: Font subsetting NOT done: needs `fonttools` on the PC, saves ~1 MB of a 23 MB arm64 APK and risks missing Sinhala / Tamil glyphs.
+- 2026-12-03: `l10n.yaml` writes `build/untranslated_messages.json`; it must stay `{}` before a release.

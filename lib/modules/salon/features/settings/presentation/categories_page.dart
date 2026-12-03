@@ -141,7 +141,7 @@ class CategoriesPage extends ConsumerWidget {
                     AppSpacing.screenPadding,
                     AppSpacing.md,
                     AppSpacing.screenPadding,
-                    96,
+                    AppSizes.fabClearance,
                   ),
                   itemCount: items.length,
                   separatorBuilder: (_, _) =>

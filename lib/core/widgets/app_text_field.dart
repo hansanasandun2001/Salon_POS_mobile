@@ -24,12 +24,14 @@ class AppTextField extends StatelessWidget {
     this.hintText,
     this.maxLength,
     this.onSubmitted,
+    this.focusNode,
   });
 
   final Iterable<String>? autofillHints;
   final String? hintText;
   final int? maxLength;
   final ValueChanged<String>? onSubmitted;
+  final FocusNode? focusNode;
 
   final String label;
   final TextEditingController? controller;
@@ -43,6 +45,10 @@ class AppTextField extends StatelessWidget {
   final TextInputAction? textInputAction;
   final int maxLines;
 
+  /// Default limits when no [maxLength] is given.
+  static const maxSingleLineLength = 200;
+  static const maxMultiLineLength = 1000;
+
   OutlineInputBorder _border(Color color) => OutlineInputBorder(
     borderRadius: BorderRadius.circular(AppRadius.field),
     borderSide: BorderSide(color: color),
@@ -52,11 +58,20 @@ class AppTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextField(
       controller: controller,
+      focusNode: focusNode,
       keyboardType: keyboardType,
       obscureText: obscureText,
       enabled: enabled,
       onChanged: onChanged,
-      inputFormatters: inputFormatters,
+      // Every field has a length limit (server limits are 255 / notes 1000);
+      // a caller's maxLength (with counter) wins.
+      inputFormatters: [
+        ...?inputFormatters,
+        if (maxLength == null)
+          LengthLimitingTextInputFormatter(
+            maxLines > 1 ? maxMultiLineLength : maxSingleLineLength,
+          ),
+      ],
       textInputAction: textInputAction,
       maxLines: maxLines,
       maxLength: maxLength,

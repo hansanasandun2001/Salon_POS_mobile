@@ -1,7 +1,6 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/auth/permissions.dart';
+import 'package:pos/core/state/keep_alive_for.dart';
 import 'package:pos/core/utils/phone.dart';
 import 'package:pos/modules/salon/features/appointments/domain/appointment.dart';
 import 'package:pos/modules/salon/features/appointments/presentation/appointments_providers.dart';
@@ -21,10 +20,11 @@ const _top = 5;
 
 bool _has(String v, String q) => v.toLowerCase().contains(q);
 
-/// Phone match on the normalized Sri Lankan key (from 3 digits).
+/// Phone match on the normalized Sri Lankan key, only for phone-like queries
+/// (see [Phone.isPhoneQuery]): "ORD-001" never matches a phone with "001".
 bool _phoneHit(String phone, String q) {
+  if (!Phone.isPhoneQuery(q)) return false;
   final d = Phone.digits(q);
-  if (d.length < 3) return false;
   final key = Phone.normalizePhoneKey(phone);
   return key.contains(d) || key.contains(Phone.normalizePhoneKey(d));
 }
@@ -54,9 +54,7 @@ FutureProvider<List<T>> _cachedList<T>(
   Future<List<T>> Function(Ref ref) load,
 ) => FutureProvider.autoDispose<List<T>>((ref) async {
   final items = await load(ref);
-  final link = ref.keepAlive();
-  final timer = Timer(searchCacheFor, link.close);
-  ref.onDispose(timer.cancel);
+  ref.keepAliveFor(searchCacheFor);
   return items;
 });
 

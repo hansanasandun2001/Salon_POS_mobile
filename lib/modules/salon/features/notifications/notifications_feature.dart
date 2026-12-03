@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:pos/core/state/deferred_start.dart';
 import 'package:pos/core/data/json_read.dart';
 import 'package:pos/core/network/api_client.dart';
 import 'package:pos/core/theme/app_colors.dart';
@@ -130,13 +131,15 @@ const Duration notificationPollEvery = Duration(seconds: 45);
 
 final notificationsProvider = FutureProvider.autoDispose<NotificationBox>((
   ref,
-) {
+) async {
   // Refresh quietly: the old list stays on screen while the new one loads.
   final timer = Timer.periodic(
     notificationPollEvery,
     (_) => ref.invalidateSelf(),
   );
   ref.onDispose(timer.cancel);
+  // At app start the Dashboard's calls go first.
+  await ref.watch(deferredStartProvider.future);
   return ref.watch(notificationsRepositoryProvider).list();
 });
 

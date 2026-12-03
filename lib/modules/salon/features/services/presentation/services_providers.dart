@@ -3,6 +3,7 @@ import 'package:pos/core/data/json_read.dart';
 import 'package:pos/core/data/option_item.dart';
 import 'package:pos/core/data/paged.dart';
 import 'package:pos/core/network/api_client.dart';
+import 'package:pos/core/state/keep_alive_for.dart';
 import 'package:pos/modules/salon/features/services/data/services_repository.dart';
 import 'package:pos/modules/salon/features/services/domain/service_item.dart';
 
@@ -62,7 +63,27 @@ class ServicesNotifier extends PagedNotifier<ServiceItem> {
 
   @override
   String idOf(ServiceItem item) => item.id;
+
+  /// Every add / edit / toggle on this screen ends with a refresh: the
+  /// cached pickers (POS, booking form) must show the change at once.
+  @override
+  Future<void> refresh() {
+    ref.invalidate(activeServicesProvider);
+    return super.refresh();
+  }
 }
+
+/// Active services (first 100) for the booking form and POS pickers. Kept for
+/// [catalogCacheFor]; refreshed by [ServicesNotifier.refresh].
+final activeServicesProvider = FutureProvider.autoDispose<List<ServiceItem>>((
+  ref,
+) async {
+  final page = await ref
+      .watch(servicesRepositoryProvider)
+      .list(page: 1, pageSize: 100, active: true);
+  ref.keepAliveFor(catalogCacheFor);
+  return page.items;
+});
 
 final servicesProvider =
     AsyncNotifierProvider.autoDispose<
