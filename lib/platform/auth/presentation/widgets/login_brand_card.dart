@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pos/core/widgets/brand_logo.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
@@ -23,7 +24,7 @@ class LoginBrandCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Image.asset('assets/images/logo.png', height: 72),
+          const BrandLogo(height: 72),
           const SizedBox(height: AppSpacing.md),
           Text(
             AppLocalizations.of(context).brandTagline,
