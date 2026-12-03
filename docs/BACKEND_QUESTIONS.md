@@ -294,3 +294,26 @@ Hi team. Mobile app v1.1.0 was tested against the live server. Results:
    (Azure App Service sleeping?). Can "Always On" be enabled, and can the OTP e-mail be sent in the background?
    The app now shows "Server is slow, please wait..." after 8 s and loads each search group on its own.
 ```
+
+### Part 8 - release 1.1.0 final (2026-12-03)
+```
+Hi team. Mobile app 1.1.0 (final) is ready. New findings and what is still open:
+
+1. Speed: responses are NOT compressed. GET /openapi.json returns 459 KB plain JSON even with
+   "Accept-Encoding: gzip" (no Content-Encoding header). The app already asks for gzip. Please enable
+   gzip on the API (FastAPI GZipMiddleware, minimum_size ~1 KB). Lists of 100 items would shrink ~5-10x.
+2. Online bookings from the public store (APT-020, APT-021 on Sribees, booking_source "online_website")
+   arrive as Open appointments - works. Please confirm a staff member is assigned later by the salon
+   (assigned_staff_id is empty).
+3. Web orders: Mark Ready / Cancel / checkout with order_id were still not tested live (no Pending
+   order existed on our test salon when the app was finished). Part 7 item 4 is still open.
+4. Password reset: the full flow now works with a real inbox (initiate -> OTP e-mail -> verify ->
+   confirm; new password logs in, old one is refused). Part 6 item 7 is closed.
+5. Still open: Part 7 items 1 (delete QA Test Salon Dec2), 2 (slow OTP e-mail), 6 (sort_by),
+   7 (roles DELETE 500, logos lost on restart, currency / time-zone format, staff test account,
+   "payments" is money, "today" in UTC), 8 (*_change_pct definition, null instead of 100 when the
+   previous period is 0), 9 (Always On / cold start). Part 1 item 4 (refresh-token lifetime / rotation).
+6. Staff permissions: the app now re-reads GET /auth/me after every start, so when an owner changes
+   a role the staff app follows. Please confirm /auth/me always returns the CURRENT permissions of the
+   role (not the ones at login time).
+```

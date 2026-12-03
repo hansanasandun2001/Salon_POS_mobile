@@ -33,7 +33,7 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 - [x] [S] Register step 2 OTP (+ resend with cooldown).
 - [x] [S] Register step 3 business details (common + module fields, slug check) + `/register/complete`. Live-tested: "QA Test Salon Dec2".
 - [x] [S] Forgot password (initiate → OTP → confirm). (2026-12-01)
-- [ ] [S] `/auth/me` on start-up + business switcher (`/auth/switch-salon`).
+- [x] [S] `/auth/me` on start-up + business switcher (`/auth/switch-salon`). (switcher 2026-11-30; `/auth/me` refresh after every start 2026-12-03)
 
 ## Phase 3 — Salon MVP (the money path)
 - [x] [S] Salon dashboard: summary cards (+ 1 chart). (Today/week/month tabs, role-based cards, chart, top lists. "Upcoming appointments" list comes with the Appointments task.)
@@ -60,8 +60,8 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 ## Phase 5 — Offline + release
 - [ ] [S] Read-only offline cache for appointments / dashboard.
 - [ ] [H] Offline test day: airplane mode, make 10 bills, turn internet on, check backend.
-- [ ] [S] App icon, splash, app name, version.
-- [ ] [S] Release signing + `flutter build apk` / appbundle.
+- [x] [S] App icon, splash, app name, version. (Salora POS, 1.1.0+4)
+- [x] [S] Release signing + `flutter build apk` / appbundle. (`tool/build_apk.*`: universal + arm64 APK + AAB, 2026-12-03)
 - [ ] [H] Google Play internal testing track.
 
 ## Phase 6 — Later
@@ -84,7 +84,7 @@ Every chunk: real backend only, web wording, permission-aware, skeleton / empty 
 - [x] B6. POS Terminal / Checkout: cart (services + products), discount, payment, receipt (+ offline outbox, see Phase 3 tasks). (ONLINE only. Offline outbox/sync still open, see Phase 3 tasks)
 - [x] B7. Ledger: Income, Expenses (add/edit/delete + categories), Transactions.
 - [x] B8. Packages, Notifications, Settings, Profile (edit name/phone, switch business, language, logout). (Profile edit name/phone not possible: no backend endpoint)
-- [ ] B9. Final QA pass: small phones, si/ta overflow, accessibility, offline.
+- [x] B9. Final QA pass: small phones, si/ta overflow, accessibility, offline. (docs/TEST_REPORT_2026-12-03.md)
 
 ## Phase 8 - Security / UI / speed pass (2026-11-30)
 - [x] Dashboard Top lists: bars = value / highest value (test added).
@@ -93,8 +93,8 @@ Every chunk: real backend only, web wording, permission-aware, skeleton / empty 
 - [x] Security pass + `docs/SECURITY.md` (https only, wipe on logout, validators, release hardening).
 - [x] LIVE check of every screen with a test login (the login was not available on 2026-11-30): confirm JSON shapes, fix parsers.
 - [ ] Offline checkout (drift outbox + SyncEngine) and cached lists.
-- [ ] Refund screen, logo upload, staff roles/permission editor, invoice PDF.
-- [ ] B9 QA pass: small phones, si/ta overflow, accessibility, offline.
+- [ ] Refund screen (logo upload, staff roles/permission editor and invoice PDF are DONE). Refund: web has no screen, rules asked (BACKEND_QUESTIONS P2-6).
+- [x] B9 QA pass: small phones, si/ta overflow, accessibility, offline. (2026-12-03, TEST_REPORT)
 
 ## Phase 9 - Biometric, web parity, extras (2026-11-30)
 - [x] Login / app start always lands on the Dashboard; Profile is never first.
@@ -109,10 +109,10 @@ Still missing or different (needs owner OK, a new package or a backend answer):
 - [x] Staff roles / permission matrix editor (`salon/staff/roles` POST/PUT/DELETE). Big screen; list + dropdown exist.
 - [x] Logo upload (`POST settings/logo`). Needs an image picker package (ask owner).
 - [x] Customers: gender filter + sort (recent / visits / spent / name) and staff list sort. Done on the phone (server `sort_by` order unclear). (2026-12-02)
-- [x] Appointments: search-by field modes, staff filter (2026-12-02). Time-conflict warning still open.
+- [x] Appointments: search-by field modes, staff filter (2026-12-02). Time-conflict check (blocks double booking) 2026-12-03.
 - [ ] Refund screen (`POST invoices/{id}/refund`, permission `processRefunds`). The web has NO refund screen; rules asked.
 - [x] Services "Share" public catalog link. Needs the public web URL (asked).
-- [ ] Web-only settings (staff policies, invoice layout, notification settings) live in the browser only: nothing to show.
+- [x] Web-only settings: invoice layout + notification settings moved to the backend and are in the app (2026-12-01); staff policies stay phone-only like the web (they are enforced nowhere).
 - [ ] Offline checkout + outbox (Phase 3 tasks above).
 
 ### Extra features a salon POS app needs (suggested, not asked)
@@ -152,7 +152,7 @@ Status: DONE = built and tested (`flutter analyze` clean, `flutter test` green);
 | 4g | Relative logo URL fix (C11) | DONE | `resolveMediaUrl` |
 | 4h | WhatsApp text without PDF link (C12) | DONE | already text only |
 | 4i | Success / error snackbar after every create / update / delete / status change (C8) | DONE | |
-| 4j | Appointment card + buttons (C9) | PARTLY | Approve, Checkout, View, Edit done. "Print" button not on the card (the receipt page has Share PDF); needs an invoice fetch per card |
+| 4j | Appointment card + buttons (C9) | DONE | Approve, Checkout, View, Edit; Print / Share bill added 2026-12-02 (D11) |
 | 4k | Settings "Staff Settings" login policies enforced | NOT DONE | the web does not enforce them either |
 | 4l | Offline checkout, Bluetooth printer, refunds screen | NOT DONE | older roadmap items, out of scope for this task |
 
@@ -230,8 +230,30 @@ Emulator: Pixel 6a API 37 (debug + release APK) against the LIVE backend.
 | D4b | Light strip under the bottom nav on Android 14 | DONE + emulator (API 34) | system nav bar transparent |
 | D5 | Slow server hint + global search per group + 60 s cache | DONE + emulator | widget test for the hint; search by phone shows appointment, customer and web order #ORD-001 |
 | D6 | Web Orders actions live test | WAITING | needs the 2 order numbers + which store (the QA salon has only ORD-001 Completed) |
-| D7 | Forgot password end-to-end with a real inbox | WAITING | needs the code from the owner's inbox |
+| D7 | Forgot password end-to-end with a real inbox | DONE + live (2026-12-03) | QA Test Salon Dec2 owner: code from the inbox, new password logs in, old one 401, success SnackBar |
 | D8 | Tamil pass (360x640, font 1.3, light + dark) | DONE + emulator (release APK) | Dashboard, Appointments, POS, Products, Customers, Web Orders, Settings, More, search, login, biometric dialog; fixes listed in DECISIONS 2026-12-03 |
 | D10 | Phone checklist | DONE | `docs/PHONE_CHECKLIST.md` |
 | D9 | v1.1.0+3, changelog | DONE | |
 - [ ] Migrate off deprecated `material.dart` (to `material_ui`) when we upgrade Flutter (CI is pinned to 3.47.5 until then).
+
+## Phase 10 - Release 1.1.0 final (2026-12-03, branch `release/1.1.0-final`, v1.1.0+4)
+Emulators: Pixel 6a API 37 and API 34 (20:9), release APK, live backend. Details: `docs/TEST_REPORT_2026-12-03.md`.
+
+| # | Item | Status | Notes |
+|---|---|---|---|
+| E1 | Web Orders live test (Ready → Checkout → Print; Cancel → refused) | WAITING | store entries were bookings (APT-020/021, shown in the app); needs 2 real ORD numbers |
+| E2 | Search "ORD-001" no phone match | DONE + emulator | `Phone.isPhoneQuery` (>= 6 digits, no letters), unit tests |
+| E3 | Forgot password end-to-end | DONE + live | see D7 above |
+| E4 | Chart title + chip layout | DONE + emulator | `TitleChipLayout`, widget tests en/si/ta, scale 1.3 |
+| E5 | Black bars / letterboxing | DONE + emulator | manifest + cutout; never letterboxed on API 34/37 in any test; phone settings in PHONE_CHECKLIST |
+| E6 | Tamil nav labels glued | DONE + emulator | `nav*Short` keys, widget test at 360 dp / 1.3 |
+| E7 | FAB covers last card; customer card wrapping; dropdown widths; login e-mail field | DONE + emulator | |
+| E8 | Double-booking check (web rule) | DONE | unit tests; not tried live |
+| E9 | `/auth/me` refresh after start | DONE | |
+| E10 | Clean repo: README, CONTRIBUTING, LICENSE, docs index, templates, CODEOWNERS, Dependabot, CI format + coverage | DONE | |
+| E11 | Performance: measure + fix (`docs/PERFORMANCE.md`) | DONE | arm64 APK 24.7 MB; Dashboard raster p99 361 → 58 ms |
+| E12 | Security hardening (`docs/SECURITY.md`) | DONE | dependency upgrades postponed (reverted) |
+| E13 | 0 untranslated si/ta, 48 unused ARB keys removed | DONE | |
+| E14 | v1.1.0+4, CHANGELOG | DONE | |
+- [ ] Apply the postponed patch/minor dependency upgrades (go_router 18.1.5, local_auth_android 2.3.1, sqlite3 3.9.2 ...) at the start of the next release.
+- [ ] Measure frame times on a real phone (`flutter run --profile` + DevTools); emulator raster times are not representative.
