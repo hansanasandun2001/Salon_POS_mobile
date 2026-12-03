@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/widgets/fitted_dropdown.dart';
 import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
@@ -124,6 +125,9 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
                     child: DropdownButtonFormField<String>(
                       initialValue: f.gender,
                       isExpanded: true,
+                      selectedItemBuilder: fittedSelected(
+                        genders.values.toList(),
+                      ),
                       decoration: InputDecoration(
                         labelText: t.customerGender,
                         isDense: true,
@@ -146,6 +150,9 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
                     child: DropdownButtonFormField<CustomerSort>(
                       initialValue: f.sort,
                       isExpanded: true,
+                      selectedItemBuilder: fittedSelected(
+                        sorts.values.toList(),
+                      ),
                       decoration: InputDecoration(
                         labelText: t.commonSortBy,
                         isDense: true,

@@ -28,33 +28,51 @@ class ChartCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
+          LayoutBuilder(
+            builder: (context, box) {
+              final heading = Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: AppTextStyles.section),
+                  if (subtitle != null)
+                    Text(
+                      subtitle!,
+                      style: AppTextStyles.bodySmall.copyWith(
+                        color: AppColors.inkMuted,
+                      ),
+                    ),
+                ],
+              );
+              if (trailing == null) return heading;
+              // Title + chip in one row only when the title fits in about
+              // half the width; else stack them (Tamil / big font), so a word
+              // is never broken in the middle or cut with "…".
+              final painter = TextPainter(
+                text: TextSpan(text: title, style: AppTextStyles.section),
+                textDirection: Directionality.of(context),
+                textScaler: MediaQuery.textScalerOf(context),
+                maxLines: 1,
+              )..layout();
+              final fits = painter.width <= box.maxWidth * 0.55;
+              painter.dispose();
+              if (!fits) {
+                return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.section,
-                    ),
-                    if (subtitle != null)
-                      Text(
-                        subtitle!,
-                        style: AppTextStyles.bodySmall.copyWith(
-                          color: AppColors.inkMuted,
-                        ),
-                      ),
+                    heading,
+                    const SizedBox(height: AppSpacing.sm),
+                    trailing!,
                   ],
-                ),
-              ),
-              if (trailing != null) ...[
-                const SizedBox(width: AppSpacing.sm),
-                trailing!,
-              ],
-            ],
+                );
+              }
+              return Row(
+                children: [
+                  Expanded(child: heading),
+                  const SizedBox(width: AppSpacing.sm),
+                  trailing!,
+                ],
+              );
+            },
           ),
           const SizedBox(height: AppSpacing.lg),
           child,

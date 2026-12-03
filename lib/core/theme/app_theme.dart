@@ -15,7 +15,12 @@ class AppTheme {
     statusBarColor: Colors.transparent,
     statusBarIconBrightness: Brightness.light, // Android
     statusBarBrightness: Brightness.dark, // iOS
-    systemNavigationBarColor: AppColors.plum,
+    // Transparent (edge-to-edge) on every Android version: the page or the
+    // plum bottom nav shows through. A solid colour here drew a light strip
+    // under the bottom nav on Android 14 (15+ ignores it).
+    systemNavigationBarColor: Colors.transparent,
+    systemNavigationBarDividerColor: Colors.transparent,
+    systemNavigationBarContrastEnforced: false,
     systemNavigationBarIconBrightness: Brightness.light,
   );
 
@@ -27,7 +32,9 @@ class AppTheme {
         ? Brightness.light
         : Brightness.dark,
     statusBarBrightness: AppColors.isDark ? Brightness.dark : Brightness.light,
-    systemNavigationBarColor: AppColors.paper,
+    systemNavigationBarColor: Colors.transparent,
+    systemNavigationBarDividerColor: Colors.transparent,
+    systemNavigationBarContrastEnforced: false,
     systemNavigationBarIconBrightness: AppColors.isDark
         ? Brightness.light
         : Brightness.dark,

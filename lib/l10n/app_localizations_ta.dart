@@ -316,6 +316,32 @@ class AppLocalizationsTa extends AppLocalizations {
   String get dashRingRate => 'முன்பதிவு விகிதம்';
 
   @override
+  String dashAppointmentRateValue(int pct) {
+    return 'முன்பதிவு விகிதம்: $pct%';
+  }
+
+  @override
+  String get dashChangeNew => 'புதியது';
+
+  @override
+  String get dashVsYesterday => 'நேற்றை விட';
+
+  @override
+  String get dashVsLastWeek => 'கடந்த வாரத்தை விட';
+
+  @override
+  String get dashVsLastMonth => 'கடந்த மாதத்தை விட';
+
+  @override
+  String get dashVsLastYear => 'கடந்த ஆண்டை விட';
+
+  @override
+  String get dashVsPrev7Days => 'முந்தைய 7 நாட்களை விட';
+
+  @override
+  String get dashVsPrev30Days => 'முந்தைய 30 நாட்களை விட';
+
+  @override
   String get commonAdd => 'சேர்';
 
   @override
@@ -792,7 +818,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get apptComplete => 'முடிந்ததாகக் குறி';
 
   @override
-  String get apptNeedsPayment => 'முதலில் Checkout மூலம் பணம் பெறவும்.';
+  String get apptNeedsPayment => 'முதலில் செக்அவுட் மூலம் பணம் பெறவும்.';
 
   @override
   String get apptCancel => 'நியமனத்தை ரத்து செய்';
@@ -807,7 +833,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get apptKeep => 'வைத்திரு';
 
   @override
-  String get apptCheckout => 'Checkout';
+  String get apptCheckout => 'செக்அவுட்';
 
   @override
   String get apptServices => 'சேவைகள்';
@@ -891,14 +917,14 @@ class AppLocalizationsTa extends AppLocalizations {
   String get coChange => 'திருப்பித் தர வேண்டிய மீதி';
 
   @override
-  String get coComplete => 'Checkout முடிக்கவும்';
+  String get coComplete => 'செக்அவுட் முடிக்கவும்';
 
   @override
   String get coFullRequired => 'முடிக்க முழு கட்டணம் தேவை.';
 
   @override
   String get coOnlineOnly =>
-      'Checkout க்கு இணையம் தேவை. ஆஃப்லைன் பில் இன்னும் தயாரில்லை.';
+      'செக்அவுட் க்கு இணையம் தேவை. ஆஃப்லைன் பில் இன்னும் தயாரில்லை.';
 
   @override
   String get coOutOfStock => 'இருப்பு இல்லை';
@@ -1199,6 +1225,24 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get sharedWebLinkCopied => 'இணைப்பு நகலெடுக்கப்பட்டது';
+
+  @override
+  String get pressBackAgainToExit =>
+      'வெளியேற மீண்டும் பின் பொத்தானை அழுத்தவும்';
+
+  @override
+  String get serverSlowWait =>
+      'சேவையகம் மெதுவாக உள்ளது, தயவுசெய்து காத்திருக்கவும்…';
+
+  @override
+  String get sharedWebStoreLink => 'பொது கடை இணைப்பு';
+
+  @override
+  String get sharedWebCopyLink => 'இணைப்பை நகலெடு';
+
+  @override
+  String get sharedWebLinkDraftHint =>
+      'பக்கத்தை வெளியிட்ட பிறகு இந்த இணைப்பு செயல்படும்.';
 
   @override
   String get sharedWebPublish => 'வெளியிடு';
@@ -2204,7 +2248,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get orderMarkReadyFull => 'எடுக்கத் தயார் எனக் குறி';
 
   @override
-  String get orderProceedCheckout => 'Checkout-க்குத் தொடர்';
+  String get orderProceedCheckout => 'செக்அவுட்-க்குத் தொடர்';
 
   @override
   String get orderPrintBill => 'பில் அச்சிடு';
@@ -2259,12 +2303,12 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String orderAlreadyDone(Object number) {
-    return 'இணைய ஆர்டர் #$number ஏற்கனவே checkout செய்து முடிந்தது.';
+    return 'இணைய ஆர்டர் #$number ஏற்கனவே செக்அவுட் செய்து முடிந்தது.';
   }
 
   @override
   String orderWasCancelled(Object number) {
-    return 'இணைய ஆர்டர் #$number ரத்து செய்யப்பட்டதால் checkout செய்ய முடியாது.';
+    return 'இணைய ஆர்டர் #$number ரத்து செய்யப்பட்டதால் செக்அவுட் செய்ய முடியாது.';
   }
 
   @override
@@ -2288,7 +2332,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String apptScheduledRefuse(Object date) {
-    return 'இந்த முன்பதிவு $date க்கு திட்டமிடப்பட்டுள்ளது. Checkout செய்யும் முன் இன்றைக்கு மாற்றவும்.';
+    return 'இந்த முன்பதிவு $date க்கு திட்டமிடப்பட்டுள்ளது. செக்அவுட் செய்யும் முன் இன்றைக்கு மாற்றவும்.';
   }
 
   @override

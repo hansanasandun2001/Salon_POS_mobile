@@ -652,6 +652,54 @@ abstract class AppLocalizations {
   /// **'Appointment rate'**
   String get dashRingRate;
 
+  /// No description provided for @dashAppointmentRateValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment rate: {pct}%'**
+  String dashAppointmentRateValue(int pct);
+
+  /// No description provided for @dashChangeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get dashChangeNew;
+
+  /// No description provided for @dashVsYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'vs yesterday'**
+  String get dashVsYesterday;
+
+  /// No description provided for @dashVsLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'vs last week'**
+  String get dashVsLastWeek;
+
+  /// No description provided for @dashVsLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'vs last month'**
+  String get dashVsLastMonth;
+
+  /// No description provided for @dashVsLastYear.
+  ///
+  /// In en, this message translates to:
+  /// **'vs last year'**
+  String get dashVsLastYear;
+
+  /// No description provided for @dashVsPrev7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'vs previous 7 days'**
+  String get dashVsPrev7Days;
+
+  /// No description provided for @dashVsPrev30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'vs previous 30 days'**
+  String get dashVsPrev30Days;
+
   /// No description provided for @commonAdd.
   ///
   /// In en, this message translates to:
@@ -2343,6 +2391,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Link copied'**
   String get sharedWebLinkCopied;
+
+  /// No description provided for @pressBackAgainToExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Press back again to exit'**
+  String get pressBackAgainToExit;
+
+  /// No description provided for @serverSlowWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Server is slow, please wait…'**
+  String get serverSlowWait;
+
+  /// No description provided for @sharedWebStoreLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Public store link'**
+  String get sharedWebStoreLink;
+
+  /// No description provided for @sharedWebCopyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get sharedWebCopyLink;
+
+  /// No description provided for @sharedWebLinkDraftHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This link works after you publish the page.'**
+  String get sharedWebLinkDraftHint;
 
   /// No description provided for @sharedWebPublish.
   ///

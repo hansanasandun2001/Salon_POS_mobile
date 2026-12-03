@@ -1,10 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/network/api_client.dart';
+import 'package:pos/core/utils/logger.dart';
 import 'package:pos/modules/salon/features/dashboard/data/dashboard_api.dart';
 import 'package:pos/modules/salon/features/dashboard/data/dashboard_repository_impl.dart';
 import 'package:pos/modules/salon/features/dashboard/domain/dashboard_models.dart';
 import 'package:pos/modules/salon/features/dashboard/domain/dashboard_repository.dart';
+import 'package:pos/modules/salon/features/dashboard/domain/summary_change.dart';
 import 'package:pos/modules/salon/salon_permissions.dart';
 
 final dashboardRepositoryProvider = Provider<DashboardRepository>(
@@ -63,6 +65,27 @@ final dashboardSummaryProvider = FutureProvider.autoDispose<DashboardSummary>(
       .watch(dashboardRepositoryProvider)
       .summary(ref.watch(dashboardPeriodProvider)),
 );
+
+/// % change of each card vs the previous period. Server `*_change_pct` wins;
+/// only when a field is missing the previous window is loaded and the change
+/// is computed on the phone. If that extra call fails, the changes are hidden
+/// (the cards still show).
+final summaryChangesProvider = FutureProvider.autoDispose<SummaryChanges>((
+  ref,
+) async {
+  final current = await ref.watch(dashboardSummaryProvider.future);
+  if (current.hasAllChanges) return SummaryChanges.resolve(current);
+  final prev = previousRange(ref.watch(dashboardPeriodProvider));
+  try {
+    final previous = await ref
+        .watch(dashboardRepositoryProvider)
+        .summaryRange(prev.start, prev.end);
+    return SummaryChanges.resolve(current, previous);
+  } catch (e) {
+    AppLogger.d('Previous-period summary failed: $e', tag: 'dashboard');
+    return SummaryChanges.resolve(current);
+  }
+});
 
 final serviceOrdersProvider = FutureProvider.autoDispose<List<OrdersPoint>>(
   (ref) => ref

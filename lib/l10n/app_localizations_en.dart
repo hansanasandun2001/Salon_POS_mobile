@@ -316,6 +316,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashRingRate => 'Appointment rate';
 
   @override
+  String dashAppointmentRateValue(int pct) {
+    return 'Appointment rate: $pct%';
+  }
+
+  @override
+  String get dashChangeNew => 'New';
+
+  @override
+  String get dashVsYesterday => 'vs yesterday';
+
+  @override
+  String get dashVsLastWeek => 'vs last week';
+
+  @override
+  String get dashVsLastMonth => 'vs last month';
+
+  @override
+  String get dashVsLastYear => 'vs last year';
+
+  @override
+  String get dashVsPrev7Days => 'vs previous 7 days';
+
+  @override
+  String get dashVsPrev30Days => 'vs previous 30 days';
+
+  @override
   String get commonAdd => 'Add';
 
   @override
@@ -1200,6 +1226,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharedWebLinkCopied => 'Link copied';
+
+  @override
+  String get pressBackAgainToExit => 'Press back again to exit';
+
+  @override
+  String get serverSlowWait => 'Server is slow, please wait…';
+
+  @override
+  String get sharedWebStoreLink => 'Public store link';
+
+  @override
+  String get sharedWebCopyLink => 'Copy link';
+
+  @override
+  String get sharedWebLinkDraftHint =>
+      'This link works after you publish the page.';
 
   @override
   String get sharedWebPublish => 'Publish';

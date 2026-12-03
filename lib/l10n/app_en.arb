@@ -120,6 +120,21 @@
     }
   },
   "dashRingRate": "Appointment rate",
+  "dashAppointmentRateValue": "Appointment rate: {pct}%",
+  "@dashAppointmentRateValue": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "dashChangeNew": "New",
+  "dashVsYesterday": "vs yesterday",
+  "dashVsLastWeek": "vs last week",
+  "dashVsLastMonth": "vs last month",
+  "dashVsLastYear": "vs last year",
+  "dashVsPrev7Days": "vs previous 7 days",
+  "dashVsPrev30Days": "vs previous 30 days",
   "commonAdd": "Add",
   "commonEdit": "Edit",
   "commonDelete": "Delete",
@@ -468,6 +483,11 @@
   "sharedWebPublished": "Published",
   "sharedWebDraft": "Not published",
   "sharedWebLinkCopied": "Link copied",
+  "pressBackAgainToExit": "Press back again to exit",
+  "serverSlowWait": "Server is slow, please wait…",
+  "sharedWebStoreLink": "Public store link",
+  "sharedWebCopyLink": "Copy link",
+  "sharedWebLinkDraftHint": "This link works after you publish the page.",
   "sharedWebPublish": "Publish",
   "sharedWebUnpublish": "Unpublish",
   "sharedWebShow": "Show on the page",

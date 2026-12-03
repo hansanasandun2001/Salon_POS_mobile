@@ -48,19 +48,26 @@ class AppHeaderBar extends StatelessWidget implements PreferredSizeWidget {
       title: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            title,
-            style: (compact ? AppTextStyles.section : AppTextStyles.title)
-                .copyWith(color: Colors.white),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          // Shrink long titles (Tamil, font 1.3) instead of cutting them.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              title,
+              style: (compact ? AppTextStyles.section : AppTextStyles.title)
+                  .copyWith(color: Colors.white),
+              maxLines: 1,
+            ),
           ),
           if (subtitle != null && subtitle!.isNotEmpty)
-            Text(
-              subtitle!,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.bodySmall.copyWith(color: Colors.white70),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                subtitle!,
+                maxLines: 1,
+                style: AppTextStyles.bodySmall.copyWith(color: Colors.white70),
+              ),
             ),
         ],
       ),

@@ -142,37 +142,9 @@ class _SharedWebPageState extends ConsumerState<SharedWebPage> {
                   ),
                 ],
               ),
-              if (published && slug.isNotEmpty) ...[
-                const SizedBox(height: AppSpacing.sm),
-                InkWell(
-                  onTap: () async {
-                    await Clipboard.setData(ClipboardData(text: url));
-                    if (context.mounted) {
-                      AppSnack.success(context, t.sharedWebLinkCopied);
-                    }
-                  },
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          url,
-                          style: AppTextStyles.bodySmall.copyWith(
-                            color: AppColors.rose,
-                          ),
-                        ),
-                      ),
-                      const Icon(Icons.copy_rounded, size: 18),
-                      IconButton(
-                        tooltip: t.commonView,
-                        icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                        onPressed: () => launchUrl(
-                          Uri.parse(url),
-                          mode: LaunchMode.externalApplication,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+              if (slug.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.md),
+                _StoreLink(url: url, published: published),
               ],
               const SizedBox(height: AppSpacing.md),
               AppButton(
@@ -236,6 +208,75 @@ class _SharedWebPageState extends ConsumerState<SharedWebPage> {
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+/// Public store link card: the URL (selectable), Copy and Open buttons.
+/// While the page is a draft the link is shown with a hint that it goes
+/// live only after publishing.
+class _StoreLink extends StatelessWidget {
+  const _StoreLink({required this.url, required this.published});
+  final String url;
+  final bool published;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.border),
+        borderRadius: BorderRadius.circular(AppRadius.card),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            t.sharedWebStoreLink,
+            style: AppTextStyles.label.copyWith(color: AppColors.inkMuted),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          SelectableText(
+            url,
+            style: AppTextStyles.bodySmall.copyWith(color: AppColors.rose),
+          ),
+          if (!published) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              t.sharedWebLinkDraftHint,
+              style: AppTextStyles.label.copyWith(color: AppColors.inkMuted),
+            ),
+          ],
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              OutlinedButton.icon(
+                icon: const Icon(Icons.copy_rounded, size: 18),
+                label: Text(t.sharedWebCopyLink),
+                onPressed: () async {
+                  await Clipboard.setData(ClipboardData(text: url));
+                  if (context.mounted) {
+                    AppSnack.success(context, t.sharedWebLinkCopied);
+                  }
+                },
+              ),
+              if (published)
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                  label: Text(t.commonView),
+                  onPressed: () => launchUrl(
+                    Uri.parse(url),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                ),
+            ],
+          ),
+        ],
       ),
     );
   }

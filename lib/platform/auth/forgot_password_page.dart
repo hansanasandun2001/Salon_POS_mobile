@@ -12,6 +12,7 @@ import 'package:pos/core/widgets/app_password_field.dart';
 import 'package:pos/core/widgets/app_text_field.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
 import 'package:pos/core/widgets/otp_code_field.dart';
+import 'package:pos/core/widgets/slow_server_hint.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/platform/auth/data/password_reset_repository.dart';
 
@@ -237,6 +238,8 @@ class _State extends ConsumerState<ForgotPasswordPage> {
               isLoading: _busy,
               onPressed: _busy ? null : _next,
             ),
+            // OTP e-mails take 16-40 s on the live server.
+            SlowServerHint(waiting: _busy, message: t.serverSlowWait),
           ],
         ),
       ),
