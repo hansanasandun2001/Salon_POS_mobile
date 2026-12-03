@@ -73,3 +73,10 @@ See `docs/BACKEND_QUESTIONS.md` Part 7 and **Part 8** (no gzip; web-order PATCH 
 Follow `docs/PHONE_CHECKLIST.md` (1.1.0+4): Tamil nav labels, last card above "+ Add", login keyboard, chart chips,
 double-booking message, lock-screen screenshot block, language / theme switch full screen, back on Dashboard.
 If black bars still appear: the phone's own "full screen apps" setting (brand list in the checklist).
+
+## Release 1.1.1+5 (branch `release/1.1.1`, 2026-12-03)
+- Web Orders live test (Mark Ready / Cancel on one order, POS checkout on another): **SKIPPED**. The public store's "Add to in-store bag" button does nothing (web bug, reported to the web developer), so no ORD order exists. Still open in BACKEND_QUESTIONS Part 10.
+- Login 429: unit tests updated (plain 429 = 5 min, 429 with "2 minutes" in the text = 2 min, Retry-After header wins). 
+- Dependencies: go_router 18.1.5 + local_auth_android 2.3.1 kept. Full upgrade reverted: the release build hung after `libsqlite3.so` (see DECISIONS).
+- No live login was needed for this release (no live test was run, `admin@gmail.com` untouched).
+
