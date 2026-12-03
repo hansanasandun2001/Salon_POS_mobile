@@ -25,13 +25,25 @@ jobs:
           cache: true
 
       - run: flutter pub get
+
+      - name: Format check
+        run: dart format --output=none --set-exit-if-changed lib test
+
       # Infos (deprecations) are shown but do not fail CI; warnings/errors still do.
       - run: flutter analyze --no-fatal-infos
-      - run: flutter test
+
+      - name: Tests with coverage
+        run: flutter test --coverage
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-lcov
+          path: coverage/lcov.info
 
       # No key.properties in CI, so this APK is debug-signed (for checking only).
       # Release builds use the live backend URL by default (see Env).
-      - run: flutter build apk --release
+      # Same hardening as tool/build_apk.*: obfuscated Dart + R8.
+      - run: flutter build apk --release --obfuscate --split-debug-info=build/debug-info
 
       - uses: actions/upload-artifact@v4
         with:
