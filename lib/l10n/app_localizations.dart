@@ -3358,12 +3358,6 @@ abstract class AppLocalizations {
   /// **'Your account does not have permission to access the portal. Please contact your salon owner.'**
   String get loginForbidden;
 
-  /// No description provided for @loginTooMany.
-  ///
-  /// In en, this message translates to:
-  /// **'Too many login attempts. Please wait a moment and try again.'**
-  String get loginTooMany;
-
   /// No description provided for @sessionExpired.
   ///
   /// In en, this message translates to:
@@ -4329,6 +4323,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{staff} already has a booking at {time} ({number}). Choose another time or staff member.'**
   String apptConflict(String staff, String time, String number);
+
+  /// Login locked (too many attempts). {time} is a countdown like 4:09.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again in {time} minutes.'**
+  String loginLockedMinutes(String time);
+
+  /// Login locked, under one minute left.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again in {seconds} seconds.'**
+  String loginLockedSeconds(String seconds);
 }
 
 class _AppLocalizationsDelegate

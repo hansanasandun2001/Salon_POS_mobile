@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:pos/core/network/retry_after.dart';
 
 enum ApiErrorType {
   /// No internet / DNS / connection refused.
@@ -17,6 +18,10 @@ enum ApiErrorType {
   /// 400 / 409 / 422: the request was wrong; [ApiException.message] says why.
   validation,
 
+  /// 429, or a 4xx whose text says "too many attempts" / "locked" (login
+  /// lock). [ApiException.retryAfter] tells how long to wait.
+  rateLimited,
+
   /// 5xx.
   server,
   cancelled,
@@ -32,6 +37,7 @@ class ApiException implements Exception {
     this.statusCode,
     this.fieldErrors = const {},
     this.hasDetail = false,
+    this.retryAfter,
   });
 
   final ApiErrorType type;
@@ -45,6 +51,18 @@ class ApiException implements Exception {
 
   /// True when [message] came from the backend (not our fallback text).
   final bool hasDetail;
+
+  /// Wait time from the server (`Retry-After` header or the message), only
+  /// for [ApiErrorType.rateLimited]. `null` = the server gave none.
+  final Duration? retryAfter;
+
+  /// [retryAfter], else a safe guess: 5 minutes for a "locked" text (the
+  /// server's wrong-password lock), 1 minute for a plain 429 (20 requests / min).
+  Duration get retryAfterOrDefault =>
+      retryAfter ??
+      (looksRateLimited(message)
+          ? const Duration(minutes: 5)
+          : const Duration(minutes: 1));
 
   bool get isOffline =>
       type == ApiErrorType.network || type == ApiErrorType.timeout;
@@ -85,7 +103,12 @@ class ApiException implements Exception {
     final code = res?.statusCode;
     final parsed = _parseBody(res?.data);
     final ApiErrorType type;
-    if (code == 401) {
+    final lockedByText =
+        (code == 401 || code == 403 || code == 423) &&
+        looksRateLimited(parsed.message);
+    if (code == 429 || lockedByText) {
+      type = ApiErrorType.rateLimited;
+    } else if (code == 401) {
       type = ApiErrorType.unauthorized;
     } else if (code == 403) {
       type = ApiErrorType.forbidden;
@@ -105,6 +128,12 @@ class ApiException implements Exception {
           parsed.message ?? 'Request failed${code == null ? '' : ' ($code)'}.',
       fieldErrors: parsed.fields,
       hasDetail: parsed.message != null,
+      retryAfter: type == ApiErrorType.rateLimited
+          ? parseRetryAfter(
+              header: res?.headers.value('retry-after'),
+              message: parsed.message,
+            )
+          : null,
     );
   }
 

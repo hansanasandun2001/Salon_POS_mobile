@@ -1728,10 +1728,6 @@ class AppLocalizationsSi extends AppLocalizations {
       'ඔබේ ගිණුමට පද්ධතියට පිවිසීමට අවසර නැත. කරුණාකර සැලෝන් හිමිකරු අමතන්න.';
 
   @override
-  String get loginTooMany =>
-      'පිවිසීමේ උත්සාහ වැඩියි. මොහොතක් රැඳී නැවත උත්සාහ කරන්න.';
-
-  @override
   String get sessionExpired =>
       'ඔබේ සැසිය කල් ඉකුත් විය. කරුණාකර නැවත පිවිසෙන්න.';
 
@@ -2294,5 +2290,15 @@ class AppLocalizationsSi extends AppLocalizations {
   @override
   String apptConflict(String staff, String time, String number) {
     return '$staff ට $time ට දැනටමත් වෙන්කිරීමක් ඇත ($number). වෙනත් වේලාවක් හෝ සේවකයෙක් තෝරන්න.';
+  }
+
+  @override
+  String loginLockedMinutes(String time) {
+    return 'උත්සාහ වැඩියි. විනාඩි $time කින් නැවත උත්සාහ කරන්න.';
+  }
+
+  @override
+  String loginLockedSeconds(String seconds) {
+    return 'උත්සාහ වැඩියි. තත්පර $seconds කින් නැවත උත්සාහ කරන්න.';
   }
 }

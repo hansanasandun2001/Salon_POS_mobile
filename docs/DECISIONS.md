@@ -154,3 +154,8 @@ Format: `- YYYY-MM-DD — decision. Why: reason.`
 - 2026-12-03: Appointment form blocks a double booking of the same staff member (web rule; no service time = 45 min). If the day's list cannot be loaded the server decides.
 - 2026-12-03: Font subsetting NOT done: needs `fonttools` on the PC, saves ~1 MB of a 23 MB arm64 APK and risks missing Sinhala / Tamil glyphs.
 - 2026-12-03: `l10n.yaml` writes `build/untranslated_messages.json`; it must stay `{}` before a release.
+
+## Login rate limit (branch `feat/login-rate-limit`, 2026-12-03)
+- 2026-12-03: Server limits login to 5 wrong passwords = 5 min lock per e-mail + IP and 20 login requests / min per IP. New `ApiErrorType.rateLimited` = HTTP 429, or a 401 / 403 / 423 whose text says "too many / locked / lockout / rate limit". The wait is `Retry-After` (seconds or date), else "N minutes / seconds" in the text, else 5 min (lock text) or 1 min (plain 429); never more than 1 h.
+- 2026-12-03: `LoginLock` (Riverpod, not autoDispose) keeps the lock end time and ticks every second from it, so a phone that slept shows the real time and leaving / re-opening Login keeps the lock. While locked: Sign in and the keyboard Done key are off, a red "Try again in m:ss minutes" (under a minute: seconds) replaces the error; when it ends the message disappears.
+- 2026-12-03: Not live-tested: a fake e-mail never got locked (7 wrong tries = 401 each), and locking the real QA account was not worth it. The real lock text / status is unknown (BACKEND_QUESTIONS Part 9).

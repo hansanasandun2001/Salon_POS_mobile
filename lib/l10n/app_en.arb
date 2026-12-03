@@ -641,7 +641,6 @@
   "errorServer": "The server had a problem (error {code}). Please try again later.",
   "roleStaffCount": "{n} staff",
   "loginForbidden": "Your account does not have permission to access the portal. Please contact your salon owner.",
-  "loginTooMany": "Too many login attempts. Please wait a moment and try again.",
   "sessionExpired": "Your session has expired. Please sign in again.",
   "bioNotSetUp": "No fingerprint or face is set up on this phone. Add one in the phone's Settings to use biometric login.",
   "navDashboardShort": "Dashboard",
@@ -825,6 +824,24 @@
         "type": "String"
       },
       "number": {
+        "type": "String"
+      }
+    }
+  },
+  "loginLockedMinutes": "Too many attempts. Try again in {time} minutes.",
+  "@loginLockedMinutes": {
+    "description": "Login locked (too many attempts). {time} is a countdown like 4:09.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "loginLockedSeconds": "Too many attempts. Try again in {seconds} seconds.",
+  "@loginLockedSeconds": {
+    "description": "Login locked, under one minute left.",
+    "placeholders": {
+      "seconds": {
         "type": "String"
       }
     }

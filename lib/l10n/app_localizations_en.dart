@@ -1741,10 +1741,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your account does not have permission to access the portal. Please contact your salon owner.';
 
   @override
-  String get loginTooMany =>
-      'Too many login attempts. Please wait a moment and try again.';
-
-  @override
   String get sessionExpired =>
       'Your session has expired. Please sign in again.';
 
@@ -2308,5 +2304,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String apptConflict(String staff, String time, String number) {
     return '$staff already has a booking at $time ($number). Choose another time or staff member.';
+  }
+
+  @override
+  String loginLockedMinutes(String time) {
+    return 'Too many attempts. Try again in $time minutes.';
+  }
+
+  @override
+  String loginLockedSeconds(String seconds) {
+    return 'Too many attempts. Try again in $seconds seconds.';
   }
 }
