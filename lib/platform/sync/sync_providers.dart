@@ -21,6 +21,7 @@ final syncEngineProvider = Provider<SyncEngine>((ref) {
       final id = ref.read(sessionProvider).value?.businessId;
       return (id == null || id.isEmpty) ? null : id;
     },
+    userId: () => ref.read(sessionProvider).value?.userId,
   );
 });
 

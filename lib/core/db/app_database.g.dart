@@ -146,6 +146,16 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
   static const VerificationMeta _dependsOnMeta = const VerificationMeta(
     'dependsOn',
   );
@@ -205,6 +215,7 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
     serverId,
     serverNumber,
     createdAt,
+    userId,
     dependsOn,
     warning,
     receiptJson,
@@ -323,6 +334,12 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    }
     if (data.containsKey('depends_on')) {
       context.handle(
         _dependsOnMeta,
@@ -413,6 +430,10 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
       )!,
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
       dependsOn: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}depends_on'],
@@ -453,6 +474,10 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
   final String? serverNumber;
   final DateTime createdAt;
 
+  /// Who made it (user id). Only that user's rows are sent, so another
+  /// login never sends them with the wrong token. Empty = any user.
+  final String userId;
+
   /// Temp id (e.g. an offline customer) this row needs first; see [IdMap].
   final String? dependsOn;
 
@@ -477,6 +502,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
     this.serverId,
     this.serverNumber,
     required this.createdAt,
+    required this.userId,
     this.dependsOn,
     this.warning,
     this.receiptJson,
@@ -506,6 +532,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
       map['server_number'] = Variable<String>(serverNumber);
     }
     map['created_at'] = Variable<DateTime>(createdAt);
+    map['user_id'] = Variable<String>(userId);
     if (!nullToAbsent || dependsOn != null) {
       map['depends_on'] = Variable<String>(dependsOn);
     }
@@ -542,6 +569,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
           ? const Value.absent()
           : Value(serverNumber),
       createdAt: Value(createdAt),
+      userId: Value(userId),
       dependsOn: dependsOn == null && nullToAbsent
           ? const Value.absent()
           : Value(dependsOn),
@@ -574,6 +602,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
       serverId: serializer.fromJson<String?>(json['serverId']),
       serverNumber: serializer.fromJson<String?>(json['serverNumber']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      userId: serializer.fromJson<String>(json['userId']),
       dependsOn: serializer.fromJson<String?>(json['dependsOn']),
       warning: serializer.fromJson<String?>(json['warning']),
       receiptJson: serializer.fromJson<String?>(json['receiptJson']),
@@ -597,6 +626,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
       'serverId': serializer.toJson<String?>(serverId),
       'serverNumber': serializer.toJson<String?>(serverNumber),
       'createdAt': serializer.toJson<DateTime>(createdAt),
+      'userId': serializer.toJson<String>(userId),
       'dependsOn': serializer.toJson<String?>(dependsOn),
       'warning': serializer.toJson<String?>(warning),
       'receiptJson': serializer.toJson<String?>(receiptJson),
@@ -618,6 +648,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
     Value<String?> serverId = const Value.absent(),
     Value<String?> serverNumber = const Value.absent(),
     DateTime? createdAt,
+    String? userId,
     Value<String?> dependsOn = const Value.absent(),
     Value<String?> warning = const Value.absent(),
     Value<String?> receiptJson = const Value.absent(),
@@ -638,6 +669,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
     serverId: serverId.present ? serverId.value : this.serverId,
     serverNumber: serverNumber.present ? serverNumber.value : this.serverNumber,
     createdAt: createdAt ?? this.createdAt,
+    userId: userId ?? this.userId,
     dependsOn: dependsOn.present ? dependsOn.value : this.dependsOn,
     warning: warning.present ? warning.value : this.warning,
     receiptJson: receiptJson.present ? receiptJson.value : this.receiptJson,
@@ -668,6 +700,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
           ? data.serverNumber.value
           : this.serverNumber,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      userId: data.userId.present ? data.userId.value : this.userId,
       dependsOn: data.dependsOn.present ? data.dependsOn.value : this.dependsOn,
       warning: data.warning.present ? data.warning.value : this.warning,
       receiptJson: data.receiptJson.present
@@ -693,6 +726,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
           ..write('serverId: $serverId, ')
           ..write('serverNumber: $serverNumber, ')
           ..write('createdAt: $createdAt, ')
+          ..write('userId: $userId, ')
           ..write('dependsOn: $dependsOn, ')
           ..write('warning: $warning, ')
           ..write('receiptJson: $receiptJson, ')
@@ -716,6 +750,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
     serverId,
     serverNumber,
     createdAt,
+    userId,
     dependsOn,
     warning,
     receiptJson,
@@ -738,6 +773,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
           other.serverId == this.serverId &&
           other.serverNumber == this.serverNumber &&
           other.createdAt == this.createdAt &&
+          other.userId == this.userId &&
           other.dependsOn == this.dependsOn &&
           other.warning == this.warning &&
           other.receiptJson == this.receiptJson &&
@@ -758,6 +794,7 @@ class OutboxCompanion extends UpdateCompanion<OutboxRow> {
   final Value<String?> serverId;
   final Value<String?> serverNumber;
   final Value<DateTime> createdAt;
+  final Value<String> userId;
   final Value<String?> dependsOn;
   final Value<String?> warning;
   final Value<String?> receiptJson;
@@ -777,6 +814,7 @@ class OutboxCompanion extends UpdateCompanion<OutboxRow> {
     this.serverId = const Value.absent(),
     this.serverNumber = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.userId = const Value.absent(),
     this.dependsOn = const Value.absent(),
     this.warning = const Value.absent(),
     this.receiptJson = const Value.absent(),
@@ -797,6 +835,7 @@ class OutboxCompanion extends UpdateCompanion<OutboxRow> {
     this.serverId = const Value.absent(),
     this.serverNumber = const Value.absent(),
     required DateTime createdAt,
+    this.userId = const Value.absent(),
     this.dependsOn = const Value.absent(),
     this.warning = const Value.absent(),
     this.receiptJson = const Value.absent(),
@@ -824,6 +863,7 @@ class OutboxCompanion extends UpdateCompanion<OutboxRow> {
     Expression<String>? serverId,
     Expression<String>? serverNumber,
     Expression<DateTime>? createdAt,
+    Expression<String>? userId,
     Expression<String>? dependsOn,
     Expression<String>? warning,
     Expression<String>? receiptJson,
@@ -844,6 +884,7 @@ class OutboxCompanion extends UpdateCompanion<OutboxRow> {
       if (serverId != null) 'server_id': serverId,
       if (serverNumber != null) 'server_number': serverNumber,
       if (createdAt != null) 'created_at': createdAt,
+      if (userId != null) 'user_id': userId,
       if (dependsOn != null) 'depends_on': dependsOn,
       if (warning != null) 'warning': warning,
       if (receiptJson != null) 'receipt_json': receiptJson,
@@ -866,6 +907,7 @@ class OutboxCompanion extends UpdateCompanion<OutboxRow> {
     Value<String?>? serverId,
     Value<String?>? serverNumber,
     Value<DateTime>? createdAt,
+    Value<String>? userId,
     Value<String?>? dependsOn,
     Value<String?>? warning,
     Value<String?>? receiptJson,
@@ -886,6 +928,7 @@ class OutboxCompanion extends UpdateCompanion<OutboxRow> {
       serverId: serverId ?? this.serverId,
       serverNumber: serverNumber ?? this.serverNumber,
       createdAt: createdAt ?? this.createdAt,
+      userId: userId ?? this.userId,
       dependsOn: dependsOn ?? this.dependsOn,
       warning: warning ?? this.warning,
       receiptJson: receiptJson ?? this.receiptJson,
@@ -936,6 +979,9 @@ class OutboxCompanion extends UpdateCompanion<OutboxRow> {
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
     if (dependsOn.present) {
       map['depends_on'] = Variable<String>(dependsOn.value);
     }
@@ -970,6 +1016,7 @@ class OutboxCompanion extends UpdateCompanion<OutboxRow> {
           ..write('serverId: $serverId, ')
           ..write('serverNumber: $serverNumber, ')
           ..write('createdAt: $createdAt, ')
+          ..write('userId: $userId, ')
           ..write('dependsOn: $dependsOn, ')
           ..write('warning: $warning, ')
           ..write('receiptJson: $receiptJson, ')
@@ -1957,6 +2004,7 @@ typedef $$OutboxTableCreateCompanionBuilder = OutboxCompanion Function({
   Value<String?> serverId,
   Value<String?> serverNumber,
   required DateTime createdAt,
+  Value<String> userId,
   Value<String?> dependsOn,
   Value<String?> warning,
   Value<String?> receiptJson,
@@ -1977,6 +2025,7 @@ typedef $$OutboxTableUpdateCompanionBuilder = OutboxCompanion Function({
   Value<String?> serverId,
   Value<String?> serverNumber,
   Value<DateTime> createdAt,
+  Value<String> userId,
   Value<String?> dependsOn,
   Value<String?> warning,
   Value<String?> receiptJson,
@@ -2055,6 +2104,11 @@ class $$OutboxTableFilterComposer
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2153,6 +2207,11 @@ class $$OutboxTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get dependsOn => $composableBuilder(
     column: $table.dependsOn,
     builder: (column) => ColumnOrderings(column),
@@ -2232,6 +2291,9 @@ class $$OutboxTableAnnotationComposer
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
   GeneratedColumn<String> get dependsOn =>
       $composableBuilder(column: $table.dependsOn, builder: (column) => column);
 
@@ -2288,6 +2350,7 @@ class $$OutboxTableTableManager
                 Value<String?> serverId = const Value.absent(),
                 Value<String?> serverNumber = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
+                Value<String> userId = const Value.absent(),
                 Value<String?> dependsOn = const Value.absent(),
                 Value<String?> warning = const Value.absent(),
                 Value<String?> receiptJson = const Value.absent(),
@@ -2307,6 +2370,7 @@ class $$OutboxTableTableManager
                 serverId: serverId,
                 serverNumber: serverNumber,
                 createdAt: createdAt,
+                userId: userId,
                 dependsOn: dependsOn,
                 warning: warning,
                 receiptJson: receiptJson,
@@ -2328,6 +2392,7 @@ class $$OutboxTableTableManager
                 Value<String?> serverId = const Value.absent(),
                 Value<String?> serverNumber = const Value.absent(),
                 required DateTime createdAt,
+                Value<String> userId = const Value.absent(),
                 Value<String?> dependsOn = const Value.absent(),
                 Value<String?> warning = const Value.absent(),
                 Value<String?> receiptJson = const Value.absent(),
@@ -2347,6 +2412,7 @@ class $$OutboxTableTableManager
                 serverId: serverId,
                 serverNumber: serverNumber,
                 createdAt: createdAt,
+                userId: userId,
                 dependsOn: dependsOn,
                 warning: warning,
                 receiptJson: receiptJson,

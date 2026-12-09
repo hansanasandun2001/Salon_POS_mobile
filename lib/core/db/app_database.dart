@@ -29,13 +29,14 @@ class AppDatabase extends _$AppDatabase {
   @override
   int get schemaVersion => 2;
 
-  /// v2 (1.2.0, offline POS): outbox `depends_on`, `warning`, `receipt_json`
+  /// v2 (1.2.0, offline POS): outbox `user_id`, `depends_on`, `warning`, `receipt_json`
   /// + the `id_map` table. Existing rows are kept.
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
     onUpgrade: (m, from, to) async {
       if (from < 2) {
+        await m.addColumn(outbox, outbox.userId);
         await m.addColumn(outbox, outbox.dependsOn);
         await m.addColumn(outbox, outbox.warning);
         await m.addColumn(outbox, outbox.receiptJson);
@@ -44,10 +45,14 @@ class AppDatabase extends _$AppDatabase {
     },
   );
 
-  /// Logout: deletes every local row (cached lists, outbox, meta).
+  /// Logout / session expiry / business switch: deletes the cached lists and
+  /// the rows that are already on the server. Offline sales NOT yet sent stay
+  /// (with the id map and the device counters): they are sent when that user
+  /// logs in to that business again. A sale must never be lost.
   Future<void> wipe() => transaction(() async {
-    for (final table in allTables) {
-      await delete(table).go();
-    }
+    await delete(cacheEntries).go();
+    await (delete(
+      outbox,
+    )..where((t) => t.status.equals(OutboxStatus.done))).go();
   });
 }

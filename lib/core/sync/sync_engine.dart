@@ -38,6 +38,7 @@ class SyncEngine {
     required this.api,
     required List<OutboxHandler> handlers,
     required this.businessId,
+    this.userId,
     DateTime Function()? clock,
   }) : _handlers = {for (final h in handlers) h.type: h},
        _clock = clock ?? DateTime.now;
@@ -48,6 +49,9 @@ class SyncEngine {
 
   /// Active business (null = logged out).
   final String? Function() businessId;
+
+  /// Logged-in user: only their rows are sent (null = no check).
+  final String? Function()? userId;
   final Map<String, OutboxHandler> _handlers;
   final DateTime Function() _clock;
 
@@ -88,7 +92,7 @@ class SyncEngine {
         if (businessId() != biz) {
           return SyncRunResult(SyncStop.skipped, sent: sent);
         }
-        final row = await outbox.nextDue(biz, _clock());
+        final row = await outbox.nextDue(biz, _clock(), userId: userId?.call());
         if (row == null) break;
         final handler = _handlers[row.type];
         if (handler == null) {

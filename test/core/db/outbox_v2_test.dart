@@ -98,6 +98,30 @@ void main() {
     },
   );
 
+  test('logout wipe keeps unsent sales, drops cache and sent rows', () async {
+    final unsent = await add();
+    final sent = await add();
+    await outbox.markDone(sent.id, serverId: 's', serverNumber: 'INV-1');
+    await ids.put('b1', 'tmp-c', 'srv-c');
+    await db.wipe();
+    expect(await outbox.byId(unsent.id), isNotNull);
+    expect(await outbox.byId(sent.id), isNull);
+    expect(await ids.resolve('b1', 'tmp-c'), 'srv-c');
+  });
+
+  test('rows of another user are not due for this user', () async {
+    final mine = await outbox.enqueue(
+      businessId: 'b1',
+      module: 'salon',
+      type: 'salon.checkout',
+      payloadJson: '{}',
+      userId: 'u2',
+    );
+    final now = DateTime.now();
+    expect(await outbox.nextDue('b1', now, userId: 'u1'), isNull);
+    expect((await outbox.nextDue('b1', now, userId: 'u2'))!.id, mine.id);
+  });
+
   test('migration v1 -> v2 keeps old rows and adds the new columns', () async {
     final raw = NativeDatabase.memory(
       setup: (s) {

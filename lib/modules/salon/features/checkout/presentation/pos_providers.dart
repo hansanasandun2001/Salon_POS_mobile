@@ -16,12 +16,14 @@ final checkoutRepositoryProvider = Provider<CheckoutRepository>(
 
 /// Offline side of the POS for the active business (null = logged out).
 final offlineCheckoutStoreProvider = Provider<OfflineCheckoutStore?>((ref) {
-  final biz = ref.watch(sessionProvider.select((s) => s.value?.businessId));
+  final s = ref.watch(sessionProvider).value;
+  final biz = s?.businessId;
   if (biz == null || biz.isEmpty) return null;
   return OfflineCheckoutStore(
     outbox: ref.watch(outboxDaoProvider),
     cache: ref.watch(cacheDaoProvider),
     businessId: biz,
+    userId: s!.userId,
   );
 });
 

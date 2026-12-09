@@ -20,11 +20,15 @@ class OfflineCheckoutStore {
     required this.outbox,
     required this.cache,
     required this.businessId,
+    this.userId = '',
   });
 
   final OutboxDao outbox;
   final CacheDao cache;
   final String businessId;
+
+  /// Who sells (only this user's offline sales are sent with their token).
+  final String userId;
 
   /// Online: remember the catalog for offline use.
   Future<void> saveLines(String collection, List<CartLine> lines) =>
@@ -71,6 +75,7 @@ class OfflineCheckoutStore {
       businessId: businessId,
       module: 'salon',
       type: salonCheckoutType,
+      userId: userId,
       payloadJson: jsonEncode({
         'path': request.path,
         'body': request.toBody(),

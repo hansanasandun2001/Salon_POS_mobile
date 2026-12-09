@@ -26,6 +26,7 @@ class OutboxDao {
     required String module,
     required String type,
     required String payloadJson,
+    String userId = '',
     String? id,
     String? dependsOn,
     String? receiptJson,
@@ -41,6 +42,7 @@ class OutboxDao {
         id: id ?? const Uuid().v4(),
         businessId: businessId,
         module: module,
+        userId: Value(userId),
         type: type,
         payloadJson: payloadJson,
         localNumber:
@@ -97,11 +99,19 @@ class OutboxDao {
             ..orderBy([(t) => OrderingTerm.asc(t.createdAt)]))
           .watch();
 
-  /// Oldest pending row that may be tried now: its back-off time has passed
-  /// and the temp id it depends on (if any) already has a server id.
-  Future<OutboxRow?> nextDue(String businessId, DateTime now) async {
+  /// Oldest pending row that may be tried now: made by [userId] (or by
+  /// nobody in particular), its back-off time has passed and the temp id it
+  /// depends on (if any) already has a server id.
+  Future<OutboxRow?> nextDue(
+    String businessId,
+    DateTime now, {
+    String? userId,
+  }) async {
     final rows = await _byStatus(businessId, [OutboxStatus.pending]).get();
     for (final r in rows) {
+      if (userId != null && r.userId.isNotEmpty && r.userId != userId) {
+        continue;
+      }
       final at = r.nextAttemptAt;
       if (at != null && at.isAfter(now)) continue;
       final dep = r.dependsOn;

@@ -39,6 +39,11 @@ class Outbox extends Table {
   TextColumn get serverId => text().nullable()();
   TextColumn get serverNumber => text().nullable()();
   DateTimeColumn get createdAt => dateTime()();
+
+  /// Who made it (user id). Only that user's rows are sent, so another
+  /// login never sends them with the wrong token. Empty = any user.
+  TextColumn get userId => text().withDefault(const Constant(''))();
+
   /// Temp id (e.g. an offline customer) this row needs first; see [IdMap].
   TextColumn get dependsOn => text().nullable()();
 
