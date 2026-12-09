@@ -832,5 +832,8 @@
   "accountDeletePasswordRequired": "Enter your password",
   "accountDeleteUnavailable": "Account deletion is not available on the server yet. Please try again later.",
   "accountDeleteFailed": "Could not delete the account. Check your password and internet, then try again.",
-  "accountDeleteDone": "Your account was deleted"
+  "accountDeleteDone": "Your account was deleted",
+  "rootWarningTitle": "Rooted phone",
+  "rootWarningMessage": "This phone is rooted. Your salon data may be less safe. The app will keep working.",
+  "rootWarningOk": "I understand"
 }

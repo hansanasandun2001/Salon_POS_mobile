@@ -2312,4 +2312,14 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get accountDeleteDone => 'ඔබේ ගිණුම මකා දැමිණි';
+
+  @override
+  String get rootWarningTitle => 'Root කළ දුරකථනයක්';
+
+  @override
+  String get rootWarningMessage =>
+      'මෙම දුරකථනය root කර ඇත. ඔබේ salon දත්ත අඩු ආරක්ෂිත විය හැක. App එක දිගටම වැඩ කරයි.';
+
+  @override
+  String get rootWarningOk => 'මට තේරුණා';
 }

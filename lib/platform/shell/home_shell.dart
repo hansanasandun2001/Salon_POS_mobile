@@ -13,6 +13,7 @@ import 'package:pos/platform/shell/app_drawer.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/platform/shell/biometric_offer.dart';
 import 'package:pos/platform/shell/platform_banner.dart';
+import 'package:pos/platform/shell/root_warning.dart';
 import 'package:pos/platform/shell/shell_nav.dart';
 import 'package:pos/platform/shell/shell_scaffold_key.dart';
 
@@ -72,7 +73,11 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     unawaited(_refreshProfile());
     // First login on this phone: offer fingerprint / face login (once).
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) offerBiometricLogin(context, ref);
+      if (!mounted) return;
+      // Root warning first (once per phone), then the biometric offer.
+      warnIfRooted(context, ref).whenComplete(() {
+        if (mounted) offerBiometricLogin(context, ref);
+      });
     });
   }
 

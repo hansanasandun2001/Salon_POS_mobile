@@ -2331,4 +2331,14 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get accountDeleteDone => 'உங்கள் கணக்கு நீக்கப்பட்டது';
+
+  @override
+  String get rootWarningTitle => 'ரூட் செய்யப்பட்ட தொலைபேசி';
+
+  @override
+  String get rootWarningMessage =>
+      'இந்தத் தொலைபேசி ரூட் செய்யப்பட்டுள்ளது. உங்கள் சலூன் தரவு குறைவான பாதுகாப்புடன் இருக்கலாம். ஆப் தொடர்ந்து வேலை செய்யும்.';
+
+  @override
+  String get rootWarningOk => 'புரிந்தது';
 }

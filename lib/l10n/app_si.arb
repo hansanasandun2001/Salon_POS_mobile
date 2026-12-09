@@ -709,5 +709,8 @@
   "accountDeletePasswordRequired": "මුරපදය ඇතුළත් කරන්න",
   "accountDeleteUnavailable": "ගිණුම් මැකීම තවම server එකේ නැත. පසුව නැවත උත්සාහ කරන්න.",
   "accountDeleteFailed": "ගිණුම මැකීමට නොහැකි විය. මුරපදය සහ internet පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
-  "accountDeleteDone": "ඔබේ ගිණුම මකා දැමිණි"
+  "accountDeleteDone": "ඔබේ ගිණුම මකා දැමිණි",
+  "rootWarningTitle": "Root කළ දුරකථනයක්",
+  "rootWarningMessage": "මෙම දුරකථනය root කර ඇත. ඔබේ salon දත්ත අඩු ආරක්ෂිත විය හැක. App එක දිගටම වැඩ කරයි.",
+  "rootWarningOk": "මට තේරුණා"
 }

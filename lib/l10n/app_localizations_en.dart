@@ -2326,4 +2326,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountDeleteDone => 'Your account was deleted';
+
+  @override
+  String get rootWarningTitle => 'Rooted phone';
+
+  @override
+  String get rootWarningMessage =>
+      'This phone is rooted. Your salon data may be less safe. The app will keep working.';
+
+  @override
+  String get rootWarningOk => 'I understand';
 }

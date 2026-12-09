@@ -4359,6 +4359,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account was deleted'**
   String get accountDeleteDone;
+
+  /// No description provided for @rootWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooted phone'**
+  String get rootWarningTitle;
+
+  /// No description provided for @rootWarningMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone is rooted. Your salon data may be less safe. The app will keep working.'**
+  String get rootWarningMessage;
+
+  /// No description provided for @rootWarningOk.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand'**
+  String get rootWarningOk;
 }
 
 class _AppLocalizationsDelegate
