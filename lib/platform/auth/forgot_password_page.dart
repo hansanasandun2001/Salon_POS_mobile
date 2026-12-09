@@ -132,7 +132,15 @@ class _State extends ConsumerState<ForgotPasswordPage> {
 
   Future<void> _resend() => _run(() async {
     final s = await _repo.resend(_sent!.sessionId, _email.text.trim());
-    _sent = s;
+    // Resend answers without masked_email: keep the old one (the screen
+    // said "sent to ." on the live server, 2026-12-09), and the old session.
+    _sent = ResetCodeSent(
+      sessionId: s.sessionId.isNotEmpty ? s.sessionId : _sent!.sessionId,
+      maskedEmail: s.maskedEmail.isNotEmpty
+          ? s.maskedEmail
+          : _sent!.maskedEmail,
+      cooldownSeconds: s.cooldownSeconds,
+    );
     _code.clear();
     _startCooldown(s.cooldownSeconds);
     if (mounted) {
