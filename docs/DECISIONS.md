@@ -182,3 +182,11 @@ Format: `- YYYY-MM-DD — decision. Why: reason.`
 - 2026-12-09: A lonely last summary card - also when it is the only one - spans the full width (staff with one card had a half-width card); the skeleton follows the same rule.
 - 2026-12-09: The API 37 (Android 17 preview) emulator was unstable (the system Settings app ANRs with the same monkey command; system hang; black screen after cold boot). Full QA ran on API 34; API 37 / a real Android 16+ phone stays on the re-test list.
 - 2026-12-09: `gh` CLI is not installed on the PC: the owner opens / updates the PR in the browser from the pushed branch.
+
+## Release 1.2.0 (branch `release/1.2.0`, started 2026-12-09)
+- 2026-12-09: `v1.1.2` tagged on main `6a0027b` (owner answer Fa).
+- 2026-12-09: Offline checkout is ON before the backend confirms idempotency (answer Ga): a sale is sent with `Idempotency-Key` + `client_created_at`; if the send times out the bill becomes "Check needed" and is NOT re-sent automatically (the owner checks the web, then "It is on the server" or "Send again"). Never lose a sale, no silent double bill.
+- 2026-12-09: Offline scope: POS sale (walk-in or cached appointment; cash or card) and a NEW customer (name + phone). Web orders, bank / digital payments, edits and deletes need the internet; those buttons explain why offline.
+- 2026-12-09: Stock conflict = accept the sale, mark "Synced with a note" (`stock_negative`); server total different from what was paid = `price_changed` note. Both shown in "Offline bills" until the owner taps OK.
+- 2026-12-09: Logout / session expiry / business switch no longer delete unsent offline rows (they used to wipe the whole DB). Rows carry the user id; only that user's rows are sent with their token. Logout warns; only the owner (or staff with `deleteUnsentBills`) may log out before sending; the same permission deletes a never-accepted bill.
+- 2026-12-09: Sync code that needs the module registry lives in `platform/sync/` (core must not import modules).

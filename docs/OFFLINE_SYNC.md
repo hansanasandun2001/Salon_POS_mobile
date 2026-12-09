@@ -110,3 +110,30 @@ Until answered we still build everything; only the salon checkout handler body m
 4. **Phase 3** — offline pay → `OutboxDao.enqueue` + local receipt (existing task).
 5. **Phase 3** — SyncEngine + salon checkout handler + pending badge + logout/switch guard (existing task, expanded).
 6. **Phase 3** — Sync problems screen (existing task).
+
+## 6. Built in 1.2.0 (2026-12-09)
+- **Schema v2** (`AppDatabase.schemaVersion = 2`, migration keeps v1 rows): outbox `user_id`, `depends_on`, `warning`,
+  `receipt_json`; table `id_map` (temp id -> server id); status `needs_check`. Offline numbers
+  `OFF-<device4>-<yyyyMMdd>-<seq>` (customers `OFFC-...`), counter per business and day.
+- **Never lose a sale**: `AppDatabase.wipe()` (logout, session expiry, business switch) deletes only the cache and rows
+  already on the server. Unsent rows stay and are sent when the SAME user logs in to that business again
+  (`OutboxDao.nextDue(userId:)`).
+- **SyncEngine** (`core/sync/sync_engine.dart`): oldest first, active business + user only; network error -> back-off
+  30 s..30 min, never fails; 5xx -> failed after 6 tries; 4xx -> failed, next row continues; timeout -> `needs_check`
+  unless the handler says a re-send is safe (checkout: NOT safe until the backend confirms `Idempotency-Key`,
+  owner decision); temp ids mapped through `id_map`; a row waits for the temp id it depends on.
+- **SyncRunner** (`platform/sync/sync_providers.dart`): first run after the shell's deferred start, back online,
+  every 3 min while rows wait, right after an offline sale, "Sync now". Must stay *listened* (Riverpod 3 pauses
+  providers that are only read).
+- **Salon**: `CheckoutRequest` builds the body for online AND offline; `OfflineCheckoutStore` keeps the POS catalog
+  (`salon.pos.services` / `salon.pos.products`) and saves sale + receipt + lower local stock in one transaction;
+  `SalonCheckoutHandler` (Idempotency-Key, `client_created_at`, temp customer id, `stock_negative` /
+  `price_changed` warnings); `SalonCustomerHandler` (new customer offline, links to an existing phone).
+  `rememberOffline` keeps receipt settings (general + layout) and open appointments.
+- **UI**: POS sells offline (walk-in / appointment, cash / card); a sale whose request had NO connection at all is
+  saved offline too (a timeout is not). Receipt shows "Offline bill OFF-..." (server PDF after sync). Header badge +
+  "Offline bills" screen (Sync now, Send again, It is on the server, OK, Delete never-accepted bills: owner /
+  `deleteUnsentBills`). Logout warns about unsent bills; staff must sync first. Other screens are read-only offline:
+  "+ Add" / Save / Delete explain "No internet, so this cannot be done now."
+- **Not cached yet (1.2.0)**: the paged lists (Customers, Staff, Products, Services, Appointments, Ledger) show the
+  error view with Retry when offline.
