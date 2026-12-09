@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/modules/salon/shared/offline_copy.dart';
 import 'package:pos/core/auth/session_provider.dart';
 import 'package:pos/core/db/database_providers.dart';
 import 'package:pos/core/network/api_client.dart';
@@ -87,20 +88,30 @@ final productLinesProvider = FutureProvider.autoDispose<List<CartLine>>(
 );
 
 /// Bookings that can still be paid (Approved / In Progress, no invoice).
-final openAppointmentsProvider = FutureProvider.autoDispose<List<Appointment>>((
-  ref,
-) async {
-  final repo = ref.watch(appointmentsRepositoryProvider);
-  final pages = await Future.wait([
-    repo.list(page: 1, pageSize: 50, status: AppointmentStatus.approved),
-    repo.list(page: 1, pageSize: 50, status: AppointmentStatus.inProgress),
-  ]);
-  return [
-    for (final p in pages)
-      for (final a in p.items)
-        if (a.canCheckout) a,
-  ];
-});
+/// Kept offline too, so a booked customer can be checked out without internet.
+final openAppointmentsProvider = FutureProvider.autoDispose<List<Appointment>>(
+  (ref) => rememberOffline(
+    ref,
+    key: 'pos.open_appointments',
+    load: () async {
+      final repo = ref.watch(appointmentsRepositoryProvider);
+      final pages = await Future.wait([
+        repo.list(page: 1, pageSize: 50, status: AppointmentStatus.approved),
+        repo.list(page: 1, pageSize: 50, status: AppointmentStatus.inProgress),
+      ]);
+      return [
+        for (final p in pages)
+          for (final a in p.items)
+            if (a.canCheckout) a,
+      ];
+    },
+    toJson: (list) => [for (final a in list) a.toJson()],
+    fromJson: (j) => [
+      for (final a in (j! as List).cast<Map<String, dynamic>>())
+        Appointment.fromJson(a),
+    ],
+  ),
+);
 
 /// Catalog filter: matches name, SKU or category (case-insensitive).
 bool catalogMatches(CartLine l, {String search = '', String category = ''}) {

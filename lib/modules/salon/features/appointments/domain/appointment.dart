@@ -127,6 +127,23 @@ class Appointment {
   int get durationMinutes =>
       services.fold(0, (a, s) => a + s.durationMinutes * s.quantity);
 
+  /// Same keys as [Appointment.fromJson] (offline copy for the POS).
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'appointment_number': number,
+    'customer_name': customerName,
+    'customer_phone': customerPhone,
+    'assigned_staff_id': staffId,
+    'staff_name': staffName,
+    'appointment_date': date,
+    'start_time': startTime,
+    'status': status,
+    'notes': notes,
+    'total_amount': total,
+    'services': [for (final s in services) s.toJson()],
+    'invoice_id': invoiceId,
+  };
+
   factory Appointment.fromJson(Map<String, dynamic> j) {
     final services = J
         .list(j, ['services'])

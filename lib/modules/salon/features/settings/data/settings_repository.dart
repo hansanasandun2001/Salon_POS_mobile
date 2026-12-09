@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/modules/salon/shared/offline_copy.dart';
 import 'package:pos/core/data/json_read.dart';
 import 'package:pos/core/data/option_item.dart';
 import 'package:pos/core/data/paged.dart';
@@ -275,12 +276,26 @@ final settingsRepositoryProvider = Provider<SettingsRepository>(
   (ref) => SettingsRepository(ref.watch(apiClientProvider)),
 );
 
+/// Kept offline too: the receipt needs the business name and logo.
 final generalSettingsProvider = FutureProvider.autoDispose<GeneralSettings>(
-  (ref) => ref.watch(settingsRepositoryProvider).general(),
+  (ref) => rememberOffline(
+    ref,
+    key: 'settings.general',
+    load: () => ref.watch(settingsRepositoryProvider).general(),
+    toJson: (g) => {...g.toJson(), 'logo_url': g.logoUrl},
+    fromJson: (j) => GeneralSettings.fromJson(j! as Map<String, dynamic>),
+  ),
 );
 
+/// Kept offline too: receipt header / footer / logo switch.
 final layoutSettingsProvider = FutureProvider.autoDispose<LayoutSettings>(
-  (ref) => ref.watch(settingsRepositoryProvider).layout(),
+  (ref) => rememberOffline(
+    ref,
+    key: 'settings.layout',
+    load: () => ref.watch(settingsRepositoryProvider).layout(),
+    toJson: (l) => l.toJson(),
+    fromJson: (j) => LayoutSettings.fromJson(j! as Map<String, dynamic>),
+  ),
 );
 
 final notificationPrefsProvider = FutureProvider.autoDispose<NotificationPrefs>(

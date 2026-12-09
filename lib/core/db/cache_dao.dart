@@ -91,6 +91,22 @@ class CacheDao {
           ))
           .getSingleOrNull();
 
+  /// Inserts or replaces ONE item (other items of the collection stay).
+  Future<void> replaceItem(String businessId, String collection, CacheItem i) =>
+      _db
+          .into(_db.cacheEntries)
+          .insertOnConflictUpdate(
+            CacheEntriesCompanion.insert(
+              businessId: businessId,
+              collection: collection,
+              itemId: i.id,
+              json: i.json,
+              searchText: Value(i.searchText.toLowerCase()),
+              sortKey: Value(i.sortKey),
+              updatedAt: DateTime.now(),
+            ),
+          );
+
   /// All items of a collection once (offline fallback of a list).
   Future<List<CacheEntry>> items(String businessId, String collection) =>
       watchCollection(businessId, collection).first;
