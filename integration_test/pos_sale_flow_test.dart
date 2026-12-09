@@ -78,7 +78,17 @@ void main() {
 
       // POS: add the first sellable item, pay cash in full.
       await tester.tap(find.descendant(of: nav, matching: find.text('POS')));
-      await pumpUntil(tester, find.text('+ Add'));
+      // A salon may sell only services: switch tab when products are empty.
+      try {
+        await pumpUntil(
+          tester,
+          find.text('+ Add'),
+          timeout: const Duration(seconds: 20),
+        );
+      } on TestFailure {
+        await tester.tap(find.textContaining('Extra Services').first);
+        await pumpUntil(tester, find.text('+ Add'));
+      }
       await tester.tap(find.text('+ Add').first);
       await pumpFor(tester, const Duration(seconds: 4)); // "Added" snackbar
       final page = find.byType(Scrollable).first;
