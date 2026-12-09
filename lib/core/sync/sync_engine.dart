@@ -95,7 +95,11 @@ class SyncEngine {
         if (businessId() != biz) {
           return SyncRunResult(SyncStop.skipped, sent: sent);
         }
-        final row = await outbox.nextDue(biz, _clock(), userId: userId?.call());
+        final row = await outbox.nextDue(
+          biz,
+          now ? _clock().add(const Duration(days: 1)) : _clock(),
+          userId: userId?.call(),
+        );
         if (row == null) break;
         final handler = _handlers[row.type];
         if (handler == null) {
