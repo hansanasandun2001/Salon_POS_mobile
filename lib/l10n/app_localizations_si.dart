@@ -91,9 +91,6 @@ class AppLocalizationsSi extends AppLocalizations {
   String get navCustomers => 'පාරිභෝගිකයින්';
 
   @override
-  String get navMore => 'තවත්';
-
-  @override
   String get logout => 'ඉවත් වන්න';
 
   @override
@@ -1736,9 +1733,6 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get navProductsShort => 'භාණ්ඩ';
-
-  @override
-  String get navMoreShort => 'තවත්';
 
   @override
   String get resetTitle => 'මුරපදය යළි සකසන්න';

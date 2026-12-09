@@ -48,11 +48,23 @@ class _DrawerClockState extends State<DrawerClock> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(DateFormat.MMMEd(locale).format(_now), style: style),
+          // Long si/ta dates at big font sizes shrink instead of overflowing.
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(DateFormat.MMMEd(locale).format(_now), style: style),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.sm),
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.schedule_rounded, size: 14, color: Colors.white),
+              const Icon(
+                Icons.schedule_rounded,
+                size: AppSizes.iconTiny,
+                color: Colors.white,
+              ),
               const SizedBox(width: AppSpacing.xs),
               Text(DateFormat.jm(locale).format(_now), style: style),
             ],

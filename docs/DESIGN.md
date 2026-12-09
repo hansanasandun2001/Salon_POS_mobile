@@ -73,10 +73,10 @@ passed in by the caller (ARB), the kit has none.
    pending-sync badge, Sync problems screen.
 3. **"Your salon is ready → Back to login"**: register/complete already returns a token. → Go straight to Home.
 4. **No staff/permission states**: every tab/button visible. → Hide nav items and buttons by permission; "No access" view.
-5. **No business switcher** in More/Profile. → "My businesses" + "Add a business".
+5. **No business switcher** in Profile. → "My businesses" + "Add a business".
 6. **Read-only screens drawn as input fields** (Appointment, Customer, Service, Staff details). → Use DisplayRow; fields only on edit screens.
 7. **Two back-button styles** (arrow vs pink chevron box) and **inconsistent bottom nav** (Customers/More screens have no icons
-   and show back + nav together). → One AppBar style; nav only on the 5 tab roots; pushed screens have back only.
+   and show back + nav together). → One AppBar style; nav only on the 4 tab roots (Dashboard, Appointments, POS, Products; no "More" since 1.1.2 - the rest is in the ☰ drawer); pushed screens have back only.
 8. **Text too small** in labels/hints (~9–10 px). → Minimum 12 sp (see typography).
 9. **Language setting shows "English / [blank] / தமிழ்"** — Sinhala glyphs missing. → Noto Sans Sinhala fallback.
 10. **No loading / empty / error states** except payment. → Every list: skeleton, empty, error + retry, pull-to-refresh.
@@ -87,4 +87,4 @@ passed in by the caller (ARB), the kit has none.
 
 ## 4. Mobile scope (what NOT to build on mobile yet)
 Packages/subscription, Shared Web, Referrals, Receipt layout, Notifications settings, Categories editor,
-Operating hours editor — these stay on the web app for now (Phase 6+). Mobile "More" shows only what is built.
+Operating hours editor — these stay on the web app for now (Phase 6+). The mobile drawer shows only what is built.

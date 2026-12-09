@@ -82,7 +82,8 @@ void main() {
     await measure('appointments', () => tab('Appt'));
     await measure('pos', () => tab('POS'));
     await measure('customers', () async {
-      await tab('More');
+      // 1.1.2: no More tab - Customers is in the side drawer.
+      await tester.tap(find.byTooltip('Menu').first);
       await pumpFor(tester, const Duration(seconds: 1));
       await tester.tap(find.text('Customers').last);
     });

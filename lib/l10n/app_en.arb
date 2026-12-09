@@ -31,7 +31,6 @@
   "navAppointments": "Appointments",
   "navCheckout": "POS Terminal",
   "navCustomers": "Customers",
-  "navMore": "More",
   "logout": "Logout",
   "profileName": "Name",
   "profileBusiness": "Business",
@@ -638,10 +637,6 @@
   "navPosShort": "POS",
   "navProductsShort": "Products",
   "@navProductsShort": {
-    "description": "Bottom nav label, one short word."
-  },
-  "navMoreShort": "More",
-  "@navMoreShort": {
     "description": "Bottom nav label, one short word."
   },
   "resetTitle": "Reset password",

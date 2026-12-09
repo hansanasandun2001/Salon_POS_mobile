@@ -81,7 +81,10 @@ PosModule moduleFor(String posType) => allModules.firstWhere((m) => m.id == posT
 - `shell/` builds the bottom navigation and routes from `activeModule`. Core code never says "salon".
 - Adding POS #2 = create `modules/<type>/`, implement `PosModule`, add one line to the registry. Nothing else changes.
 - Implemented (2026-11-28): `lib/modules/pos_module.dart` also has `outboxHandlers` and `permissionFor(location)`.
-  The shell (`platform/shell/`) always adds a platform "More" tab (`/more`) after the module's 2–4 tabs.
+  The shell (`platform/shell/`) shows only the module's 2–4 bottom tabs (permission-filtered). Every other page
+  (and the Profile header `/profile`: name + role) is in the side drawer (☰, `AppDrawer`), opened from the menu
+  button of `ShellHeaderBar` on every top-level screen. No "More" tab or sheet since 1.1.2. Back on a drawer page
+  goes to the home tab; back on the home tab = "press again to exit".
   Unknown backend POS type → `ComingSoonModule` (no crash). Salon permission keys: `modules/salon/salon_permissions.dart`.
 - When two modules need the same feature (e.g. customers, invoices), move it to `platform/` then — not before.
 

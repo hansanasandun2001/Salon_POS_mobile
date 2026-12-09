@@ -14,7 +14,7 @@ class AppPaths {
   static const login = '/login';
   static const unlock = '/unlock';
   static const noAccess = '/no-access';
-  static const more = morePath;
+  static const profile = profilePath;
 
   /// Debug-only screens (not reachable in release builds).
   static const devGallery = '/dev/widgets';
@@ -81,7 +81,8 @@ String? computeRedirect({
     if (m.id != module.id && location.startsWith('/${m.id}/')) return home;
   }
 
-  if (location == AppPaths.more || location == AppPaths.noAccess) return null;
+  if (location == AppPaths.profile || location == AppPaths.noAccess)
+    return null;
   return perms.redirectIfDenied(
     module.permissionFor(location),
     AppPaths.noAccess,

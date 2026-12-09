@@ -88,7 +88,7 @@ class ShellHeaderBar extends ConsumerWidget implements PreferredSizeWidget {
         if (session != null)
           InkWell(
             borderRadius: BorderRadius.circular(24),
-            onTap: () => context.go(AppPaths.more),
+            onTap: () => context.go(AppPaths.profile),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               child: Row(

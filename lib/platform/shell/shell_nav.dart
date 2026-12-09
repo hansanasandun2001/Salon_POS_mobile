@@ -1,24 +1,17 @@
-import 'package:flutter/material.dart';
 import 'package:pos/core/auth/permissions.dart';
-import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/pos_module.dart';
 
-/// Platform "More" tab (profile, language, businesses, logout).
-/// Every POS type gets it; everyone may open it.
-const String morePath = '/more';
+/// Platform profile page (who am I, businesses, language, logout). Every POS
+/// type gets it; everyone may open it (avatar in the header, drawer header).
+const String profilePath = '/profile';
 
-final NavItem moreNavItem = NavItem(
-  path: morePath,
-  icon: Icons.menu_rounded,
-  label: (c) => AppLocalizations.of(c).navMore,
-);
+/// Bottom tabs this user may see: the module tabs filtered by permission.
+/// Everything else is in the side drawer (1.1.2: no "More" tab).
+List<NavItem> visibleNavItems(PosModule module, Permissions perms) =>
+    perms.filter(module.bottomNav, (i) => i.permission);
 
-/// Tabs this user may see: module tabs filtered by permission + "More".
-List<NavItem> visibleNavItems(PosModule module, Permissions perms) => [
-  ...perms.filter(module.bottomNav, (i) => i.permission),
-  moreNavItem,
-];
-
-/// Where to land after login: first allowed tab (falls back to "More").
-String homePath(PosModule module, Permissions perms) =>
-    visibleNavItems(module, perms).first.path;
+/// Where to land after login: first allowed tab (falls back to Profile).
+String homePath(PosModule module, Permissions perms) {
+  final items = visibleNavItems(module, perms);
+  return items.isEmpty ? profilePath : items.first.path;
+}

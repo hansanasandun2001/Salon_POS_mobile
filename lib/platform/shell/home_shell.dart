@@ -12,7 +12,6 @@ import 'package:pos/platform/auth/data/auth_repository.dart';
 import 'package:pos/platform/shell/app_drawer.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/platform/shell/biometric_offer.dart';
-import 'package:pos/platform/shell/more_sheet.dart';
 import 'package:pos/platform/shell/platform_banner.dart';
 import 'package:pos/platform/shell/shell_nav.dart';
 import 'package:pos/platform/shell/shell_scaffold_key.dart';
@@ -80,40 +79,32 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   @override
   Widget build(BuildContext context) {
     final module = ref.watch(activeModuleProvider);
-    // "More" is not a tab any more: profile = avatar, the rest = drawer.
-    final items = visibleNavItems(
-      module,
-      ref.watch(permissionsProvider),
-    ).where((i) => i.path != morePath).toList();
+    // Bottom tabs only; every other page is in the drawer (☰).
+    final items = visibleNavItems(module, ref.watch(permissionsProvider));
     final location = GoRouterState.of(context).uri.path;
     final index = items.indexWhere(
       (i) => location == i.path || location.startsWith('${i.path}/'),
     );
     final inactive = index < 0;
 
-    // Module tabs + "More" (opens the web-style More sheet; it is not a
-    // page). On a page reached from More (Customers, Staff ...) no tab looks
-    // selected.
-    final Widget bar = AppNavBar(
-      selectedIndex: inactive ? null : index,
-      onSelected: (i) =>
-          i < items.length ? context.go(items[i].path) : showMoreSheet(context),
-      items: [
-        for (final item in items)
-          AppNavItem(
-            icon: item.icon,
-            selectedIcon: item.selectedIcon ?? item.icon,
-            label: item.label(context),
-          ),
-        AppNavItem(
-          icon: Icons.menu_rounded,
-          selectedIcon: Icons.menu_rounded,
-          label: AppLocalizations.of(context).navMoreShort,
-        ),
-      ],
-    );
+    // On a page opened from the drawer (Customers, Staff ...) no tab looks
+    // selected. A user with no tab at all gets no bar.
+    final Widget? bar = items.isEmpty
+        ? null
+        : AppNavBar(
+            selectedIndex: inactive ? null : index,
+            onSelected: (i) => context.go(items[i].path),
+            items: [
+              for (final item in items)
+                AppNavItem(
+                  icon: item.icon,
+                  selectedIcon: item.selectedIcon ?? item.icon,
+                  label: item.label(context),
+                ),
+            ],
+          );
 
-    final home = items.isEmpty ? '/' : items.first.path;
+    final home = items.isEmpty ? profilePath : items.first.path;
     return PopScope(
       canPop: _exitArmed && location == home,
       onPopInvokedWithResult: (didPop, _) => _onBack(didPop, location, home),

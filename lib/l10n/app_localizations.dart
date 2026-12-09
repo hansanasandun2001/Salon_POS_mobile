@@ -244,12 +244,6 @@ abstract class AppLocalizations {
   /// **'Customers'**
   String get navCustomers;
 
-  /// No description provided for @navMore.
-  ///
-  /// In en, this message translates to:
-  /// **'More'**
-  String get navMore;
-
   /// No description provided for @logout.
   ///
   /// In en, this message translates to:
@@ -3381,12 +3375,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Products'**
   String get navProductsShort;
-
-  /// Bottom nav label, one short word.
-  ///
-  /// In en, this message translates to:
-  /// **'More'**
-  String get navMoreShort;
 
   /// No description provided for @resetTitle.
   ///

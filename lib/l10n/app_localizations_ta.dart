@@ -91,9 +91,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get navCustomers => 'வாடிக்கையாளர்கள்';
 
   @override
-  String get navMore => 'மேலும்';
-
-  @override
   String get logout => 'வெளியேறு';
 
   @override
@@ -1752,9 +1749,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get navProductsShort => 'பொருட்கள்';
-
-  @override
-  String get navMoreShort => 'மேலும்';
 
   @override
   String get resetTitle => 'கடவுச்சொல்லை மீட்டமை';

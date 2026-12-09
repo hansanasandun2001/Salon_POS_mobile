@@ -91,9 +91,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navCustomers => 'Customers';
 
   @override
-  String get navMore => 'More';
-
-  @override
   String get logout => 'Logout';
 
   @override
@@ -1749,9 +1746,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navProductsShort => 'Products';
-
-  @override
-  String get navMoreShort => 'More';
 
   @override
   String get resetTitle => 'Reset password';

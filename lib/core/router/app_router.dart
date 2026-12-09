@@ -15,7 +15,7 @@ import 'package:pos/platform/auth/language_picker_screen.dart';
 import 'package:pos/platform/auth/login_screen.dart';
 import 'package:pos/platform/auth/splash_screen.dart';
 import 'package:pos/platform/auth/unlock_screen.dart';
-import 'package:pos/platform/profile/more_screen.dart';
+import 'package:pos/platform/profile/profile_screen.dart';
 import 'package:pos/platform/shell/home_shell.dart';
 
 /// The router's redirect, wired to the providers (tested in
@@ -89,8 +89,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         routes: [
           for (final m in allModules) ...m.routes,
           GoRoute(
-            path: AppPaths.more,
-            pageBuilder: (_, _) => const NoTransitionPage(child: MoreScreen()),
+            path: AppPaths.profile,
+            pageBuilder: (_, _) =>
+                const NoTransitionPage(child: ProfileScreen()),
           ),
           GoRoute(
             path: AppPaths.noAccess,

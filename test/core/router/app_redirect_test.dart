@@ -95,7 +95,7 @@ void main() {
     expect(go(s, SalonModule.customersPath), AppPaths.noAccess);
     expect(go(s, SalonModule.dashboardPath), isNull);
     expect(go(s, SalonModule.checkoutPath), isNull);
-    expect(go(s, AppPaths.more), isNull);
+    expect(go(s, AppPaths.profile), isNull);
   });
 
   test('owner can open any salon page; other modules go home', () {
@@ -149,7 +149,7 @@ void main() {
       test('${e.key}: logout from More, then login -> dashboard', () {
         // 1. Logged in on More, user logs out: must go to login.
         const out = AsyncData<Session?>(null);
-        expect(go(out, AppPaths.more), AppPaths.login);
+        expect(go(out, AppPaths.profile), AppPaths.login);
         // 2. Logging in again from the login screen: Dashboard, not More.
         expect(go(s, AppPaths.login), SalonModule.dashboardPath);
       });
@@ -157,7 +157,7 @@ void main() {
 
     test('homePath is never More for a salon user', () {
       for (final u in users.values) {
-        expect(homePath(salon, Permissions(u)), isNot(AppPaths.more));
+        expect(homePath(salon, Permissions(u)), isNot(AppPaths.profile));
       }
     });
   });

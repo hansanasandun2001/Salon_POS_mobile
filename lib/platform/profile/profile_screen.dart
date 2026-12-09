@@ -27,8 +27,8 @@ final _meProvider = FutureProvider.autoDispose<Map<String, dynamic>>(
 );
 
 /// Profile page: who am I, my businesses (switch), language, logout.
-class MoreScreen extends ConsumerWidget {
-  const MoreScreen({super.key});
+class ProfileScreen extends ConsumerWidget {
+  const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

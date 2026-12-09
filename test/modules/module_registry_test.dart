@@ -20,11 +20,15 @@ void main() {
     expect(ids.toSet().length, ids.length);
   });
 
-  test('owner sees all salon tabs + More', () {
+  test('owner sees the 4 salon tabs (no More)', () {
     const p = Permissions(Session(role: UserRole.owner));
     final items = visibleNavItems(const SalonModule(), p);
-    expect(items.length, 5);
-    expect(items.last.path, morePath);
+    expect(items.map((i) => i.path), [
+      SalonModule.dashboardPath,
+      SalonModule.appointmentsPath,
+      SalonModule.checkoutPath,
+      SalonModule.productsPath,
+    ]);
     expect(homePath(const SalonModule(), p), SalonModule.dashboardPath);
   });
 
@@ -36,11 +40,7 @@ void main() {
       ),
     );
     final paths = visibleNavItems(const SalonModule(), p).map((i) => i.path);
-    expect(paths, [
-      SalonModule.dashboardPath,
-      SalonModule.checkoutPath,
-      morePath,
-    ]);
+    expect(paths, [SalonModule.dashboardPath, SalonModule.checkoutPath]);
     expect(homePath(const SalonModule(), p), SalonModule.dashboardPath);
   });
 
