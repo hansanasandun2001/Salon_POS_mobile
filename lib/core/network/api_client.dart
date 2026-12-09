@@ -200,7 +200,13 @@ class ApiClient {
       }
       throw err;
     } on FormatException catch (e, st) {
-      AppLogger.e('Bad refresh response', error: e, stackTrace: st, tag: 'api');
+      // Only the message: the exception's source may hold the token body.
+      AppLogger.e(
+        'Bad refresh response',
+        error: e.message,
+        stackTrace: st,
+        tag: 'api',
+      );
       await _expire();
       throw const ApiException(
         type: ApiErrorType.unauthorized,
