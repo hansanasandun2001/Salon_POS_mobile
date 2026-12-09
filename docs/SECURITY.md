@@ -40,3 +40,21 @@ apksigner verify --print-certs build/app/outputs/flutter-apk/app-release.apk
 - Logout while offline bills wait would delete them: the logout guard comes with offline checkout (OFFLINE_SYNC.md §3).
 - No root / emulator detection (not needed for a salon POS; the server is the source of truth).
 - The QA logins live only in `C:\Users\New\keys\` and are passed on the command line for tests, never written to the repo.
+
+# Security - release 1.1.2 (checked 2026-12-09)
+
+Re-checked items 1-16 above: still true (build flags, symbols outside git, signing `CN=Salora POS`, HTTPS-only config,
+no pinning, secure storage, wipe on logout / expiry, no backup / device transfer, FLAG_SECURE on the lock screen,
+silent logger, input limits, dev tools impossible in release). New and changed items:
+
+| # | Area | What we do | Where | Status |
+|---|---|---|---|---|
+| 19 | Rooted phone | Package-free native check (su binaries, Magisk folders, `test-keys`). One-time warning dialog "This phone is rooted. Your salon data may be less safe."; the app keeps working (owner decision: warn, never block). Emulators are only logged. Hidden roots (Magisk DenyList) are not caught - fine for a warning. | `DeviceIntegrity.kt`, `core/platform/device_integrity.dart`, `platform/shell/root_warning.dart` | ✅ (unit tests; real rooted phone not available) |
+| 20 | Refresh token in logs | A broken refresh answer logged the `FormatException`, whose source can be the token body (debug builds only). Now only the message is logged. `grep` of `lib/`: no `print`, no `debugPrint` outside the logger, no Dio `LogInterceptor`. | `api_client.dart` | ✅ |
+| 21 | Payment safety | Back button (Android / shell) is ignored while a payment request runs, so the cashier always sees the receipt or the error and does not pay twice; double tap on Complete sends one request (test). | `checkout_page.dart`, `core/state/blocking_task.dart` | ✅ |
+| 22 | Account deletion | Profile -> "Delete my account": password confirm, server deletes, app wipes tokens + local DB. Backend endpoint missing (BACKEND_QUESTIONS Part 11); until then the app says "not available on the server yet" - never a fake success. | `platform/account/` | ⚠ backend |
+| 23 | Target API 36 + 16 KB | `targetSdk = 36` pinned (Play rule since 2026-08-31). All native libraries (`libapp`, `libflutter`, `libsqlite3`, `libdartjni`; arm64 + x86_64) have LOAD alignment 0x4000 or 0x10000 and `zipalign -c -P 16` passes -> ready for the 16 KB rule (updates from 2027-02-01). | `build.gradle.kts` | ✅ |
+| 24 | Permissions (merged release manifest) | INTERNET, ACCESS_NETWORK_STATE (offline banner), USE_BIOMETRIC + USE_FINGERPRINT (fingerprint / face unlock; the second is for Android 6-8), `lk.salora.pos.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (AndroidX, signature-level, internal). Nothing unused. Release B will add BLUETOOTH_CONNECT / BLUETOOTH_SCAN (`neverForLocation`), BLUETOOTH / BLUETOOTH_ADMIN (`maxSdkVersion=30`) and POST_NOTIFICATIONS, each asked at the moment of use. | `AndroidManifest.xml` | ✅ |
+| 25 | Secrets in git | gitleaks is not installed. Scan of every file ever added (no `.jks`, `.keystore`, `key.properties`, `google-services.json`, `env/prod.json`, `.p12`, `.pem`) and of every line added since `v1.1.1` (passwords, private keys, JWTs, Google API keys): nothing found. | – | ✅ |
+| 26 | Dependencies | `flutter pub outdated` 2026-12-09: go_router 18.1.5 -> 18.2.0 and local_auth_android 2.3.1 -> 2.3.2 applied (analyze + all tests + release build pass). Left for later: sqlite3 3.9.x, code_assets / hooks / native_toolchain_c / record_use (the 1.1.1 attempt hung the release build), material_ui 1.13 (Flutter upgrade), cross_file 0.4 (major, needs image_picker / share_plus). | `pubspec.lock` | ⚠ rest later |
+| 27 | Signing config | `key.properties` values are trimmed (a trailing space after the keystore path broke the build). The file and the keystore stay outside git; the upload key is ours, the Play app signing key stays with Google / the company (Play App Signing). | `build.gradle.kts` | ✅ |
