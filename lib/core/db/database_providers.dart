@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/db/app_database.dart';
 import 'package:pos/core/db/cache_dao.dart';
+import 'package:pos/core/db/id_map_dao.dart';
 import 'package:pos/core/db/meta_dao.dart';
 import 'package:pos/core/db/outbox_dao.dart';
 
@@ -21,4 +22,8 @@ final outboxDaoProvider = Provider<OutboxDao>(
 
 final cacheDaoProvider = Provider<CacheDao>(
   (ref) => CacheDao(ref.watch(appDatabaseProvider), ref.watch(metaDaoProvider)),
+);
+
+final idMapDaoProvider = Provider<IdMapDao>(
+  (ref) => IdMapDao(ref.watch(appDatabaseProvider)),
 );
