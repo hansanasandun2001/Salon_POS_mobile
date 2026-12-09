@@ -81,8 +81,9 @@ String? computeRedirect({
     if (m.id != module.id && location.startsWith('/${m.id}/')) return home;
   }
 
-  if (location == AppPaths.profile || location == AppPaths.noAccess)
+  if (location == AppPaths.profile || location == AppPaths.noAccess) {
     return null;
+  }
   return perms.redirectIfDenied(
     module.permissionFor(location),
     AppPaths.noAccess,
