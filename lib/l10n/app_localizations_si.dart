@@ -2285,4 +2285,31 @@ class AppLocalizationsSi extends AppLocalizations {
   String loginLockedSeconds(String seconds) {
     return 'උත්සාහ වැඩියි. තත්පර $seconds කින් නැවත උත්සාහ කරන්න.';
   }
+
+  @override
+  String get accountDeleteButton => 'මගේ ගිණුම මකන්න';
+
+  @override
+  String get accountDeleteTitle => 'ඔබේ ගිණුම මකන්නද?';
+
+  @override
+  String get accountDeleteMessage =>
+      'මෙයින් ඔබේ Salora POS ගිණුම සදහටම මැකේ. ඔබ log out වන අතර මෙම ගිණුමෙන් නැවත log in වීමට නොහැක. තහවුරු කිරීමට මුරපදය ඇතුළත් කරන්න.';
+
+  @override
+  String get accountDeleteConfirm => 'ගිණුම මකන්න';
+
+  @override
+  String get accountDeletePasswordRequired => 'මුරපදය ඇතුළත් කරන්න';
+
+  @override
+  String get accountDeleteUnavailable =>
+      'ගිණුම් මැකීම තවම server එකේ නැත. පසුව නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get accountDeleteFailed =>
+      'ගිණුම මැකීමට නොහැකි විය. මුරපදය සහ internet පරීක්ෂා කර නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get accountDeleteDone => 'ඔබේ ගිණුම මකා දැමිණි';
 }

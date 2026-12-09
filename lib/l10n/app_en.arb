@@ -824,5 +824,13 @@
         "type": "String"
       }
     }
-  }
+  },
+  "accountDeleteButton": "Delete my account",
+  "accountDeleteTitle": "Delete your account?",
+  "accountDeleteMessage": "This permanently deletes your Salora POS login. You will be logged out and cannot log in again with this account. Enter your password to confirm.",
+  "accountDeleteConfirm": "Delete account",
+  "accountDeletePasswordRequired": "Enter your password",
+  "accountDeleteUnavailable": "Account deletion is not available on the server yet. Please try again later.",
+  "accountDeleteFailed": "Could not delete the account. Check your password and internet, then try again.",
+  "accountDeleteDone": "Your account was deleted"
 }

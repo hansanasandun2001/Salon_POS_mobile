@@ -15,6 +15,7 @@ import 'package:pos/core/widgets/lists/confirm_dialog.dart';
 import 'package:pos/core/widgets/list_row_card.dart';
 import 'package:pos/core/widgets/status_chip.dart';
 import 'package:pos/l10n/app_localizations.dart';
+import 'package:pos/platform/account/presentation/delete_account_dialog.dart';
 import 'package:pos/platform/auth/data/auth_api.dart';
 import 'package:pos/platform/auth/data/auth_repository.dart';
 import 'package:pos/platform/profile/biometric_tile.dart';
@@ -70,6 +71,14 @@ class ProfileScreen extends ConsumerWidget {
       )) {
         await ref.read(sessionProvider.notifier).signOut();
       }
+    }
+
+    Future<void> deleteAccount() async {
+      final messenger = ScaffoldMessenger.of(context);
+      if (!await showDeleteAccountDialog(context)) return;
+      // Server confirmed: wipe tokens + local data like a logout.
+      await ref.read(sessionProvider.notifier).signOut();
+      messenger.showSnackBar(SnackBar(content: Text(t.accountDeleteDone)));
     }
 
     return Scaffold(
@@ -130,6 +139,17 @@ class ProfileScreen extends ConsumerWidget {
             label: t.logout,
             variant: AppButtonVariant.secondary,
             onPressed: logout,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          // Google Play: in-app account deletion for apps with accounts.
+          TextButton.icon(
+            onPressed: deleteAccount,
+            style: TextButton.styleFrom(
+              foregroundColor: AppColors.error,
+              minimumSize: const Size.fromHeight(AppSizes.touchTarget),
+            ),
+            icon: const Icon(Icons.delete_forever_outlined),
+            label: Text(t.accountDeleteButton),
           ),
           if (ref.watch(_meProvider).hasError)
             Padding(

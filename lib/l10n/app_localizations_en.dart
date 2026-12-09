@@ -2299,4 +2299,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String loginLockedSeconds(String seconds) {
     return 'Too many attempts. Try again in $seconds seconds.';
   }
+
+  @override
+  String get accountDeleteButton => 'Delete my account';
+
+  @override
+  String get accountDeleteTitle => 'Delete your account?';
+
+  @override
+  String get accountDeleteMessage =>
+      'This permanently deletes your Salora POS login. You will be logged out and cannot log in again with this account. Enter your password to confirm.';
+
+  @override
+  String get accountDeleteConfirm => 'Delete account';
+
+  @override
+  String get accountDeletePasswordRequired => 'Enter your password';
+
+  @override
+  String get accountDeleteUnavailable =>
+      'Account deletion is not available on the server yet. Please try again later.';
+
+  @override
+  String get accountDeleteFailed =>
+      'Could not delete the account. Check your password and internet, then try again.';
+
+  @override
+  String get accountDeleteDone => 'Your account was deleted';
 }

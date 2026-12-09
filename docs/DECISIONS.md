@@ -167,3 +167,11 @@ Format: `- YYYY-MM-DD — decision. Why: reason.`
 - 2026-12-03: Web Orders live test (Mark Ready / Cancel / checkout with `order_id`) skipped again: the public store's "Add to in-store bag" button does nothing, so no ORD order can be created (web bug, reported to the web developer). Not an app problem.
 - 2026-12-03: Live tests use only the QA account kept outside the repo; the `admin@gmail.com` account is never used or changed.
 - 2026-12-03: CI actions moved to Node 24 versions (checkout v6, setup-java v5, cache v5, upload-artifact v6). Why: GitHub warned that Node 20 actions are deprecated. `subosito/flutter-action@v2` is a composite action (no Node), unchanged. Release 1.1.1 is tagged `v1.1.1` on main.
+
+## Release 1.1.2 (branch `release/1.1.2`, 2026-12-09)
+- 2026-12-09: Replies to the owner are in Sinhala script; code, commits and docs stay English (CLAUDE.md). Why: owner request.
+- 2026-12-09: `applicationId` stays `lk.salora.pos` (owner confirmed with the company, answer 1a). It can never change after the first Play upload.
+- 2026-12-09: Signing = our keystore is the Play **upload key**, with Play App Signing (answer 2a). The company keeps the Play app signing key; we never send the keystore or its passwords.
+- 2026-12-09: Dashboard summary cards show only icon, title, value and the change pill + "vs ..." line. Removed the trend ring, the "Total Count" pill and the "Appointment rate" line (developer feedback: too complex). Every line is exactly one line high (text shrinks, never wraps), so all cards have the same height in en/si/ta.
+- 2026-12-09: Bottom nav = the module tabs only (salon: Dashboard, Appointments, POS, Products). No "More" tab/sheet; every other page is in the ☰ drawer, which got the profile header (name + role -> Profile). Profile route renamed `/more` -> `/profile`.
+- 2026-12-09: "Delete my account" in Profile: confirm dialog + password, then the server deletes and the app signs out (wipes tokens + local DB). The backend has no endpoint yet, so the app calls the proposed `DELETE /api/v1/auth/me {password}` behind `AccountDeletionRepository`; 404/405 = "not available yet" (never a fake success). Asked in BACKEND_QUESTIONS Part 11. The end-to-end test with a throwaway account waits for the endpoint (a throwaway account made now could not be deleted). Why: owner decision (no e-mail request).

@@ -2304,4 +2304,31 @@ class AppLocalizationsTa extends AppLocalizations {
   String loginLockedSeconds(String seconds) {
     return 'அதிகமான முயற்சிகள். $seconds வினாடிகளில் மீண்டும் முயற்சிக்கவும்.';
   }
+
+  @override
+  String get accountDeleteButton => 'எனது கணக்கை நீக்கு';
+
+  @override
+  String get accountDeleteTitle => 'உங்கள் கணக்கை நீக்கவா?';
+
+  @override
+  String get accountDeleteMessage =>
+      'இது உங்கள் Salora POS கணக்கை நிரந்தரமாக நீக்கும். நீங்கள் வெளியேற்றப்படுவீர்கள், இந்தக் கணக்கில் மீண்டும் உள்நுழைய முடியாது. உறுதிப்படுத்த கடவுச்சொல்லை உள்ளிடவும்.';
+
+  @override
+  String get accountDeleteConfirm => 'கணக்கை நீக்கு';
+
+  @override
+  String get accountDeletePasswordRequired => 'கடவுச்சொல்லை உள்ளிடவும்';
+
+  @override
+  String get accountDeleteUnavailable =>
+      'கணக்கு நீக்கம் இன்னும் சர்வரில் இல்லை. பின்னர் மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get accountDeleteFailed =>
+      'கணக்கை நீக்க முடியவில்லை. கடவுச்சொல் மற்றும் இணையத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get accountDeleteDone => 'உங்கள் கணக்கு நீக்கப்பட்டது';
 }

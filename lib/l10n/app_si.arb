@@ -701,5 +701,13 @@
   "dashLowStockBody": "අඩු {low} · අවසන් {out}. නැවත පිරවීමට තට්ටු කරන්න.",
   "apptConflict": "{staff} ට {time} ට දැනටමත් වෙන්කිරීමක් ඇත ({number}). වෙනත් වේලාවක් හෝ සේවකයෙක් තෝරන්න.",
   "loginLockedMinutes": "උත්සාහ වැඩියි. විනාඩි {time} කින් නැවත උත්සාහ කරන්න.",
-  "loginLockedSeconds": "උත්සාහ වැඩියි. තත්පර {seconds} කින් නැවත උත්සාහ කරන්න."
+  "loginLockedSeconds": "උත්සාහ වැඩියි. තත්පර {seconds} කින් නැවත උත්සාහ කරන්න.",
+  "accountDeleteButton": "මගේ ගිණුම මකන්න",
+  "accountDeleteTitle": "ඔබේ ගිණුම මකන්නද?",
+  "accountDeleteMessage": "මෙයින් ඔබේ Salora POS ගිණුම සදහටම මැකේ. ඔබ log out වන අතර මෙම ගිණුමෙන් නැවත log in වීමට නොහැක. තහවුරු කිරීමට මුරපදය ඇතුළත් කරන්න.",
+  "accountDeleteConfirm": "ගිණුම මකන්න",
+  "accountDeletePasswordRequired": "මුරපදය ඇතුළත් කරන්න",
+  "accountDeleteUnavailable": "ගිණුම් මැකීම තවම server එකේ නැත. පසුව නැවත උත්සාහ කරන්න.",
+  "accountDeleteFailed": "ගිණුම මැකීමට නොහැකි විය. මුරපදය සහ internet පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
+  "accountDeleteDone": "ඔබේ ගිණුම මකා දැමිණි"
 }
