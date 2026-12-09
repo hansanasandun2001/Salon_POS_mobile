@@ -14,6 +14,7 @@ import 'package:pos/modules/module_registry.dart';
 import 'package:pos/platform/shell/profile_avatar.dart';
 import 'package:pos/platform/shell/role_label.dart';
 import 'package:pos/platform/shell/shell_scaffold_key.dart';
+import 'package:pos/platform/sync/sync_status_button.dart';
 
 /// Header of every main page, like the web header adapted for phones:
 /// menu button, title, search, notification bell, POS Terminal button and
@@ -48,6 +49,8 @@ class ShellHeaderBar extends ConsumerWidget implements PreferredSizeWidget {
         onPressed: () => shellScaffoldKey.currentState?.openDrawer(),
       ),
       actions: [
+        // Offline bills waiting / with a problem (hidden when none).
+        const SyncStatusButton(),
         if (module.globalSearch case final search?)
           IconButton(
             tooltip: t.searchTitle,

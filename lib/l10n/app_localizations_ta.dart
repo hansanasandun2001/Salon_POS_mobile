@@ -2363,4 +2363,116 @@ class AppLocalizationsTa extends AppLocalizations {
   String coOfflineReceiptNote(String number) {
     return 'ஆஃப்லைன் பில் $number. இணையம் வந்ததும் அது தானாக சர்வருக்கு அனுப்பப்படும்.';
   }
+
+  @override
+  String get syncTitle => 'ஆஃப்லைன் பில்கள்';
+
+  @override
+  String syncButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ஆஃப்லைன் பில்கள்',
+      one: '1 ஆஃப்லைன் பில்',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count பில்கள் அனுப்பக் காத்திருக்கின்றன.',
+      one: '1 பில் அனுப்பக் காத்திருக்கிறது.',
+      zero: 'அனுப்ப எதுவும் இல்லை.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncNow => 'இப்போது அனுப்பு';
+
+  @override
+  String get syncRunning => 'அனுப்புகிறது…';
+
+  @override
+  String get syncNeedsInternet => 'அவற்றை அனுப்ப இணையத்துடன் இணைக்கவும்.';
+
+  @override
+  String get syncProblems => 'சிக்கல்கள்';
+
+  @override
+  String get syncNoProblems =>
+      'சிக்கல்கள் இல்லை. ஒவ்வொரு பில்லும் சர்வரை அடைந்தது அல்லது அனுப்பக் காத்திருக்கிறது.';
+
+  @override
+  String get syncStatusFailed => 'ஏற்கப்படவில்லை';
+
+  @override
+  String get syncStatusCheck => 'சரிபார்க்க வேண்டும்';
+
+  @override
+  String get syncStatusWarning => 'குறிப்புடன் அனுப்பப்பட்டது';
+
+  @override
+  String get syncCheckHelp =>
+      'சர்வர் நேரத்தில் பதிலளிக்கவில்லை. இணைய ஆப்பில் இந்த பில்லைத் தேடுங்கள். அது இருந்தால் \"சர்வரில் உள்ளது\" என்பதைத் தட்டவும். இல்லையெனில் \"மீண்டும் அனுப்பு\" என்பதைத் தட்டவும்.';
+
+  @override
+  String get syncWarnStock =>
+      'இந்த பில்லில் ஒரு பொருளின் இருப்பு பூஜ்ஜியத்திற்குக் கீழே சென்றது. இருப்பை எண்ணவும்.';
+
+  @override
+  String get syncWarnPrice =>
+      'சர்வர் மொத்தம் வாடிக்கையாளர் செலுத்தியதிலிருந்து வேறுபடுகிறது (ஆஃப்லைனில் இருந்தபோது விலை மாறியது).';
+
+  @override
+  String get syncSendAgain => 'மீண்டும் அனுப்பு';
+
+  @override
+  String get syncOnServer => 'சர்வரில் உள்ளது';
+
+  @override
+  String get syncViewBill => 'பில்லைப் பார்';
+
+  @override
+  String get syncOk => 'சரி';
+
+  @override
+  String get syncDelete => 'நீக்கு';
+
+  @override
+  String get syncDeleteTitle => 'இந்த ஆஃப்லைன் பில்லை நீக்கவா?';
+
+  @override
+  String syncDeleteMessage(String number) {
+    return 'சர்வர் $number பில்லை ஒருபோதும் ஏற்கவில்லை. இது இந்தத் தொலைபேசியிலிருந்து நிரந்தரமாக நீக்கப்படும்.';
+  }
+
+  @override
+  String syncServerNumber(String number) {
+    return 'சர்வர் எண்: $number';
+  }
+
+  @override
+  String get logoutUnsyncedTitle => 'பில்கள் இன்னும் அனுப்பப்படவில்லை';
+
+  @override
+  String logoutUnsyncedMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ஆஃப்லைன் பில்கள் இன்னும் சர்வரில் இல்லை.',
+      one: '1 ஆஃப்லைன் பில் இன்னும் சர்வரில் இல்லை.',
+    );
+    return '$_temp0 அவை இந்தத் தொலைபேசியில் இருக்கும், நீங்கள் மீண்டும் உள்நுழையும்போது அனுப்பப்படும்.';
+  }
+
+  @override
+  String get logoutUnsyncedStaff =>
+      'முதலில் அனுப்பவும், அல்லது உரிமையாளரிடம் கேட்கவும்.';
+
+  @override
+  String get logoutAnyway => 'எப்படியும் வெளியேறு';
 }

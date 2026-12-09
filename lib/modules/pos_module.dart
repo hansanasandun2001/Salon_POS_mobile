@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:pos/core/db/app_database.dart';
 import 'package:pos/core/sync/outbox_handler.dart';
 
 /// Gives a localized text (labels must come from ARB files).
@@ -120,6 +121,10 @@ abstract class PosModule {
 
   /// Offline action senders (e.g. checkout). See docs/OFFLINE_SYNC.md §3.
   List<OutboxHandler> get outboxHandlers => const [];
+
+  /// Page that shows one offline row (e.g. the receipt of an offline sale)
+  /// for the "Offline bills" screen. null = nothing to show.
+  Widget? offlineBillView(OutboxRow row) => null;
 
   /// Permission needed to open [location]. Default: the permission of the
   /// tab whose path is the longest prefix of [location]. Override for

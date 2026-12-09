@@ -21,6 +21,7 @@ import 'package:pos/platform/auth/data/auth_repository.dart';
 import 'package:pos/platform/profile/biometric_tile.dart';
 import 'package:pos/platform/shell/role_label.dart';
 import 'package:pos/platform/shell/shell_header_bar.dart';
+import 'package:pos/platform/sync/logout_guard.dart';
 
 /// `/auth/me` memberships = the user's businesses.
 final _meProvider = FutureProvider.autoDispose<Map<String, dynamic>>(
@@ -63,6 +64,8 @@ class ProfileScreen extends ConsumerWidget {
     }
 
     Future<void> logout() async {
+      if (!await allowLogoutWithUnsent(context, ref)) return;
+      if (!context.mounted) return;
       if (await confirmDialog(
         context,
         title: t.logout,

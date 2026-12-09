@@ -2357,4 +2357,115 @@ class AppLocalizationsEn extends AppLocalizations {
   String coOfflineReceiptNote(String number) {
     return 'Offline bill $number. It is sent to the server automatically when the internet is back.';
   }
+
+  @override
+  String get syncTitle => 'Offline bills';
+
+  @override
+  String syncButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count offline bills',
+      one: '1 offline bill',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bills are waiting to be sent.',
+      one: '1 bill is waiting to be sent.',
+      zero: 'Nothing is waiting.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String get syncRunning => 'Sending…';
+
+  @override
+  String get syncNeedsInternet => 'Connect to the internet to send them.';
+
+  @override
+  String get syncProblems => 'Problems';
+
+  @override
+  String get syncNoProblems =>
+      'No problems. Every bill reached the server or is waiting to be sent.';
+
+  @override
+  String get syncStatusFailed => 'Not accepted';
+
+  @override
+  String get syncStatusCheck => 'Check needed';
+
+  @override
+  String get syncStatusWarning => 'Synced with a note';
+
+  @override
+  String get syncCheckHelp =>
+      'The server did not answer in time. Look for this bill in the web app. If it is there, tap \"It is on the server\". If not, tap \"Send again\".';
+
+  @override
+  String get syncWarnStock =>
+      'Stock went below zero for a product in this bill. Please count the stock.';
+
+  @override
+  String get syncWarnPrice =>
+      'The server total is different from what the customer paid (a price changed while offline).';
+
+  @override
+  String get syncSendAgain => 'Send again';
+
+  @override
+  String get syncOnServer => 'It is on the server';
+
+  @override
+  String get syncViewBill => 'View bill';
+
+  @override
+  String get syncOk => 'OK';
+
+  @override
+  String get syncDelete => 'Delete';
+
+  @override
+  String get syncDeleteTitle => 'Delete this offline bill?';
+
+  @override
+  String syncDeleteMessage(String number) {
+    return 'The server never accepted bill $number. It is removed from this phone for ever.';
+  }
+
+  @override
+  String syncServerNumber(String number) {
+    return 'Server number: $number';
+  }
+
+  @override
+  String get logoutUnsyncedTitle => 'Bills not sent yet';
+
+  @override
+  String logoutUnsyncedMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count offline bills are not on the server yet.',
+      one: '1 offline bill is not on the server yet.',
+    );
+    return '$_temp0 They stay on this phone and are sent when you log in again.';
+  }
+
+  @override
+  String get logoutUnsyncedStaff => 'Please sync first, or ask the owner.';
+
+  @override
+  String get logoutAnyway => 'Log out anyway';
 }

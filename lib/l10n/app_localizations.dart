@@ -4413,6 +4413,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Offline bill {number}. It is sent to the server automatically when the internet is back.'**
   String coOfflineReceiptNote(String number);
+
+  /// No description provided for @syncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline bills'**
+  String get syncTitle;
+
+  /// No description provided for @syncButton.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 offline bill} other{{count} offline bills}}'**
+  String syncButton(int count);
+
+  /// No description provided for @syncWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing is waiting.} =1{1 bill is waiting to be sent.} other{{count} bills are waiting to be sent.}}'**
+  String syncWaiting(int count);
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// No description provided for @syncRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get syncRunning;
+
+  /// No description provided for @syncNeedsInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the internet to send them.'**
+  String get syncNeedsInternet;
+
+  /// No description provided for @syncProblems.
+  ///
+  /// In en, this message translates to:
+  /// **'Problems'**
+  String get syncProblems;
+
+  /// No description provided for @syncNoProblems.
+  ///
+  /// In en, this message translates to:
+  /// **'No problems. Every bill reached the server or is waiting to be sent.'**
+  String get syncNoProblems;
+
+  /// No description provided for @syncStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not accepted'**
+  String get syncStatusFailed;
+
+  /// No description provided for @syncStatusCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check needed'**
+  String get syncStatusCheck;
+
+  /// No description provided for @syncStatusWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced with a note'**
+  String get syncStatusWarning;
+
+  /// No description provided for @syncCheckHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not answer in time. Look for this bill in the web app. If it is there, tap \"It is on the server\". If not, tap \"Send again\".'**
+  String get syncCheckHelp;
+
+  /// No description provided for @syncWarnStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock went below zero for a product in this bill. Please count the stock.'**
+  String get syncWarnStock;
+
+  /// No description provided for @syncWarnPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'The server total is different from what the customer paid (a price changed while offline).'**
+  String get syncWarnPrice;
+
+  /// No description provided for @syncSendAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get syncSendAgain;
+
+  /// No description provided for @syncOnServer.
+  ///
+  /// In en, this message translates to:
+  /// **'It is on the server'**
+  String get syncOnServer;
+
+  /// No description provided for @syncViewBill.
+  ///
+  /// In en, this message translates to:
+  /// **'View bill'**
+  String get syncViewBill;
+
+  /// No description provided for @syncOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get syncOk;
+
+  /// No description provided for @syncDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get syncDelete;
+
+  /// No description provided for @syncDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this offline bill?'**
+  String get syncDeleteTitle;
+
+  /// No description provided for @syncDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The server never accepted bill {number}. It is removed from this phone for ever.'**
+  String syncDeleteMessage(String number);
+
+  /// No description provided for @syncServerNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Server number: {number}'**
+  String syncServerNumber(String number);
+
+  /// No description provided for @logoutUnsyncedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills not sent yet'**
+  String get logoutUnsyncedTitle;
+
+  /// No description provided for @logoutUnsyncedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 offline bill is not on the server yet.} other{{count} offline bills are not on the server yet.}} They stay on this phone and are sent when you log in again.'**
+  String logoutUnsyncedMessage(int count);
+
+  /// No description provided for @logoutUnsyncedStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sync first, or ask the owner.'**
+  String get logoutUnsyncedStaff;
+
+  /// No description provided for @logoutAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out anyway'**
+  String get logoutAnyway;
 }
 
 class _AppLocalizationsDelegate

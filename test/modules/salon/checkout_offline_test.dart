@@ -83,6 +83,9 @@ void main() {
             ),
             offlineCheckoutStoreProvider.overrideWithValue(store),
             syncRunnerProvider.overrideWith(() => runner),
+          // Header badge (drift streams leave timers in widget tests).
+          pendingCountProvider.overrideWith((ref) => Stream.value(0)),
+          syncProblemCountProvider.overrideWith((ref) => Stream.value(0)),
           ],
           child: MaterialApp(
             theme: AppTheme.light(),

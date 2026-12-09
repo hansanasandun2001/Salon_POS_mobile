@@ -2343,4 +2343,116 @@ class AppLocalizationsSi extends AppLocalizations {
   String coOfflineReceiptNote(String number) {
     return 'Offline බිල්පත $number. අන්තර්ජාලය ආ විට එය ස්වයංක්‍රීයව server එකට යවනු ලැබේ.';
   }
+
+  @override
+  String get syncTitle => 'Offline බිල්පත්';
+
+  @override
+  String syncButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'offline බිල්පත් $count',
+      one: 'offline බිල්පත් 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'බිල්පත් $countක් යැවීමට බලා සිටී.',
+      one: 'බිල්පත් 1ක් යැවීමට බලා සිටී.',
+      zero: 'යැවීමට කිසිවක් නැත.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncNow => 'දැන් යවන්න';
+
+  @override
+  String get syncRunning => 'යවමින්…';
+
+  @override
+  String get syncNeedsInternet => 'ඒවා යැවීමට අන්තර්ජාලයට සම්බන්ධ වන්න.';
+
+  @override
+  String get syncProblems => 'ගැටලු';
+
+  @override
+  String get syncNoProblems =>
+      'ගැටලු නැත. සෑම බිල්පතක්ම server එකට ගොස් ඇත, නැතහොත් යැවීමට බලා සිටී.';
+
+  @override
+  String get syncStatusFailed => 'පිළිගත්තේ නැත';
+
+  @override
+  String get syncStatusCheck => 'පරීක්ෂා කළ යුතුයි';
+
+  @override
+  String get syncStatusWarning => 'සටහනක් සමඟ යවා ඇත';
+
+  @override
+  String get syncCheckHelp =>
+      'Server එක නියමිත වේලාවට පිළිතුරු දුන්නේ නැත. වෙබ් app එකේ මෙම බිල්පත සොයන්න. එය තිබේ නම් \"Server එකේ තිබේ\" ඔබන්න. නැත්නම් \"නැවත යවන්න\" ඔබන්න.';
+
+  @override
+  String get syncWarnStock =>
+      'මෙම බිල්පතේ භාණ්ඩයක තොගය බිංදුවට වඩා අඩු විය. කරුණාකර තොගය ගණන් කරන්න.';
+
+  @override
+  String get syncWarnPrice =>
+      'Server එකේ මුළු මුදල පාරිභෝගිකයා ගෙවූ මුදලට වඩා වෙනස් (offline සිටියදී මිලක් වෙනස් විය).';
+
+  @override
+  String get syncSendAgain => 'නැවත යවන්න';
+
+  @override
+  String get syncOnServer => 'Server එකේ තිබේ';
+
+  @override
+  String get syncViewBill => 'බිල්පත බලන්න';
+
+  @override
+  String get syncOk => 'හරි';
+
+  @override
+  String get syncDelete => 'මකන්න';
+
+  @override
+  String get syncDeleteTitle => 'මෙම offline බිල්පත මකන්නද?';
+
+  @override
+  String syncDeleteMessage(String number) {
+    return 'Server එක $number බිල්පත කිසිවිටෙක පිළිගත්තේ නැත. එය මෙම දුරකථනයෙන් සදහටම ඉවත් වේ.';
+  }
+
+  @override
+  String syncServerNumber(String number) {
+    return 'Server අංකය: $number';
+  }
+
+  @override
+  String get logoutUnsyncedTitle => 'බිල්පත් තවම යවා නැත';
+
+  @override
+  String logoutUnsyncedMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'offline බිල්පත් $countක් තවම server එකේ නැත.',
+      one: 'offline බිල්පත් 1ක් තවම server එකේ නැත.',
+    );
+    return '$_temp0 ඒවා මෙම දුරකථනයේ රැඳී, ඔබ නැවත log in වූ විට යවනු ලැබේ.';
+  }
+
+  @override
+  String get logoutUnsyncedStaff =>
+      'කරුණාකර පළමුව යවන්න, නැතහොත් හිමිකරුගෙන් අසන්න.';
+
+  @override
+  String get logoutAnyway => 'කෙසේ වෙතත් ඉවත් වන්න';
 }
