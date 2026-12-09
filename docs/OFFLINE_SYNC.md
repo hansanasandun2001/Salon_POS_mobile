@@ -135,5 +135,8 @@ Until answered we still build everything; only the salon checkout handler body m
   "Offline bills" screen (Sync now, Send again, It is on the server, OK, Delete never-accepted bills: owner /
   `deleteUnsentBills`). Logout warns about unsent bills; staff must sync first. Other screens are read-only offline:
   "+ Add" / Save / Delete explain "No internet, so this cannot be done now."
-- **Not cached yet (1.2.0)**: the paged lists (Customers, Staff, Products, Services, Appointments, Ledger) show the
-  error view with Retry when offline.
+- **Read-only lists offline**: `ApiClient.get` keeps the last good answer of every `/api/v1/salon/...` GET (not PDFs,
+  never auth) per business (`DbOfflineGetCache`, cache collection `http.get`) and returns it when there is no
+  internet or no answer. So Customers, Staff, Products, Services, Appointments, Ledger, stats cards and detail pages
+  that were opened online show their last data offline (the offline banner says so); pages / filters never opened
+  online show the error view. Cleared at logout with the cache.
