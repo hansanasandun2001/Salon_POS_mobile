@@ -4377,6 +4377,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I understand'**
   String get rootWarningOk;
+
+  /// No description provided for @busyPleaseWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment in progress. Please wait.'**
+  String get busyPleaseWait;
 }
 
 class _AppLocalizationsDelegate

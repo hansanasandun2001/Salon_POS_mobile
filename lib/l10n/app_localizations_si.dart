@@ -2322,4 +2322,7 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get rootWarningOk => 'මට තේරුණා';
+
+  @override
+  String get busyPleaseWait => 'ගෙවීම සිදු වෙමින් පවතී. කරුණාකර රැඳී සිටින්න.';
 }

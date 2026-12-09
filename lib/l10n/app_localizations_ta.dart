@@ -2341,4 +2341,8 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get rootWarningOk => 'புரிந்தது';
+
+  @override
+  String get busyPleaseWait =>
+      'கட்டணம் நடைபெறுகிறது. தயவுசெய்து காத்திருக்கவும்.';
 }

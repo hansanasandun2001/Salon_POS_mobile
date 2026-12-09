@@ -835,5 +835,6 @@
   "accountDeleteDone": "Your account was deleted",
   "rootWarningTitle": "Rooted phone",
   "rootWarningMessage": "This phone is rooted. Your salon data may be less safe. The app will keep working.",
-  "rootWarningOk": "I understand"
+  "rootWarningOk": "I understand",
+  "busyPleaseWait": "Payment in progress. Please wait."
 }

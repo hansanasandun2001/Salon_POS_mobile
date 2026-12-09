@@ -712,5 +712,6 @@
   "accountDeleteDone": "ඔබේ ගිණුම මකා දැමිණි",
   "rootWarningTitle": "Root කළ දුරකථනයක්",
   "rootWarningMessage": "මෙම දුරකථනය root කර ඇත. ඔබේ salon දත්ත අඩු ආරක්ෂිත විය හැක. App එක දිගටම වැඩ කරයි.",
-  "rootWarningOk": "මට තේරුණා"
+  "rootWarningOk": "මට තේරුණා",
+  "busyPleaseWait": "ගෙවීම සිදු වෙමින් පවතී. කරුණාකර රැඳී සිටින්න."
 }

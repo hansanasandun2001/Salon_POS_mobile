@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pos/core/auth/permissions.dart';
+import 'package:pos/core/state/blocking_task.dart';
 import 'package:pos/core/state/deferred_start.dart';
 import 'package:pos/core/widgets/app_nav_bar.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
@@ -55,6 +56,11 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   /// app smaller with black borders (found 2026-12-02, Android 16 emulator).
   void _onBack(bool didPop, String location, String home) {
     if (didPop) return;
+    // A payment is running: stay, so the cashier sees the receipt.
+    if (ref.read(blockingTaskProvider)) {
+      AppSnack.info(context, AppLocalizations.of(context).busyPleaseWait);
+      return;
+    }
     if (location != home) {
       context.go(home);
       return;
@@ -111,7 +117,8 @@ class _HomeShellState extends ConsumerState<HomeShell> {
 
     final home = items.isEmpty ? profilePath : items.first.path;
     return PopScope(
-      canPop: _exitArmed && location == home,
+      canPop:
+          _exitArmed && location == home && !ref.watch(blockingTaskProvider),
       onPopInvokedWithResult: (didPop, _) => _onBack(didPop, location, home),
       child: Scaffold(
         key: shellScaffoldKey,

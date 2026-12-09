@@ -2336,4 +2336,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rootWarningOk => 'I understand';
+
+  @override
+  String get busyPleaseWait => 'Payment in progress. Please wait.';
 }
