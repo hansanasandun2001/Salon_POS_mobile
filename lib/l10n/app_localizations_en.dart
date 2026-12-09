@@ -2339,4 +2339,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get busyPleaseWait => 'Payment in progress. Please wait.';
+
+  @override
+  String get coQtyLess => 'One less';
+
+  @override
+  String get coQtyMore => 'One more';
+
+  @override
+  String get coQtyRemove => 'Remove from cart';
 }

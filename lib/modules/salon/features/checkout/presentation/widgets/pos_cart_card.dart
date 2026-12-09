@@ -45,6 +45,7 @@ class PosCartCard extends StatelessWidget {
   }
 
   Widget _row(BuildContext context, int i) {
+    final t = AppLocalizations.of(context);
     final l = lines[i];
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
@@ -64,8 +65,9 @@ class PosCartCard extends StatelessWidget {
               ],
             ),
           ),
+          // Full 48 dp tap targets (accessibility).
           IconButton(
-            visualDensity: VisualDensity.compact,
+            tooltip: l.quantity == 1 ? t.coQtyRemove : t.coQtyLess,
             icon: Icon(
               l.quantity == 1
                   ? Icons.delete_outline_rounded
@@ -75,7 +77,7 @@ class PosCartCard extends StatelessWidget {
           ),
           Text('${l.quantity}', style: AppTextStyles.body),
           IconButton(
-            visualDensity: VisualDensity.compact,
+            tooltip: t.coQtyMore,
             icon: const Icon(Icons.add_circle_outline),
             onPressed: enabled ? () => onQuantity(i, l.quantity + 1) : null,
           ),

@@ -2325,4 +2325,13 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get busyPleaseWait => 'ගෙවීම සිදු වෙමින් පවතී. කරුණාකර රැඳී සිටින්න.';
+
+  @override
+  String get coQtyLess => 'එකක් අඩු කරන්න';
+
+  @override
+  String get coQtyMore => 'එකක් වැඩි කරන්න';
+
+  @override
+  String get coQtyRemove => 'කරත්තයෙන් ඉවත් කරන්න';
 }

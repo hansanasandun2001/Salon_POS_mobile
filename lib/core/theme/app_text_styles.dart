@@ -19,6 +19,8 @@ class AppTextStyles {
       fontWeight: weight,
       height: lineHeight / size,
       color: AppColors.ink,
+      // Same-width digits: money and counts do not jump when they change.
+      fontFeatures: const [FontFeature.tabularFigures()],
     );
   }
 

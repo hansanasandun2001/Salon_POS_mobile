@@ -310,6 +310,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
             : AppHeaderBar(
                 title: widget.webOrder != null ? t.navCheckout : t.apptCheckout,
                 leading: IconButton(
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   icon: const Icon(Icons.arrow_back_rounded),
                   onPressed: () => Navigator.of(context).maybePop(),
                 ),

@@ -836,5 +836,8 @@
   "rootWarningTitle": "Rooted phone",
   "rootWarningMessage": "This phone is rooted. Your salon data may be less safe. The app will keep working.",
   "rootWarningOk": "I understand",
-  "busyPleaseWait": "Payment in progress. Please wait."
+  "busyPleaseWait": "Payment in progress. Please wait.",
+  "coQtyLess": "One less",
+  "coQtyMore": "One more",
+  "coQtyRemove": "Remove from cart"
 }

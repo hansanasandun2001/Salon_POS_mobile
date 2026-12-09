@@ -2345,4 +2345,13 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get busyPleaseWait =>
       'கட்டணம் நடைபெறுகிறது. தயவுசெய்து காத்திருக்கவும்.';
+
+  @override
+  String get coQtyLess => 'ஒன்று குறை';
+
+  @override
+  String get coQtyMore => 'ஒன்று கூட்டு';
+
+  @override
+  String get coQtyRemove => 'வண்டியிலிருந்து நீக்கு';
 }

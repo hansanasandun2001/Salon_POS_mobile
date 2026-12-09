@@ -54,6 +54,7 @@ class CustomerDetailPage extends ConsumerWidget {
       appBar: AppHeaderBar(
         title: customer.name,
         leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => Navigator.of(context).maybePop(),
         ),

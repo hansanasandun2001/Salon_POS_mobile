@@ -4383,6 +4383,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment in progress. Please wait.'**
   String get busyPleaseWait;
+
+  /// No description provided for @coQtyLess.
+  ///
+  /// In en, this message translates to:
+  /// **'One less'**
+  String get coQtyLess;
+
+  /// No description provided for @coQtyMore.
+  ///
+  /// In en, this message translates to:
+  /// **'One more'**
+  String get coQtyMore;
+
+  /// No description provided for @coQtyRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from cart'**
+  String get coQtyRemove;
 }
 
 class _AppLocalizationsDelegate
