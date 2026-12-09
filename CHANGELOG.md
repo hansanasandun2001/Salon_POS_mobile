@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.2+6 (in progress, branch release/1.1.2)
+
+- Dashboard: the 4 summary cards are simpler: no trend ring, no "Total Count" pill, no "Appointment rate" line. Value + "vs yesterday" change pill only; all cards the same height in en / si / ta.
+- Navigation: bottom nav has 4 tabs (Dashboard, Appointments, POS, Products). "More" is gone; every page is in the ☰ side drawer, which now starts with your name + role (opens Profile).
+- Drawer: the date / time row no longer overflows at 360 dp with big fonts in Sinhala / Tamil.
+- Profile: "Delete my account" (password confirm). Waits for the backend endpoint; until then it says "not available on the server yet".
+- Android: target API 36 pinned (Google Play rule since 2026-08-31).
+
 ## 1.1.1+5 (2026-12-03)
 
 - Login lock: a 429 with no time now waits 5 minutes (was 1 minute for a plain 429); tests updated.

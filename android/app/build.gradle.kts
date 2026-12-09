@@ -26,12 +26,12 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "lk.salora.pos"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
+        // applicationId is final (company confirmed 2026-12-09): it can never change after the first Play upload.
+        minSdk = flutter.minSdkVersion // 24
+        // Pinned: Google Play needs API 36 for new apps and updates since 2026-08-31
+        // (developer.android.com/google/play/requirements/target-sdk). Raise on purpose, then re-test.
+        targetSdk = 36
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
         // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
