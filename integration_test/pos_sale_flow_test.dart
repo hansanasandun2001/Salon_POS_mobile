@@ -5,7 +5,8 @@
 // The login is passed at run time and NEVER stored in the repo:
 //   flutter test integration_test/pos_sale_flow_test.dart \
 //     --dart-define-from-file=env/prod.json \
-//     --dart-define=QA_EMAIL=... --dart-define=QA_PASSWORD=... \n//     --dart-define=QA_SALON="<exact test salon name>"
+//     --dart-define=QA_EMAIL=... --dart-define=QA_PASSWORD=... \
+//     --dart-define=QA_SALON="<exact test salon name>"
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
