@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/theme/app_colors.dart';
+import 'package:pos/core/widgets/info_banner.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/core/utils/media_url.dart';
@@ -95,6 +96,13 @@ class ReceiptPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.screenPadding),
         children: [
+          if (invoice.isOffline) ...[
+            InfoBanner(
+              message: t.coOfflineReceiptNote(invoice.number),
+              kind: BannerKind.info,
+            ),
+            const SizedBox(height: AppSpacing.md),
+          ],
           if (logo.isNotEmpty)
             Center(
               child: Image.network(
@@ -175,7 +183,8 @@ class ReceiptPage extends ConsumerWidget {
             onPressed: () =>
                 SharePlus.instance.share(ShareParams(text: text(t, layout))),
           ),
-          if (invoice.id.isNotEmpty) ...[
+          // The server PDF exists only after sync (offline: share as text).
+          if (invoice.id.isNotEmpty && !invoice.isOffline) ...[
             const SizedBox(height: AppSpacing.sm),
             ReceiptPdfButton(invoice: invoice),
           ],

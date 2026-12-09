@@ -807,7 +807,7 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get coOnlineOnly =>
-      'Checkout සඳහා අන්තර්ජාලය අවශ්‍යයි. Offline බිල්පත් තවම සූදානම් නැත.';
+      'මෙම විකුණුමට අන්තර්ජාලය අවශ්‍යයි (වෙබ් ඇණවුම්, බැංකු හෝ ඩිජිටල් ගෙවීම්). මුදල් සහ කාඩ් විකුණුම් offline ක්‍රියා කරයි.';
 
   @override
   String get coOutOfStock => 'තොග අවසන්';
@@ -2334,4 +2334,13 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get coQtyRemove => 'කරත්තයෙන් ඉවත් කරන්න';
+
+  @override
+  String get coOfflineSaleNote =>
+      'අන්තර්ජාලය නැත. මෙම බිල්පත දුරකථනයේ සුරැකී, අන්තර්ජාලය ආ විට ස්වයංක්‍රීයව යවනු ලැබේ.';
+
+  @override
+  String coOfflineReceiptNote(String number) {
+    return 'Offline බිල්පත $number. අන්තර්ජාලය ආ විට එය ස්වයංක්‍රීයව server එකට යවනු ලැබේ.';
+  }
 }

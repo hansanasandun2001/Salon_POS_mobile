@@ -815,7 +815,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get coOnlineOnly =>
-      'செக்அவுட் க்கு இணையம் தேவை. ஆஃப்லைன் பில் இன்னும் தயாரில்லை.';
+      'இந்த விற்பனைக்கு இணையம் தேவை (இணைய ஆர்டர்கள், வங்கி அல்லது டிஜிட்டல் கட்டணம்). பணம் மற்றும் அட்டை விற்பனை ஆஃப்லைனில் வேலை செய்யும்.';
 
   @override
   String get coOutOfStock => 'இருப்பு இல்லை';
@@ -2354,4 +2354,13 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get coQtyRemove => 'வண்டியிலிருந்து நீக்கு';
+
+  @override
+  String get coOfflineSaleNote =>
+      'இணையம் இல்லை. இந்த பில் தொலைபேசியில் சேமிக்கப்பட்டு, இணையம் வந்ததும் தானாக அனுப்பப்படும்.';
+
+  @override
+  String coOfflineReceiptNote(String number) {
+    return 'ஆஃப்லைன் பில் $number. இணையம் வந்ததும் அது தானாக சர்வருக்கு அனுப்பப்படும்.';
+  }
 }

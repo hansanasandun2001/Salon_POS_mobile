@@ -3,6 +3,9 @@ import 'package:pos/core/data/json_read.dart';
 /// Payment methods the POS Terminal offers (docs/WEB_REFERENCE.md §3.2).
 const checkoutMethods = ['cash', 'card', 'bank', 'digital'];
 
+/// Methods allowed for an offline sale (owner decision 2026-12-09).
+const offlineMethods = ['cash', 'card'];
+
 /// One cart row: a service or a product with a quantity.
 class CartLine {
   const CartLine({

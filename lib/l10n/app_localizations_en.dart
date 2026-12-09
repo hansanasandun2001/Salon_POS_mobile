@@ -812,7 +812,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coOnlineOnly =>
-      'Checkout needs internet. Offline billing is not ready yet.';
+      'This sale needs internet (web orders, bank or digital payment). Cash and card sales work offline.';
 
   @override
   String get coOutOfStock => 'Out of stock';
@@ -2348,4 +2348,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coQtyRemove => 'Remove from cart';
+
+  @override
+  String get coOfflineSaleNote =>
+      'No internet. This bill will be saved on the phone and sent automatically when the internet is back.';
+
+  @override
+  String coOfflineReceiptNote(String number) {
+    return 'Offline bill $number. It is sent to the server automatically when the internet is back.';
+  }
 }

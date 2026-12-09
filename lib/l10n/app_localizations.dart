@@ -1627,7 +1627,7 @@ abstract class AppLocalizations {
   /// No description provided for @coOnlineOnly.
   ///
   /// In en, this message translates to:
-  /// **'Checkout needs internet. Offline billing is not ready yet.'**
+  /// **'This sale needs internet (web orders, bank or digital payment). Cash and card sales work offline.'**
   String get coOnlineOnly;
 
   /// No description provided for @coOutOfStock.
@@ -4401,6 +4401,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove from cart'**
   String get coQtyRemove;
+
+  /// No description provided for @coOfflineSaleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet. This bill will be saved on the phone and sent automatically when the internet is back.'**
+  String get coOfflineSaleNote;
+
+  /// No description provided for @coOfflineReceiptNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline bill {number}. It is sent to the server automatically when the internet is back.'**
+  String coOfflineReceiptNote(String number);
 }
 
 class _AppLocalizationsDelegate

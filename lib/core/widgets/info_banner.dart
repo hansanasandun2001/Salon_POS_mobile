@@ -4,7 +4,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 
-enum BannerKind { success, warning, error }
+enum BannerKind { success, info, warning, error }
 
 /// Inline message box. Color + icon + text (never color alone).
 class InfoBanner extends StatelessWidget {
@@ -20,6 +20,11 @@ class InfoBanner extends StatelessWidget {
         AppColors.success,
         AppColors.successBg,
         Icons.check_circle_rounded,
+      ),
+      BannerKind.info => (
+        AppColors.info,
+        AppColors.infoBg,
+        Icons.cloud_off_rounded,
       ),
       BannerKind.warning => (
         AppColors.warning,
