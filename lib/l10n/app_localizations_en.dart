@@ -255,11 +255,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashSummary => 'Summary';
 
   @override
-  String dashTotalCount(String count) {
-    return 'Total Count : $count';
-  }
-
-  @override
   String dashTotalBookings(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -279,11 +274,6 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 sale',
     );
     return 'Total: $_temp0';
-  }
-
-  @override
-  String dashAppointmentRateValue(int pct) {
-    return 'Appointment rate: $pct%';
   }
 
   @override

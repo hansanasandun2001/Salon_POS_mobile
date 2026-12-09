@@ -568,12 +568,6 @@ abstract class AppLocalizations {
   /// **'Summary'**
   String get dashSummary;
 
-  /// No description provided for @dashTotalCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Total Count : {count}'**
-  String dashTotalCount(String count);
-
   /// No description provided for @dashTotalBookings.
   ///
   /// In en, this message translates to:
@@ -585,12 +579,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total: {count, plural, =1{1 sale} other{{count} sales}}'**
   String dashTotalSales(int count);
-
-  /// No description provided for @dashAppointmentRateValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Appointment rate: {pct}%'**
-  String dashAppointmentRateValue(int pct);
 
   /// No description provided for @dashChangeNew.
   ///

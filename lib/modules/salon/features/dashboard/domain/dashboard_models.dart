@@ -67,9 +67,7 @@ class DashboardSummary {
     this.revenue = 0,
     this.appointments = 0,
     this.cancelledAppointments = 0,
-    this.appointmentRate = 0,
     this.customers = 0,
-    this.payments = 0,
     this.soldProducts = 0,
     this.revenueChangePct,
     this.appointmentsChangePct,
@@ -81,10 +79,7 @@ class DashboardSummary {
   final int appointments;
   final int cancelledAppointments;
 
-  /// Percent 0-100.
-  final int appointmentRate;
   final int customers;
-  final num payments;
   final int soldProducts;
 
   /// % change vs the previous period, sent by newer servers (null = missing).
@@ -108,9 +103,7 @@ class DashboardSummary {
     revenue: _num(j['revenue']),
     appointments: _int(j['appointments']),
     cancelledAppointments: _int(j['cancelled_appointments']),
-    appointmentRate: _int(j['appointment_rate']),
     customers: _int(j['customers']),
-    payments: _num(j['payments']),
     soldProducts: _int(j['sold_products']),
   );
 }

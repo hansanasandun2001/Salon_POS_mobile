@@ -4,9 +4,12 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 
-/// Coloured summary card: icon, big value, label, optional % ring and an
-/// optional "change vs previous period" pill.
-/// [ringPercent] (0-100) must only be set from an exact number.
+/// Coloured summary card: icon + label, big value and an optional
+/// "change vs previous period" pill with its subtitle.
+///
+/// Every line is one line high (long text shrinks to fit), and the change
+/// lines keep their space while the change is still loading, so all cards in
+/// a grid have the same height in every language.
 class GradientStatCard extends StatelessWidget {
   const GradientStatCard({
     super.key,
@@ -14,19 +17,16 @@ class GradientStatCard extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.value,
-    this.ringPercent,
-    this.ringHint,
-    this.ringIcon,
-    this.totalCountText,
-    this.caption,
     this.changeText,
     this.changeUp = true,
     this.changeSubtitle,
     this.onTap,
   });
 
-  /// Shown in the middle of the ring instead of "N%".
-  final IconData? ringIcon;
+  final List<Color> gradient;
+  final IconData icon;
+  final String label;
+  final String value;
 
   /// Signed change pill, e.g. "+18%" (green when [changeUp], else red).
   final String? changeText;
@@ -34,24 +34,12 @@ class GradientStatCard extends StatelessWidget {
 
   /// Under the pill, e.g. "vs yesterday".
   final String? changeSubtitle;
-
-  final List<Color> gradient;
-  final IconData icon;
-  final String label;
-  final String value;
-  final int? ringPercent;
-
-  /// Explains what the ring means (long-press / screen reader).
-  final String? ringHint;
-
-  /// Pill under the value, e.g. "Total Count : 7" (text from the caller).
-  final String? totalCountText;
-  final String? caption;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(AppRadius.hero);
+    final hasChange = changeText != null;
     return Material(
       borderRadius: radius,
       clipBehavior: Clip.antiAlias,
@@ -74,85 +62,43 @@ class GradientStatCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Icon(icon, size: AppSizes.iconInRow, color: Colors.white),
                     const SizedBox(width: AppSpacing.sm),
-                    // One line, shrunk to fit: a long single word
-                    // ("Appointments" next to the ring) must never break
-                    // in the middle ("Appointme / nts").
                     Expanded(
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          label,
-                          maxLines: 1,
-                          style: AppTextStyles.bodySmall.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w600,
-                          ),
+                      child: _OneLine(
+                        label,
+                        style: AppTextStyles.bodySmall.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
-                    if (ringPercent != null) ...[
-                      const SizedBox(width: AppSpacing.xs),
-                      Tooltip(
-                        message: ringHint ?? '',
-                        triggerMode: TooltipTriggerMode.longPress,
-                        child: _Ring(percent: ringPercent!, icon: ringIcon),
-                      ),
-                    ],
                   ],
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    value,
-                    style: AppTextStyles.title.copyWith(color: Colors.white),
+                _OneLine(
+                  value,
+                  style: AppTextStyles.title.copyWith(
+                    color: Colors.white,
+                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
-                if (changeText != null) ...[
-                  const SizedBox(height: AppSpacing.xs),
-                  _ChangeRow(
-                    text: changeText!,
-                    up: changeUp,
-                    subtitle: changeSubtitle,
+                const SizedBox(height: AppSpacing.xs),
+                // Hidden while changes load, but the space stays.
+                _FixedLine(
+                  sample: const _ChangePill(text: '0%', up: true, sample: true),
+                  child: hasChange
+                      ? _ChangePill(text: changeText!, up: changeUp)
+                      : null,
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                _OneLine(
+                  hasChange ? changeSubtitle : null,
+                  style: AppTextStyles.label.copyWith(
+                    color: Colors.white.withValues(alpha: 0.9),
                   ),
-                ],
-                if (totalCountText != null) ...[
-                  const SizedBox(height: AppSpacing.sm),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.sm,
-                      vertical: AppSpacing.xs,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(AppRadius.pill),
-                    ),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        totalCountText!,
-                        maxLines: 1,
-                        style: AppTextStyles.label.copyWith(
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-                if (caption != null)
-                  Text(
-                    caption!,
-                    style: AppTextStyles.label.copyWith(
-                      color: Colors.white.withValues(alpha: 0.85),
-                    ),
-                  ),
+                ),
               ],
             ),
           ),
@@ -162,95 +108,100 @@ class GradientStatCard extends StatelessWidget {
   }
 }
 
+/// One line of text. Its height is always one line of [style]; text that is
+/// too wide shrinks (never wraps or cuts). Null text keeps the empty line.
+class _OneLine extends StatelessWidget {
+  const _OneLine(this.text, {required this.style});
+  final String? text;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) => _FixedLine(
+    sample: Text('0', maxLines: 1, style: style),
+    child: text == null ? null : Text(text!, maxLines: 1, style: style),
+  );
+}
+
+/// Full width, exactly as tall as [sample]; [child] is scaled down to fit.
+class _FixedLine extends StatelessWidget {
+  const _FixedLine({required this.sample, this.child});
+  final Widget sample;
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    children: [
+      SizedBox(
+        width: double.infinity,
+        child: Visibility(
+          visible: false,
+          maintainSize: true,
+          maintainAnimation: true,
+          maintainState: true,
+          child: Align(alignment: Alignment.centerLeft, child: sample),
+        ),
+      ),
+      if (child != null)
+        Positioned.fill(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: child,
+          ),
+        ),
+    ],
+  );
+}
+
 /// "▲ +18%" pill (theme success / error colours, so it reads well on every
-/// gradient and in dark mode) + a small subtitle that may wrap.
-class _ChangeRow extends StatelessWidget {
-  const _ChangeRow({required this.text, required this.up, this.subtitle});
+/// gradient and in dark mode).
+class _ChangePill extends StatelessWidget {
+  const _ChangePill({
+    required this.text,
+    required this.up,
+    this.sample = false,
+  });
   final String text;
   final bool up;
-  final String? subtitle;
+
+  /// Size-only copy (no arrow) used to reserve the line height.
+  final bool sample;
 
   @override
   Widget build(BuildContext context) {
     final fg = up ? AppColors.success : AppColors.error;
     final bg = up ? AppColors.successBg : AppColors.errorBg;
-    return Wrap(
-      spacing: AppSpacing.xs,
-      runSpacing: AppSpacing.xs,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.sm,
-            vertical: 2,
-          ),
-          decoration: BoxDecoration(
-            color: bg,
-            borderRadius: BorderRadius.circular(AppRadius.pill),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                up ? Icons.arrow_upward_rounded : Icons.arrow_downward_rounded,
-                size: 14,
-                color: fg,
-              ),
-              const SizedBox(width: 2),
-              Text(
-                text,
-                maxLines: 1,
-                style: AppTextStyles.label.copyWith(
-                  color: fg,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
-        ),
-        if (subtitle != null)
-          Text(
-            subtitle!,
-            style: AppTextStyles.label.copyWith(
-              color: Colors.white.withValues(alpha: 0.9),
-            ),
-          ),
-      ],
-    );
-  }
-}
-
-class _Ring extends StatelessWidget {
-  const _Ring({required this.percent, this.icon});
-  final int percent;
-  final IconData? icon;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = percent.clamp(0, 100);
-    return SizedBox(
-      width: 40,
-      height: 40,
-      child: Stack(
-        alignment: Alignment.center,
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xxs,
+      ),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          SizedBox(
-            width: 40,
-            height: 40,
-            child: CircularProgressIndicator(
-              value: p / 100,
-              strokeWidth: 4,
-              backgroundColor: Colors.white.withValues(alpha: 0.3),
-              valueColor: const AlwaysStoppedAnimation(Colors.white),
+          Icon(
+            sample
+                ? null
+                : (up
+                      ? Icons.arrow_upward_rounded
+                      : Icons.arrow_downward_rounded),
+            size: AppSizes.iconTiny,
+            color: fg,
+          ),
+          const SizedBox(width: AppSpacing.xxs),
+          Text(
+            text,
+            maxLines: 1,
+            style: AppTextStyles.label.copyWith(
+              color: fg,
+              fontWeight: FontWeight.w700,
+              fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
-          if (icon != null)
-            Icon(icon, size: 18, color: Colors.white)
-          else
-            Text(
-              '$p%',
-              style: AppTextStyles.label.copyWith(color: Colors.white),
-            ),
         ],
       ),
     );

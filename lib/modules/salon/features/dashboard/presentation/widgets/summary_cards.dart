@@ -40,25 +40,15 @@ class SummaryCards extends ConsumerWidget {
           required IconData icon,
           required String label,
           required String value,
-          required String total,
           required SummaryChange? change,
-          String? caption,
         }) => GradientStatCard(
           gradient: gradient,
           icon: icon,
           label: label,
           value: value,
-          totalCountText: t.dashTotalCount(total),
-          caption: caption,
           changeText: change?.label(t.dashChangeNew),
           changeUp: change?.isUp ?? true,
           changeSubtitle: change == null ? null : vs,
-          // Ring = min(|change|, 100): exact, never for "New".
-          ringPercent: change?.ringPercent,
-          ringIcon: (change?.isUp ?? true)
-              ? Icons.trending_up_rounded
-              : Icons.trending_down_rounded,
-          ringHint: vs,
         );
         final cards = <Widget>[
           if (access.money)
@@ -67,7 +57,6 @@ class SummaryCards extends ConsumerWidget {
               icon: Icons.payments_outlined,
               label: t.dashRevenue,
               value: Money.format(s.revenue),
-              total: count.format(s.payments),
               change: ch?.revenue,
             ),
           if (access.appointments)
@@ -76,10 +65,7 @@ class SummaryCards extends ConsumerWidget {
               icon: Icons.event_available_outlined,
               label: t.dashAppointments,
               value: count.format(s.appointments),
-              total: count.format(s.appointments),
               change: ch?.appointments,
-              // Real backend value, now as text (the ring shows the change).
-              caption: t.dashAppointmentRateValue(s.appointmentRate),
             ),
           if (access.customers)
             card(
@@ -87,7 +73,6 @@ class SummaryCards extends ConsumerWidget {
               icon: Icons.people_outline_rounded,
               label: t.dashCustomers,
               value: count.format(s.customers),
-              total: count.format(s.customers),
               change: ch?.customers,
             ),
           if (access.products)
@@ -96,7 +81,6 @@ class SummaryCards extends ConsumerWidget {
               icon: Icons.shopping_bag_outlined,
               label: t.dashSoldProducts,
               value: count.format(s.soldProducts),
-              total: count.format(s.soldProducts),
               change: ch?.soldProducts,
             ),
         ];
