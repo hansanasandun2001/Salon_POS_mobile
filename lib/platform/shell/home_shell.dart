@@ -17,6 +17,7 @@ import 'package:pos/platform/shell/platform_banner.dart';
 import 'package:pos/platform/shell/root_warning.dart';
 import 'package:pos/platform/shell/shell_nav.dart';
 import 'package:pos/platform/shell/shell_scaffold_key.dart';
+import 'package:pos/platform/sync/sync_providers.dart';
 
 /// Home scaffold: the current page + side drawer + bottom nav of the main
 /// screens (from the active module, hidden by permission). Used as the
@@ -41,6 +42,10 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   Future<void> _refreshProfile() async {
     await ref.read(deferredStartProvider.future);
     if (!mounted) return;
+    // Offline sales: start the sync runner (first run + its triggers).
+    // A listener (not just read) keeps it active: Riverpod pauses providers
+    // nobody listens to, and then "back online" would never fire.
+    ref.listenManual(syncRunnerProvider, (_, _) {});
     await ref.read(authRepositoryProvider).refreshProfile();
   }
 
