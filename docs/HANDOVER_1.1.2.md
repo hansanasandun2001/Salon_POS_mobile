@@ -3,16 +3,15 @@
 For the company team that publishes the app on Google Play. Everything here is about the **build we deliver**;
 the Play Console account, store listing, testers, privacy policy, content rating and publishing are yours.
 
-> Status: build ready and checked. QA on emulators with a real login is **in progress** (see section 8); this file
-> is updated with the final test report link before it is sent.
+> Status: **final** (2026-12-09). Built from commit `e48a288` on `release/1.1.2`; QA passed (section 8).
 
 ## 1. Build files
 
 | File | Path in the repo build folder | Size | SHA-256 |
 |---|---|---|---|
-| Android App Bundle (upload this to Play) | `build/app/outputs/bundle/release/app-release.aab` | 64.4 MB (67,542,403 bytes) | `fbec6ac6c092be096f5602cae3ded87c6012f0c07dc16fdc2f43bb810968773d` |
-| Universal APK (all phones, for QA) | `build/app/outputs/flutter-apk/app-release.apk` | 66.1 MB (69,290,446 bytes) | `23d18943504776fb11d7589dec28729557af1e3991ba59c3f451d0c3b1724095` |
-| arm64 APK (modern phones, small, for sharing) | `build/app/outputs/flutter-apk/app-arm64-v8a-release.apk` | 24.8 MB (25,976,998 bytes) | `bb597c65b832d2237774e58b1cff9ff8764288d3d9444bbaa55736a74dc66c15` |
+| Android App Bundle (upload this to Play) | `build/app/outputs/bundle/release/app-release.aab` | 64.4 MB (67,543,298 bytes) | `f0589a30105433b2ffee2a85b98804db751dadc21559308b6dc10cd7c2f45229` |
+| Universal APK (all phones, for QA) | `build/app/outputs/flutter-apk/app-release.apk` | 66.1 MB (69,290,446 bytes) | `e366a13644cd34e642f9a28287745437140be21ce39e9925f47abb4433fa2b01` |
+| arm64 APK (modern phones, small, for sharing) | `build/app/outputs/flutter-apk/app-arm64-v8a-release.apk` | 24.8 MB (25,976,998 bytes) | `e85ecb50edc419203ce63718d44abe840579387aeb9d2c68d600ed3d6ab928f5` |
 
 Check a file after you receive it: `certutil -hashfile <file> SHA256` (Windows) or `sha256sum <file>`.
 
@@ -52,7 +51,8 @@ symbols (needed to read crash stack traces) outside the repo.
 - Dashboard: the 4 summary cards are simpler: value + "vs yesterday" change only (no trend ring, no "Total Count",
   no "Appointment rate"); all cards the same height in English, Sinhala and Tamil.
 - Navigation: bottom bar has 4 tabs (Dashboard, Appointments, POS, Products); "More" is removed and every other page
-  is in the side menu (☰), which now starts with the user's name and role.
+  is in the side menu (☰), which now starts with the user's name and role. The Android Back button closes the menu.
+- A user who may see only one Dashboard card gets it full width; "Forgot password" keeps the e-mail after "Resend".
 - POS: the back button cannot leave a payment half-way (the cashier always sees the receipt or the error, no double
   bills); haptic feedback on payment result.
 - Profile: "Delete my account" (password confirmation) - see section 6.
@@ -108,5 +108,13 @@ the user picks a printer) and notifications (asked after login).
 5. Turn the internet off: a banner shows and actions that need the server are disabled with a reason.
 
 ## 8. Test report and screenshots
-- Test report: `docs/TEST_REPORT_2026-12-09_1.1.2.md` (pending - QA run in progress).
-- Screenshots (demo data only): `docs/handover/screenshots/1.1.2/` (pending).
+- Test report: `docs/TEST_REPORT_2026-12-09_1.1.2.md`. Summary: 222 automated tests pass; end-to-end sale on a test
+  salon passes; owner and low-permission staff checked on the Android 14 emulator in English, Sinhala and Tamil, light
+  and dark, 360 dp with large text, offline and slow network; 2 × 5000-event monkey runs without an app crash; no app
+  errors in the logs. 4 bugs were found and fixed during QA. Please also check on a real Android 16 phone (the
+  Android 17 preview emulator was unstable).
+- Screenshots (QA test salon, no personal data), `docs/handover/screenshots/1.1.2/`:
+  `01_dashboard_en_light.png`, `02_drawer_owner_en.png`, `03_pos_en.png`,
+  `05_products_en.png`, `06_dashboard_ta_dark_360dp_font1.3.png`, `07_drawer_ta_dark_360dp_font1.3.png`,
+  `08_pos_offline_ta.png`, `10_staff_dashboard_si.png`, `11_staff_drawer_si.png`, `12_splash_si.png`.
+  `02_drawer_owner_en.png` shows the test owner's name only. Use 01, 03, 06 and 12 for a store listing if needed.

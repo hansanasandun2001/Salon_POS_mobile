@@ -255,5 +255,20 @@ Emulators: Pixel 6a API 37 and API 34 (20:9), release APK, live backend. Details
 | E12 | Security hardening (`docs/SECURITY.md`) | DONE | dependency upgrades postponed (reverted) |
 | E13 | 0 untranslated si/ta, 48 unused ARB keys removed | DONE | |
 | E14 | v1.1.0+4, CHANGELOG | DONE | |
-- [ ] Apply the postponed patch/minor dependency upgrades (go_router 18.1.5, local_auth_android 2.3.1, sqlite3 3.9.2 ...) at the start of the next release.
+- [x] Apply the postponed patch/minor dependency upgrades: go_router 18.2.0, local_auth_android 2.3.2 done in 1.1.2; sqlite3 3.9.x + native toolchain still later (release build hung in 1.1.1).
 - [ ] Measure frame times on a real phone (`flutter run --profile` + DevTools); emulator raster times are not representative.
+
+## Phase 11 - Release 1.1.2 (2026-12-09, branch `release/1.1.2`, v1.1.2+6)
+Developer feedback, polish, Play-ready signed build. Details: `docs/TEST_REPORT_2026-12-09_1.1.2.md`, `docs/HANDOVER_1.1.2.md`.
+
+- [x] 1a/1b Dashboard cards: no trend ring, no Total Count, no Appointment rate; same height in en/si/ta.
+- [x] 1c Bottom nav 4 items, no "More"; drawer has every page + profile header; Back closes the drawer.
+- [x] Part 2 polish: tokens, content-shaped skeletons, fades, splash, themed icon, haptics, tabular figures, a11y labels (`docs/UI_POLISH.md`).
+- [x] Part 3 performance: cold start 1.30 s on API 34; build p99 ≤ 5.3 ms (`docs/PERFORMANCE.md`).
+- [x] Part 4 security: root warning, refresh body never logged, deps, secret scan (`docs/SECURITY.md` 19-27).
+- [x] Part 5 build: targetSdk 36, 16 KB, version 1.1.2+6, signed AAB + APKs, permissions audit, handover doc.
+- [x] Part 5 "Delete my account" UI (password confirm) - live once the backend endpoint exists.
+- [x] Part 5b QA: 222 tests, e2e flow, owner + staff on the emulator, monkey, logcat.
+- [ ] [H] Owner: send BACKEND_QUESTIONS Part 11 (account deletion endpoint, void INV-2026-0013, keep the test salon).
+- [ ] Live end-to-end test of account deletion with a throwaway account (after the endpoint exists).
+- [ ] Re-test on API 37 / a real Android 16+ phone (API 37 emulator image unstable on 2026-12-09).

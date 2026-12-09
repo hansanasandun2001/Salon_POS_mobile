@@ -82,8 +82,25 @@ Monkey on API 37: "Input dispatching timed out (Application does not have a focu
 window is shown. The **system Settings app gets the same ANR at event 3** with the same command, so it is a bug of the
 API 37 preview emulator image (window focus), not of the app.
 
-Frame times while scrolling, time to Dashboard data and memory after 5 minutes need a logged-in **test salon**
-(the old QA salon no longer logs in, BACKEND_QUESTIONS Part 11 #3): ⏳ to be added before the 1.1.2 handover.
+### Frame times while scrolling (API 34, profile, `perf_test.dart`, QA Test Salon Dec2)
+| Screen | Build avg | Build p99 | Raster avg | Raster p99 | Frames over budget (build / raster) |
+|---|---|---|---|---|---|
+| Dashboard | 1.0 | 2.8 | 16.9 | 30.5 | 0 / 204 of 457 |
+| Appointments | 1.4 | 5.3 | 23.2 | 57.1 | 0 / 260 of 339 |
+| POS | 0.9 | 3.0 | 16.6 | 30.7 | 0 / 184 of 464 |
+| Customers | 0.7 | 1.4 | 15.1 | 25.9 | 0 / 101 of 398 |
+
+Dart build time is far inside the 16.7 ms budget everywhere (0 build frames over budget; 1.1.0 build p99 was
+16.4 / 10.0 / 7.0 / 7.3 ms). Raster time is the emulator's software GPU, as in 1.1.0. The test salon has little data, so
+the lists are shorter than in the 1.1.0 run: compare build times, not frame counts.
+
+### Memory and Dashboard time
+- Memory after 5 minutes (31 rounds of drawer -> Customers -> scroll -> back, staff user): **108.1 MB TOTAL PSS**,
+  native heap 41.4 MB (1.1.0: 123.2 MB with the owner of a bigger salon - not like-for-like).
+- App start -> Dashboard data (already logged in, normal network): Dashboard visible at ~3-4 s (includes the fixed
+  1.8 s brand splash), data within ~2 s after that. API timings: login 1.35 s, `dashboard/summary` 0.2 s.
+  Suggestion: a 1.0 s splash would show the Dashboard ~0.8 s sooner (owner decision).
+- EDGE (emulator speed + delay): skeleton, then data after ~9 s, no error.
 Changes in 1.1.2 that affect frames: content-shaped skeletons (a single `FadeTransition` per list, no per-row
 animation), `AnimatedSwitcher` on Dashboard sections (200 ms, off with "Remove animations"), tabular figures.
 R8 minify + shrink, obfuscation and `--tree-shake-icons` are still on (checked in `build.gradle.kts` and the build log).

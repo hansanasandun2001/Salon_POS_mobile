@@ -1,12 +1,20 @@
 # Changelog
 
-## 1.1.2+6 (in progress, branch release/1.1.2)
+## 1.1.2+6 (2026-12-09)
 
 - Dashboard: the 4 summary cards are simpler: no trend ring, no "Total Count" pill, no "Appointment rate" line. Value + "vs yesterday" change pill only; all cards the same height in en / si / ta.
 - Navigation: bottom nav has 4 tabs (Dashboard, Appointments, POS, Products). "More" is gone; every page is in the ☰ side drawer, which now starts with your name + role (opens Profile).
 - Drawer: the date / time row no longer overflows at 360 dp with big fonts in Sinhala / Tamil.
 - Profile: "Delete my account" (password confirm). Waits for the backend endpoint; until then it says "not available on the server yet".
 - Android: target API 36 pinned (Google Play rule since 2026-08-31).
+- Drawer: the Android Back button closes the open drawer (before, it did nothing).
+- Dashboard: a single summary card (e.g. a staff user who may see only Customers) uses the full width.
+- Password reset: after "Resend code" the screen keeps showing the e-mail ("sent to ." before).
+- Security: one-time warning on rooted phones; the refresh answer is never logged; signing values trimmed.
+- POS: Back during a payment stays on the screen; haptics on the payment result.
+- Look: content-shaped skeletons, loading fades, Android 12+ plum splash, themed icon, accessibility labels, 48 dp cart buttons, tabular digits.
+- Faster start: saved language and theme are read in parallel (cold start 1.62 s -> 1.30 s on API 34).
+- Libraries: go_router 18.2.0, local_auth_android 2.3.2.
 
 ## 1.1.1+5 (2026-12-03)
 
