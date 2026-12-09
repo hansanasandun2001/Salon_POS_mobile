@@ -244,12 +244,6 @@ abstract class AppLocalizations {
   /// **'Customers'**
   String get navCustomers;
 
-  /// No description provided for @navMore.
-  ///
-  /// In en, this message translates to:
-  /// **'More'**
-  String get navMore;
-
   /// No description provided for @logout.
   ///
   /// In en, this message translates to:
@@ -568,12 +562,6 @@ abstract class AppLocalizations {
   /// **'Summary'**
   String get dashSummary;
 
-  /// No description provided for @dashTotalCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Total Count : {count}'**
-  String dashTotalCount(String count);
-
   /// No description provided for @dashTotalBookings.
   ///
   /// In en, this message translates to:
@@ -585,12 +573,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total: {count, plural, =1{1 sale} other{{count} sales}}'**
   String dashTotalSales(int count);
-
-  /// No description provided for @dashAppointmentRateValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Appointment rate: {pct}%'**
-  String dashAppointmentRateValue(int pct);
 
   /// No description provided for @dashChangeNew.
   ///
@@ -3394,12 +3376,6 @@ abstract class AppLocalizations {
   /// **'Products'**
   String get navProductsShort;
 
-  /// Bottom nav label, one short word.
-  ///
-  /// In en, this message translates to:
-  /// **'More'**
-  String get navMoreShort;
-
   /// No description provided for @resetTitle.
   ///
   /// In en, this message translates to:
@@ -4335,6 +4311,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too many attempts. Try again in {seconds} seconds.'**
   String loginLockedSeconds(String seconds);
+
+  /// No description provided for @accountDeleteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get accountDeleteButton;
+
+  /// No description provided for @accountDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get accountDeleteTitle;
+
+  /// No description provided for @accountDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your Salora POS login. You will be logged out and cannot log in again with this account. Enter your password to confirm.'**
+  String get accountDeleteMessage;
+
+  /// No description provided for @accountDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get accountDeleteConfirm;
+
+  /// No description provided for @accountDeletePasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get accountDeletePasswordRequired;
+
+  /// No description provided for @accountDeleteUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deletion is not available on the server yet. Please try again later.'**
+  String get accountDeleteUnavailable;
+
+  /// No description provided for @accountDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the account. Check your password and internet, then try again.'**
+  String get accountDeleteFailed;
+
+  /// No description provided for @accountDeleteDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was deleted'**
+  String get accountDeleteDone;
+
+  /// No description provided for @rootWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooted phone'**
+  String get rootWarningTitle;
+
+  /// No description provided for @rootWarningMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone is rooted. Your salon data may be less safe. The app will keep working.'**
+  String get rootWarningMessage;
+
+  /// No description provided for @rootWarningOk.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand'**
+  String get rootWarningOk;
+
+  /// No description provided for @busyPleaseWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment in progress. Please wait.'**
+  String get busyPleaseWait;
+
+  /// No description provided for @coQtyLess.
+  ///
+  /// In en, this message translates to:
+  /// **'One less'**
+  String get coQtyLess;
+
+  /// No description provided for @coQtyMore.
+  ///
+  /// In en, this message translates to:
+  /// **'One more'**
+  String get coQtyMore;
+
+  /// No description provided for @coQtyRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from cart'**
+  String get coQtyRemove;
 }
 
 class _AppLocalizationsDelegate

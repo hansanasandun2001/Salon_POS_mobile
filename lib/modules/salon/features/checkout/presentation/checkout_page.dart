@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/auth/permissions.dart';
+import 'package:pos/core/state/blocking_task.dart';
 import 'package:pos/core/sync/connectivity.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/utils/phone.dart';
@@ -231,6 +235,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
     final totals = _totals;
     if (!totals.canComplete || !_phoneOk || _submitting) return;
     setState(() => _submitting = true);
+    final busy = ref.read(blockingTaskProvider.notifier)..set(true);
     try {
       final invoice = await ref
           .read(checkoutRepositoryProvider)
@@ -252,6 +257,9 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
       ref
         ..invalidate(sellableProductsProvider)
         ..invalidate(openAppointmentsProvider);
+      busy.set(false);
+      // Light tap on the phone: the bill is saved.
+      unawaited(HapticFeedback.lightImpact());
       final fromOrder = widget.webOrder != null && _order != null;
       if (!mounted) return;
       final fromAppointment = widget.appointment != null;
@@ -270,6 +278,8 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
         _clearAll();
       }
     } catch (e) {
+      busy.set(false);
+      unawaited(HapticFeedback.mediumImpact());
       if (!mounted) return;
       setState(() => _submitting = false);
       AppSnack.error(context, e);
@@ -287,103 +297,113 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
     final order = _order;
     const gap = SizedBox(height: AppSpacing.md);
 
-    return Scaffold(
-      appBar: widget.embedded
-          ? ShellHeaderBar(title: t.navCheckout)
-          : AppHeaderBar(
-              title: widget.webOrder != null ? t.navCheckout : t.apptCheckout,
-              leading: IconButton(
-                icon: const Icon(Icons.arrow_back_rounded),
-                onPressed: () => Navigator.of(context).maybePop(),
+    // No leaving half-way through a payment (the shell checks
+    // blockingTaskProvider for the POS tab).
+    return PopScope(
+      canPop: !_submitting,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) AppSnack.info(context, t.busyPleaseWait);
+      },
+      child: Scaffold(
+        appBar: widget.embedded
+            ? ShellHeaderBar(title: t.navCheckout)
+            : AppHeaderBar(
+                title: widget.webOrder != null ? t.navCheckout : t.apptCheckout,
+                leading: IconButton(
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                  icon: const Icon(Icons.arrow_back_rounded),
+                  onPressed: () => Navigator.of(context).maybePop(),
+                ),
               ),
-            ),
-      bottomNavigationBar: PosBottomBar(
-        grandTotal: totals.grandTotal,
-        submitting: _submitting,
-        onComplete: totals.canComplete && _phoneOk && online ? _submit : null,
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.screenPadding),
-        children: [
-          if (!online) ...[
-            InfoBanner(message: t.coOnlineOnly, kind: BannerKind.warning),
+        bottomNavigationBar: PosBottomBar(
+          grandTotal: totals.grandTotal,
+          submitting: _submitting,
+          onComplete: totals.canComplete && _phoneOk && online ? _submit : null,
+        ),
+        body: ListView(
+          padding: const EdgeInsets.all(AppSpacing.screenPadding),
+          children: [
+            if (!online) ...[
+              InfoBanner(message: t.coOnlineOnly, kind: BannerKind.warning),
+              gap,
+            ],
+            if (order != null)
+              PosOrderModeCard(
+                order: order,
+                enabled: enabled,
+                onWalkIn: () => setState(() {
+                  _order = null;
+                  _lines = [];
+                  _name.clear();
+                  _phone.clear();
+                  _notes.clear();
+                }),
+              )
+            else
+              PosModeCard(
+                appointment: _appt,
+                includeServices: _includeAppointment,
+                enabled: enabled,
+                onLoad: fixedAppt ? null : _loadAppointment,
+                onClear: fixedAppt
+                    ? null
+                    : () => setState(() {
+                        _picked = null;
+                        _name.clear();
+                        _phone.clear();
+                      }),
+                onIncludeChanged: (v) =>
+                    setState(() => _includeAppointment = v),
+              ),
             gap,
-          ],
-          if (order != null)
-            PosOrderModeCard(
-              order: order,
+            CatalogInline(
               enabled: enabled,
-              onWalkIn: () => setState(() {
-                _order = null;
-                _lines = [];
-                _name.clear();
-                _phone.clear();
-                _notes.clear();
-              }),
-            )
-          else
-            PosModeCard(
-              appointment: _appt,
-              includeServices: _includeAppointment,
-              enabled: enabled,
-              onLoad: fixedAppt ? null : _loadAppointment,
-              onClear: fixedAppt
-                  ? null
-                  : () => setState(() {
-                      _picked = null;
-                      _name.clear();
-                      _phone.clear();
-                    }),
-              onIncludeChanged: (v) => setState(() => _includeAppointment = v),
+              onAdd: _addLine,
+              inCart: {for (final l in _lines) _key(l): l.quantity},
             ),
-          gap,
-          CatalogInline(
-            enabled: enabled,
-            onAdd: _addLine,
-            inCart: {for (final l in _lines) _key(l): l.quantity},
-          ),
-          gap,
-          PosCartCard(lines: _lines, enabled: enabled, onQuantity: _setQty),
-          gap,
-          PosCustomerCard(
-            name: _name,
-            phone: _phone,
-            enabled: enabled && _appt == null,
-            onPhoneChanged: (_) => setState(() {}),
-          ),
-          gap,
-          PosNotesCard(
-            controller: _notes,
-            enabled: enabled,
-            onChanged: () => setState(() {}),
-          ),
-          gap,
-          PosBillingCard(
-            totals: totals,
-            discount: _discount,
-            canDiscount: perms.can(SalonPermissions.discountsApply),
-            enabled: enabled,
-            onChanged: () => setState(() {}),
-          ),
-          gap,
-          PosPaymentsCard(
-            totals: totals,
-            method: _method,
-            paid: _paid,
-            enabled: enabled,
-            onMethod: (m) => setState(() => _method = m),
-            onChanged: () => setState(() {}),
-          ),
-          if (!fixedAppt) ...[
             gap,
-            OutlinedButton.icon(
-              onPressed: enabled ? _reset : null,
-              icon: const Icon(Icons.restart_alt_rounded),
-              label: Text(t.coResetPos),
+            PosCartCard(lines: _lines, enabled: enabled, onQuantity: _setQty),
+            gap,
+            PosCustomerCard(
+              name: _name,
+              phone: _phone,
+              enabled: enabled && _appt == null,
+              onPhoneChanged: (_) => setState(() {}),
             ),
+            gap,
+            PosNotesCard(
+              controller: _notes,
+              enabled: enabled,
+              onChanged: () => setState(() {}),
+            ),
+            gap,
+            PosBillingCard(
+              totals: totals,
+              discount: _discount,
+              canDiscount: perms.can(SalonPermissions.discountsApply),
+              enabled: enabled,
+              onChanged: () => setState(() {}),
+            ),
+            gap,
+            PosPaymentsCard(
+              totals: totals,
+              method: _method,
+              paid: _paid,
+              enabled: enabled,
+              onMethod: (m) => setState(() => _method = m),
+              onChanged: () => setState(() {}),
+            ),
+            if (!fixedAppt) ...[
+              gap,
+              OutlinedButton.icon(
+                onPressed: enabled ? _reset : null,
+                icon: const Icon(Icons.restart_alt_rounded),
+                label: Text(t.coResetPos),
+              ),
+            ],
+            const SizedBox(height: AppSpacing.xl),
           ],
-          const SizedBox(height: AppSpacing.xl),
-        ],
+        ),
       ),
     );
   }

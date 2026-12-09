@@ -221,7 +221,6 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
                       icon: Icons.event_rounded,
                       label: 'Appointments',
                       value: '12',
-                      ringPercent: 75,
                     ),
                     GradientStatCard(
                       gradient: AppColors.gradientGreen,

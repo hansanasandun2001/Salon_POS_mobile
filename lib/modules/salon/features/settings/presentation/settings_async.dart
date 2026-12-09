@@ -26,6 +26,7 @@ class SettingsAsync<T> extends ConsumerWidget {
     final async = ref.watch(provider);
     if (async.hasValue) return builder(async.requireValue);
     final back = IconButton(
+      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
       icon: const Icon(Icons.arrow_back_rounded),
       onPressed: () => Navigator.of(context).maybePop(),
     );

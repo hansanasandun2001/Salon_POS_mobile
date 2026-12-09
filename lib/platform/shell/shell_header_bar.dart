@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/auth/session_provider.dart';
 import 'package:pos/core/router/app_redirect.dart';
@@ -68,7 +69,9 @@ class ShellHeaderBar extends ConsumerWidget implements PreferredSizeWidget {
         if (showPos)
           width >= 420
               ? Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.xs,
+                  ),
                   child: FilledButton.icon(
                     onPressed: () => context.go(posPath),
                     icon: const Icon(Icons.point_of_sale_rounded, size: 18),
@@ -87,10 +90,13 @@ class ShellHeaderBar extends ConsumerWidget implements PreferredSizeWidget {
                 ),
         if (session != null)
           InkWell(
-            borderRadius: BorderRadius.circular(24),
-            onTap: () => context.go(AppPaths.more),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
+            onTap: () => context.go(AppPaths.profile),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.sm,
+                vertical: AppSpacing.xs,
+              ),
               child: Row(
                 children: [
                   Semantics(
@@ -98,7 +104,7 @@ class ShellHeaderBar extends ConsumerWidget implements PreferredSizeWidget {
                     child: ProfileAvatar(name: displayName(session)),
                   ),
                   if (width >= 600) ...[
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppSpacing.sm),
                     Column(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,

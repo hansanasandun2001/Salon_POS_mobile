@@ -108,6 +108,7 @@ class _SharedWebPageState extends ConsumerState<SharedWebPage> {
       appBar: AppHeaderBar(
         title: t.settingsSharedWeb,
         leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => Navigator.of(context).maybePop(),
         ),

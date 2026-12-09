@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/salon/features/products/data/products_repository.dart';
@@ -106,7 +107,7 @@ class _StockDialogState extends State<_StockDialog> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(widget.product.name),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.md),
             if (widget.adjust) ...[
               DropdownButtonFormField<String>(
                 isExpanded: true,
@@ -124,7 +125,7 @@ class _StockDialogState extends State<_StockDialog> {
                 ],
                 onChanged: (v) => setState(() => _type = v ?? _type),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.md),
             ],
             TextField(
               controller: _qty,
@@ -137,7 +138,7 @@ class _StockDialogState extends State<_StockDialog> {
                     : null,
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.md),
             TextField(
               controller: _reason,
               enabled: !_saving,

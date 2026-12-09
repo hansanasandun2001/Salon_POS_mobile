@@ -32,7 +32,7 @@ class LogoPickerRow extends StatelessWidget {
           height: 72,
           decoration: BoxDecoration(
             color: AppColors.petal,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadius.card),
             border: Border.all(color: AppColors.border),
           ),
           clipBehavior: Clip.antiAlias,

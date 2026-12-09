@@ -91,9 +91,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navCustomers => 'Customers';
 
   @override
-  String get navMore => 'More';
-
-  @override
   String get logout => 'Logout';
 
   @override
@@ -255,11 +252,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashSummary => 'Summary';
 
   @override
-  String dashTotalCount(String count) {
-    return 'Total Count : $count';
-  }
-
-  @override
   String dashTotalBookings(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -279,11 +271,6 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 sale',
     );
     return 'Total: $_temp0';
-  }
-
-  @override
-  String dashAppointmentRateValue(int pct) {
-    return 'Appointment rate: $pct%';
   }
 
   @override
@@ -1761,9 +1748,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navProductsShort => 'Products';
 
   @override
-  String get navMoreShort => 'More';
-
-  @override
   String get resetTitle => 'Reset password';
 
   @override
@@ -2315,4 +2299,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String loginLockedSeconds(String seconds) {
     return 'Too many attempts. Try again in $seconds seconds.';
   }
+
+  @override
+  String get accountDeleteButton => 'Delete my account';
+
+  @override
+  String get accountDeleteTitle => 'Delete your account?';
+
+  @override
+  String get accountDeleteMessage =>
+      'This permanently deletes your Salora POS login. You will be logged out and cannot log in again with this account. Enter your password to confirm.';
+
+  @override
+  String get accountDeleteConfirm => 'Delete account';
+
+  @override
+  String get accountDeletePasswordRequired => 'Enter your password';
+
+  @override
+  String get accountDeleteUnavailable =>
+      'Account deletion is not available on the server yet. Please try again later.';
+
+  @override
+  String get accountDeleteFailed =>
+      'Could not delete the account. Check your password and internet, then try again.';
+
+  @override
+  String get accountDeleteDone => 'Your account was deleted';
+
+  @override
+  String get rootWarningTitle => 'Rooted phone';
+
+  @override
+  String get rootWarningMessage =>
+      'This phone is rooted. Your salon data may be less safe. The app will keep working.';
+
+  @override
+  String get rootWarningOk => 'I understand';
+
+  @override
+  String get busyPleaseWait => 'Payment in progress. Please wait.';
+
+  @override
+  String get coQtyLess => 'One less';
+
+  @override
+  String get coQtyMore => 'One more';
+
+  @override
+  String get coQtyRemove => 'Remove from cart';
 }

@@ -19,25 +19,20 @@ void main() {
           value: 'Rs. 9,180.50',
           changeText: '+18%',
           changeSubtitle: 'vs yesterday',
-          ringPercent: 18,
-          ringIcon: Icons.trending_up_rounded,
         ),
       ),
     );
     expect(find.text('+18%'), findsOneWidget);
     expect(find.text('vs yesterday'), findsOneWidget);
     expect(find.byIcon(Icons.arrow_upward_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.trending_up_rounded), findsOneWidget);
-    final ring = tester.widget<CircularProgressIndicator>(
-      find.byType(CircularProgressIndicator),
-    );
-    expect(ring.value, closeTo(0.18, 0.001));
+    // 1.1.2: no trend ring, no "Total Count" pill.
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.byIcon(Icons.trending_up_rounded), findsNothing);
+    expect(find.textContaining('Total Count'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('negative change shows a down arrow; no ring without percent', (
-    tester,
-  ) async {
+  testWidgets('negative change shows a down arrow', (tester) async {
     await tester.pumpWidget(
       _wrap(
         const GradientStatCard(
@@ -53,10 +48,9 @@ void main() {
     );
     expect(find.text('-5%'), findsOneWidget);
     expect(find.byIcon(Icons.arrow_downward_rounded), findsOneWidget);
-    expect(find.byType(CircularProgressIndicator), findsNothing);
   });
 
-  testWidgets('no change -> no pill', (tester) async {
+  testWidgets('no change -> pill hidden but its space is kept', (tester) async {
     await tester.pumpWidget(
       _wrap(
         const GradientStatCard(
@@ -69,5 +63,60 @@ void main() {
     );
     expect(find.byIcon(Icons.arrow_upward_rounded), findsNothing);
     expect(find.byIcon(Icons.arrow_downward_rounded), findsNothing);
+  });
+
+  testWidgets('cards have the same height with long si/ta text, big numbers, '
+      'no change yet, 360 dp and font scale 1.3', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    const cards = [
+      GradientStatCard(
+        key: Key('a'),
+        gradient: [Colors.blue, Colors.indigo],
+        icon: Icons.payments_outlined,
+        label: 'வருவாய்',
+        value: 'Rs. 1,250,000.00',
+        changeText: '-50%',
+        changeUp: false,
+        changeSubtitle: 'පසුගිය මාසයට සාපේක්ෂව',
+      ),
+      GradientStatCard(
+        key: Key('b'),
+        gradient: [Colors.orange, Colors.deepOrange],
+        icon: Icons.event_available_outlined,
+        label: 'முன்பதிவுகள்',
+        value: '1',
+      ),
+      GradientStatCard(
+        key: Key('c'),
+        gradient: [Colors.green, Colors.teal],
+        icon: Icons.people_outline_rounded,
+        label: 'Customers',
+        value: '0',
+        changeText: 'New',
+        changeSubtitle: 'vs yesterday',
+      ),
+    ];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MediaQuery(
+          data: const MediaQueryData(
+            size: Size(360, 800),
+            textScaler: TextScaler.linear(1.3),
+          ),
+          child: Scaffold(
+            body: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [for (final c in cards) Expanded(child: c)],
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    final h = tester.getSize(find.byKey(const Key('a'))).height;
+    expect(tester.getSize(find.byKey(const Key('b'))).height, h);
+    expect(tester.getSize(find.byKey(const Key('c'))).height, h);
   });
 }

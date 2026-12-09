@@ -202,6 +202,7 @@ class _AppointmentDetailPageState extends ConsumerState<AppointmentDetailPage> {
       appBar: AppHeaderBar(
         title: a.number.isEmpty ? t.navAppointments : a.number,
         leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => Navigator.of(context).maybePop(),
         ),

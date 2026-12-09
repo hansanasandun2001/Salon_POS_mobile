@@ -37,7 +37,7 @@ void main() {
   });
 
   for (final code in ['en', 'si', 'ta']) {
-    testWidgets('$code @ 360 dp, font 1.3: 5 labels fit and never touch', (
+    testWidgets('$code @ 360 dp, font 1.3: 4 labels fit and never touch', (
       tester,
     ) async {
       final t = lookupAppLocalizations(Locale(code));
@@ -46,7 +46,6 @@ void main() {
         t.navAppointmentsShort,
         t.navPosShort,
         t.navProductsShort,
-        t.navMoreShort,
       ];
       tester.view.physicalSize = const Size(360, 640);
       tester.view.devicePixelRatio = 1;

@@ -82,10 +82,10 @@ void main() {
         final c = await _container(user.value);
         addTearDown(c.dispose);
         final go = c.read(_redirect);
-        expect(go(AppPaths.more), isNull);
+        expect(go(AppPaths.profile), isNull);
         final s = c.read(sessionProvider.notifier) as _Session;
         s.set(null);
-        expect(go(AppPaths.more), AppPaths.login);
+        expect(go(AppPaths.profile), AppPaths.login);
         s.set(user.value);
         expect(go(AppPaths.login), SalonModule.dashboardPath);
       },

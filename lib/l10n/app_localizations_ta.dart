@@ -91,9 +91,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get navCustomers => 'வாடிக்கையாளர்கள்';
 
   @override
-  String get navMore => 'மேலும்';
-
-  @override
   String get logout => 'வெளியேறு';
 
   @override
@@ -255,11 +252,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get dashSummary => 'சுருக்கம்';
 
   @override
-  String dashTotalCount(String count) {
-    return 'மொத்த எண்ணிக்கை : $count';
-  }
-
-  @override
   String dashTotalBookings(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -279,11 +271,6 @@ class AppLocalizationsTa extends AppLocalizations {
       one: '1 விற்பனை',
     );
     return 'மொத்தம்: $_temp0';
-  }
-
-  @override
-  String dashAppointmentRateValue(int pct) {
-    return 'முன்பதிவு விகிதம்: $pct%';
   }
 
   @override
@@ -1764,9 +1751,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get navProductsShort => 'பொருட்கள்';
 
   @override
-  String get navMoreShort => 'மேலும்';
-
-  @override
   String get resetTitle => 'கடவுச்சொல்லை மீட்டமை';
 
   @override
@@ -2320,4 +2304,54 @@ class AppLocalizationsTa extends AppLocalizations {
   String loginLockedSeconds(String seconds) {
     return 'அதிகமான முயற்சிகள். $seconds வினாடிகளில் மீண்டும் முயற்சிக்கவும்.';
   }
+
+  @override
+  String get accountDeleteButton => 'எனது கணக்கை நீக்கு';
+
+  @override
+  String get accountDeleteTitle => 'உங்கள் கணக்கை நீக்கவா?';
+
+  @override
+  String get accountDeleteMessage =>
+      'இது உங்கள் Salora POS கணக்கை நிரந்தரமாக நீக்கும். நீங்கள் வெளியேற்றப்படுவீர்கள், இந்தக் கணக்கில் மீண்டும் உள்நுழைய முடியாது. உறுதிப்படுத்த கடவுச்சொல்லை உள்ளிடவும்.';
+
+  @override
+  String get accountDeleteConfirm => 'கணக்கை நீக்கு';
+
+  @override
+  String get accountDeletePasswordRequired => 'கடவுச்சொல்லை உள்ளிடவும்';
+
+  @override
+  String get accountDeleteUnavailable =>
+      'கணக்கு நீக்கம் இன்னும் சர்வரில் இல்லை. பின்னர் மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get accountDeleteFailed =>
+      'கணக்கை நீக்க முடியவில்லை. கடவுச்சொல் மற்றும் இணையத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get accountDeleteDone => 'உங்கள் கணக்கு நீக்கப்பட்டது';
+
+  @override
+  String get rootWarningTitle => 'ரூட் செய்யப்பட்ட தொலைபேசி';
+
+  @override
+  String get rootWarningMessage =>
+      'இந்தத் தொலைபேசி ரூட் செய்யப்பட்டுள்ளது. உங்கள் சலூன் தரவு குறைவான பாதுகாப்புடன் இருக்கலாம். ஆப் தொடர்ந்து வேலை செய்யும்.';
+
+  @override
+  String get rootWarningOk => 'புரிந்தது';
+
+  @override
+  String get busyPleaseWait =>
+      'கட்டணம் நடைபெறுகிறது. தயவுசெய்து காத்திருக்கவும்.';
+
+  @override
+  String get coQtyLess => 'ஒன்று குறை';
+
+  @override
+  String get coQtyMore => 'ஒன்று கூட்டு';
+
+  @override
+  String get coQtyRemove => 'வண்டியிலிருந்து நீக்கு';
 }

@@ -33,13 +33,10 @@ void main() {
       expect(SummaryChange.fromServer(-4.5).pct, -5);
     });
 
-    test('colour direction and ring fill', () {
+    test('colour direction', () {
       expect(SummaryChange.compute(100, 100).isUp, isTrue);
       expect(SummaryChange.compute(90, 100).isUp, isFalse);
       expect(SummaryChange.compute(5, 0).isUp, isTrue);
-      expect(SummaryChange.fromServer(196).ringPercent, 100);
-      expect(SummaryChange.fromServer(-39).ringPercent, 39);
-      expect(SummaryChange.compute(5, 0).ringPercent, isNull);
     });
   });
 

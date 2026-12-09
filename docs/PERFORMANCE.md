@@ -60,3 +60,47 @@ section, debounced search, search cache 60 s, parallel Dashboard calls.
   BACKEND_QUESTIONS Part 8.
 - **Cancel requests when leaving a screen**: autoDispose providers already drop the result; Dio cancel tokens per screen
   would add code for little gain on these small lists.
+
+# Release 1.1.2 (measured 2026-12-09)
+
+Same method as 1.1.0. Emulators: Pixel 6a **API 37** (Android 17 preview, 16 KB pages, 20:9) and **API 34** (20:9).
+"Before" = first 1.1.2 release build; "after" = with the start-up change below.
+
+| Metric | 1.1.0 | 1.1.2 before | 1.1.2 after | Target |
+|---|---|---|---|---|
+| Cold start to first frame (Login), API 34, median of 6 | – | 1.62 s (1.44-2.37) | **1.30 s** (1.19-1.36) | < 1.5 s ✅ |
+| Cold start, API 37, median of 6 | 2.3 s | 2.46 s (2.06-5.11) | **1.07 s** (1.03-1.33) | ✅ |
+| Universal APK | 66.0 MB | 66.1 MB | 66.1 MB | – |
+| arm64-v8a APK | 24.7 MB | 24.8 MB | 24.8 MB | – |
+| AAB | 64.3 MB | 64.4 MB | 64.4 MB | – |
+| Monkey 5000 events (logged out), API 34 | – | – | no crash, no ANR, 0 `E/flutter` | ✅ |
+
+Start-up change: the saved language and theme are read from encrypted storage **in parallel** before the first frame
+(each read is an Android Keystore round-trip). Part of the API 37 gain is emulator noise (its first run was 5.1 s).
+
+Monkey on API 37: "Input dispatching timed out (Application does not have a focused window)" right after the app
+window is shown. The **system Settings app gets the same ANR at event 3** with the same command, so it is a bug of the
+API 37 preview emulator image (window focus), not of the app.
+
+### Frame times while scrolling (API 34, profile, `perf_test.dart`, QA Test Salon Dec2)
+| Screen | Build avg | Build p99 | Raster avg | Raster p99 | Frames over budget (build / raster) |
+|---|---|---|---|---|---|
+| Dashboard | 1.0 | 2.8 | 16.9 | 30.5 | 0 / 204 of 457 |
+| Appointments | 1.4 | 5.3 | 23.2 | 57.1 | 0 / 260 of 339 |
+| POS | 0.9 | 3.0 | 16.6 | 30.7 | 0 / 184 of 464 |
+| Customers | 0.7 | 1.4 | 15.1 | 25.9 | 0 / 101 of 398 |
+
+Dart build time is far inside the 16.7 ms budget everywhere (0 build frames over budget; 1.1.0 build p99 was
+16.4 / 10.0 / 7.0 / 7.3 ms). Raster time is the emulator's software GPU, as in 1.1.0. The test salon has little data, so
+the lists are shorter than in the 1.1.0 run: compare build times, not frame counts.
+
+### Memory and Dashboard time
+- Memory after 5 minutes (31 rounds of drawer -> Customers -> scroll -> back, staff user): **108.1 MB TOTAL PSS**,
+  native heap 41.4 MB (1.1.0: 123.2 MB with the owner of a bigger salon - not like-for-like).
+- App start -> Dashboard data (already logged in, normal network): Dashboard visible at ~3-4 s (includes the fixed
+  1.8 s brand splash), data within ~2 s after that. API timings: login 1.35 s, `dashboard/summary` 0.2 s.
+  Suggestion: a 1.0 s splash would show the Dashboard ~0.8 s sooner (owner decision).
+- EDGE (emulator speed + delay): skeleton, then data after ~9 s, no error.
+Changes in 1.1.2 that affect frames: content-shaped skeletons (a single `FadeTransition` per list, no per-row
+animation), `AnimatedSwitcher` on Dashboard sections (200 ms, off with "Remove animations"), tabular figures.
+R8 minify + shrink, obfuscation and `--tree-shake-icons` are still on (checked in `build.gradle.kts` and the build log).

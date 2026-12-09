@@ -11,9 +11,13 @@ import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/module_registry.dart';
 import 'package:pos/modules/pos_module.dart';
 import 'package:pos/platform/shell/drawer_clock.dart';
+import 'package:pos/platform/shell/drawer_profile_header.dart';
+import 'package:pos/platform/shell/shell_nav.dart';
 
 /// Side menu like the web sidebar: logo, pages (by permission), ledger
 /// sub-menu, date/time, then Settings / Packages / Logout at the bottom.
+/// Profile (name + role) sits under the logo. Since 1.1.2 this is the only
+/// way to the pages that are not bottom tabs (no "More" tab).
 class AppDrawer extends ConsumerWidget {
   const AppDrawer({super.key});
 
@@ -49,6 +53,18 @@ class AppDrawer extends ConsumerWidget {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: const BrandLogo(height: 44),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                0,
+                AppSpacing.md,
+                AppSpacing.sm,
+              ),
+              child: DrawerProfileHeader(
+                selected: _matches(location, profilePath),
+                onTap: () => open(profilePath),
               ),
             ),
             Expanded(

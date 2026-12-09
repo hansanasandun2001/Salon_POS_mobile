@@ -23,6 +23,13 @@ class MainActivity : FlutterFragmentActivity() {
                         }
                         result.success(null)
                     }
+                    // { rooted, emulator } for the one-time warning (lib/core/platform/device_integrity.dart).
+                    "integrity" -> result.success(
+                        mapOf(
+                            "rooted" to DeviceIntegrity.isRooted(),
+                            "emulator" to DeviceIntegrity.isEmulator(),
+                        ),
+                    )
                     else -> result.notImplemented()
                 }
             }

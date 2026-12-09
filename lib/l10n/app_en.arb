@@ -31,7 +31,6 @@
   "navAppointments": "Appointments",
   "navCheckout": "POS Terminal",
   "navCustomers": "Customers",
-  "navMore": "More",
   "logout": "Logout",
   "profileName": "Name",
   "profileBusiness": "Business",
@@ -84,15 +83,7 @@
   "navNotifications": "Notifications",
   "navMenu": "Menu",
   "navProfile": "Profile",
-  "dashSummary": "Summary",
-  "dashTotalCount": "Total Count : {count}",
-  "@dashTotalCount": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
+  "dashSummary": "Summary",
   "dashTotalBookings": "Total: {count, plural, =1{1 booking} other{{count} bookings}}",
   "@dashTotalBookings": {
     "placeholders": {
@@ -108,15 +99,7 @@
         "type": "int"
       }
     }
-  },
-  "dashAppointmentRateValue": "Appointment rate: {pct}%",
-  "@dashAppointmentRateValue": {
-    "placeholders": {
-      "pct": {
-        "type": "int"
-      }
-    }
-  },
+  },
   "dashChangeNew": "New",
   "dashVsYesterday": "vs yesterday",
   "dashVsLastWeek": "vs last week",
@@ -656,10 +639,6 @@
   "@navProductsShort": {
     "description": "Bottom nav label, one short word."
   },
-  "navMoreShort": "More",
-  "@navMoreShort": {
-    "description": "Bottom nav label, one short word."
-  },
   "resetTitle": "Reset password",
   "resetStep": "Step {n} of 3",
   "resetEmailHint": "Enter your account e-mail. We will send a 6-digit code.",
@@ -845,5 +824,20 @@
         "type": "String"
       }
     }
-  }
+  },
+  "accountDeleteButton": "Delete my account",
+  "accountDeleteTitle": "Delete your account?",
+  "accountDeleteMessage": "This permanently deletes your Salora POS login. You will be logged out and cannot log in again with this account. Enter your password to confirm.",
+  "accountDeleteConfirm": "Delete account",
+  "accountDeletePasswordRequired": "Enter your password",
+  "accountDeleteUnavailable": "Account deletion is not available on the server yet. Please try again later.",
+  "accountDeleteFailed": "Could not delete the account. Check your password and internet, then try again.",
+  "accountDeleteDone": "Your account was deleted",
+  "rootWarningTitle": "Rooted phone",
+  "rootWarningMessage": "This phone is rooted. Your salon data may be less safe. The app will keep working.",
+  "rootWarningOk": "I understand",
+  "busyPleaseWait": "Payment in progress. Please wait.",
+  "coQtyLess": "One less",
+  "coQtyMore": "One more",
+  "coQtyRemove": "Remove from cart"
 }

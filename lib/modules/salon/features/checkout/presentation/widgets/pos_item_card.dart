@@ -54,7 +54,7 @@ class PosItemCard extends StatelessWidget {
                       color: out ? AppColors.error : AppColors.inkMuted,
                     ),
                   ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AppSpacing.xxs),
                 Text(
                   Money.format(line.unitPrice),
                   style: AppTextStyles.bodySmall.copyWith(

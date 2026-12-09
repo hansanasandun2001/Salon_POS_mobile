@@ -344,3 +344,32 @@ Hi team. Short list from mobile app 1.1.1:
    created from the store (reported to the web developer). Until then Mark Ready / Cancel / checkout with order_id
    (Part 7 item 4) stay untested on the live server.
 ```
+
+### Part 11 - release 1.1.2 (2026-12-09)
+```
+Hi team. From mobile app 1.1.2:
+
+1. Account deletion (needed for Google Play: apps with accounts must let the user delete the account in the app).
+   openapi.json has no endpoint for this (only DELETE /super-admin/salons/{salon_id}). Please add:
+     DELETE /api/v1/auth/me   (Bearer)   body {"password": "<current password>"}
+     -> 204 (or 200) when deleted; the user can never log in again and old tokens stop working.
+     -> 403 (NOT 401) with {"detail": "..."} when the password is wrong. A 401 makes the app think the session expired.
+   Questions:
+   a) What happens to the salon and its data when the OWNER deletes the account (other staff, invoices, customers)?
+      Delete the salon too, keep it for N days, or refuse while other staff exist? Please tell us the rule and the
+      message to show.
+   b) Staff user: delete only the login and the membership, keep the salon data?
+   c) Does the backend keep any data after deletion (invoices for tax law)? The company needs this for the Play
+      "Data safety" form.
+   The app already has the button (Profile -> "Delete my account", password confirm). Until the endpoint exists it
+   shows "not available on the server yet" (404/405).
+
+2. Test sale made by mistake in a real salon (please remove it): on 2026-12-09 the mobile app's automated test
+   logged in with an account of **Sribees Salon & Spa** (we thought it was a test salon) and made ONE sale:
+     INV-2026-0013 - Walk-in Customer - Conditioner (CO-001) x1 - Rs. 2,200.00 - cash - 2026-12-09.
+   Please delete or void this invoice (and its ledger income row), and put the 1 Conditioner back in stock.
+   The app has no way to delete an invoice. Nothing else was created or changed in that salon.
+3. Test account: "QA Test Salon Dec2" no longer logs in ("Invalid email or password"). Did you delete it (Part 7
+   item 1)? We need ONE test salon for mobile QA (owner login + we will add a staff user there). Please keep it, or
+   tell us which test salon to use.
+```

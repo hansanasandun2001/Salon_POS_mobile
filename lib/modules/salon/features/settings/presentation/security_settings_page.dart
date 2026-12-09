@@ -21,6 +21,7 @@ class SecuritySettingsPage extends ConsumerWidget {
       appBar: AppHeaderBar(
         title: t.settingsSecurity,
         leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => Navigator.of(context).maybePop(),
         ),

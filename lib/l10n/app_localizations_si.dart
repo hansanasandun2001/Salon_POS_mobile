@@ -91,9 +91,6 @@ class AppLocalizationsSi extends AppLocalizations {
   String get navCustomers => 'පාරිභෝගිකයින්';
 
   @override
-  String get navMore => 'තවත්';
-
-  @override
   String get logout => 'ඉවත් වන්න';
 
   @override
@@ -255,11 +252,6 @@ class AppLocalizationsSi extends AppLocalizations {
   String get dashSummary => 'සාරාංශය';
 
   @override
-  String dashTotalCount(String count) {
-    return 'මුළු ගණන : $count';
-  }
-
-  @override
   String dashTotalBookings(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -277,11 +269,6 @@ class AppLocalizationsSi extends AppLocalizations {
       other: 'විකුණුම් $count',
     );
     return 'මුළු: $_temp0';
-  }
-
-  @override
-  String dashAppointmentRateValue(int pct) {
-    return 'හමුවීම් අනුපාතය: $pct%';
   }
 
   @override
@@ -1748,9 +1735,6 @@ class AppLocalizationsSi extends AppLocalizations {
   String get navProductsShort => 'භාණ්ඩ';
 
   @override
-  String get navMoreShort => 'තවත්';
-
-  @override
   String get resetTitle => 'මුරපදය යළි සකසන්න';
 
   @override
@@ -2301,4 +2285,53 @@ class AppLocalizationsSi extends AppLocalizations {
   String loginLockedSeconds(String seconds) {
     return 'උත්සාහ වැඩියි. තත්පර $seconds කින් නැවත උත්සාහ කරන්න.';
   }
+
+  @override
+  String get accountDeleteButton => 'මගේ ගිණුම මකන්න';
+
+  @override
+  String get accountDeleteTitle => 'ඔබේ ගිණුම මකන්නද?';
+
+  @override
+  String get accountDeleteMessage =>
+      'මෙයින් ඔබේ Salora POS ගිණුම සදහටම මැකේ. ඔබ log out වන අතර මෙම ගිණුමෙන් නැවත log in වීමට නොහැක. තහවුරු කිරීමට මුරපදය ඇතුළත් කරන්න.';
+
+  @override
+  String get accountDeleteConfirm => 'ගිණුම මකන්න';
+
+  @override
+  String get accountDeletePasswordRequired => 'මුරපදය ඇතුළත් කරන්න';
+
+  @override
+  String get accountDeleteUnavailable =>
+      'ගිණුම් මැකීම තවම server එකේ නැත. පසුව නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get accountDeleteFailed =>
+      'ගිණුම මැකීමට නොහැකි විය. මුරපදය සහ internet පරීක්ෂා කර නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get accountDeleteDone => 'ඔබේ ගිණුම මකා දැමිණි';
+
+  @override
+  String get rootWarningTitle => 'Root කළ දුරකථනයක්';
+
+  @override
+  String get rootWarningMessage =>
+      'මෙම දුරකථනය root කර ඇත. ඔබේ salon දත්ත අඩු ආරක්ෂිත විය හැක. App එක දිගටම වැඩ කරයි.';
+
+  @override
+  String get rootWarningOk => 'මට තේරුණා';
+
+  @override
+  String get busyPleaseWait => 'ගෙවීම සිදු වෙමින් පවතී. කරුණාකර රැඳී සිටින්න.';
+
+  @override
+  String get coQtyLess => 'එකක් අඩු කරන්න';
+
+  @override
+  String get coQtyMore => 'එකක් වැඩි කරන්න';
+
+  @override
+  String get coQtyRemove => 'කරත්තයෙන් ඉවත් කරන්න';
 }

@@ -6,8 +6,8 @@ Always read docs/WORKFLOW.md first and follow it.
 
 Flutter (Dart) Android app for the Salora POS SaaS backend. The company runs 8–9 POS types
 (salon is the first). One app hosts every POS type as a plug-in "module".
-Owner is a beginner developer: explain changes briefly in simple words. Reply in simple English
-(or Singlish if the owner writes Singlish); use Sinhala script only when asked — it costs many more tokens.
+Owner is a beginner developer: explain changes briefly in simple words.
+Reply to the owner in Sinhala script; code, commits and docs in English.
 
 ## Read first (file guide)
 - `docs/ARCHITECTURE.md` — folders, module system, data flow. Read before adding a feature or module.

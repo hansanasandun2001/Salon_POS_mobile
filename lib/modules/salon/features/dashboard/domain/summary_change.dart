@@ -31,9 +31,6 @@ class SummaryChange {
   /// Green (true) or red (false). "New" and 0% count as up.
   bool get isUp => isNew || pct! >= 0;
 
-  /// Ring fill 0-100 = min(|pct|, 100); null for "new" (no exact number).
-  int? get ringPercent => isNew ? null : pct!.abs().clamp(0, 100);
-
   /// "+18%", "-5%", "0%" or [newText].
   String label(String newText) {
     if (isNew) return newText;

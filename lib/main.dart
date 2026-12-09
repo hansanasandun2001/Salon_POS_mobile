@@ -29,8 +29,13 @@ Future<void> main() async {
   String? localeCode;
   String? themeMode;
   try {
-    localeCode = await store.readLocaleCode();
-    themeMode = await store.readValue(themeModeStoreKey);
+    // In parallel: each read is a Keystore round-trip before the first frame.
+    final saved = await Future.wait([
+      store.readLocaleCode(),
+      store.readValue(themeModeStoreKey),
+    ]);
+    localeCode = saved[0];
+    themeMode = saved[1];
   } catch (e, st) {
     AppLogger.e('Could not load device settings', error: e, stackTrace: st);
   }

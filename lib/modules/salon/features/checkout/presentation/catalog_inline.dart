@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/widgets/skeleton.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
@@ -89,10 +90,7 @@ class _CatalogInlineState extends ConsumerState<CatalogInline> {
         const SizedBox(height: AppSpacing.sm),
         async.when(
           skipLoadingOnRefresh: false,
-          loading: () => const Padding(
-            padding: EdgeInsets.all(AppSpacing.xl),
-            child: Center(child: CircularProgressIndicator()),
-          ),
+          loading: () => const SkeletonGrid(count: 6, cardHeight: 96),
           error: (e, _) => ErrorView(
             message: errorText(context, e),
             retryLabel: t.retry,
