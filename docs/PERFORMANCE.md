@@ -60,3 +60,30 @@ section, debounced search, search cache 60 s, parallel Dashboard calls.
   BACKEND_QUESTIONS Part 8.
 - **Cancel requests when leaving a screen**: autoDispose providers already drop the result; Dio cancel tokens per screen
   would add code for little gain on these small lists.
+
+# Release 1.1.2 (measured 2026-12-09)
+
+Same method as 1.1.0. Emulators: Pixel 6a **API 37** (Android 17 preview, 16 KB pages, 20:9) and **API 34** (20:9).
+"Before" = first 1.1.2 release build; "after" = with the start-up change below.
+
+| Metric | 1.1.0 | 1.1.2 before | 1.1.2 after | Target |
+|---|---|---|---|---|
+| Cold start to first frame (Login), API 34, median of 6 | – | 1.62 s (1.44-2.37) | **1.30 s** (1.19-1.36) | < 1.5 s ✅ |
+| Cold start, API 37, median of 6 | 2.3 s | 2.46 s (2.06-5.11) | **1.07 s** (1.03-1.33) | ✅ |
+| Universal APK | 66.0 MB | 66.1 MB | 66.1 MB | – |
+| arm64-v8a APK | 24.7 MB | 24.8 MB | 24.8 MB | – |
+| AAB | 64.3 MB | 64.4 MB | 64.4 MB | – |
+| Monkey 5000 events (logged out), API 34 | – | – | no crash, no ANR, 0 `E/flutter` | ✅ |
+
+Start-up change: the saved language and theme are read from encrypted storage **in parallel** before the first frame
+(each read is an Android Keystore round-trip). Part of the API 37 gain is emulator noise (its first run was 5.1 s).
+
+Monkey on API 37: "Input dispatching timed out (Application does not have a focused window)" right after the app
+window is shown. The **system Settings app gets the same ANR at event 3** with the same command, so it is a bug of the
+API 37 preview emulator image (window focus), not of the app.
+
+Frame times while scrolling, time to Dashboard data and memory after 5 minutes need a logged-in **test salon**
+(the old QA salon no longer logs in, BACKEND_QUESTIONS Part 11 #3): ⏳ to be added before the 1.1.2 handover.
+Changes in 1.1.2 that affect frames: content-shaped skeletons (a single `FadeTransition` per list, no per-row
+animation), `AnimatedSwitcher` on Dashboard sections (200 ms, off with "Remove animations"), tabular figures.
+R8 minify + shrink, obfuscation and `--tree-shake-icons` are still on (checked in `build.gradle.kts` and the build log).
