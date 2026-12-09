@@ -42,6 +42,9 @@ void main() {
   ) async {
     await tester.pumpWidget(_app(const SkeletonGrid(count: 3)));
     expect(find.byType(SkeletonBox), findsNWidgets(3));
+    // Like the real grid: the lonely last card is full width.
+    final boxes = tester.widgetList<SkeletonBox>(find.byType(SkeletonBox));
+    expect(boxes.last.width, greaterThan(boxes.first.width! * 2));
     expect(tester.takeException(), isNull);
   });
 

@@ -151,7 +151,8 @@ class SkeletonGrid extends StatelessWidget {
             children: [
               for (var i = 0; i < count; i++)
                 SkeletonBox(
-                  width: w,
+                  // Same rule as the real grid: a lonely last card is full width.
+                  width: i == count - 1 && count.isOdd ? c.maxWidth : w,
                   height: cardHeight,
                   radius: AppRadius.hero,
                 ),
