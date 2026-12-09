@@ -363,4 +363,13 @@ Hi team. From mobile app 1.1.2:
       "Data safety" form.
    The app already has the button (Profile -> "Delete my account", password confirm). Until the endpoint exists it
    shows "not available on the server yet" (404/405).
+
+2. Test sale made by mistake in a real salon (please remove it): on 2026-12-09 the mobile app's automated test
+   logged in with an account of **Sribees Salon & Spa** (we thought it was a test salon) and made ONE sale:
+     INV-2026-0013 - Walk-in Customer - Conditioner (CO-001) x1 - Rs. 2,200.00 - cash - 2026-12-09.
+   Please delete or void this invoice (and its ledger income row), and put the 1 Conditioner back in stock.
+   The app has no way to delete an invoice. Nothing else was created or changed in that salon.
+3. Test account: "QA Test Salon Dec2" no longer logs in ("Invalid email or password"). Did you delete it (Part 7
+   item 1)? We need ONE test salon for mobile QA (owner login + we will add a staff user there). Please keep it, or
+   tell us which test salon to use.
 ```
