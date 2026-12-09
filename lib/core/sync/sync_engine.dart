@@ -73,7 +73,10 @@ class SyncEngine {
   };
 
   /// One sync run. Extra calls while a run is busy do nothing.
-  Future<SyncRunResult> run() async {
+  /// [now] = the user pressed "Sync now": rows waiting for their back-off
+  /// time are tried at once (found in the 1.2.0 offline day: two bills kept
+  /// waiting although the user pressed Sync now).
+  Future<SyncRunResult> run({bool now = false}) async {
     final biz = businessId();
     if (_running || biz == null || biz.isEmpty) {
       return const SyncRunResult(SyncStop.skipped);

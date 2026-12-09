@@ -75,7 +75,9 @@ class OfflineBillsPage extends ConsumerWidget {
             icon: Icons.sync_rounded,
             isLoading: status.running,
             onPressed: online && waiting > 0 && !status.running
-                ? () => ref.read(syncRunnerProvider.notifier).syncNow()
+                ? () => ref
+                      .read(syncRunnerProvider.notifier)
+                      .syncNow(manual: true)
                 : null,
           ),
           const SizedBox(height: AppSpacing.sectionGap),
@@ -94,7 +96,9 @@ class OfflineBillsPage extends ConsumerWidget {
                 },
                 onSendAgain: () async {
                   await dao.retry(row.id);
-                  ref.read(syncRunnerProvider.notifier).syncSoon();
+                  await ref
+                      .read(syncRunnerProvider.notifier)
+                      .syncNow(manual: true);
                 },
                 onOnServer: () => dao.markDone(row.id),
                 onDismiss: () => dao.dismissWarning(row.id),

@@ -64,12 +64,13 @@ class SyncRunner extends Notifier<SyncStatus> {
   /// Right after an offline sale: try at once (it may be back online).
   void syncSoon() => unawaited(syncNow());
 
-  Future<SyncRunResult> syncNow() async {
+  /// [manual] = the user pressed "Sync now" / "Send again": skip back-off.
+  Future<SyncRunResult> syncNow({bool manual = false}) async {
     final engine = ref.read(syncEngineProvider);
     if (engine.isRunning) return const SyncRunResult(SyncStop.skipped);
     state = SyncStatus(running: true, last: state.last);
     try {
-      final r = await engine.run();
+      final r = await engine.run(now: manual);
       if (r.sent > 0 || r.failed > 0) {
         AppLogger.d('sync: sent ${r.sent}, failed ${r.failed}', tag: 'sync');
       }

@@ -146,6 +146,15 @@ void main() {
     expect((await engine().run()).sent, 2);
   });
 
+  test('Sync now (manual) does not wait for the back-off time', () async {
+    final a = await bill();
+    server.failNext.add(_err(ApiErrorType.network));
+    await engine().run();
+    expect((await engine().run()).sent, 0, reason: 'still waiting');
+    expect((await engine().run(now: true)).sent, 1);
+    expect((await row(a.id)).status, OutboxStatus.done);
+  });
+
   test(
     'timeout: needs check (no auto re-send) unless the handler is safe',
     () async {

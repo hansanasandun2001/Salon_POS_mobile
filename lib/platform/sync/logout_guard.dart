@@ -52,7 +52,7 @@ Future<bool> allowLogoutWithUnsent(BuildContext context, WidgetRef ref) async {
     ),
   );
   if (choice == 'sync') {
-    await ref.read(syncRunnerProvider.notifier).syncNow();
+    await ref.read(syncRunnerProvider.notifier).syncNow(manual: true);
     return await ref.read(outboxDaoProvider).unsyncedCount(biz) == 0;
   }
   return choice == 'leave';
