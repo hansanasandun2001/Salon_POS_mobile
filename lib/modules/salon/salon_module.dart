@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/pos_module.dart';
+import 'package:pos/core/sync/outbox_handler.dart';
+import 'package:pos/modules/salon/features/checkout/data/checkout_outbox_handler.dart';
 import 'package:pos/modules/salon/features/appointments/presentation/appointments_screen.dart';
 import 'package:pos/modules/salon/features/checkout/presentation/checkout_page.dart';
 import 'package:pos/modules/salon/features/customers/presentation/customers_screen.dart';
@@ -89,6 +91,10 @@ class SalonModule extends PosModule {
       permission: SalonPermissions.productsView,
     ),
   ];
+
+  /// Offline senders: sales (and offline customers, see the customers feature).
+  @override
+  List<OutboxHandler> get outboxHandlers => const [SalonCheckoutHandler()];
 
   @override
   String? get notificationsPath => notificationsRoute;

@@ -1,8 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/auth/session_provider.dart';
+import 'package:pos/core/db/database_providers.dart';
 import 'package:pos/core/network/api_client.dart';
+import 'package:pos/core/network/api_exception.dart';
 import 'package:pos/modules/salon/features/appointments/domain/appointment.dart';
 import 'package:pos/modules/salon/features/appointments/presentation/appointments_providers.dart';
 import 'package:pos/modules/salon/features/checkout/data/checkout_repository.dart';
+import 'package:pos/modules/salon/features/checkout/data/offline_checkout.dart';
 import 'package:pos/modules/salon/features/checkout/domain/checkout_models.dart';
 import 'package:pos/modules/salon/shared/catalog_providers.dart';
 
@@ -10,41 +14,75 @@ final checkoutRepositoryProvider = Provider<CheckoutRepository>(
   (ref) => CheckoutRepository(ref.watch(apiClientProvider)),
 );
 
-/// Active services as cart lines ("Extra Services" tab).
-final serviceLinesProvider = FutureProvider.autoDispose<List<CartLine>>((
-  ref,
-) async {
-  final items = await ref.watch(activeServicesProvider.future);
-  return [
-    for (final s in items)
-      CartLine(
-        id: s.id,
-        name: s.name,
-        unitPrice: s.price,
-        isProduct: false,
-        category: s.category,
-      ),
-  ];
+/// Offline side of the POS for the active business (null = logged out).
+final offlineCheckoutStoreProvider = Provider<OfflineCheckoutStore?>((ref) {
+  final biz = ref.watch(sessionProvider.select((s) => s.value?.businessId));
+  if (biz == null || biz.isEmpty) return null;
+  return OfflineCheckoutStore(
+    outbox: ref.watch(outboxDaoProvider),
+    cache: ref.watch(cacheDaoProvider),
+    businessId: biz,
+  );
 });
 
-/// Active products as cart lines, limited by stock ("Retail Products" tab).
-final productLinesProvider = FutureProvider.autoDispose<List<CartLine>>((
-  ref,
+/// Online: [load] and remember the list for offline use. No internet (or no
+/// answer): the last remembered list, if there is one.
+Future<List<CartLine>> _withOfflineCopy(
+  Ref ref,
+  String collection,
+  Future<List<CartLine>> Function() load,
 ) async {
-  final items = await ref.watch(sellableProductsProvider.future);
-  return [
-    for (final p in items)
-      CartLine(
-        id: p.id,
-        name: p.name,
-        unitPrice: p.sellingPrice,
-        isProduct: true,
-        maxQuantity: p.stock,
-        category: p.category,
-        sku: p.sku,
-      ),
-  ];
-});
+  final store = ref.read(offlineCheckoutStoreProvider);
+  try {
+    final lines = await load();
+    if (store != null) await store.saveLines(collection, lines);
+    return lines;
+  } on ApiException catch (e) {
+    final offline =
+        e.type == ApiErrorType.network || e.type == ApiErrorType.timeout;
+    if (offline && store != null) {
+      final cached = await store.cachedLines(collection);
+      if (cached.isNotEmpty) return cached;
+    }
+    rethrow;
+  }
+}
+
+/// Active services as cart lines ("Extra Services" tab).
+final serviceLinesProvider = FutureProvider.autoDispose<List<CartLine>>(
+  (ref) => _withOfflineCopy(ref, posServicesCollection, () async {
+    final items = await ref.watch(activeServicesProvider.future);
+    return [
+      for (final s in items)
+        CartLine(
+          id: s.id,
+          name: s.name,
+          unitPrice: s.price,
+          isProduct: false,
+          category: s.category,
+        ),
+    ];
+  }),
+);
+
+/// Active products as cart lines, limited by stock ("Retail Products" tab).
+final productLinesProvider = FutureProvider.autoDispose<List<CartLine>>(
+  (ref) => _withOfflineCopy(ref, posProductsCollection, () async {
+    final items = await ref.watch(sellableProductsProvider.future);
+    return [
+      for (final p in items)
+        CartLine(
+          id: p.id,
+          name: p.name,
+          unitPrice: p.sellingPrice,
+          isProduct: true,
+          maxQuantity: p.stock,
+          category: p.category,
+          sku: p.sku,
+        ),
+    ];
+  }),
+);
 
 /// Bookings that can still be paid (Approved / In Progress, no invoice).
 final openAppointmentsProvider = FutureProvider.autoDispose<List<Appointment>>((

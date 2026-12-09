@@ -91,6 +91,31 @@ class CacheDao {
           ))
           .getSingleOrNull();
 
+  /// All items of a collection once (offline fallback of a list).
+  Future<List<CacheEntry>> items(String businessId, String collection) =>
+      watchCollection(businessId, collection).first;
+
+  /// Replaces the JSON of one item (e.g. local stock after an offline sale).
+  /// Does nothing if the item is not cached.
+  Future<void> putItemJson(
+    String businessId,
+    String collection,
+    String itemId,
+    String json,
+  ) =>
+      (_db.update(_db.cacheEntries)..where(
+            (r) =>
+                r.businessId.equals(businessId) &
+                r.collection.equals(collection) &
+                r.itemId.equals(itemId),
+          ))
+          .write(
+            CacheEntriesCompanion(
+              json: Value(json),
+              updatedAt: Value(DateTime.now()),
+            ),
+          );
+
   /// When this collection was last refreshed (for "Updated 10 min ago").
   Future<DateTime?> syncedAt(String businessId, String collection) async {
     final v = await _meta.get('cache_synced_at.$businessId.$collection');

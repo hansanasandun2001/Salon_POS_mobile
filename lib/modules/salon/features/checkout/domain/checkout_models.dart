@@ -33,6 +33,29 @@ class CartLine {
 
   num get total => unitPrice * quantity;
 
+  /// For the offline catalog cache.
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'unit_price': unitPrice,
+    'is_product': isProduct,
+    'max_quantity': maxQuantity,
+    'category': category,
+    'sku': sku,
+  };
+
+  factory CartLine.fromJson(Map<String, dynamic> j) => CartLine(
+    id: J.str(j, ['id']),
+    name: J.str(j, ['name']),
+    unitPrice: J.number(j, ['unit_price']),
+    isProduct: J.boolean(j, ['is_product'], false),
+    maxQuantity: j['max_quantity'] == null
+        ? null
+        : J.integer(j, ['max_quantity']),
+    category: J.str(j, ['category']),
+    sku: J.str(j, ['sku']),
+  );
+
   CartLine withQuantity(int q) => CartLine(
     id: id,
     name: name,
@@ -112,6 +135,33 @@ class Invoice {
   final String customerPhone;
   final String createdAt;
   final List<InvoiceItem> items;
+
+  /// Made offline: [number] is `OFF-...` until the server number arrives.
+  bool get isOffline => number.startsWith('OFF-');
+
+  /// Same keys as the server answer, so [Invoice.fromJson] reads it back
+  /// (offline receipt stored in the outbox).
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'invoice_number': number,
+    'subtotal': subtotal,
+    'discount': discount,
+    'total': total,
+    'paid': paid,
+    'outstanding': outstanding,
+    'payment_status': paymentStatus,
+    'customer': {'name': customerName, 'phone': customerPhone},
+    'created_at': createdAt,
+    'items': [
+      for (final i in items)
+        {
+          'description': i.name,
+          'quantity': i.quantity,
+          'unit_price': i.unitPrice,
+          'line_total': i.total,
+        },
+    ],
+  };
 
   factory Invoice.fromJson(Map<String, dynamic> j) {
     final customer = J.map(j, ['customer']);
