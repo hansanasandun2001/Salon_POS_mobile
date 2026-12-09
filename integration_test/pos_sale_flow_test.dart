@@ -67,11 +67,20 @@ void main() {
       200,
       scrollable: page,
     );
+    // Middle of the screen, not under the bottom bar.
+    await Scrollable.ensureVisible(
+      tester.element(find.text('Cash Full')),
+      alignment: 0.5,
+    );
+    await tester.pump();
     await tester.tap(find.text('Cash Full'));
     await pumpFor(tester, const Duration(milliseconds: 500));
     final complete = find.text('Complete Checkout');
-    await tester.tap(complete);
-    await tester.tap(complete, warnIfMissed: false); // double tap
+    await pumpUntil(tester, complete, timeout: const Duration(seconds: 5));
+    final at = tester.getCenter(complete);
+    await tester.tapAt(at);
+    // Second tap of a double tap on the same spot: the button is busy now.
+    await tester.tapAt(at);
     await pumpUntil(
       tester,
       find.byType(ReceiptPage),
