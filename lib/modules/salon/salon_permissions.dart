@@ -24,6 +24,7 @@ class SalonPermissions {
   static const customersManage = 'manageCustomers';
   static const inventoryManage = 'manageInventory';
   static const discountsApply = 'applyDiscounts';
+  static const refundsProcess = 'processRefunds';
 
   /// The 15 keys of the web permission matrix, grouped like the web screen
   /// (docs/WEB_REFERENCE.md 2.2 and 3.8.2).

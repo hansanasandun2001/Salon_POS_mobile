@@ -2475,4 +2475,81 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get customerSavedOffline =>
       'Saved on the phone. The customer is sent to the server when the internet is back.';
+
+  @override
+  String get refundButton => 'Refund';
+
+  @override
+  String refundTitle(String number) {
+    return 'Refund $number';
+  }
+
+  @override
+  String get refundItems => 'What goes back?';
+
+  @override
+  String get refundReason => 'Reason';
+
+  @override
+  String get refundReasonWrong => 'Wrong item';
+
+  @override
+  String get refundReasonUnhappy => 'Customer unhappy';
+
+  @override
+  String get refundReasonNotDone => 'Service not done';
+
+  @override
+  String get refundReasonOther => 'Other';
+
+  @override
+  String get refundReasonHint => 'Write the reason';
+
+  @override
+  String get refundMethod => 'Pay back by';
+
+  @override
+  String get refundAmount => 'Refund amount';
+
+  @override
+  String refundLeft(String amount) {
+    return 'Can still be refunded: $amount';
+  }
+
+  @override
+  String refundConfirm(String amount) {
+    return 'Refund $amount? This cannot be undone.';
+  }
+
+  @override
+  String get refundDone => 'Refund saved';
+
+  @override
+  String get refundTooOld =>
+      'Refunds are possible only within 7 days of the bill.';
+
+  @override
+  String get refundTooMuch => 'That is more than what can still be refunded.';
+
+  @override
+  String get refundNothing => 'Choose at least one item to refund.';
+
+  @override
+  String get refundReasonMissing => 'Please write the reason.';
+
+  @override
+  String get refundReceiptTitle => 'REFUND';
+
+  @override
+  String refundOriginal(String number) {
+    return 'Original bill $number';
+  }
+
+  @override
+  String refundBy(String name) {
+    return 'By $name';
+  }
+
+  @override
+  String get refundHistory => 'Refunds';
 }

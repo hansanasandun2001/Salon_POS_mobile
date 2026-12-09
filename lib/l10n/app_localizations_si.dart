@@ -2462,4 +2462,81 @@ class AppLocalizationsSi extends AppLocalizations {
   @override
   String get customerSavedOffline =>
       'දුරකථනයේ සුරැකිණි. අන්තර්ජාලය ආ විට පාරිභෝගිකයා server එකට යවනු ලැබේ.';
+
+  @override
+  String get refundButton => 'මුදල් ආපසු';
+
+  @override
+  String refundTitle(String number) {
+    return '$number සඳහා මුදල් ආපසු';
+  }
+
+  @override
+  String get refundItems => 'ආපසු ලබා දෙන්නේ මොනවාද?';
+
+  @override
+  String get refundReason => 'හේතුව';
+
+  @override
+  String get refundReasonWrong => 'වැරදි අයිතමය';
+
+  @override
+  String get refundReasonUnhappy => 'පාරිභෝගිකයා සතුටු නැත';
+
+  @override
+  String get refundReasonNotDone => 'සේවාව කර නැත';
+
+  @override
+  String get refundReasonOther => 'වෙනත්';
+
+  @override
+  String get refundReasonHint => 'හේතුව ලියන්න';
+
+  @override
+  String get refundMethod => 'ආපසු ගෙවන ක්‍රමය';
+
+  @override
+  String get refundAmount => 'ආපසු දෙන මුදල';
+
+  @override
+  String refundLeft(String amount) {
+    return 'තවමත් ආපසු දිය හැකි: $amount';
+  }
+
+  @override
+  String refundConfirm(String amount) {
+    return '$amount ආපසු දෙන්නද? මෙය අවලංගු කළ නොහැක.';
+  }
+
+  @override
+  String get refundDone => 'මුදල් ආපසු දීම සුරැකිණි';
+
+  @override
+  String get refundTooOld =>
+      'බිල්පතෙන් දින 7ක් ඇතුළත පමණක් මුදල් ආපසු දිය හැක.';
+
+  @override
+  String get refundTooMuch => 'එය තවමත් ආපසු දිය හැකි මුදලට වඩා වැඩිය.';
+
+  @override
+  String get refundNothing => 'ආපසු දීමට අවම වශයෙන් එක් අයිතමයක් තෝරන්න.';
+
+  @override
+  String get refundReasonMissing => 'කරුණාකර හේතුව ලියන්න.';
+
+  @override
+  String get refundReceiptTitle => 'මුදල් ආපසු';
+
+  @override
+  String refundOriginal(String number) {
+    return 'මුල් බිල්පත $number';
+  }
+
+  @override
+  String refundBy(String name) {
+    return '$name විසින්';
+  }
+
+  @override
+  String get refundHistory => 'මුදල් ආපසු දීම්';
 }

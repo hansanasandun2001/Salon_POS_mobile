@@ -37,6 +37,10 @@ class Env {
   /// Web registration page (the referral link uses the same path).
   static String get registerUrl => '$saloraWebUrl/register';
 
+  /// Refund button (1.2.0). Off until the backend answers BACKEND_QUESTIONS
+  /// Part 12 B (item refunds, stock back): this is money. QA: --dart-define=REFUNDS=true.
+  static const bool refundsEnabled = bool.fromEnvironment('REFUNDS');
+
   static const bool _devToolsFlag = bool.fromEnvironment('DEV_TOOLS');
 
   /// Dev-only buttons/screens (fake sign-in, widget gallery). Can never be

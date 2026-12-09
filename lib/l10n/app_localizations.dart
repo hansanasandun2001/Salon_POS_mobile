@@ -4581,6 +4581,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved on the phone. The customer is sent to the server when the internet is back.'**
   String get customerSavedOffline;
+
+  /// No description provided for @refundButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get refundButton;
+
+  /// No description provided for @refundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund {number}'**
+  String refundTitle(String number);
+
+  /// No description provided for @refundItems.
+  ///
+  /// In en, this message translates to:
+  /// **'What goes back?'**
+  String get refundItems;
+
+  /// No description provided for @refundReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get refundReason;
+
+  /// No description provided for @refundReasonWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong item'**
+  String get refundReasonWrong;
+
+  /// No description provided for @refundReasonUnhappy.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer unhappy'**
+  String get refundReasonUnhappy;
+
+  /// No description provided for @refundReasonNotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Service not done'**
+  String get refundReasonNotDone;
+
+  /// No description provided for @refundReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get refundReasonOther;
+
+  /// No description provided for @refundReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the reason'**
+  String get refundReasonHint;
+
+  /// No description provided for @refundMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay back by'**
+  String get refundMethod;
+
+  /// No description provided for @refundAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund amount'**
+  String get refundAmount;
+
+  /// No description provided for @refundLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Can still be refunded: {amount}'**
+  String refundLeft(String amount);
+
+  /// No description provided for @refundConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund {amount}? This cannot be undone.'**
+  String refundConfirm(String amount);
+
+  /// No description provided for @refundDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund saved'**
+  String get refundDone;
+
+  /// No description provided for @refundTooOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds are possible only within 7 days of the bill.'**
+  String get refundTooOld;
+
+  /// No description provided for @refundTooMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'That is more than what can still be refunded.'**
+  String get refundTooMuch;
+
+  /// No description provided for @refundNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one item to refund.'**
+  String get refundNothing;
+
+  /// No description provided for @refundReasonMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Please write the reason.'**
+  String get refundReasonMissing;
+
+  /// No description provided for @refundReceiptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'REFUND'**
+  String get refundReceiptTitle;
+
+  /// No description provided for @refundOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original bill {number}'**
+  String refundOriginal(String number);
+
+  /// No description provided for @refundBy.
+  ///
+  /// In en, this message translates to:
+  /// **'By {name}'**
+  String refundBy(String name);
+
+  /// No description provided for @refundHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds'**
+  String get refundHistory;
 }
 
 class _AppLocalizationsDelegate

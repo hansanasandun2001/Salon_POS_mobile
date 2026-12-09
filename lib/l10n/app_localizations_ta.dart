@@ -2482,4 +2482,82 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get customerSavedOffline =>
       'தொலைபேசியில் சேமிக்கப்பட்டது. இணையம் வந்ததும் வாடிக்கையாளர் சர்வருக்கு அனுப்பப்படுவார்.';
+
+  @override
+  String get refundButton => 'பணத்தைத் திருப்பு';
+
+  @override
+  String refundTitle(String number) {
+    return '$number திருப்பிச் செலுத்தல்';
+  }
+
+  @override
+  String get refundItems => 'எவை திரும்பப் போகின்றன?';
+
+  @override
+  String get refundReason => 'காரணம்';
+
+  @override
+  String get refundReasonWrong => 'தவறான பொருள்';
+
+  @override
+  String get refundReasonUnhappy => 'வாடிக்கையாளர் திருப்தியில்லை';
+
+  @override
+  String get refundReasonNotDone => 'சேவை செய்யப்படவில்லை';
+
+  @override
+  String get refundReasonOther => 'மற்றவை';
+
+  @override
+  String get refundReasonHint => 'காரணத்தை எழுதவும்';
+
+  @override
+  String get refundMethod => 'திருப்பிச் செலுத்தும் முறை';
+
+  @override
+  String get refundAmount => 'திருப்பித் தொகை';
+
+  @override
+  String refundLeft(String amount) {
+    return 'இன்னும் திருப்பக்கூடியது: $amount';
+  }
+
+  @override
+  String refundConfirm(String amount) {
+    return '$amount திருப்பவா? இதை மாற்ற முடியாது.';
+  }
+
+  @override
+  String get refundDone => 'திருப்பிச் செலுத்தல் சேமிக்கப்பட்டது';
+
+  @override
+  String get refundTooOld =>
+      'பில்லிலிருந்து 7 நாட்களுக்குள் மட்டுமே திருப்பிச் செலுத்த முடியும்.';
+
+  @override
+  String get refundTooMuch => 'இது இன்னும் திருப்பக்கூடியதை விட அதிகம்.';
+
+  @override
+  String get refundNothing =>
+      'திருப்ப குறைந்தது ஒரு பொருளைத் தேர்ந்தெடுக்கவும்.';
+
+  @override
+  String get refundReasonMissing => 'காரணத்தை எழுதவும்.';
+
+  @override
+  String get refundReceiptTitle => 'திருப்பிச் செலுத்தல்';
+
+  @override
+  String refundOriginal(String number) {
+    return 'அசல் பில் $number';
+  }
+
+  @override
+  String refundBy(String name) {
+    return '$name மூலம்';
+  }
+
+  @override
+  String get refundHistory => 'திருப்பிச் செலுத்தல்கள்';
 }
