@@ -120,18 +120,12 @@ class PlatformBanner extends ConsumerWidget {
             background: switch (a.severity) {
               'warning' || 'maintenance' => AppColors.warningBg,
               'promo' => AppColors.petal,
-              _ =>
-                AppColors.isDark
-                    ? const Color(0xFF14233F)
-                    : const Color(0xFFE0ECFF),
+              _ => AppColors.infoBg,
             },
             foreground: switch (a.severity) {
               'warning' || 'maintenance' => AppColors.warning,
               'promo' => AppColors.onPetal,
-              _ =>
-                AppColors.isDark
-                    ? const Color(0xFF9CC0FF)
-                    : const Color(0xFF1D4ED8),
+              _ => AppColors.info,
             },
             icon: Icons.campaign_outlined,
             onClose: () =>

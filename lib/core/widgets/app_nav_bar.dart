@@ -111,7 +111,7 @@ class _Tab extends StatelessWidget {
                   size: 24,
                   color: color,
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AppSpacing.xxs),
                 // Short ARB label (nav*Short), one line. A label that is still
                 // too wide shrinks inside its own equal-width slot, so two
                 // labels never touch (min gap = 2 x AppSpacing.xs).
