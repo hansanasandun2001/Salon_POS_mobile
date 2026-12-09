@@ -2455,4 +2455,7 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get logoutAnyway => 'කෙසේ වෙතත් ඉවත් වන්න';
+
+  @override
+  String get offlineCannotDo => 'Internet නැති නිසා මේක දැන් කරන්න බෑ.';
 }

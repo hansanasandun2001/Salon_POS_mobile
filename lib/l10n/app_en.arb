@@ -909,5 +909,6 @@
     }
   },
   "logoutUnsyncedStaff": "Please sync first, or ask the owner.",
-  "logoutAnyway": "Log out anyway"
+  "logoutAnyway": "Log out anyway",
+  "offlineCannotDo": "No internet, so this cannot be done now."
 }

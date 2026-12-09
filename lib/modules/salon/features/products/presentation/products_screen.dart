@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pos/core/widgets/offline/online_only.dart';
 import 'package:pos/modules/salon/shared/share_catalog_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/auth/permissions.dart';
@@ -93,6 +94,7 @@ class _ProductsScreenState extends ConsumerState<ProductsScreen> {
     }
 
     Future<void> remove(Product p) async {
+      if (!requireOnline(context, ref)) return;
       final ok = await confirmDialog(context, message: t.productDeleteMessage);
       if (ok) await run(() => repo.delete(p.id), deleted: true);
     }
@@ -120,7 +122,7 @@ class _ProductsScreenState extends ConsumerState<ProductsScreen> {
     return Scaffold(
       appBar: ShellHeaderBar(title: t.navProducts),
       floatingActionButton: canManage
-          ? FloatingActionButton.extended(
+          ? OnlineOnlyFab(
               onPressed: open,
               icon: const Icon(Icons.add_rounded),
               label: Text(t.commonAdd),

@@ -744,5 +744,6 @@
   "logoutUnsyncedTitle": "බිල්පත් තවම යවා නැත",
   "logoutUnsyncedMessage": "{count, plural, =1{offline බිල්පත් 1ක් තවම server එකේ නැත.} other{offline බිල්පත් {count}ක් තවම server එකේ නැත.}} ඒවා මෙම දුරකථනයේ රැඳී, ඔබ නැවත log in වූ විට යවනු ලැබේ.",
   "logoutUnsyncedStaff": "කරුණාකර පළමුව යවන්න, නැතහොත් හිමිකරුගෙන් අසන්න.",
-  "logoutAnyway": "කෙසේ වෙතත් ඉවත් වන්න"
+  "logoutAnyway": "කෙසේ වෙතත් ඉවත් වන්න",
+  "offlineCannotDo": "Internet නැති නිසා මේක දැන් කරන්න බෑ."
 }

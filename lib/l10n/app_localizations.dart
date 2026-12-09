@@ -4569,6 +4569,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log out anyway'**
   String get logoutAnyway;
+
+  /// No description provided for @offlineCannotDo.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet, so this cannot be done now.'**
+  String get offlineCannotDo;
 }
 
 class _AppLocalizationsDelegate

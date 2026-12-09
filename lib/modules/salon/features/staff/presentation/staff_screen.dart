@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pos/core/widgets/offline/online_only.dart';
 import 'package:pos/core/utils/text_format.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/theme/app_spacing.dart';
@@ -34,6 +35,7 @@ class StaffScreen extends ConsumerWidget {
     }
 
     Future<void> remove(StaffMember m) async {
+      if (!requireOnline(context, ref)) return;
       final ok = await confirmDialog(context, message: t.staffDeleteMessage);
       if (!ok) return;
       try {
@@ -64,7 +66,7 @@ class StaffScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: ShellHeaderBar(title: t.navStaff),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: OnlineOnlyFab(
         onPressed: open,
         icon: const Icon(Icons.person_add_alt_1_rounded),
         label: Text(t.commonAdd),

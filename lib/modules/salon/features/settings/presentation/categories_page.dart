@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/widgets/offline/online_only.dart';
 import 'package:pos/core/data/option_item.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/widgets/app_header_bar.dart';
@@ -89,6 +90,7 @@ class CategoriesPage extends ConsumerWidget {
             tooltip: t.commonDelete,
             icon: const Icon(Icons.delete_outline_rounded),
             onPressed: () async {
+              if (!requireOnline(context, ref)) return;
               if (await confirmDialog(context)) {
                 await run(
                   () => repo.deleteCategory(path, c.id),
@@ -113,7 +115,7 @@ class CategoriesPage extends ConsumerWidget {
                 onPressed: () => Navigator.of(context).maybePop(),
               ),
             ),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: OnlineOnlyFab(
         heroTag: path,
         onPressed: edit,
         icon: const Icon(Icons.add_rounded),

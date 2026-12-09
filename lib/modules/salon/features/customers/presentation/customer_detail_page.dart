@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/widgets/offline/online_only.dart';
 import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
@@ -37,6 +38,7 @@ class CustomerDetailPage extends ConsumerWidget {
         .can(SalonPermissions.customersManage);
 
     Future<void> delete() async {
+      if (!requireOnline(context, ref)) return;
       if (!await confirmDialog(context, message: t.customerDeleteMessage)) {
         return;
       }

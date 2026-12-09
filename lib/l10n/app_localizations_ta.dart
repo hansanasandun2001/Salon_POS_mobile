@@ -2475,4 +2475,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get logoutAnyway => 'எப்படியும் வெளியேறு';
+
+  @override
+  String get offlineCannotDo => 'இணையம் இல்லாததால் இதை இப்போது செய்ய முடியாது.';
 }

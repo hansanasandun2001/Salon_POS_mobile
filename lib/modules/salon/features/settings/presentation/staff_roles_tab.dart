@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/widgets/offline/online_only.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/widgets/empty_view.dart';
 import 'package:pos/core/widgets/error_view.dart';
@@ -77,6 +78,7 @@ class StaffRolesTab extends ConsumerWidget {
     }
 
     Future<void> remove(StaffRole r) async {
+      if (!requireOnline(context, ref)) return;
       if (!await confirmDialog(context, message: t.roleDeleteConfirm)) return;
       await run(() => repo.deleteRole(r), t.commonDeleted);
     }
@@ -84,7 +86,7 @@ class StaffRolesTab extends ConsumerWidget {
     final async = ref.watch(staffRolesProvider);
     return Scaffold(
       backgroundColor: Colors.transparent,
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: OnlineOnlyFab(
         heroTag: 'staff_roles_add',
         onPressed: edit,
         icon: const Icon(Icons.add_rounded),
