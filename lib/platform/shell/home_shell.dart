@@ -56,6 +56,13 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   /// app smaller with black borders (found 2026-12-02, Android 16 emulator).
   void _onBack(bool didPop, String location, String home) {
     if (didPop) return;
+    // Back with the drawer open closes the drawer (this PopScope would
+    // otherwise swallow it: found in the 1.1.2 QA on API 34).
+    final scaffold = shellScaffoldKey.currentState;
+    if (scaffold != null && scaffold.isDrawerOpen) {
+      scaffold.closeDrawer();
+      return;
+    }
     // A payment is running: stay, so the cashier sees the receipt.
     if (ref.read(blockingTaskProvider)) {
       AppSnack.info(context, AppLocalizations.of(context).busyPleaseWait);
