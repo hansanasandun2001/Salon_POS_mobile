@@ -5,6 +5,7 @@ import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/utils/money.dart';
 import 'package:pos/core/widgets/dashboard/gradient_stat_card.dart';
+import 'package:pos/core/widgets/skeleton.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/salon/features/dashboard/domain/dashboard_models.dart';
 import 'package:pos/modules/salon/features/dashboard/domain/summary_change.dart';
@@ -27,6 +28,7 @@ class SummaryCards extends ConsumerWidget {
       value: ref.watch(dashboardSummaryProvider),
       onRetry: () => ref.invalidate(dashboardSummaryProvider),
       loadingHeight: 200,
+      loading: SkeletonGrid(count: access.count),
       builder: (s) {
         // Changes load after the numbers; until then (or on failure) the
         // cards show without the % pill.

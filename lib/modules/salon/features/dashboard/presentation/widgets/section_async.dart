@@ -4,6 +4,7 @@ import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/core/widgets/loading_view.dart';
+import 'package:pos/core/widgets/skeleton.dart';
 import 'package:pos/l10n/app_localizations.dart';
 
 /// Loading / error / empty / data for one dashboard section.
@@ -16,6 +17,7 @@ class SectionAsync<T> extends StatelessWidget {
     required this.builder,
     this.isEmpty,
     this.loadingHeight = 160,
+    this.loading,
   });
 
   final AsyncValue<T> value;
@@ -24,15 +26,31 @@ class SectionAsync<T> extends StatelessWidget {
   final bool Function(T data)? isEmpty;
   final double loadingHeight;
 
+  /// Skeleton shaped like the content; default = two list rows.
+  final Widget? loading;
+
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
+    // Short fade loading -> content (none with "Remove animations").
+    return AnimatedSwitcher(
+      duration: motionDuration(context),
+      child: KeyedSubtree(
+        key: ValueKey(value.isLoading ? 0 : (value.hasError ? 1 : 2)),
+        child: _content(t),
+      ),
+    );
+  }
+
+  Widget _content(AppLocalizations t) {
     return value.when(
       skipLoadingOnReload: false,
-      loading: () => SizedBox(
-        height: loadingHeight,
-        child: const LoadingView(itemCount: 2),
-      ),
+      loading: () =>
+          loading ??
+          SizedBox(
+            height: loadingHeight,
+            child: const LoadingView(itemCount: 2),
+          ),
       error: (_, _) => Padding(
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
         child: Center(

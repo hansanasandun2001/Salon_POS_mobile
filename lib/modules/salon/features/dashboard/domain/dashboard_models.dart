@@ -157,6 +157,10 @@ class DashboardAccess {
 
   bool get any => money || appointments || customers || products;
 
+  /// How many summary cards this user sees.
+  int get count =>
+      [money, appointments, customers, products].where((x) => x).length;
+
   @override
   bool operator ==(Object other) =>
       other is DashboardAccess &&
