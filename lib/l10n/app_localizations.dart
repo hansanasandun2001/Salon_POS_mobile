@@ -4575,6 +4575,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No internet, so this cannot be done now.'**
   String get offlineCannotDo;
+
+  /// No description provided for @customerSavedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on the phone. The customer is sent to the server when the internet is back.'**
+  String get customerSavedOffline;
 }
 
 class _AppLocalizationsDelegate

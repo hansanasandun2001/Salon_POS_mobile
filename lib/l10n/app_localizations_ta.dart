@@ -2478,4 +2478,8 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get offlineCannotDo => 'இணையம் இல்லாததால் இதை இப்போது செய்ய முடியாது.';
+
+  @override
+  String get customerSavedOffline =>
+      'தொலைபேசியில் சேமிக்கப்பட்டது. இணையம் வந்ததும் வாடிக்கையாளர் சர்வருக்கு அனுப்பப்படுவார்.';
 }

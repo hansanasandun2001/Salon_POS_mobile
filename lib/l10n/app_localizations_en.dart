@@ -2471,4 +2471,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineCannotDo => 'No internet, so this cannot be done now.';
+
+  @override
+  String get customerSavedOffline =>
+      'Saved on the phone. The customer is sent to the server when the internet is back.';
 }

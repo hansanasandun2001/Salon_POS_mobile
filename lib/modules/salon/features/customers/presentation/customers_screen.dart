@@ -74,6 +74,8 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
       appBar: ShellHeaderBar(title: t.navCustomers),
       floatingActionButton: canManage
           ? OnlineOnlyFab(
+              // A new customer (name + phone) can be made offline.
+              worksOffline: true,
               onPressed: () async {
                 if (await pushPage<bool>(context, const CustomerFormPage()) ==
                     true) {

@@ -5,6 +5,7 @@ import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/pos_module.dart';
 import 'package:pos/core/sync/outbox_handler.dart';
 import 'package:pos/modules/salon/features/checkout/data/checkout_outbox_handler.dart';
+import 'package:pos/modules/salon/features/customers/data/customer_outbox_handler.dart';
 import 'package:pos/core/db/app_database.dart';
 import 'package:pos/modules/salon/features/checkout/data/offline_checkout.dart';
 import 'package:pos/modules/salon/features/checkout/presentation/receipt_page.dart';
@@ -97,7 +98,10 @@ class SalonModule extends PosModule {
 
   /// Offline senders: sales (and offline customers, see the customers feature).
   @override
-  List<OutboxHandler> get outboxHandlers => const [SalonCheckoutHandler()];
+  List<OutboxHandler> get outboxHandlers => const [
+    SalonCustomerHandler(),
+    SalonCheckoutHandler(),
+  ];
 
   @override
   Widget? offlineBillView(OutboxRow row) {

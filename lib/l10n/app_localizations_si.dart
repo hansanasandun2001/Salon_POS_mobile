@@ -2458,4 +2458,8 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get offlineCannotDo => 'Internet නැති නිසා මේක දැන් කරන්න බෑ.';
+
+  @override
+  String get customerSavedOffline =>
+      'දුරකථනයේ සුරැකිණි. අන්තර්ජාලය ආ විට පාරිභෝගිකයා server එකට යවනු ලැබේ.';
 }
