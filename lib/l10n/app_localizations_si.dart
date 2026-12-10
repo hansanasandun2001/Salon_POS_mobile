@@ -2539,4 +2539,15 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get refundHistory => 'මුදල් ආපසු දීම්';
+
+  @override
+  String get syncOnServerTitle => 'මෙම බිල්පත ඇත්තටම server එකේ තිබේද?';
+
+  @override
+  String syncOnServerMessage(String number, String amount, String time) {
+    return 'වෙබ් app එකේ $number බිල්පත ($amount, $time) ඔබ සොයාගත්තා නම් පමණක් ඔව් ඔබන්න. එය නැවත යවනු නොලැබේ.';
+  }
+
+  @override
+  String get syncYesOnServer => 'ඔව්, එය එහි තිබේ';
 }

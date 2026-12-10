@@ -2560,4 +2560,15 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get refundHistory => 'திருப்பிச் செலுத்தல்கள்';
+
+  @override
+  String get syncOnServerTitle => 'இந்த பில் உண்மையில் சர்வரில் உள்ளதா?';
+
+  @override
+  String syncOnServerMessage(String number, String amount, String time) {
+    return 'இணைய ஆப்பில் $number பில்லை ($amount, $time) கண்டுபிடித்தால் மட்டுமே ஆம் என்பதைத் தட்டவும். இது மீண்டும் அனுப்பப்படாது.';
+  }
+
+  @override
+  String get syncYesOnServer => 'ஆம், அது உள்ளது';
 }

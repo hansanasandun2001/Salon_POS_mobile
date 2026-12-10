@@ -126,6 +126,10 @@ abstract class PosModule {
   /// for the "Offline bills" screen. null = nothing to show.
   Widget? offlineBillView(OutboxRow row) => null;
 
+  /// Total of one offline row (shown on its card and in the "It is on the
+  /// server" check). null = unknown / not a bill.
+  num? offlineBillAmount(OutboxRow row) => null;
+
   /// Permission needed to open [location]. Default: the permission of the
   /// tab whose path is the longest prefix of [location]. Override for
   /// sub-pages that need a stricter key.

@@ -114,6 +114,17 @@ class SalonModule extends PosModule {
   }
 
   @override
+  num? offlineBillAmount(OutboxRow row) {
+    final receipt = row.receiptJson;
+    if (row.type != salonCheckoutType || receipt == null) return null;
+    return OfflineCheckoutStore.receiptOf(
+      row.id,
+      row.localNumber,
+      receipt,
+    ).total;
+  }
+
+  @override
   String? get notificationsPath => notificationsRoute;
 
   @override

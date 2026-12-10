@@ -768,5 +768,8 @@
   "refundReceiptTitle": "திருப்பிச் செலுத்தல்",
   "refundOriginal": "அசல் பில் {number}",
   "refundBy": "{name} மூலம்",
-  "refundHistory": "திருப்பிச் செலுத்தல்கள்"
+  "refundHistory": "திருப்பிச் செலுத்தல்கள்",
+  "syncOnServerTitle": "இந்த பில் உண்மையில் சர்வரில் உள்ளதா?",
+  "syncOnServerMessage": "இணைய ஆப்பில் {number} பில்லை ({amount}, {time}) கண்டுபிடித்தால் மட்டுமே ஆம் என்பதைத் தட்டவும். இது மீண்டும் அனுப்பப்படாது.",
+  "syncYesOnServer": "ஆம், அது உள்ளது"
 }

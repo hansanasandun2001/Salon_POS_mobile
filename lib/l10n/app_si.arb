@@ -768,5 +768,8 @@
   "refundReceiptTitle": "මුදල් ආපසු",
   "refundOriginal": "මුල් බිල්පත {number}",
   "refundBy": "{name} විසින්",
-  "refundHistory": "මුදල් ආපසු දීම්"
+  "refundHistory": "මුදල් ආපසු දීම්",
+  "syncOnServerTitle": "මෙම බිල්පත ඇත්තටම server එකේ තිබේද?",
+  "syncOnServerMessage": "වෙබ් app එකේ {number} බිල්පත ({amount}, {time}) ඔබ සොයාගත්තා නම් පමණක් ඔව් ඔබන්න. එය නැවත යවනු නොලැබේ.",
+  "syncYesOnServer": "ඔව්, එය එහි තිබේ"
 }

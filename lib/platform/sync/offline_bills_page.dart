@@ -5,7 +5,9 @@ import 'package:pos/core/auth/session_provider.dart';
 import 'package:pos/core/db/app_database.dart';
 import 'package:pos/core/db/database_providers.dart';
 import 'package:pos/core/sync/connectivity.dart';
+import 'package:intl/intl.dart';
 import 'package:pos/core/theme/app_spacing.dart';
+import 'package:pos/core/utils/money.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/core/widgets/app_button.dart';
 import 'package:pos/core/widgets/app_header_bar.dart';
@@ -52,6 +54,25 @@ class OfflineBillsPage extends ConsumerWidget {
       if (ok) await dao.delete(row.id);
     }
 
+    // 1.2.0 offline day: a wrong "It is on the server" tap lost a bill, so
+    // the user must confirm the number, amount and time first.
+    Future<void> onServer(OutboxRow row) async {
+      final amount = module.offlineBillAmount(row);
+      final locale = Localizations.localeOf(context).toString();
+      final ok = await confirmDialog(
+        context,
+        title: t.syncOnServerTitle,
+        message: t.syncOnServerMessage(
+          row.localNumber,
+          amount == null ? '-' : Money.format(amount),
+          DateFormat.yMMMd(locale).add_jm().format(row.createdAt),
+        ),
+        confirmLabel: t.syncYesOnServer,
+        danger: false,
+      );
+      if (ok) await dao.markDone(row.id);
+    }
+
     return Scaffold(
       appBar: AppHeaderBar(
         title: t.syncTitle,
@@ -90,6 +111,7 @@ class OfflineBillsPage extends ConsumerWidget {
               OfflineBillCard(
                 row: row,
                 canDelete: canDelete,
+                amount: module.offlineBillAmount(row),
                 onView: switch (module.offlineBillView(row)) {
                   final page? => () => pushPage<void>(context, page),
                   null => null,
@@ -100,7 +122,7 @@ class OfflineBillsPage extends ConsumerWidget {
                       .read(syncRunnerProvider.notifier)
                       .syncNow(manual: true);
                 },
-                onOnServer: () => dao.markDone(row.id),
+                onOnServer: () => onServer(row),
                 onDismiss: () => dao.dismissWarning(row.id),
                 onDelete: () => delete(row),
               ),

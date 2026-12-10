@@ -2552,4 +2552,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refundHistory => 'Refunds';
+
+  @override
+  String get syncOnServerTitle => 'Is this bill really on the server?';
+
+  @override
+  String syncOnServerMessage(String number, String amount, String time) {
+    return 'Only tap Yes if you found bill $number ($amount, $time) in the web app. It will NOT be sent again.';
+  }
+
+  @override
+  String get syncYesOnServer => 'Yes, it is there';
 }

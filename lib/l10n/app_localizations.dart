@@ -4713,6 +4713,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Refunds'**
   String get refundHistory;
+
+  /// No description provided for @syncOnServerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this bill really on the server?'**
+  String get syncOnServerTitle;
+
+  /// No description provided for @syncOnServerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Only tap Yes if you found bill {number} ({amount}, {time}) in the web app. It will NOT be sent again.'**
+  String syncOnServerMessage(String number, String amount, String time);
+
+  /// No description provided for @syncYesOnServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, it is there'**
+  String get syncYesOnServer;
 }
 
 class _AppLocalizationsDelegate

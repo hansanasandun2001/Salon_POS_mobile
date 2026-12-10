@@ -5,6 +5,7 @@ import 'package:pos/core/db/tables.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
+import 'package:pos/core/utils/money.dart';
 import 'package:pos/core/widgets/status_chip.dart';
 import 'package:pos/l10n/app_localizations.dart';
 
@@ -18,6 +19,7 @@ class OfflineBillCard extends StatelessWidget {
     super.key,
     required this.row,
     required this.canDelete,
+    this.amount,
     this.onView,
     required this.onSendAgain,
     required this.onOnServer,
@@ -27,6 +29,9 @@ class OfflineBillCard extends StatelessWidget {
 
   final OutboxRow row;
   final bool canDelete;
+
+  /// Bill total (null = unknown), so the right bill is checked on the web.
+  final num? amount;
   final VoidCallback? onView;
   final VoidCallback onSendAgain;
   final VoidCallback onOnServer;
@@ -71,7 +76,10 @@ class OfflineBillCard extends StatelessWidget {
               ],
             ),
             Text(
-              DateFormat.yMMMd(locale).add_jm().format(row.createdAt),
+              [
+                if (amount != null) Money.format(amount!),
+                DateFormat.yMMMd(locale).add_jm().format(row.createdAt),
+              ].join(' · '),
               style: muted,
             ),
             if (row.serverNumber != null)

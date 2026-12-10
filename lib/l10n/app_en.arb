@@ -938,5 +938,9 @@
   "@refundLeft": {"placeholders": {"amount": {"type": "String"}}},
   "@refundConfirm": {"placeholders": {"amount": {"type": "String"}}},
   "@refundOriginal": {"placeholders": {"number": {"type": "String"}}},
-  "@refundBy": {"placeholders": {"name": {"type": "String"}}}
+  "@refundBy": {"placeholders": {"name": {"type": "String"}}},
+  "syncOnServerTitle": "Is this bill really on the server?",
+  "syncOnServerMessage": "Only tap Yes if you found bill {number} ({amount}, {time}) in the web app. It will NOT be sent again.",
+  "@syncOnServerMessage": {"placeholders": {"number": {"type": "String"}, "amount": {"type": "String"}, "time": {"type": "String"}}},
+  "syncYesOnServer": "Yes, it is there"
 }
