@@ -44,12 +44,12 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 - [x] [S] Appointments list (by date, status filter, pull-to-refresh). (done 2026-11-30)
 - [x] [S] Appointment details + change status / cancel. (done; status flow Open → Approved → In Progress → Done needs invoice)
 - [x] [S] Create appointment (customer, services, staff, time). (done; also edit)
-- [ ] [O] Plan checkout flow (cart, payments, invoice, offline save) before coding.
-- [ ] [S] Cache services/products/customers/staff in drift (refresh on open + pull).
-- [ ] [S] Checkout: cart + billing reading from local DB.
-- [ ] [S] Pay online → `/invoices/checkout`; pay offline → save bill + outbox row + local receipt.
-- [ ] [S] SyncEngine + salon checkout OutboxHandler: idempotency key, retry with back-off, pending badge, logout/switch guard (OFFLINE_SYNC.md §3).
-- [ ] [S] "Sync problems" screen (failed bills: retry / edit / delete).
+- [x] [O] Plan checkout flow (cart, payments, invoice, offline save) before coding.
+- [x] [S] Cache services/products/customers/staff in drift (refresh on open + pull).
+- [x] [S] Checkout: cart + billing reading from local DB.
+- [x] [S] Pay online → `/invoices/checkout`; pay offline → save bill + outbox row + local receipt.
+- [x] [S] SyncEngine + salon checkout OutboxHandler: idempotency key, retry with back-off, pending badge, logout/switch guard (OFFLINE_SYNC.md §3).
+- [x] [S] "Sync problems" screen (failed bills: retry / edit / delete).
 - [x] [S] Invoice view + PDF share + WhatsApp send. (receipt page + text share + WhatsApp deep link done; PDF download later)
 
 ## Phase 4 — Catalogue & customers
@@ -58,8 +58,8 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 - [x] [S] Customers list + details + history. (done)
 
 ## Phase 5 — Offline + release
-- [ ] [S] Read-only offline cache for appointments / dashboard.
-- [ ] [H] Offline test day: airplane mode, make 10 bills, turn internet on, check backend.
+- [x] [S] Read-only offline cache for appointments / dashboard.
+- [x] [H] Offline test day: airplane mode, make 10 bills, turn internet on, check backend. Done 2026-12-09 (1.2.0): 9 of 10 bills synced once, 1 lost by a wrong manual "It is on the server" tap -> confirm dialog added.
 - [x] [S] App icon, splash, app name, version. (Salora POS, 1.1.0+4)
 - [x] [S] Release signing + `flutter build apk` / appbundle. (`tool/build_apk.*`: universal + arm64 APK + AAB, 2026-12-03)
 - [ ] [H] Google Play internal testing track.
@@ -67,7 +67,7 @@ Model hint: [O] = Opus (plan/design), [S] = Sonnet (code), [H] = do it yourself 
 ## Phase 6 — Later
 - [x] Staff management screens (add staff, set roles) (list/add/edit/toggle/delete done; roles & permission editor later)
 - [x] Ledger (permission `viewFinancialLedger`): Income (read-only), Expenses (add/edit/delete + categories), Transactions (read-only). There is NO separate "Reports" module in the web, so the app has none either. Totals come from the `/ledger/*/stats` or `/summary` endpoints if they work, else from the server-filtered list. (Income, Expenses, Transactions done)
-- [ ] Bluetooth thermal printer
+- [x] Bluetooth thermal printer
 - [ ] iOS build
 - [ ] POS type #2 module (when backend is ready) — start with [O]
 
@@ -92,8 +92,8 @@ Every chunk: real backend only, web wording, permission-aware, skeleton / empty 
 - [x] Performance clean-up: unused packages removed, lazy lists, autoDispose providers, no heavy animations.
 - [x] Security pass + `docs/SECURITY.md` (https only, wipe on logout, validators, release hardening).
 - [x] LIVE check of every screen with a test login (the login was not available on 2026-11-30): confirm JSON shapes, fix parsers.
-- [ ] Offline checkout (drift outbox + SyncEngine) and cached lists.
-- [ ] Refund screen (logo upload, staff roles/permission editor and invoice PDF are DONE). Refund: web has no screen, rules asked (BACKEND_QUESTIONS P2-6).
+- [x] Offline checkout (drift outbox + SyncEngine) and cached lists.
+- [x] Refund screen (logo upload, staff roles/permission editor and invoice PDF are DONE). Refund: web has no screen, rules asked (BACKEND_QUESTIONS P2-6). Built in 1.2.0, OFF until the backend answers Part 12 B.
 - [x] B9 QA pass: small phones, si/ta overflow, accessibility, offline. (2026-12-03, TEST_REPORT)
 
 ## Phase 9 - Biometric, web parity, extras (2026-11-30)
@@ -110,10 +110,10 @@ Still missing or different (needs owner OK, a new package or a backend answer):
 - [x] Logo upload (`POST settings/logo`). Needs an image picker package (ask owner).
 - [x] Customers: gender filter + sort (recent / visits / spent / name) and staff list sort. Done on the phone (server `sort_by` order unclear). (2026-12-02)
 - [x] Appointments: search-by field modes, staff filter (2026-12-02). Time-conflict check (blocks double booking) 2026-12-03.
-- [ ] Refund screen (`POST invoices/{id}/refund`, permission `processRefunds`). The web has NO refund screen; rules asked.
+- [x] Refund screen (`POST invoices/{id}/refund`, permission `processRefunds`). The web has NO refund screen; rules asked. Built in 1.2.0 behind REFUNDS=true.
 - [x] Services "Share" public catalog link. Needs the public web URL (asked).
 - [x] Web-only settings: invoice layout + notification settings moved to the backend and are in the app (2026-12-01); staff policies stay phone-only like the web (they are enforced nowhere).
-- [ ] Offline checkout + outbox (Phase 3 tasks above).
+- [x] Offline checkout + outbox (Phase 3 tasks above).
 
 ### Extra features a salon POS app needs (suggested, not asked)
 Added now: pull-to-refresh on every list + dashboard (already there), offline banner (already there), app lock with biometrics, receipt PDF share, notification polling, low-stock info (products stat boxes + stock-status filter).
@@ -272,3 +272,15 @@ Developer feedback, polish, Play-ready signed build. Details: `docs/TEST_REPORT_
 - [ ] [H] Owner: send BACKEND_QUESTIONS Part 11 (account deletion endpoint, void INV-2026-0013, keep the test salon).
 - [ ] Live end-to-end test of account deletion with a throwaway account (after the endpoint exists).
 - [ ] Re-test on API 37 / a real Android 16+ phone (API 37 emulator image unstable on 2026-12-09).
+
+## Phase 12 - Release 1.2.0 (2026-12-10, branch `release/1.2.0`, v1.2.0+7)
+Offline POS, printer, refunds, push + crash reports. Details: `docs/TEST_REPORT_2026-12-10_1.2.0.md`, `docs/HANDOVER_1.2.0.md`.
+- [x] Offline checkout + new customers offline, SyncEngine, Offline bills screen, logout guard.
+- [x] Offline read of Customers, Staff, Products, Services, Appointments, Ledger.
+- [x] Offline test day (QA Test Salon Dec2) + "It is on the server" confirm dialog with amount and time.
+- [x] Bluetooth printer 58 / 80 mm, text + picture (Sinhala / Tamil) mode, auto print, preview.
+- [x] Refunds UI + rules (behind a flag until the backend answers).
+- [x] FCM + Crashlytics code (off until google-services.json).
+- [ ] [H] Owner: add google-services.json (docs/FIREBASE_SETUP.md), then test push + a test crash.
+- [ ] [H] Test the printer with a real 58 mm and 80 mm Bluetooth printer (Sinhala receipt).
+- [ ] [H] Backend: idempotency (Part 12 A1), refunds (Part 12 B), push events (Part 12 C).
