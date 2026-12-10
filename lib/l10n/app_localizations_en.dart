@@ -2647,4 +2647,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get printRetry => 'Retry';
+
+  @override
+  String get pushAskTitle => 'Get alerts?';
+
+  @override
+  String get pushAskMessage =>
+      'Salora POS can tell you about new appointments, new web orders and low stock, even when the app is closed. You can turn this off any time in the phone settings.';
+
+  @override
+  String get pushAskAllow => 'Allow alerts';
+
+  @override
+  String get pushAskLater => 'Not now';
+
+  @override
+  String get pushChannelAppointments => 'Appointments';
+
+  @override
+  String get pushChannelOrders => 'Web orders';
+
+  @override
+  String get pushChannelStock => 'Low stock';
+
+  @override
+  String get devTestCrash => 'DEV: test crash report';
+
+  @override
+  String get devFirebaseOff =>
+      'Firebase is not set up in this build (no google-services.json).';
 }

@@ -130,6 +130,10 @@ abstract class PosModule {
   /// server" check). null = unknown / not a bill.
   num? offlineBillAmount(OutboxRow row) => null;
 
+  /// Screen a push message opens, by its `data.type` ('appointment',
+  /// 'web_order', 'low_stock'). null = the home screen.
+  String? pushPath(String type) => null;
+
   /// Permission needed to open [location]. Default: the permission of the
   /// tab whose path is the longest prefix of [location]. Override for
   /// sub-pages that need a stricter key.

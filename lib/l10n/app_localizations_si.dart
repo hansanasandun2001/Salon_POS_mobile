@@ -2635,4 +2635,33 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get printRetry => 'නැවත උත්සාහ කරන්න';
+
+  @override
+  String get pushAskTitle => 'දැනුම්දීම් ලබා ගන්නද?';
+
+  @override
+  String get pushAskMessage =>
+      'අලුත් appointments, අලුත් web orders සහ අඩු තොග ගැන app එක වසා ඇති විටදී පවා Salora POS ඔබට දන්වයි. ඕනෑම වේලාවක දුරකථන settings වලින් මෙය නවත්වන්න පුළුවන්.';
+
+  @override
+  String get pushAskAllow => 'දැනුම්දීම් ඉඩ දෙන්න';
+
+  @override
+  String get pushAskLater => 'දැන් නොවේ';
+
+  @override
+  String get pushChannelAppointments => 'Appointments';
+
+  @override
+  String get pushChannelOrders => 'Web orders';
+
+  @override
+  String get pushChannelStock => 'අඩු තොග';
+
+  @override
+  String get devTestCrash => 'DEV: test crash report';
+
+  @override
+  String get devFirebaseOff =>
+      'මෙම build එකේ Firebase සකසා නැත (google-services.json නැත).';
 }

@@ -42,6 +42,16 @@ ZIP="$OUT_DIR/salora-pos-$VERSION-debug-info.zip"
 (cd "$SYMBOLS" && zip -qr - .) > "$ZIP"
 echo "Symbols: $ZIP"
 
+# Crash reports (1.2.0): Dart symbols to Crashlytics (needs google-services.json
+# + the Firebase CLI). The R8 mapping file is uploaded by the Gradle plugin.
+GS=android/app/google-services.json
+if [ -f "$GS" ] && command -v firebase >/dev/null 2>&1; then
+  APP_ID=$(grep -o '"mobilesdk_app_id": *"[^"]*"' "$GS" | head -1 | sed 's/.*"\([^"]*\)"$/\1/')
+  [ -n "$APP_ID" ] && firebase crashlytics:symbols:upload --app="$APP_ID" "$SYMBOLS"
+elif [ -f "$GS" ]; then
+  echo "Firebase CLI not found: Dart symbols NOT uploaded to Crashlytics (docs/FIREBASE_SETUP.md)."
+fi
+
 for f in build/app/outputs/flutter-apk/app-release.apk \
          build/app/outputs/flutter-apk/app-arm64-v8a-release.apk \
          build/app/outputs/bundle/release/app-release.aab; do

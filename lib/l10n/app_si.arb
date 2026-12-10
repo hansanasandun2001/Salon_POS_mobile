@@ -797,5 +797,15 @@
   "printErrBluetoothOff": "Print කිරීමට Bluetooth ක්‍රියාත්මක කරන්න.",
   "printErrConnect": "Printer එකට සම්බන්ධ විය නොහැක. එය ක්‍රියාත්මකද, ළඟද?",
   "printErrWrite": "Print කිරීම නතර විය. නැවත උත්සාහ කරන්න.",
-  "printRetry": "නැවත උත්සාහ කරන්න"
+  "printRetry": "නැවත උත්සාහ කරන්න",
+  "pushAskTitle": "දැනුම්දීම් ලබා ගන්නද?",
+  "pushAskMessage": "අලුත් appointments, අලුත් web orders සහ අඩු තොග ගැන app එක වසා ඇති විටදී පවා Salora POS ඔබට දන්වයි. ඕනෑම වේලාවක දුරකථන settings වලින් මෙය නවත්වන්න පුළුවන්.",
+  "pushAskAllow": "දැනුම්දීම් ඉඩ දෙන්න",
+  "pushAskLater": "දැන් නොවේ",
+  "pushChannelAppointments": "Appointments",
+  "pushChannelOrders": "Web orders",
+  "pushChannelStock": "අඩු තොග",
+  "devTestCrash": "DEV: test crash report",
+  "devFirebaseOff": "මෙම build එකේ Firebase සකසා නැත (google-services.json නැත)."
+
 }

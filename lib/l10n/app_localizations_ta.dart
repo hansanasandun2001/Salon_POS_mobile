@@ -2655,4 +2655,33 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get printRetry => 'மீண்டும் முயற்சி';
+
+  @override
+  String get pushAskTitle => 'அறிவிப்புகள் வேண்டுமா?';
+
+  @override
+  String get pushAskMessage =>
+      'புதிய சந்திப்புகள், புதிய இணைய ஆர்டர்கள் மற்றும் குறைந்த இருப்பு பற்றி ஆப் மூடியிருந்தாலும் Salora POS உங்களுக்குத் தெரிவிக்கும். போன் அமைப்புகளில் எப்போது வேண்டுமானாலும் இதை நிறுத்தலாம்.';
+
+  @override
+  String get pushAskAllow => 'அறிவிப்புகளை அனுமதி';
+
+  @override
+  String get pushAskLater => 'இப்போது வேண்டாம்';
+
+  @override
+  String get pushChannelAppointments => 'சந்திப்புகள்';
+
+  @override
+  String get pushChannelOrders => 'இணைய ஆர்டர்கள்';
+
+  @override
+  String get pushChannelStock => 'குறைந்த இருப்பு';
+
+  @override
+  String get devTestCrash => 'DEV: test crash report';
+
+  @override
+  String get devFirebaseOff =>
+      'இந்த build இல் Firebase அமைக்கப்படவில்லை (google-services.json இல்லை).';
 }

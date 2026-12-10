@@ -4887,6 +4887,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get printRetry;
+
+  /// No description provided for @pushAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get alerts?'**
+  String get pushAskTitle;
+
+  /// No description provided for @pushAskMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Salora POS can tell you about new appointments, new web orders and low stock, even when the app is closed. You can turn this off any time in the phone settings.'**
+  String get pushAskMessage;
+
+  /// No description provided for @pushAskAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow alerts'**
+  String get pushAskAllow;
+
+  /// No description provided for @pushAskLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get pushAskLater;
+
+  /// No description provided for @pushChannelAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get pushChannelAppointments;
+
+  /// No description provided for @pushChannelOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Web orders'**
+  String get pushChannelOrders;
+
+  /// No description provided for @pushChannelStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get pushChannelStock;
+
+  /// No description provided for @devTestCrash.
+  ///
+  /// In en, this message translates to:
+  /// **'DEV: test crash report'**
+  String get devTestCrash;
+
+  /// No description provided for @devFirebaseOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase is not set up in this build (no google-services.json).'**
+  String get devFirebaseOff;
 }
 
 class _AppLocalizationsDelegate

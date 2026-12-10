@@ -797,5 +797,15 @@
   "printErrBluetoothOff": "அச்சிட Bluetooth ஐ இயக்கவும்.",
   "printErrConnect": "பிரிண்டரை அடைய முடியவில்லை. அது இயக்கத்திலும் அருகிலும் உள்ளதா?",
   "printErrWrite": "அச்சிடுதல் நின்றது. மீண்டும் முயற்சிக்கவும்.",
-  "printRetry": "மீண்டும் முயற்சி"
+  "printRetry": "மீண்டும் முயற்சி",
+  "pushAskTitle": "அறிவிப்புகள் வேண்டுமா?",
+  "pushAskMessage": "புதிய சந்திப்புகள், புதிய இணைய ஆர்டர்கள் மற்றும் குறைந்த இருப்பு பற்றி ஆப் மூடியிருந்தாலும் Salora POS உங்களுக்குத் தெரிவிக்கும். போன் அமைப்புகளில் எப்போது வேண்டுமானாலும் இதை நிறுத்தலாம்.",
+  "pushAskAllow": "அறிவிப்புகளை அனுமதி",
+  "pushAskLater": "இப்போது வேண்டாம்",
+  "pushChannelAppointments": "சந்திப்புகள்",
+  "pushChannelOrders": "இணைய ஆர்டர்கள்",
+  "pushChannelStock": "குறைந்த இருப்பு",
+  "devTestCrash": "DEV: test crash report",
+  "devFirebaseOff": "இந்த build இல் Firebase அமைக்கப்படவில்லை (google-services.json இல்லை)."
+
 }

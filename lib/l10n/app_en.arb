@@ -968,5 +968,15 @@
   "printErrBluetoothOff": "Turn on Bluetooth to print.",
   "printErrConnect": "Could not reach the printer. Is it on and close by?",
   "printErrWrite": "Printing stopped. Try again.",
-  "printRetry": "Retry"
+  "printRetry": "Retry",
+  "pushAskTitle": "Get alerts?",
+  "pushAskMessage": "Salora POS can tell you about new appointments, new web orders and low stock, even when the app is closed. You can turn this off any time in the phone settings.",
+  "pushAskAllow": "Allow alerts",
+  "pushAskLater": "Not now",
+  "pushChannelAppointments": "Appointments",
+  "pushChannelOrders": "Web orders",
+  "pushChannelStock": "Low stock",
+  "devTestCrash": "DEV: test crash report",
+  "devFirebaseOff": "Firebase is not set up in this build (no google-services.json)."
+
 }

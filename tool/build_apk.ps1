@@ -42,6 +42,20 @@ $zip = Join-Path $outDir ("salora-pos-$version-debug-info.zip" -replace '\+', '_
 Compress-Archive -Path "$symbols/*" -DestinationPath $zip -Force
 Write-Host "Symbols: $zip"
 
+# Crash reports (1.2.0): send the Dart symbols to Crashlytics so its stack
+# traces are readable. Only with google-services.json + the Firebase CLI
+# (`npm i -g firebase-tools`, `firebase login`). The R8 mapping file is
+# uploaded by the Crashlytics Gradle plugin itself.
+$gs = 'android/app/google-services.json'
+if ((Test-Path $gs) -and (Get-Command firebase -ErrorAction SilentlyContinue)) {
+  $appId = ((Get-Content $gs -Raw | ConvertFrom-Json).client |
+    Where-Object { $_.client_info.android_client_info.package_name -eq 'lk.salora.pos' } |
+    Select-Object -First 1).client_info.mobilesdk_app_id
+  if ($appId) { firebase crashlytics:symbols:upload --app=$appId $symbols }
+} elseif (Test-Path $gs) {
+  Write-Host 'Firebase CLI not found: Dart symbols NOT uploaded to Crashlytics (see docs/FIREBASE_SETUP.md).'
+}
+
 function Show-Size($path) {
   if (Test-Path $path) { Write-Host ("{0}  {1} MB" -f $path, [math]::Round((Get-Item $path).Length / 1MB, 1)) }
 }

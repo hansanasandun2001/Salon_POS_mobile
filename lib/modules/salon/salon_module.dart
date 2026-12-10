@@ -125,6 +125,14 @@ class SalonModule extends PosModule {
   }
 
   @override
+  String? pushPath(String type) => switch (type) {
+    'appointment' => appointmentsPath,
+    'web_order' => ordersPath,
+    'low_stock' => productsPath,
+    _ => null,
+  };
+
+  @override
   String? get notificationsPath => notificationsRoute;
 
   @override

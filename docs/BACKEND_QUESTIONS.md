@@ -411,6 +411,11 @@ C. Push notifications (FCM)
 13. Which events send a push, and from where: new appointment (also online booking), new web order, low stock?
 14. Push payload: please send `data: {type: "appointment"|"web_order"|"low_stock", id: "...", business_id: "..."}`
     (data message, plus a notification title/body in the user's language if possible).
+14b. (2026-12-10) The app sends the classic FCM registration token to POST /api/v1/salon/notifications/device-token
+    `{token, platform: "android"}` after the user allows notifications, again when the token changes, and calls
+    DELETE `{token}` just before logout. firebase_messaging 17 marks this token API as deprecated in favour of a new
+    "Firebase Installation ID (FID) direct send". Does your sender (firebase-admin) send to classic tokens? Then we
+    keep them. If you prefer FID direct send, tell us and we switch (small app change).
 15. Who sends it (backend with a Firebase service account)? We will share the Firebase project with you through a
     safe channel when it is ready - never by chat or e-mail.
 
