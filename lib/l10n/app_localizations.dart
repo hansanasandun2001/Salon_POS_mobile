@@ -4731,6 +4731,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yes, it is there'**
   String get syncYesOnServer;
+
+  /// No description provided for @printerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Printer'**
+  String get printerTitle;
+
+  /// No description provided for @printerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth receipt printer (58 / 80 mm)'**
+  String get printerSub;
+
+  /// No description provided for @printerNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No printer chosen'**
+  String get printerNone;
+
+  /// No description provided for @printerChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Paired printers'**
+  String get printerChoose;
+
+  /// No description provided for @printerPairHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair the printer first in the phone\'s Bluetooth settings, then tap Refresh.'**
+  String get printerPairHelp;
+
+  /// No description provided for @printerNoPaired.
+  ///
+  /// In en, this message translates to:
+  /// **'No paired Bluetooth devices found.'**
+  String get printerNoPaired;
+
+  /// No description provided for @printerRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get printerRefresh;
+
+  /// No description provided for @printerPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper width'**
+  String get printerPaper;
+
+  /// No description provided for @printer58.
+  ///
+  /// In en, this message translates to:
+  /// **'58 mm (small)'**
+  String get printer58;
+
+  /// No description provided for @printer80.
+  ///
+  /// In en, this message translates to:
+  /// **'80 mm (wide)'**
+  String get printer80;
+
+  /// No description provided for @printerAutoPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print after every sale'**
+  String get printerAutoPrint;
+
+  /// No description provided for @printerCopies.
+  ///
+  /// In en, this message translates to:
+  /// **'Copies'**
+  String get printerCopies;
+
+  /// No description provided for @printerAlwaysImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Always print as a picture'**
+  String get printerAlwaysImage;
+
+  /// No description provided for @printerAlwaysImageSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on if English letters print wrong. Sinhala and Tamil always print as a picture.'**
+  String get printerAlwaysImageSub;
+
+  /// No description provided for @printerTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test print'**
+  String get printerTest;
+
+  /// No description provided for @printerPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get printerPreview;
+
+  /// No description provided for @printerTestText.
+  ///
+  /// In en, this message translates to:
+  /// **'Test print. If you can read this, the printer works.'**
+  String get printerTestText;
+
+  /// No description provided for @printerPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Print preview'**
+  String get printerPreviewTitle;
+
+  /// No description provided for @printPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get printPrint;
+
+  /// No description provided for @printDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to the printer'**
+  String get printDone;
+
+  /// No description provided for @printErrNoPrinter.
+  ///
+  /// In en, this message translates to:
+  /// **'No printer chosen. Choose one in Settings > Printer.'**
+  String get printErrNoPrinter;
+
+  /// No description provided for @printErrPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow \"Nearby devices\" for Salora POS to print.'**
+  String get printErrPermission;
+
+  /// No description provided for @printErrBluetoothOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Bluetooth to print.'**
+  String get printErrBluetoothOff;
+
+  /// No description provided for @printErrConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the printer. Is it on and close by?'**
+  String get printErrConnect;
+
+  /// No description provided for @printErrWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Printing stopped. Try again.'**
+  String get printErrWrite;
+
+  /// No description provided for @printRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get printRetry;
 }
 
 class _AppLocalizationsDelegate

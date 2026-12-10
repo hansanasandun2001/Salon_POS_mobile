@@ -2563,4 +2563,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncYesOnServer => 'Yes, it is there';
+
+  @override
+  String get printerTitle => 'Printer';
+
+  @override
+  String get printerSub => 'Bluetooth receipt printer (58 / 80 mm)';
+
+  @override
+  String get printerNone => 'No printer chosen';
+
+  @override
+  String get printerChoose => 'Paired printers';
+
+  @override
+  String get printerPairHelp =>
+      'Pair the printer first in the phone\'s Bluetooth settings, then tap Refresh.';
+
+  @override
+  String get printerNoPaired => 'No paired Bluetooth devices found.';
+
+  @override
+  String get printerRefresh => 'Refresh';
+
+  @override
+  String get printerPaper => 'Paper width';
+
+  @override
+  String get printer58 => '58 mm (small)';
+
+  @override
+  String get printer80 => '80 mm (wide)';
+
+  @override
+  String get printerAutoPrint => 'Print after every sale';
+
+  @override
+  String get printerCopies => 'Copies';
+
+  @override
+  String get printerAlwaysImage => 'Always print as a picture';
+
+  @override
+  String get printerAlwaysImageSub =>
+      'Turn on if English letters print wrong. Sinhala and Tamil always print as a picture.';
+
+  @override
+  String get printerTest => 'Test print';
+
+  @override
+  String get printerPreview => 'Preview';
+
+  @override
+  String get printerTestText =>
+      'Test print. If you can read this, the printer works.';
+
+  @override
+  String get printerPreviewTitle => 'Print preview';
+
+  @override
+  String get printPrint => 'Print';
+
+  @override
+  String get printDone => 'Sent to the printer';
+
+  @override
+  String get printErrNoPrinter =>
+      'No printer chosen. Choose one in Settings > Printer.';
+
+  @override
+  String get printErrPermission =>
+      'Allow \"Nearby devices\" for Salora POS to print.';
+
+  @override
+  String get printErrBluetoothOff => 'Turn on Bluetooth to print.';
+
+  @override
+  String get printErrConnect =>
+      'Could not reach the printer. Is it on and close by?';
+
+  @override
+  String get printErrWrite => 'Printing stopped. Try again.';
+
+  @override
+  String get printRetry => 'Retry';
 }

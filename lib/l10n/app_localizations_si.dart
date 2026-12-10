@@ -2550,4 +2550,89 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get syncYesOnServer => 'ඔව්, එය එහි තිබේ';
+
+  @override
+  String get printerTitle => 'Printer';
+
+  @override
+  String get printerSub => 'Bluetooth බිල්පත් printer (58 / 80 mm)';
+
+  @override
+  String get printerNone => 'Printer එකක් තෝරා නැත';
+
+  @override
+  String get printerChoose => 'Pair කළ printers';
+
+  @override
+  String get printerPairHelp =>
+      'මුලින්ම දුරකථනයේ Bluetooth settings වල printer එක pair කරන්න, ඉන්පසු Refresh ඔබන්න.';
+
+  @override
+  String get printerNoPaired => 'Pair කළ Bluetooth උපාංග හමු නොවීය.';
+
+  @override
+  String get printerRefresh => 'Refresh';
+
+  @override
+  String get printerPaper => 'කඩදාසි පළල';
+
+  @override
+  String get printer58 => '58 mm (කුඩා)';
+
+  @override
+  String get printer80 => '80 mm (පළල)';
+
+  @override
+  String get printerAutoPrint => 'සෑම විකුණුමකටම පසු print කරන්න';
+
+  @override
+  String get printerCopies => 'පිටපත්';
+
+  @override
+  String get printerAlwaysImage => 'සැමවිටම පින්තූරයක් ලෙස print කරන්න';
+
+  @override
+  String get printerAlwaysImageSub =>
+      'ඉංග්‍රීසි අකුරු වැරදියට print වේ නම් මෙය ක්‍රියාත්මක කරන්න. සිංහල සහ දෙමළ සැමවිටම පින්තූරයක් ලෙස print වේ.';
+
+  @override
+  String get printerTest => 'පරීක්ෂණ print';
+
+  @override
+  String get printerPreview => 'පෙරදසුන';
+
+  @override
+  String get printerTestText =>
+      'පරීක්ෂණ print එක. මෙය කියවිය හැකි නම් printer එක හරි.';
+
+  @override
+  String get printerPreviewTitle => 'Print පෙරදසුන';
+
+  @override
+  String get printPrint => 'Print';
+
+  @override
+  String get printDone => 'Printer එකට යැව්වා';
+
+  @override
+  String get printErrNoPrinter =>
+      'Printer එකක් තෝරා නැත. Settings > Printer හි තෝරන්න.';
+
+  @override
+  String get printErrPermission =>
+      'Print කිරීමට Salora POS හට \"Nearby devices\" ඉඩ දෙන්න.';
+
+  @override
+  String get printErrBluetoothOff =>
+      'Print කිරීමට Bluetooth ක්‍රියාත්මක කරන්න.';
+
+  @override
+  String get printErrConnect =>
+      'Printer එකට සම්බන්ධ විය නොහැක. එය ක්‍රියාත්මකද, ළඟද?';
+
+  @override
+  String get printErrWrite => 'Print කිරීම නතර විය. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get printRetry => 'නැවත උත්සාහ කරන්න';
 }

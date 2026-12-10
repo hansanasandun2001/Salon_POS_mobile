@@ -2571,4 +2571,88 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get syncYesOnServer => 'ஆம், அது உள்ளது';
+
+  @override
+  String get printerTitle => 'பிரிண்டர்';
+
+  @override
+  String get printerSub => 'Bluetooth ரசீது பிரிண்டர் (58 / 80 mm)';
+
+  @override
+  String get printerNone => 'பிரிண்டர் தேர்வு செய்யப்படவில்லை';
+
+  @override
+  String get printerChoose => 'இணைக்கப்பட்ட பிரிண்டர்கள்';
+
+  @override
+  String get printerPairHelp =>
+      'முதலில் போனின் Bluetooth அமைப்புகளில் பிரிண்டரை இணைத்து, பின் Refresh தட்டவும்.';
+
+  @override
+  String get printerNoPaired => 'இணைக்கப்பட்ட Bluetooth சாதனங்கள் இல்லை.';
+
+  @override
+  String get printerRefresh => 'Refresh';
+
+  @override
+  String get printerPaper => 'காகித அகலம்';
+
+  @override
+  String get printer58 => '58 mm (சிறியது)';
+
+  @override
+  String get printer80 => '80 mm (அகலம்)';
+
+  @override
+  String get printerAutoPrint => 'ஒவ்வொரு விற்பனைக்குப் பின்னும் அச்சிடு';
+
+  @override
+  String get printerCopies => 'நகல்கள்';
+
+  @override
+  String get printerAlwaysImage => 'எப்போதும் படமாக அச்சிடு';
+
+  @override
+  String get printerAlwaysImageSub =>
+      'ஆங்கில எழுத்துகள் தவறாக அச்சானால் இதை இயக்கவும். சிங்களம் மற்றும் தமிழ் எப்போதும் படமாக அச்சாகும்.';
+
+  @override
+  String get printerTest => 'சோதனை அச்சு';
+
+  @override
+  String get printerPreview => 'முன்னோட்டம்';
+
+  @override
+  String get printerTestText =>
+      'சோதனை அச்சு. இதைப் படிக்க முடிந்தால் பிரிண்டர் வேலை செய்கிறது.';
+
+  @override
+  String get printerPreviewTitle => 'அச்சு முன்னோட்டம்';
+
+  @override
+  String get printPrint => 'அச்சிடு';
+
+  @override
+  String get printDone => 'பிரிண்டருக்கு அனுப்பப்பட்டது';
+
+  @override
+  String get printErrNoPrinter =>
+      'பிரிண்டர் தேர்வு செய்யப்படவில்லை. Settings > Printer இல் தேர்வு செய்யவும்.';
+
+  @override
+  String get printErrPermission =>
+      'அச்சிட Salora POS க்கு \"Nearby devices\" அனுமதி கொடுக்கவும்.';
+
+  @override
+  String get printErrBluetoothOff => 'அச்சிட Bluetooth ஐ இயக்கவும்.';
+
+  @override
+  String get printErrConnect =>
+      'பிரிண்டரை அடைய முடியவில்லை. அது இயக்கத்திலும் அருகிலும் உள்ளதா?';
+
+  @override
+  String get printErrWrite => 'அச்சிடுதல் நின்றது. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get printRetry => 'மீண்டும் முயற்சி';
 }

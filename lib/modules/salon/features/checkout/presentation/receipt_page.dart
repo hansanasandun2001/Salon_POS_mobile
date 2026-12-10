@@ -2,6 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/modules/salon/features/refunds/presentation/refund_section.dart';
 import 'package:pos/core/config/env.dart';
+import 'package:pos/core/printing/print_logo.dart';
+import 'package:pos/core/printing/receipt_doc.dart';
+import 'package:pos/modules/salon/features/checkout/printing/salon_receipt_docs.dart';
+import 'package:pos/platform/printer/auto_print_once.dart';
+import 'package:pos/platform/printer/print_receipt_button.dart';
 import 'package:pos/core/theme/app_colors.dart';
 import 'package:pos/core/widgets/info_banner.dart';
 import 'package:pos/core/theme/app_spacing.dart';
@@ -92,12 +97,36 @@ class ReceiptPage extends ConsumerWidget {
     final gap = layout.compact ? 0.0 : AppSpacing.xs;
     final status = invoice.paymentStatus.toLowerCase();
     final wa = whatsappNumber(invoice.customerPhone);
+    final shop = ref.watch(generalSettingsProvider).value;
+
+    // The printed bill (1.2.0): settings may still be loading right after
+    // a sale, so wait a little for them (never long).
+    Future<ReceiptDoc> printDoc() async {
+      Future<T?> soon<T>(Future<T> f) => f
+          .timeout(const Duration(seconds: 3))
+          .then<T?>((v) => v, onError: (_) => null);
+      final lay = await soon(ref.read(layoutSettingsProvider.future)) ?? layout;
+      final gen = await soon(ref.read(generalSettingsProvider.future)) ?? shop;
+      final img = lay.showLogo
+          ? await loadPrintLogo(resolveMediaUrl(gen?.logoUrl ?? ''))
+          : null;
+      return invoiceReceiptDoc(
+        t,
+        invoice,
+        shop: gen,
+        layout: lay,
+        change: change,
+        logo: img,
+      );
+    }
+
     return Scaffold(
       appBar: AppHeaderBar(title: t.coReceipt),
       // Success view: back = start a new sale as well.
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.screenPadding),
         children: [
+          AutoPrintOnce(enabled: fromPos, build: printDoc),
           if (invoice.isOffline) ...[
             InfoBanner(
               message: t.coOfflineReceiptNote(invoice.number),
@@ -185,6 +214,8 @@ class ReceiptPage extends ConsumerWidget {
             onPressed: () =>
                 SharePlus.instance.share(ShareParams(text: text(t, layout))),
           ),
+          const SizedBox(height: AppSpacing.sm),
+          PrintReceiptButton(build: printDoc),
           // Refunds (1.2.0): hidden until the backend confirms item refunds.
           if (Env.refundsEnabled &&
               !invoice.isOffline &&

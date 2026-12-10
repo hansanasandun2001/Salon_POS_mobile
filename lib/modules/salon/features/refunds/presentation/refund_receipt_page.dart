@@ -9,11 +9,14 @@ import 'package:pos/core/widgets/app_header_bar.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/salon/features/checkout/domain/checkout_models.dart';
 import 'package:pos/modules/salon/features/refunds/domain/refund_models.dart';
+import 'package:pos/modules/salon/features/checkout/printing/salon_receipt_docs.dart';
+import 'package:pos/modules/salon/features/settings/data/settings_repository.dart';
+import 'package:pos/platform/printer/print_receipt_button.dart';
 import 'package:pos/platform/shell/role_label.dart';
 import 'package:share_plus/share_plus.dart';
 
 /// Refund receipt: "REFUND", original bill number, items, amount, reason and
-/// who did it. Share as text (print: Settings > Printer, 1.2.0 Part 9).
+/// who did it. Share as text or print.
 class RefundReceiptPage extends ConsumerWidget {
   const RefundReceiptPage({
     super.key,
@@ -84,6 +87,17 @@ class RefundReceiptPage extends ConsumerWidget {
             label: t.coShare,
             variant: AppButtonVariant.secondary,
             onPressed: () => SharePlus.instance.share(ShareParams(text: body)),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          PrintReceiptButton(
+            build: () async => refundReceiptDoc(
+              t,
+              invoice: invoice,
+              refund: refund,
+              lines: lines,
+              by: by,
+              shop: ref.read(generalSettingsProvider).value,
+            ),
           ),
           const SizedBox(height: AppSpacing.sm),
           AppButton(
