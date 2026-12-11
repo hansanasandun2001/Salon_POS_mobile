@@ -19,10 +19,9 @@ Branch `release/1.2.0` (pushed). Version `1.2.0+7`.
    send BACKEND_QUESTIONS Part 11 + 12.
 
 ## Release automation run (2026-12-11)
-Done: gh 2.106.1 installed; `flutter analyze` clean; `flutter test` 286/286; docs/BACKEND_MESSAGE.md,
-docs/PLAY_DATA_SAFETY.md, docs/pr_body_1.2.0.md written and committed (c599c99, not pushed yet).
-Waiting on owner: (a) `gh auth login` device code 43F3-AB44 at https://github.com/login/device,
-(b) QA test salon login (QA_EMAIL / QA_PASSWORD / QA_SALON) for emulator login, bills INV-2026-0002..0010 check,
-integration tests, (c) android/app/google-services.json (missing).
-Next, in order: gh auth -> push + open PR -> emulator install/login/logcat -> API bill check -> Firebase build check ->
-integration tests -> flutter build apk + appbundle --release (tool/build_apk.ps1) -> push -> final report.
+Done: gh 2.106.1 installed (not on PATH: "C:/Program Files/GitHub CLI/gh.exe"); flutter analyze clean; format clean;
+flutter test 286/286; integration tests 2/2 (API 34 emulator, QA Test Salon Dec2); server check INV-2026-0002..0010
+each once, Rs. 1,451 (TEST_REPORT); docs/BACKEND_MESSAGE.md + docs/PLAY_DATA_SAFETY.md fixed; all pushed (9d981b9).
+Waiting on owner: (a) gh auth login in the browser (device code), (b) a real phone on USB, (c) android/app/google-services.json.
+Next, in order: gh auth -> open PR (body docs/pr_body_1.2.0.md) -> phone: install arm64 APK, launch, login, logcat ->
+Firebase build check (when the file exists) -> final tool/build_apk.ps1 (APK + AAB) -> HANDOVER hashes -> push -> report.
