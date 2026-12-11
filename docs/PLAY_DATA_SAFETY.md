@@ -44,7 +44,8 @@ Advertising ID.
 - Crash reports never contain names, phone numbers, e-mails, bill contents or log lines.
 - Offline bills and offline new customers stay in the app storage (not backed up) until they are sent.
 - Bluetooth is used only to talk to the receipt printer the user picks; no Bluetooth data leaves the phone.
-- Backup to Google Drive is disabled; logout and session expiry delete tokens and local data.
+- Backup to Google Drive is disabled; logout and session expiry delete tokens and the local copy of business data.
+  Only offline bills not yet sent stay on the phone, and are sent when that user logs in again.
 - Permissions asked: notifications (Android 13+), Nearby devices / Bluetooth (printer). No location, camera,
   contacts, storage or phone permission.
 

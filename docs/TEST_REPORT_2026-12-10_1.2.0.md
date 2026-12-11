@@ -35,7 +35,7 @@ Fix (commit `de633ff`): the card shows the amount and time, and "It is on the se
 repeats the bill number, amount and time (widget test added). The lasting fix is backend idempotency
 (BACKEND_QUESTIONS Part 12 A1): then a timed-out bill can be re-sent safely.
 Bugs found and fixed during the day: Sync now waited for the back-off time (`f1b0916`, `bed0b13`).
-Web app check of each bill: not done by us (needs the owner's web login) - see section 5.
+Server check (2026-12-11, backend API, QA Test Salon Dec2 owner): INV-2026-0002 ... 0010 each appear **exactly once** in Ledger > Income and once in Ledger > Transactions, each Rs. 1,451.00 cash, payment "successful" (1,451 = the price of the salon's only service). No missing or duplicated bill. The API does not give the invoice id from the ledger, so the item lines were not read one by one.
 
 ## 3. Printer
 No Bluetooth printer was available, and the emulator has no Bluetooth. Checked: the bytes sent (tests), the
@@ -51,7 +51,7 @@ No `google-services.json` yet: checked that the app starts and works with Fireba
 - Firebase off, debug log: `Failed to load FirebaseOptions from resource` once at start (expected, handled).
 
 ## 5. Open (needs the owner / a real device)
-- Check the offline-day bills INV-2026-0002 ... 0010 in the web app (items, totals, payment).
+- Optional: look at INV-2026-0002 ... 0010 in the web app (the API check above already found each once with the right amount).
 - Real Bluetooth printer 58 mm + 80 mm, Sinhala receipt.
 - Push + Crashlytics after Firebase setup.
 - A real Android 16 phone (the Android 17 preview emulator is unstable).

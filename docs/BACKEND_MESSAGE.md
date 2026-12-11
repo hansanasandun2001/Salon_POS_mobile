@@ -74,10 +74,9 @@ offline sync, so they come first. Everything refers to the live `openapi.json`, 
     `INV-2026-0013 - Walk-in Customer - Conditioner (CO-001) x1 - Rs. 2,200.00 - cash - 2026-12-09`.
     Please delete or void it (and its ledger income row) and put the 1 Conditioner back in stock. Nothing else was
     created or changed in that salon.
-22. **Test salon.** The account "QA Test Salon Dec2" no longer logs in ("Invalid email or password"). Did you
-    delete it? We need ONE test salon for mobile QA (owner login; we will add a staff user). Please keep it, or
-    tell us which test salon to use. Please also make sure the offline-test bills `INV-2026-0002` to
-    `INV-2026-0010` in it stay as they are until we have checked them.
+22. **Test salon.** We use the account "QA Test Salon Dec2" for mobile QA (owner login + one low-permission
+    staff user). Please keep it. Its offline-test bills `INV-2026-0002` to `INV-2026-0010` were checked on
+    2026-12-11: each is on the server exactly once with the right amount, so they can stay as test data.
 
 Thank you!
 
