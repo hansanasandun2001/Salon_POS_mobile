@@ -3,18 +3,18 @@
 For the company team that publishes the app on Google Play. Same rules as `docs/HANDOVER_1.1.2.md` (signing, Play
 App Signing, how to rebuild); this file lists only what is new or different in 1.2.0.
 
-> Status: **release candidate** (2026-12-10), branch `release/1.2.0`. Push notifications and crash reports are
+> Status: **release candidate** (2026-12-11), PR #13, branch `release/1.2.0`. Push notifications and crash reports are
 > built but stay OFF until the owner adds the Firebase file (section 6).
 
 ## 1. Build files
 
-Built 2026-12-10 from commit `c264d70` with `tool/build_apk.ps1` (Firebase OFF: no google-services.json).
+Built 2026-12-11 from commit `3aa0c80` (app code = `c264d70`; later commits are docs only) with `tool/build_apk.ps1` (Firebase OFF: no google-services.json).
 
 | File | Path in the repo build folder | Size | SHA-256 |
 |---|---|---|---|
 | Android App Bundle (upload this to Play) | `build/app/outputs/bundle/release/app-release.aab` | 66.8 MB (70,094,820 bytes) | `105dbb9619e3a0180acf80825d6f30d1b6259d9f99e1024101fb9c256dbc16f8` |
-| Universal APK (all phones, for QA) | `build/app/outputs/flutter-apk/app-release.apk` | 68.0 MB (71,276,209 bytes) | `f2f64cc2b94b9a30486fad668d55119f516b75f69649e6b5ef9b9ab55b110428` |
-| arm64 APK (modern phones, small) | `build/app/outputs/flutter-apk/app-arm64-v8a-release.apk` | 26.0 MB (27,241,686 bytes) | `e535f7286bfa55799decccbd3f6fe998f9d7aa98531058843cc0926dbd4e4a71` |
+| Universal APK (all phones, for QA) | `build/app/outputs/flutter-apk/app-release.apk` | 68.0 MB (71,276,209 bytes) | `e2287deca4740c211410070862179e3398cec3398b7eee3a9399415fd092d41f` |
+| arm64 APK (modern phones, small) | `build/app/outputs/flutter-apk/app-arm64-v8a-release.apk` | 26.0 MB (27,241,686 bytes) | `40ca37fa9058be03f215dd3a83943d5ffc7a334ebfb2badb7fb81e378068b03a` |
 
 `apksigner verify --print-certs`: certificate SHA-256 `89903f3caa81c7b80075c91f7ebb29c61546aa2176e33c8cc3a6658bd8a90b1f`
 (the same upload certificate as 1.1.2). Debug symbols: zipped outside the repo (`keys/symbols/salora-pos-1.2.0_7-debug-info.zip`).

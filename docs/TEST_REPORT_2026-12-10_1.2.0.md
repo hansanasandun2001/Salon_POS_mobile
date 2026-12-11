@@ -47,7 +47,7 @@ No `google-services.json` yet: checked that the app starts and works with Fireba
 **Live test is open** until Firebase is set up.
 
 ## 4b. Emulator notes
-- The Android 17 preview emulator (API 37) installed the 1.2.0 APK but could not start it ("Activity class does not exist", launcher not resolved). The same APK runs on API 34. This emulator image was already unstable on 2026-12-09; please check on a real Android 16+ phone.
+- 2026-12-10: the Android 17 preview emulator (API 37) installed the APK over an old one but could not start it ("Activity class does not exist"). 2026-12-11: after a clean uninstall + install the same APK starts there (language screen, no errors). Android 14 emulator: install, start (1.7 s), login as the QA owner, Dashboard / POS / Appointments / Products, no crash or app error in logcat.
 - Firebase off, debug log: `Failed to load FirebaseOptions from resource` once at start (expected, handled).
 
 ## 5. Open (needs the owner / a real device)

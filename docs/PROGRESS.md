@@ -22,6 +22,6 @@ Branch `release/1.2.0` (pushed). Version `1.2.0+7`.
 Done: gh 2.106.1 installed (not on PATH: "C:/Program Files/GitHub CLI/gh.exe"); flutter analyze clean; format clean;
 flutter test 286/286; integration tests 2/2 (API 34 emulator, QA Test Salon Dec2); server check INV-2026-0002..0010
 each once, Rs. 1,451 (TEST_REPORT); docs/BACKEND_MESSAGE.md + docs/PLAY_DATA_SAFETY.md fixed; all pushed (9d981b9).
-Waiting on owner: (a) gh auth login in the browser (device code), (b) a real phone on USB, (c) android/app/google-services.json.
+Done 2026-12-11 (later): PR #13 opened; release APK checked on Android 14 + 17 emulators; tests re-run; final build.
 Next, in order: gh auth -> open PR (body docs/pr_body_1.2.0.md) -> phone: install arm64 APK, launch, login, logcat ->
 Firebase build check (when the file exists) -> final tool/build_apk.ps1 (APK + AAB) -> HANDOVER hashes -> push -> report.

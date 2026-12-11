@@ -19,10 +19,11 @@ Release branch `release/1.2.0` -> `main`.
 
 ### Tests
 - `flutter analyze`: no issues.
-- `flutter test`: all unit and widget tests pass.
-- Integration tests on an Android emulator: app smoke test, and login -> POS sale -> receipt -> logout.
+- `flutter test`: 286 / 286 pass.
+- Integration tests on the Android 14 emulator: 2 / 2 pass (app smoke test; login -> POS sale -> receipt -> logout on the QA test salon).
+- Release APK installed on the Android 14 and Android 17 emulators: starts, logs in (Android 14), no crash in logcat.
 - Offline day (test salon): 9 of 10 bills reached the server once as INV-2026-0002 ... 0010
-  (`docs/TEST_REPORT_2026-12-10_1.2.0.md`).
+  (`docs/TEST_REPORT_2026-12-10_1.2.0.md`). Server check 2026-12-11: each of them exactly once, Rs. 1,451, no duplicates.
 
 ### Still open (not blocking the merge)
 - Backend answers for idempotency, refunds and push: `docs/BACKEND_MESSAGE.md`.
@@ -30,3 +31,5 @@ Release branch `release/1.2.0` -> `main`.
   (`docs/PLAY_DATA_SAFETY.md`), Play Store upload of `app-release.aab`.
 
 Handover for the Play team: `docs/HANDOVER_1.2.0.md`.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
