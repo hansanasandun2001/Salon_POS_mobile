@@ -27,7 +27,7 @@ jobs:
       # Gradle + the pinned Android NDK are cached: the first PR #5 build failed
       # while the runner was downloading the NDK (no network error is retried
       # by Gradle). The NDK version is pinned in android/app/build.gradle*.
-      - uses: actions/cache@v5
+      - uses: actions/cache@v6
         with:
           path: |
             ~/.gradle/caches
@@ -35,7 +35,7 @@ jobs:
           key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*', 'android/gradle/wrapper/gradle-wrapper.properties', 'pubspec.lock') }}
           restore-keys: gradle-${{ runner.os }}-
 
-      - uses: actions/cache@v5
+      - uses: actions/cache@v6
         with:
           path: /usr/local/lib/android/sdk/ndk/28.2.13676358
           key: android-ndk-28.2.13676358
