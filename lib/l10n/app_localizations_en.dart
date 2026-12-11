@@ -812,7 +812,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coOnlineOnly =>
-      'Checkout needs internet. Offline billing is not ready yet.';
+      'This sale needs internet (web orders, bank or digital payment). Cash and card sales work offline.';
 
   @override
   String get coOutOfStock => 'Out of stock';
@@ -2348,4 +2348,332 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coQtyRemove => 'Remove from cart';
+
+  @override
+  String get coOfflineSaleNote =>
+      'No internet. This bill will be saved on the phone and sent automatically when the internet is back.';
+
+  @override
+  String coOfflineReceiptNote(String number) {
+    return 'Offline bill $number. It is sent to the server automatically when the internet is back.';
+  }
+
+  @override
+  String get syncTitle => 'Offline bills';
+
+  @override
+  String syncButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count offline bills',
+      one: '1 offline bill',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bills are waiting to be sent.',
+      one: '1 bill is waiting to be sent.',
+      zero: 'Nothing is waiting.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String get syncRunning => 'Sending…';
+
+  @override
+  String get syncNeedsInternet => 'Connect to the internet to send them.';
+
+  @override
+  String get syncProblems => 'Problems';
+
+  @override
+  String get syncNoProblems =>
+      'No problems. Every bill reached the server or is waiting to be sent.';
+
+  @override
+  String get syncStatusFailed => 'Not accepted';
+
+  @override
+  String get syncStatusCheck => 'Check needed';
+
+  @override
+  String get syncStatusWarning => 'Synced with a note';
+
+  @override
+  String get syncCheckHelp =>
+      'The server did not answer in time. Look for this bill in the web app. If it is there, tap \"It is on the server\". If not, tap \"Send again\".';
+
+  @override
+  String get syncWarnStock =>
+      'Stock went below zero for a product in this bill. Please count the stock.';
+
+  @override
+  String get syncWarnPrice =>
+      'The server total is different from what the customer paid (a price changed while offline).';
+
+  @override
+  String get syncSendAgain => 'Send again';
+
+  @override
+  String get syncOnServer => 'It is on the server';
+
+  @override
+  String get syncViewBill => 'View bill';
+
+  @override
+  String get syncOk => 'OK';
+
+  @override
+  String get syncDelete => 'Delete';
+
+  @override
+  String get syncDeleteTitle => 'Delete this offline bill?';
+
+  @override
+  String syncDeleteMessage(String number) {
+    return 'The server never accepted bill $number. It is removed from this phone for ever.';
+  }
+
+  @override
+  String syncServerNumber(String number) {
+    return 'Server number: $number';
+  }
+
+  @override
+  String get logoutUnsyncedTitle => 'Bills not sent yet';
+
+  @override
+  String logoutUnsyncedMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count offline bills are not on the server yet.',
+      one: '1 offline bill is not on the server yet.',
+    );
+    return '$_temp0 They stay on this phone and are sent when you log in again.';
+  }
+
+  @override
+  String get logoutUnsyncedStaff => 'Please sync first, or ask the owner.';
+
+  @override
+  String get logoutAnyway => 'Log out anyway';
+
+  @override
+  String get offlineCannotDo => 'No internet, so this cannot be done now.';
+
+  @override
+  String get customerSavedOffline =>
+      'Saved on the phone. The customer is sent to the server when the internet is back.';
+
+  @override
+  String get refundButton => 'Refund';
+
+  @override
+  String refundTitle(String number) {
+    return 'Refund $number';
+  }
+
+  @override
+  String get refundItems => 'What goes back?';
+
+  @override
+  String get refundReason => 'Reason';
+
+  @override
+  String get refundReasonWrong => 'Wrong item';
+
+  @override
+  String get refundReasonUnhappy => 'Customer unhappy';
+
+  @override
+  String get refundReasonNotDone => 'Service not done';
+
+  @override
+  String get refundReasonOther => 'Other';
+
+  @override
+  String get refundReasonHint => 'Write the reason';
+
+  @override
+  String get refundMethod => 'Pay back by';
+
+  @override
+  String get refundAmount => 'Refund amount';
+
+  @override
+  String refundLeft(String amount) {
+    return 'Can still be refunded: $amount';
+  }
+
+  @override
+  String refundConfirm(String amount) {
+    return 'Refund $amount? This cannot be undone.';
+  }
+
+  @override
+  String get refundDone => 'Refund saved';
+
+  @override
+  String get refundTooOld =>
+      'Refunds are possible only within 7 days of the bill.';
+
+  @override
+  String get refundTooMuch => 'That is more than what can still be refunded.';
+
+  @override
+  String get refundNothing => 'Choose at least one item to refund.';
+
+  @override
+  String get refundReasonMissing => 'Please write the reason.';
+
+  @override
+  String get refundReceiptTitle => 'REFUND';
+
+  @override
+  String refundOriginal(String number) {
+    return 'Original bill $number';
+  }
+
+  @override
+  String refundBy(String name) {
+    return 'By $name';
+  }
+
+  @override
+  String get refundHistory => 'Refunds';
+
+  @override
+  String get syncOnServerTitle => 'Is this bill really on the server?';
+
+  @override
+  String syncOnServerMessage(String number, String amount, String time) {
+    return 'Only tap Yes if you found bill $number ($amount, $time) in the web app. It will NOT be sent again.';
+  }
+
+  @override
+  String get syncYesOnServer => 'Yes, it is there';
+
+  @override
+  String get printerTitle => 'Printer';
+
+  @override
+  String get printerSub => 'Bluetooth receipt printer (58 / 80 mm)';
+
+  @override
+  String get printerNone => 'No printer chosen';
+
+  @override
+  String get printerChoose => 'Paired printers';
+
+  @override
+  String get printerPairHelp =>
+      'Pair the printer first in the phone\'s Bluetooth settings, then tap Refresh.';
+
+  @override
+  String get printerNoPaired => 'No paired Bluetooth devices found.';
+
+  @override
+  String get printerRefresh => 'Refresh';
+
+  @override
+  String get printerPaper => 'Paper width';
+
+  @override
+  String get printer58 => '58 mm (small)';
+
+  @override
+  String get printer80 => '80 mm (wide)';
+
+  @override
+  String get printerAutoPrint => 'Print after every sale';
+
+  @override
+  String get printerCopies => 'Copies';
+
+  @override
+  String get printerAlwaysImage => 'Always print as a picture';
+
+  @override
+  String get printerAlwaysImageSub =>
+      'Turn on if English letters print wrong. Sinhala and Tamil always print as a picture.';
+
+  @override
+  String get printerTest => 'Test print';
+
+  @override
+  String get printerPreview => 'Preview';
+
+  @override
+  String get printerTestText =>
+      'Test print. If you can read this, the printer works.';
+
+  @override
+  String get printerPreviewTitle => 'Print preview';
+
+  @override
+  String get printPrint => 'Print';
+
+  @override
+  String get printDone => 'Sent to the printer';
+
+  @override
+  String get printErrNoPrinter =>
+      'No printer chosen. Choose one in Settings > Printer.';
+
+  @override
+  String get printErrPermission =>
+      'Allow \"Nearby devices\" for Salora POS to print.';
+
+  @override
+  String get printErrBluetoothOff => 'Turn on Bluetooth to print.';
+
+  @override
+  String get printErrConnect =>
+      'Could not reach the printer. Is it on and close by?';
+
+  @override
+  String get printErrWrite => 'Printing stopped. Try again.';
+
+  @override
+  String get printRetry => 'Retry';
+
+  @override
+  String get pushAskTitle => 'Get alerts?';
+
+  @override
+  String get pushAskMessage =>
+      'Salora POS can tell you about new appointments, new web orders and low stock, even when the app is closed. You can turn this off any time in the phone settings.';
+
+  @override
+  String get pushAskAllow => 'Allow alerts';
+
+  @override
+  String get pushAskLater => 'Not now';
+
+  @override
+  String get pushChannelAppointments => 'Appointments';
+
+  @override
+  String get pushChannelOrders => 'Web orders';
+
+  @override
+  String get pushChannelStock => 'Low stock';
+
+  @override
+  String get devTestCrash => 'DEV: test crash report';
+
+  @override
+  String get devFirebaseOff =>
+      'Firebase is not set up in this build (no google-services.json).';
 }

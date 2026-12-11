@@ -10,6 +10,8 @@ import 'package:pos/core/widgets/app_nav_bar.dart';
 import 'package:pos/core/widgets/lists/app_snack.dart';
 import 'package:pos/modules/module_registry.dart';
 import 'package:pos/platform/auth/data/auth_repository.dart';
+import 'package:pos/platform/push/push_controller.dart';
+import 'package:pos/platform/push/push_prompt.dart';
 import 'package:pos/platform/shell/app_drawer.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/platform/shell/biometric_offer.dart';
@@ -17,6 +19,7 @@ import 'package:pos/platform/shell/platform_banner.dart';
 import 'package:pos/platform/shell/root_warning.dart';
 import 'package:pos/platform/shell/shell_nav.dart';
 import 'package:pos/platform/shell/shell_scaffold_key.dart';
+import 'package:pos/platform/sync/sync_providers.dart';
 
 /// Home scaffold: the current page + side drawer + bottom nav of the main
 /// screens (from the active module, hidden by permission). Used as the
@@ -41,6 +44,12 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   Future<void> _refreshProfile() async {
     await ref.read(deferredStartProvider.future);
     if (!mounted) return;
+    // Offline sales: start the sync runner (first run + its triggers).
+    // A listener (not just read) keeps it active: Riverpod pauses providers
+    // nobody listens to, and then "back online" would never fire.
+    ref.listenManual(syncRunnerProvider, (_, _) {});
+    // Push notifications (no-op when Firebase is off).
+    ref.listenManual(pushControllerProvider, (_, _) {});
     await ref.read(authRepositoryProvider).refreshProfile();
   }
 
@@ -89,7 +98,10 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       if (!mounted) return;
       // Root warning first (once per phone), then the biometric offer.
       warnIfRooted(context, ref).whenComplete(() {
-        if (mounted) offerBiometricLogin(context, ref);
+        if (!mounted) return;
+        offerBiometricLogin(context, ref).whenComplete(() {
+          if (mounted) askForPushOnce(context, ref);
+        });
       });
     });
   }

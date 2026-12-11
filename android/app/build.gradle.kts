@@ -14,15 +14,27 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Firebase only when the owner has put google-services.json here (never in
+// git). Without it the app builds and runs with push + crash reports off.
+val hasFirebase = file("google-services.json").exists()
+if (hasFirebase) {
+    apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
+}
+
 android {
     namespace = "lk.salora.pos"
-    compileSdk = flutter.compileSdkVersion
+    // 37 (not Flutter's 36): flutter_local_notifications 23 needs it. This
+    // only changes which Android APIs the code may see; targetSdk stays 36.
+    compileSdk = 37
     // Pinned = Flutter 3.47.5 default. CI caches exactly this NDK (.github/workflows/ci.yml).
     ndkVersion = "28.2.13676358"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        // flutter_local_notifications needs java.time on old Androids.
+        isCoreLibraryDesugaringEnabled = true
     }
 
     defaultConfig {
@@ -75,4 +87,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 }

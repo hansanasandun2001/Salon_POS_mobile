@@ -807,7 +807,7 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get coOnlineOnly =>
-      'Checkout සඳහා අන්තර්ජාලය අවශ්‍යයි. Offline බිල්පත් තවම සූදානම් නැත.';
+      'මෙම විකුණුමට අන්තර්ජාලය අවශ්‍යයි (වෙබ් ඇණවුම්, බැංකු හෝ ඩිජිටල් ගෙවීම්). මුදල් සහ කාඩ් විකුණුම් offline ක්‍රියා කරයි.';
 
   @override
   String get coOutOfStock => 'තොග අවසන්';
@@ -2334,4 +2334,334 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get coQtyRemove => 'කරත්තයෙන් ඉවත් කරන්න';
+
+  @override
+  String get coOfflineSaleNote =>
+      'අන්තර්ජාලය නැත. මෙම බිල්පත දුරකථනයේ සුරැකී, අන්තර්ජාලය ආ විට ස්වයංක්‍රීයව යවනු ලැබේ.';
+
+  @override
+  String coOfflineReceiptNote(String number) {
+    return 'Offline බිල්පත $number. අන්තර්ජාලය ආ විට එය ස්වයංක්‍රීයව server එකට යවනු ලැබේ.';
+  }
+
+  @override
+  String get syncTitle => 'Offline බිල්පත්';
+
+  @override
+  String syncButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'offline බිල්පත් $count',
+      one: 'offline බිල්පත් 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'බිල්පත් $countක් යැවීමට බලා සිටී.',
+      one: 'බිල්පත් 1ක් යැවීමට බලා සිටී.',
+      zero: 'යැවීමට කිසිවක් නැත.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncNow => 'දැන් යවන්න';
+
+  @override
+  String get syncRunning => 'යවමින්…';
+
+  @override
+  String get syncNeedsInternet => 'ඒවා යැවීමට අන්තර්ජාලයට සම්බන්ධ වන්න.';
+
+  @override
+  String get syncProblems => 'ගැටලු';
+
+  @override
+  String get syncNoProblems =>
+      'ගැටලු නැත. සෑම බිල්පතක්ම server එකට ගොස් ඇත, නැතහොත් යැවීමට බලා සිටී.';
+
+  @override
+  String get syncStatusFailed => 'පිළිගත්තේ නැත';
+
+  @override
+  String get syncStatusCheck => 'පරීක්ෂා කළ යුතුයි';
+
+  @override
+  String get syncStatusWarning => 'සටහනක් සමඟ යවා ඇත';
+
+  @override
+  String get syncCheckHelp =>
+      'Server එක නියමිත වේලාවට පිළිතුරු දුන්නේ නැත. වෙබ් app එකේ මෙම බිල්පත සොයන්න. එය තිබේ නම් \"Server එකේ තිබේ\" ඔබන්න. නැත්නම් \"නැවත යවන්න\" ඔබන්න.';
+
+  @override
+  String get syncWarnStock =>
+      'මෙම බිල්පතේ භාණ්ඩයක තොගය බිංදුවට වඩා අඩු විය. කරුණාකර තොගය ගණන් කරන්න.';
+
+  @override
+  String get syncWarnPrice =>
+      'Server එකේ මුළු මුදල පාරිභෝගිකයා ගෙවූ මුදලට වඩා වෙනස් (offline සිටියදී මිලක් වෙනස් විය).';
+
+  @override
+  String get syncSendAgain => 'නැවත යවන්න';
+
+  @override
+  String get syncOnServer => 'Server එකේ තිබේ';
+
+  @override
+  String get syncViewBill => 'බිල්පත බලන්න';
+
+  @override
+  String get syncOk => 'හරි';
+
+  @override
+  String get syncDelete => 'මකන්න';
+
+  @override
+  String get syncDeleteTitle => 'මෙම offline බිල්පත මකන්නද?';
+
+  @override
+  String syncDeleteMessage(String number) {
+    return 'Server එක $number බිල්පත කිසිවිටෙක පිළිගත්තේ නැත. එය මෙම දුරකථනයෙන් සදහටම ඉවත් වේ.';
+  }
+
+  @override
+  String syncServerNumber(String number) {
+    return 'Server අංකය: $number';
+  }
+
+  @override
+  String get logoutUnsyncedTitle => 'බිල්පත් තවම යවා නැත';
+
+  @override
+  String logoutUnsyncedMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'offline බිල්පත් $countක් තවම server එකේ නැත.',
+      one: 'offline බිල්පත් 1ක් තවම server එකේ නැත.',
+    );
+    return '$_temp0 ඒවා මෙම දුරකථනයේ රැඳී, ඔබ නැවත log in වූ විට යවනු ලැබේ.';
+  }
+
+  @override
+  String get logoutUnsyncedStaff =>
+      'කරුණාකර පළමුව යවන්න, නැතහොත් හිමිකරුගෙන් අසන්න.';
+
+  @override
+  String get logoutAnyway => 'කෙසේ වෙතත් ඉවත් වන්න';
+
+  @override
+  String get offlineCannotDo => 'Internet නැති නිසා මේක දැන් කරන්න බෑ.';
+
+  @override
+  String get customerSavedOffline =>
+      'දුරකථනයේ සුරැකිණි. අන්තර්ජාලය ආ විට පාරිභෝගිකයා server එකට යවනු ලැබේ.';
+
+  @override
+  String get refundButton => 'මුදල් ආපසු';
+
+  @override
+  String refundTitle(String number) {
+    return '$number සඳහා මුදල් ආපසු';
+  }
+
+  @override
+  String get refundItems => 'ආපසු ලබා දෙන්නේ මොනවාද?';
+
+  @override
+  String get refundReason => 'හේතුව';
+
+  @override
+  String get refundReasonWrong => 'වැරදි අයිතමය';
+
+  @override
+  String get refundReasonUnhappy => 'පාරිභෝගිකයා සතුටු නැත';
+
+  @override
+  String get refundReasonNotDone => 'සේවාව කර නැත';
+
+  @override
+  String get refundReasonOther => 'වෙනත්';
+
+  @override
+  String get refundReasonHint => 'හේතුව ලියන්න';
+
+  @override
+  String get refundMethod => 'ආපසු ගෙවන ක්‍රමය';
+
+  @override
+  String get refundAmount => 'ආපසු දෙන මුදල';
+
+  @override
+  String refundLeft(String amount) {
+    return 'තවමත් ආපසු දිය හැකි: $amount';
+  }
+
+  @override
+  String refundConfirm(String amount) {
+    return '$amount ආපසු දෙන්නද? මෙය අවලංගු කළ නොහැක.';
+  }
+
+  @override
+  String get refundDone => 'මුදල් ආපසු දීම සුරැකිණි';
+
+  @override
+  String get refundTooOld =>
+      'බිල්පතෙන් දින 7ක් ඇතුළත පමණක් මුදල් ආපසු දිය හැක.';
+
+  @override
+  String get refundTooMuch => 'එය තවමත් ආපසු දිය හැකි මුදලට වඩා වැඩිය.';
+
+  @override
+  String get refundNothing => 'ආපසු දීමට අවම වශයෙන් එක් අයිතමයක් තෝරන්න.';
+
+  @override
+  String get refundReasonMissing => 'කරුණාකර හේතුව ලියන්න.';
+
+  @override
+  String get refundReceiptTitle => 'මුදල් ආපසු';
+
+  @override
+  String refundOriginal(String number) {
+    return 'මුල් බිල්පත $number';
+  }
+
+  @override
+  String refundBy(String name) {
+    return '$name විසින්';
+  }
+
+  @override
+  String get refundHistory => 'මුදල් ආපසු දීම්';
+
+  @override
+  String get syncOnServerTitle => 'මෙම බිල්පත ඇත්තටම server එකේ තිබේද?';
+
+  @override
+  String syncOnServerMessage(String number, String amount, String time) {
+    return 'වෙබ් app එකේ $number බිල්පත ($amount, $time) ඔබ සොයාගත්තා නම් පමණක් ඔව් ඔබන්න. එය නැවත යවනු නොලැබේ.';
+  }
+
+  @override
+  String get syncYesOnServer => 'ඔව්, එය එහි තිබේ';
+
+  @override
+  String get printerTitle => 'Printer';
+
+  @override
+  String get printerSub => 'Bluetooth බිල්පත් printer (58 / 80 mm)';
+
+  @override
+  String get printerNone => 'Printer එකක් තෝරා නැත';
+
+  @override
+  String get printerChoose => 'Pair කළ printers';
+
+  @override
+  String get printerPairHelp =>
+      'මුලින්ම දුරකථනයේ Bluetooth settings වල printer එක pair කරන්න, ඉන්පසු Refresh ඔබන්න.';
+
+  @override
+  String get printerNoPaired => 'Pair කළ Bluetooth උපාංග හමු නොවීය.';
+
+  @override
+  String get printerRefresh => 'Refresh';
+
+  @override
+  String get printerPaper => 'කඩදාසි පළල';
+
+  @override
+  String get printer58 => '58 mm (කුඩා)';
+
+  @override
+  String get printer80 => '80 mm (පළල)';
+
+  @override
+  String get printerAutoPrint => 'සෑම විකුණුමකටම පසු print කරන්න';
+
+  @override
+  String get printerCopies => 'පිටපත්';
+
+  @override
+  String get printerAlwaysImage => 'සැමවිටම පින්තූරයක් ලෙස print කරන්න';
+
+  @override
+  String get printerAlwaysImageSub =>
+      'ඉංග්‍රීසි අකුරු වැරදියට print වේ නම් මෙය ක්‍රියාත්මක කරන්න. සිංහල සහ දෙමළ සැමවිටම පින්තූරයක් ලෙස print වේ.';
+
+  @override
+  String get printerTest => 'පරීක්ෂණ print';
+
+  @override
+  String get printerPreview => 'පෙරදසුන';
+
+  @override
+  String get printerTestText =>
+      'පරීක්ෂණ print එක. මෙය කියවිය හැකි නම් printer එක හරි.';
+
+  @override
+  String get printerPreviewTitle => 'Print පෙරදසුන';
+
+  @override
+  String get printPrint => 'Print';
+
+  @override
+  String get printDone => 'Printer එකට යැව්වා';
+
+  @override
+  String get printErrNoPrinter =>
+      'Printer එකක් තෝරා නැත. Settings > Printer හි තෝරන්න.';
+
+  @override
+  String get printErrPermission =>
+      'Print කිරීමට Salora POS හට \"Nearby devices\" ඉඩ දෙන්න.';
+
+  @override
+  String get printErrBluetoothOff =>
+      'Print කිරීමට Bluetooth ක්‍රියාත්මක කරන්න.';
+
+  @override
+  String get printErrConnect =>
+      'Printer එකට සම්බන්ධ විය නොහැක. එය ක්‍රියාත්මකද, ළඟද?';
+
+  @override
+  String get printErrWrite => 'Print කිරීම නතර විය. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get printRetry => 'නැවත උත්සාහ කරන්න';
+
+  @override
+  String get pushAskTitle => 'දැනුම්දීම් ලබා ගන්නද?';
+
+  @override
+  String get pushAskMessage =>
+      'අලුත් appointments, අලුත් web orders සහ අඩු තොග ගැන app එක වසා ඇති විටදී පවා Salora POS ඔබට දන්වයි. ඕනෑම වේලාවක දුරකථන settings වලින් මෙය නවත්වන්න පුළුවන්.';
+
+  @override
+  String get pushAskAllow => 'දැනුම්දීම් ඉඩ දෙන්න';
+
+  @override
+  String get pushAskLater => 'දැන් නොවේ';
+
+  @override
+  String get pushChannelAppointments => 'Appointments';
+
+  @override
+  String get pushChannelOrders => 'Web orders';
+
+  @override
+  String get pushChannelStock => 'අඩු තොග';
+
+  @override
+  String get devTestCrash => 'DEV: test crash report';
+
+  @override
+  String get devFirebaseOff =>
+      'මෙම build එකේ Firebase සකසා නැත (google-services.json නැත).';
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:pos/core/widgets/offline/online_only.dart';
 import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/theme/app_spacing.dart';
 import 'package:pos/core/widgets/lists/debounced_search.dart';
@@ -181,7 +182,7 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
     return Scaffold(
       appBar: ShellHeaderBar(title: t.navAppointments),
       floatingActionButton: canCreate
-          ? FloatingActionButton.extended(
+          ? OnlineOnlyFab(
               onPressed: () async {
                 if (await pushPage<bool>(
                       context,

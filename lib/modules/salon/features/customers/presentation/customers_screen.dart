@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/widgets/offline/online_only.dart';
 import 'package:pos/core/widgets/fitted_dropdown.dart';
 import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/theme/app_spacing.dart';
@@ -72,7 +73,9 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
     return Scaffold(
       appBar: ShellHeaderBar(title: t.navCustomers),
       floatingActionButton: canManage
-          ? FloatingActionButton.extended(
+          ? OnlineOnlyFab(
+              // A new customer (name + phone) can be made offline.
+              worksOffline: true,
               onPressed: () async {
                 if (await pushPage<bool>(context, const CustomerFormPage()) ==
                     true) {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:pos/core/firebase/firebase_setup.dart';
 import 'package:pos/l10n/app_localizations.dart';
 
 import '../../l10n/language_switcher.dart';
@@ -62,6 +63,18 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.screenPadding),
         children: [
+          // Hidden (dev tools only): proves crash reports reach Crashlytics.
+          // Collection is release-only, so use a release build with DEV_TOOLS.
+          AppButton(
+            label: l10n.devTestCrash,
+            variant: AppButtonVariant.text,
+            onPressed: () {
+              if (!CrashReports.testCrash()) {
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(l10n.devFirebaseOff)));
+              }
+            },
+          ),
           _section(
             'Language',
             Column(

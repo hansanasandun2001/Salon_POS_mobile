@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/app.dart';
 import 'package:pos/core/config/env.dart';
 import 'package:pos/core/config/missing_config_app.dart';
+import 'package:pos/core/firebase/firebase_setup.dart';
 import 'package:pos/core/l10n/locale_provider.dart';
 import 'package:pos/core/state/no_auto_retry.dart';
 import 'package:pos/core/storage/secure_store.dart';
@@ -17,6 +18,8 @@ Future<void> main() async {
   // forces this anyway), so older phones look the same.
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   installFriendlyErrorWidget();
+  // Push + crash reports (off when the build has no google-services.json).
+  await FirebaseSetup.init();
   // No API_BASE_URL (e.g. plain `flutter run`): show a clear message on the
   // screen instead of a blank page.
   if (!Env.hasApiBaseUrl) {

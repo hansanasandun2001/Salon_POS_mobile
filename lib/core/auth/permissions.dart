@@ -56,3 +56,12 @@ class PermissionGate extends ConsumerWidget {
     return ref.watch(permissionsProvider).can(permission) ? child : fallback;
   }
 }
+
+/// Permission keys of features shared by every POS type.
+class PlatformPermissions {
+  const PlatformPermissions._();
+
+  /// Delete an offline bill the server never accepted (owner, or staff the
+  /// owner allows). Also allows "Log out anyway" with unsent bills.
+  static const deleteUnsentBills = 'deleteUnsentBills';
+}

@@ -373,3 +373,53 @@ Hi team. From mobile app 1.1.2:
    item 1)? We need ONE test salon for mobile QA (owner login + we will add a staff user there). Please keep it, or
    tell us which test salon to use.
 ```
+
+### Part 12 - release 1.2.0: offline POS, refunds, push, crash reports (2026-12-09)
+Checked on the live `openapi.json` first. Ready to send:
+```
+Hi team. For mobile app 1.2.0 (offline sales, refunds, push notifications) we need these answers.
+
+A. Offline sales (POS works without internet, bills are sent later) - BLOCKING the safe sync
+1. Idempotency: please accept a header `Idempotency-Key: <uuid>` on
+   POST /api/v1/salon/invoices/checkout, POST /api/v1/salon/appointments/{id}/checkout and
+   POST /api/v1/salon/customers. Same key again = return the SAME result (no second invoice / customer), HTTP 200.
+   (openapi.json today has no such header.) Is the header name OK?
+2. Real bill time: please accept `client_created_at` (ISO 8601 with time zone) in the checkout body, so reports and
+   the ledger show when the sale happened, not when the phone came back online.
+3. Stock: if a product's stock would go below zero, please ACCEPT the sale (allow negative stock) and return a warning
+   field, e.g. `"warnings": [{"code": "stock_negative", "product_id": "...", "stock": -1}]`. A sale already paid by
+   the customer must never be rejected.
+4. Price changed while offline: please accept the price we send (the price the customer paid). Is that possible, or
+   does the server always use its own price?
+5. Duplicate customer: when POST /customers gets a phone number that already exists in the salon, please return the
+   EXISTING customer (200 + its id) instead of an error, or tell us the exact error code so we can link to it.
+6. Invoice number: what does the response contain (`invoice_number` like INV-2026-0013)? We show it after sync
+   instead of our offline number OFF-<device>-<date>-<seq>.
+
+B. Refunds
+7. POST /invoices/{id}/refund takes {amount, reason, payment_id?}. We need item-level refunds: which items and
+   quantities. Please add `items: [{type: "product"|"service", id, quantity}]` (or tell us how to do it).
+8. Do refunded PRODUCTS go back into stock automatically? (We want yes.)
+9. Rules: is there a time limit (we plan 7 days), and does the server check that total refunds <= amount paid?
+10. Permission key: `processRefunds` - is it checked by the server for staff?
+11. Where do refunds show in the ledger / dashboard revenue (net revenue or a separate line)? GET /invoices/{id}:
+    does it list earlier refunds?
+
+C. Push notifications (FCM)
+12. POST/DELETE /notifications/device-token exist - thanks. Is a token per user AND per salon (user with 2 salons)?
+    Should we unregister on logout (we will) and on salon switch?
+13. Which events send a push, and from where: new appointment (also online booking), new web order, low stock?
+14. Push payload: please send `data: {type: "appointment"|"web_order"|"low_stock", id: "...", business_id: "..."}`
+    (data message, plus a notification title/body in the user's language if possible).
+14b. (2026-12-10) The app sends the classic FCM registration token to POST /api/v1/salon/notifications/device-token
+    `{token, platform: "android"}` after the user allows notifications, again when the token changes, and calls
+    DELETE `{token}` just before logout. firebase_messaging 17 marks this token API as deprecated in favour of a new
+    "Firebase Installation ID (FID) direct send". Does your sender (firebase-admin) send to classic tokens? Then we
+    keep them. If you prefer FID direct send, tell us and we switch (small app change).
+15. Who sends it (backend with a Firebase service account)? We will share the Firebase project with you through a
+    safe channel when it is ready - never by chat or e-mail.
+
+D. Crash reports
+16. Nothing needed from the backend. FYI: the app will send crash reports to Firebase Crashlytics (no names, phones
+    or e-mails; only a hashed business id, app version, phone model).
+```

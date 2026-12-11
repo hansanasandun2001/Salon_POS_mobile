@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/core/widgets/offline/online_only.dart';
 import 'package:pos/core/utils/money.dart';
 import 'package:pos/core/utils/text_format.dart';
 import 'package:pos/core/widgets/list_row_card.dart';
@@ -146,6 +147,7 @@ class ExpensesScreen extends ConsumerWidget {
     }
 
     Future<void> remove(ExpenseRecord e) async {
+      if (!requireOnline(context, ref)) return;
       final ok = await confirmDialog(context, message: t.expenseDeleteMessage);
       if (!ok) return;
       try {
@@ -159,7 +161,7 @@ class ExpensesScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: ShellHeaderBar(title: t.navExpenses),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: OnlineOnlyFab(
         onPressed: open,
         icon: const Icon(Icons.add_rounded),
         label: Text(t.commonAdd),

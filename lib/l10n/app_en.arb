@@ -289,7 +289,7 @@
   "coChange": "Change to return",
   "coComplete": "Complete Checkout",
   "coFullRequired": "Full payment is required to complete.",
-  "coOnlineOnly": "Checkout needs internet. Offline billing is not ready yet.",
+  "coOnlineOnly": "This sale needs internet (web orders, bank or digital payment). Cash and card sales work offline.",
   "coOutOfStock": "Out of stock",
   "coOnlyUnits": "Only {n} units available",
   "@coOnlyUnits": {
@@ -839,5 +839,144 @@
   "busyPleaseWait": "Payment in progress. Please wait.",
   "coQtyLess": "One less",
   "coQtyMore": "One more",
-  "coQtyRemove": "Remove from cart"
+  "coQtyRemove": "Remove from cart",
+  "coOfflineSaleNote": "No internet. This bill will be saved on the phone and sent automatically when the internet is back.",
+  "coOfflineReceiptNote": "Offline bill {number}. It is sent to the server automatically when the internet is back.",
+  "@coOfflineReceiptNote": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "syncTitle": "Offline bills",
+  "syncButton": "{count, plural, =1{1 offline bill} other{{count} offline bills}}",
+  "@syncButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncWaiting": "{count, plural, =0{Nothing is waiting.} =1{1 bill is waiting to be sent.} other{{count} bills are waiting to be sent.}}",
+  "@syncWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncNow": "Sync now",
+  "syncRunning": "Sending…",
+  "syncNeedsInternet": "Connect to the internet to send them.",
+  "syncProblems": "Problems",
+  "syncNoProblems": "No problems. Every bill reached the server or is waiting to be sent.",
+  "syncStatusFailed": "Not accepted",
+  "syncStatusCheck": "Check needed",
+  "syncStatusWarning": "Synced with a note",
+  "syncCheckHelp": "The server did not answer in time. Look for this bill in the web app. If it is there, tap \"It is on the server\". If not, tap \"Send again\".",
+  "syncWarnStock": "Stock went below zero for a product in this bill. Please count the stock.",
+  "syncWarnPrice": "The server total is different from what the customer paid (a price changed while offline).",
+  "syncSendAgain": "Send again",
+  "syncOnServer": "It is on the server",
+  "syncViewBill": "View bill",
+  "syncOk": "OK",
+  "syncDelete": "Delete",
+  "syncDeleteTitle": "Delete this offline bill?",
+  "syncDeleteMessage": "The server never accepted bill {number}. It is removed from this phone for ever.",
+  "@syncDeleteMessage": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "syncServerNumber": "Server number: {number}",
+  "@syncServerNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "logoutUnsyncedTitle": "Bills not sent yet",
+  "logoutUnsyncedMessage": "{count, plural, =1{1 offline bill is not on the server yet.} other{{count} offline bills are not on the server yet.}} They stay on this phone and are sent when you log in again.",
+  "@logoutUnsyncedMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "logoutUnsyncedStaff": "Please sync first, or ask the owner.",
+  "logoutAnyway": "Log out anyway",
+  "offlineCannotDo": "No internet, so this cannot be done now.",
+  "customerSavedOffline": "Saved on the phone. The customer is sent to the server when the internet is back.",
+  "refundButton": "Refund",
+  "refundTitle": "Refund {number}",
+  "refundItems": "What goes back?",
+  "refundReason": "Reason",
+  "refundReasonWrong": "Wrong item",
+  "refundReasonUnhappy": "Customer unhappy",
+  "refundReasonNotDone": "Service not done",
+  "refundReasonOther": "Other",
+  "refundReasonHint": "Write the reason",
+  "refundMethod": "Pay back by",
+  "refundAmount": "Refund amount",
+  "refundLeft": "Can still be refunded: {amount}",
+  "refundConfirm": "Refund {amount}? This cannot be undone.",
+  "refundDone": "Refund saved",
+  "refundTooOld": "Refunds are possible only within 7 days of the bill.",
+  "refundTooMuch": "That is more than what can still be refunded.",
+  "refundNothing": "Choose at least one item to refund.",
+  "refundReasonMissing": "Please write the reason.",
+  "refundReceiptTitle": "REFUND",
+  "refundOriginal": "Original bill {number}",
+  "refundBy": "By {name}",
+  "refundHistory": "Refunds",
+  "@refundTitle": {"placeholders": {"number": {"type": "String"}}},
+  "@refundLeft": {"placeholders": {"amount": {"type": "String"}}},
+  "@refundConfirm": {"placeholders": {"amount": {"type": "String"}}},
+  "@refundOriginal": {"placeholders": {"number": {"type": "String"}}},
+  "@refundBy": {"placeholders": {"name": {"type": "String"}}},
+  "syncOnServerTitle": "Is this bill really on the server?",
+  "syncOnServerMessage": "Only tap Yes if you found bill {number} ({amount}, {time}) in the web app. It will NOT be sent again.",
+  "@syncOnServerMessage": {"placeholders": {"number": {"type": "String"}, "amount": {"type": "String"}, "time": {"type": "String"}}},
+  "syncYesOnServer": "Yes, it is there",
+  "printerTitle": "Printer",
+  "printerSub": "Bluetooth receipt printer (58 / 80 mm)",
+  "printerNone": "No printer chosen",
+  "printerChoose": "Paired printers",
+  "printerPairHelp": "Pair the printer first in the phone's Bluetooth settings, then tap Refresh.",
+  "printerNoPaired": "No paired Bluetooth devices found.",
+  "printerRefresh": "Refresh",
+  "printerPaper": "Paper width",
+  "printer58": "58 mm (small)",
+  "printer80": "80 mm (wide)",
+  "printerAutoPrint": "Print after every sale",
+  "printerCopies": "Copies",
+  "printerAlwaysImage": "Always print as a picture",
+  "printerAlwaysImageSub": "Turn on if English letters print wrong. Sinhala and Tamil always print as a picture.",
+  "printerTest": "Test print",
+  "printerPreview": "Preview",
+  "printerTestText": "Test print. If you can read this, the printer works.",
+  "printerPreviewTitle": "Print preview",
+  "printPrint": "Print",
+  "printDone": "Sent to the printer",
+  "printErrNoPrinter": "No printer chosen. Choose one in Settings > Printer.",
+  "printErrPermission": "Allow \"Nearby devices\" for Salora POS to print.",
+  "printErrBluetoothOff": "Turn on Bluetooth to print.",
+  "printErrConnect": "Could not reach the printer. Is it on and close by?",
+  "printErrWrite": "Printing stopped. Try again.",
+  "printRetry": "Retry",
+  "pushAskTitle": "Get alerts?",
+  "pushAskMessage": "Salora POS can tell you about new appointments, new web orders and low stock, even when the app is closed. You can turn this off any time in the phone settings.",
+  "pushAskAllow": "Allow alerts",
+  "pushAskLater": "Not now",
+  "pushChannelAppointments": "Appointments",
+  "pushChannelOrders": "Web orders",
+  "pushChannelStock": "Low stock",
+  "devTestCrash": "DEV: test crash report",
+  "devFirebaseOff": "Firebase is not set up in this build (no google-services.json)."
+
 }

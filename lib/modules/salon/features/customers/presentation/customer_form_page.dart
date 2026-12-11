@@ -1,3 +1,13 @@
+import 'package:pos/platform/sync/sync_providers.dart';
+import 'package:pos/modules/salon/features/customers/data/customer_outbox_handler.dart';
+import 'package:pos/core/widgets/offline/online_only.dart';
+import 'package:pos/core/network/api_exception.dart';
+import 'package:pos/core/db/database_providers.dart';
+import 'package:pos/core/auth/session_provider.dart';
+import 'package:uuid/uuid.dart';
+
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pos/core/utils/validators.dart';
@@ -68,7 +78,18 @@ class _CustomerFormPageState extends ConsumerState<CustomerFormPage> {
     try {
       final c = widget.customer;
       if (c == null) {
-        await repo.create(input);
+        if (isOfflineNow(ref)) {
+          await _saveOffline(input);
+          return;
+        }
+        try {
+          await repo.create(input);
+        } on ApiException catch (e) {
+          // No connection at all: keep it on the phone, send it later.
+          if (e.type != ApiErrorType.network) rethrow;
+          await _saveOffline(input);
+          return;
+        }
       } else {
         await repo.update(c.id, input);
       }
@@ -82,12 +103,38 @@ class _CustomerFormPageState extends ConsumerState<CustomerFormPage> {
     }
   }
 
+  /// New customer without internet: outbox row with a temp id (`tmp-...`),
+  /// sent by [SalonCustomerHandler] when the phone is back online.
+  Future<void> _saveOffline(CustomerInput input) async {
+    final s = ref.read(sessionProvider).value;
+    await ref
+        .read(outboxDaoProvider)
+        .enqueue(
+          businessId: s?.businessId ?? '',
+          userId: s?.userId ?? '',
+          module: 'salon',
+          type: salonCustomerType,
+          id: 'tmp-${const Uuid().v4()}',
+          numberPrefix: 'OFFC',
+          payloadJson: jsonEncode(input.toJson()),
+        );
+    ref.read(syncRunnerProvider.notifier).syncSoon();
+    if (!mounted) return;
+    AppSnack.success(
+      context,
+      AppLocalizations.of(context).customerSavedOffline,
+    );
+    Navigator.of(context).pop(true);
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     return AppFormPage(
       title: widget.customer == null ? t.customerAdd : t.customerEdit,
       saving: _saving,
+      // Only a NEW customer may be made offline (edit needs the server).
+      worksOffline: widget.customer == null,
       onSave: _save,
       children: [
         AppTextField(

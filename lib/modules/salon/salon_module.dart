@@ -3,6 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/modules/pos_module.dart';
+import 'package:pos/core/sync/outbox_handler.dart';
+import 'package:pos/modules/salon/features/checkout/data/checkout_outbox_handler.dart';
+import 'package:pos/modules/salon/features/customers/data/customer_outbox_handler.dart';
+import 'package:pos/core/db/app_database.dart';
+import 'package:pos/modules/salon/features/checkout/data/offline_checkout.dart';
+import 'package:pos/modules/salon/features/checkout/presentation/receipt_page.dart';
 import 'package:pos/modules/salon/features/appointments/presentation/appointments_screen.dart';
 import 'package:pos/modules/salon/features/checkout/presentation/checkout_page.dart';
 import 'package:pos/modules/salon/features/customers/presentation/customers_screen.dart';
@@ -89,6 +95,42 @@ class SalonModule extends PosModule {
       permission: SalonPermissions.productsView,
     ),
   ];
+
+  /// Offline senders: sales (and offline customers, see the customers feature).
+  @override
+  List<OutboxHandler> get outboxHandlers => const [
+    SalonCustomerHandler(),
+    SalonCheckoutHandler(),
+  ];
+
+  @override
+  Widget? offlineBillView(OutboxRow row) {
+    final receipt = row.receiptJson;
+    if (row.type != salonCheckoutType || receipt == null) return null;
+    return ReceiptPage(
+      invoice: OfflineCheckoutStore.receiptOf(row.id, row.localNumber, receipt),
+      change: 0,
+    );
+  }
+
+  @override
+  num? offlineBillAmount(OutboxRow row) {
+    final receipt = row.receiptJson;
+    if (row.type != salonCheckoutType || receipt == null) return null;
+    return OfflineCheckoutStore.receiptOf(
+      row.id,
+      row.localNumber,
+      receipt,
+    ).total;
+  }
+
+  @override
+  String? pushPath(String type) => switch (type) {
+    'appointment' => appointmentsPath,
+    'web_order' => ordersPath,
+    'low_stock' => productsPath,
+    _ => null,
+  };
 
   @override
   String? get notificationsPath => notificationsRoute;

@@ -13,6 +13,7 @@ import 'package:pos/modules/pos_module.dart';
 import 'package:pos/platform/shell/drawer_clock.dart';
 import 'package:pos/platform/shell/drawer_profile_header.dart';
 import 'package:pos/platform/shell/shell_nav.dart';
+import 'package:pos/platform/sync/logout_guard.dart';
 
 /// Side menu like the web sidebar: logo, pages (by permission), ledger
 /// sub-menu, date/time, then Settings / Packages / Logout at the bottom.
@@ -110,9 +111,11 @@ class AppDrawer extends ConsumerWidget {
                   _FooterButton(
                     icon: Icons.logout_rounded,
                     label: t.logout,
-                    onTap: () {
+                    onTap: () async {
+                      if (!await allowLogoutWithUnsent(context, ref)) return;
+                      if (!context.mounted) return;
                       Navigator.of(context).pop();
-                      ref.read(sessionProvider.notifier).signOut();
+                      await ref.read(sessionProvider.notifier).signOut();
                     },
                   ),
                 ],

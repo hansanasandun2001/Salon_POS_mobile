@@ -27,9 +27,10 @@ class MetaDao {
     return id;
   }
 
-  /// Next bill counter for a business (1, 2, 3 ...). Call inside a transaction.
-  Future<int> nextBillNumber(String businessId) async {
-    final key = 'bill_counter.$businessId';
+  /// Next offline bill counter for a business on [day] (`yyyyMMdd`):
+  /// 1, 2, 3 ... Call inside a transaction.
+  Future<int> nextBillNumber(String businessId, String day) async {
+    final key = 'bill_counter.$businessId.$day';
     final next = (int.tryParse(await get(key) ?? '') ?? 0) + 1;
     await set(key, '$next');
     return next;

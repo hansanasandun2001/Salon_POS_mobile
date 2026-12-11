@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0+7 (2026-12-10)
+
+- Offline POS: sales (walk-in or a saved appointment, cash or card) and new customers work with no internet. They get an offline number (OFF-<phone>-<date>-<n>), a receipt, and are sent by themselves when the internet is back (Idempotency-Key + client time, oldest first, back-off). Header badge + "Offline bills" screen: Sync now, Send again, Delete (never-accepted bills only, owner), notes for negative stock / changed price.
+- Offline safety: a bill whose send timed out is "Check needed" and is never re-sent by itself. "It is on the server" now asks first and shows the bill number, amount and time (offline day: a wrong tap had lost one bill). Logout / session expiry no longer delete unsent bills.
+- Offline lists: Customers, Staff, Products, Services, Appointments and Ledger show the last copy when offline (read-only; create / edit buttons say "needs internet").
+- Bluetooth printer: Settings > Printer (paired printer, 58 / 80 mm, print after every sale, 1-3 copies, test print, preview). English prints as text; Sinhala / Tamil print as a picture. Print buttons on the receipt and the refund receipt; any printer problem is a message with Retry and never blocks the sale.
+- Refunds (full / partial by items, reason, 7 days, refund receipt): built and tested against a fake; OFF in this release until the backend confirms item refunds (BACKEND_QUESTIONS Part 12 B).
+- Push notifications + crash reports (Firebase): code ready (token register / unregister, 3 channels, tap opens the screen if allowed, asked once after login with an explainer; crash reports release-only with a hashed business id). OFF until the owner adds google-services.json (docs/FIREBASE_SETUP.md).
+- Android: new permissions POST_NOTIFICATIONS, BLUETOOTH_CONNECT, BLUETOOTH_SCAN (never for location); BLUETOOTH / BLUETOOTH_ADMIN only on Android 11 and older.
+- Libraries: print_bluetooth_thermal 1.2.5, firebase_core 5.2.0, firebase_messaging 17.1.0, firebase_crashlytics 6.1.0, flutter_local_notifications 23.0.4 (+ core library desugaring).
+
 ## 1.1.2+6 (2026-12-09)
 
 - Dashboard: the 4 summary cards are simpler: no trend ring, no "Total Count" pill, no "Appointment rate" line. Value + "vs yesterday" change pill only; all cards the same height in en / si / ta.

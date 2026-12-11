@@ -10,7 +10,7 @@ part 'app_database.g.dart';
 
 /// Local SQLite database: offline outbox + cached lists + small meta values.
 /// Design: docs/OFFLINE_SYNC.md.
-@DriftDatabase(tables: [Outbox, CacheEntries, Meta])
+@DriftDatabase(tables: [Outbox, CacheEntries, Meta, IdMap])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
@@ -27,12 +27,32 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
-  /// Logout: deletes every local row (cached lists, outbox, meta).
+  /// v2 (1.2.0, offline POS): outbox `user_id`, `depends_on`, `warning`, `receipt_json`
+  /// + the `id_map` table. Existing rows are kept.
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.addColumn(outbox, outbox.userId);
+        await m.addColumn(outbox, outbox.dependsOn);
+        await m.addColumn(outbox, outbox.warning);
+        await m.addColumn(outbox, outbox.receiptJson);
+        await m.createTable(idMap);
+      }
+    },
+  );
+
+  /// Logout / session expiry / business switch: deletes the cached lists and
+  /// the rows that are already on the server. Offline sales NOT yet sent stay
+  /// (with the id map and the device counters): they are sent when that user
+  /// logs in to that business again. A sale must never be lost.
   Future<void> wipe() => transaction(() async {
-    for (final table in allTables) {
-      await delete(table).go();
-    }
+    await delete(cacheEntries).go();
+    await (delete(
+      outbox,
+    )..where((t) => t.status.equals(OutboxStatus.done))).go();
   });
 }

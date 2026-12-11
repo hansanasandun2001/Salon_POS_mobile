@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pos/core/widgets/offline/online_only.dart';
 import 'package:pos/modules/salon/shared/share_catalog_button.dart';
 import 'package:pos/core/utils/text_format.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -63,6 +64,7 @@ class _ServicesScreenState extends ConsumerState<ServicesScreen> {
     }
 
     Future<void> remove(ServiceItem s) async {
+      if (!requireOnline(context, ref)) return;
       final ok = await confirmDialog(context, message: t.serviceDeleteMessage);
       if (!ok) return;
       try {
@@ -86,7 +88,7 @@ class _ServicesScreenState extends ConsumerState<ServicesScreen> {
 
     return Scaffold(
       appBar: ShellHeaderBar(title: t.navServices),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: OnlineOnlyFab(
         onPressed: open,
         icon: const Icon(Icons.add_rounded),
         label: Text(t.commonAdd),

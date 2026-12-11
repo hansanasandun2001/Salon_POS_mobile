@@ -146,6 +146,49 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _dependsOnMeta = const VerificationMeta(
+    'dependsOn',
+  );
+  @override
+  late final GeneratedColumn<String> dependsOn = GeneratedColumn<String>(
+    'depends_on',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _warningMeta = const VerificationMeta(
+    'warning',
+  );
+  @override
+  late final GeneratedColumn<String> warning = GeneratedColumn<String>(
+    'warning',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _receiptJsonMeta = const VerificationMeta(
+    'receiptJson',
+  );
+  @override
+  late final GeneratedColumn<String> receiptJson = GeneratedColumn<String>(
+    'receipt_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
@@ -172,6 +215,10 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
     serverId,
     serverNumber,
     createdAt,
+    userId,
+    dependsOn,
+    warning,
+    receiptJson,
     updatedAt,
   ];
   @override
@@ -287,6 +334,33 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    }
+    if (data.containsKey('depends_on')) {
+      context.handle(
+        _dependsOnMeta,
+        dependsOn.isAcceptableOrUnknown(data['depends_on']!, _dependsOnMeta),
+      );
+    }
+    if (data.containsKey('warning')) {
+      context.handle(
+        _warningMeta,
+        warning.isAcceptableOrUnknown(data['warning']!, _warningMeta),
+      );
+    }
+    if (data.containsKey('receipt_json')) {
+      context.handle(
+        _receiptJsonMeta,
+        receiptJson.isAcceptableOrUnknown(
+          data['receipt_json']!,
+          _receiptJsonMeta,
+        ),
+      );
+    }
     if (data.containsKey('updated_at')) {
       context.handle(
         _updatedAtMeta,
@@ -356,6 +430,22 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
       )!,
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      dependsOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}depends_on'],
+      ),
+      warning: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}warning'],
+      ),
+      receiptJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}receipt_json'],
+      ),
       updatedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}updated_at'],
@@ -383,6 +473,20 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
   final String? serverId;
   final String? serverNumber;
   final DateTime createdAt;
+
+  /// Who made it (user id). Only that user's rows are sent, so another
+  /// login never sends them with the wrong token. Empty = any user.
+  final String userId;
+
+  /// Temp id (e.g. an offline customer) this row needs first; see [IdMap].
+  final String? dependsOn;
+
+  /// Synced, but with a note for "Sync problems" (stock went negative,
+  /// price changed). Kept until the owner dismisses it.
+  final String? warning;
+
+  /// What the offline receipt shows (module JSON), so it can be re-opened.
+  final String? receiptJson;
   final DateTime updatedAt;
   const OutboxRow({
     required this.id,
@@ -398,6 +502,10 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
     this.serverId,
     this.serverNumber,
     required this.createdAt,
+    required this.userId,
+    this.dependsOn,
+    this.warning,
+    this.receiptJson,
     required this.updatedAt,
   });
   @override
@@ -424,6 +532,16 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
       map['server_number'] = Variable<String>(serverNumber);
     }
     map['created_at'] = Variable<DateTime>(createdAt);
+    map['user_id'] = Variable<String>(userId);
+    if (!nullToAbsent || dependsOn != null) {
+      map['depends_on'] = Variable<String>(dependsOn);
+    }
+    if (!nullToAbsent || warning != null) {
+      map['warning'] = Variable<String>(warning);
+    }
+    if (!nullToAbsent || receiptJson != null) {
+      map['receipt_json'] = Variable<String>(receiptJson);
+    }
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
   }
@@ -451,6 +569,16 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
           ? const Value.absent()
           : Value(serverNumber),
       createdAt: Value(createdAt),
+      userId: Value(userId),
+      dependsOn: dependsOn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dependsOn),
+      warning: warning == null && nullToAbsent
+          ? const Value.absent()
+          : Value(warning),
+      receiptJson: receiptJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(receiptJson),
       updatedAt: Value(updatedAt),
     );
   }
@@ -474,6 +602,10 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
       serverId: serializer.fromJson<String?>(json['serverId']),
       serverNumber: serializer.fromJson<String?>(json['serverNumber']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      userId: serializer.fromJson<String>(json['userId']),
+      dependsOn: serializer.fromJson<String?>(json['dependsOn']),
+      warning: serializer.fromJson<String?>(json['warning']),
+      receiptJson: serializer.fromJson<String?>(json['receiptJson']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
   }
@@ -494,6 +626,10 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
       'serverId': serializer.toJson<String?>(serverId),
       'serverNumber': serializer.toJson<String?>(serverNumber),
       'createdAt': serializer.toJson<DateTime>(createdAt),
+      'userId': serializer.toJson<String>(userId),
+      'dependsOn': serializer.toJson<String?>(dependsOn),
+      'warning': serializer.toJson<String?>(warning),
+      'receiptJson': serializer.toJson<String?>(receiptJson),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
   }
@@ -512,6 +648,10 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
     Value<String?> serverId = const Value.absent(),
     Value<String?> serverNumber = const Value.absent(),
     DateTime? createdAt,
+    String? userId,
+    Value<String?> dependsOn = const Value.absent(),
+    Value<String?> warning = const Value.absent(),
+    Value<String?> receiptJson = const Value.absent(),
     DateTime? updatedAt,
   }) => OutboxRow(
     id: id ?? this.id,
@@ -529,6 +669,10 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
     serverId: serverId.present ? serverId.value : this.serverId,
     serverNumber: serverNumber.present ? serverNumber.value : this.serverNumber,
     createdAt: createdAt ?? this.createdAt,
+    userId: userId ?? this.userId,
+    dependsOn: dependsOn.present ? dependsOn.value : this.dependsOn,
+    warning: warning.present ? warning.value : this.warning,
+    receiptJson: receiptJson.present ? receiptJson.value : this.receiptJson,
     updatedAt: updatedAt ?? this.updatedAt,
   );
   OutboxRow copyWithCompanion(OutboxCompanion data) {
@@ -556,6 +700,12 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
           ? data.serverNumber.value
           : this.serverNumber,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      userId: data.userId.present ? data.userId.value : this.userId,
+      dependsOn: data.dependsOn.present ? data.dependsOn.value : this.dependsOn,
+      warning: data.warning.present ? data.warning.value : this.warning,
+      receiptJson: data.receiptJson.present
+          ? data.receiptJson.value
+          : this.receiptJson,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
@@ -576,6 +726,10 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
           ..write('serverId: $serverId, ')
           ..write('serverNumber: $serverNumber, ')
           ..write('createdAt: $createdAt, ')
+          ..write('userId: $userId, ')
+          ..write('dependsOn: $dependsOn, ')
+          ..write('warning: $warning, ')
+          ..write('receiptJson: $receiptJson, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
@@ -596,6 +750,10 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
     serverId,
     serverNumber,
     createdAt,
+    userId,
+    dependsOn,
+    warning,
+    receiptJson,
     updatedAt,
   );
   @override
@@ -615,6 +773,10 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
           other.serverId == this.serverId &&
           other.serverNumber == this.serverNumber &&
           other.createdAt == this.createdAt &&
+          other.userId == this.userId &&
+          other.dependsOn == this.dependsOn &&
+          other.warning == this.warning &&
+          other.receiptJson == this.receiptJson &&
           other.updatedAt == this.updatedAt);
 }
 
@@ -632,6 +794,10 @@ class OutboxCompanion extends UpdateCompanion<OutboxRow> {
   final Value<String?> serverId;
   final Value<String?> serverNumber;
   final Value<DateTime> createdAt;
+  final Value<String> userId;
+  final Value<String?> dependsOn;
+  final Value<String?> warning;
+  final Value<String?> receiptJson;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
   const OutboxCompanion({
@@ -648,6 +814,10 @@ class OutboxCompanion extends UpdateCompanion<OutboxRow> {
     this.serverId = const Value.absent(),
     this.serverNumber = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.userId = const Value.absent(),
+    this.dependsOn = const Value.absent(),
+    this.warning = const Value.absent(),
+    this.receiptJson = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -665,6 +835,10 @@ class OutboxCompanion extends UpdateCompanion<OutboxRow> {
     this.serverId = const Value.absent(),
     this.serverNumber = const Value.absent(),
     required DateTime createdAt,
+    this.userId = const Value.absent(),
+    this.dependsOn = const Value.absent(),
+    this.warning = const Value.absent(),
+    this.receiptJson = const Value.absent(),
     required DateTime updatedAt,
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -689,6 +863,10 @@ class OutboxCompanion extends UpdateCompanion<OutboxRow> {
     Expression<String>? serverId,
     Expression<String>? serverNumber,
     Expression<DateTime>? createdAt,
+    Expression<String>? userId,
+    Expression<String>? dependsOn,
+    Expression<String>? warning,
+    Expression<String>? receiptJson,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
   }) {
@@ -706,6 +884,10 @@ class OutboxCompanion extends UpdateCompanion<OutboxRow> {
       if (serverId != null) 'server_id': serverId,
       if (serverNumber != null) 'server_number': serverNumber,
       if (createdAt != null) 'created_at': createdAt,
+      if (userId != null) 'user_id': userId,
+      if (dependsOn != null) 'depends_on': dependsOn,
+      if (warning != null) 'warning': warning,
+      if (receiptJson != null) 'receipt_json': receiptJson,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -725,6 +907,10 @@ class OutboxCompanion extends UpdateCompanion<OutboxRow> {
     Value<String?>? serverId,
     Value<String?>? serverNumber,
     Value<DateTime>? createdAt,
+    Value<String>? userId,
+    Value<String?>? dependsOn,
+    Value<String?>? warning,
+    Value<String?>? receiptJson,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
   }) {
@@ -742,6 +928,10 @@ class OutboxCompanion extends UpdateCompanion<OutboxRow> {
       serverId: serverId ?? this.serverId,
       serverNumber: serverNumber ?? this.serverNumber,
       createdAt: createdAt ?? this.createdAt,
+      userId: userId ?? this.userId,
+      dependsOn: dependsOn ?? this.dependsOn,
+      warning: warning ?? this.warning,
+      receiptJson: receiptJson ?? this.receiptJson,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -789,6 +979,18 @@ class OutboxCompanion extends UpdateCompanion<OutboxRow> {
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (dependsOn.present) {
+      map['depends_on'] = Variable<String>(dependsOn.value);
+    }
+    if (warning.present) {
+      map['warning'] = Variable<String>(warning.value);
+    }
+    if (receiptJson.present) {
+      map['receipt_json'] = Variable<String>(receiptJson.value);
+    }
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
@@ -814,6 +1016,10 @@ class OutboxCompanion extends UpdateCompanion<OutboxRow> {
           ..write('serverId: $serverId, ')
           ..write('serverNumber: $serverNumber, ')
           ..write('createdAt: $createdAt, ')
+          ..write('userId: $userId, ')
+          ..write('dependsOn: $dependsOn, ')
+          ..write('warning: $warning, ')
+          ..write('receiptJson: $receiptJson, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -1495,12 +1701,278 @@ class MetaCompanion extends UpdateCompanion<MetaEntry> {
   }
 }
 
+class $IdMapTable extends IdMap with TableInfo<$IdMapTable, IdMapEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $IdMapTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _businessIdMeta = const VerificationMeta(
+    'businessId',
+  );
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+    'business_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _tempIdMeta = const VerificationMeta('tempId');
+  @override
+  late final GeneratedColumn<String> tempId = GeneratedColumn<String>(
+    'temp_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _serverIdMeta = const VerificationMeta(
+    'serverId',
+  );
+  @override
+  late final GeneratedColumn<String> serverId = GeneratedColumn<String>(
+    'server_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [businessId, tempId, serverId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'id_map';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<IdMapEntry> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('business_id')) {
+      context.handle(
+        _businessIdMeta,
+        businessId.isAcceptableOrUnknown(data['business_id']!, _businessIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('temp_id')) {
+      context.handle(
+        _tempIdMeta,
+        tempId.isAcceptableOrUnknown(data['temp_id']!, _tempIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_tempIdMeta);
+    }
+    if (data.containsKey('server_id')) {
+      context.handle(
+        _serverIdMeta,
+        serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_serverIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {businessId, tempId};
+  @override
+  IdMapEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return IdMapEntry(
+      businessId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}business_id'],
+      )!,
+      tempId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}temp_id'],
+      )!,
+      serverId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}server_id'],
+      )!,
+    );
+  }
+
+  @override
+  $IdMapTable createAlias(String alias) {
+    return $IdMapTable(attachedDatabase, alias);
+  }
+}
+
+class IdMapEntry extends DataClass implements Insertable<IdMapEntry> {
+  final String businessId;
+  final String tempId;
+  final String serverId;
+  const IdMapEntry({
+    required this.businessId,
+    required this.tempId,
+    required this.serverId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['business_id'] = Variable<String>(businessId);
+    map['temp_id'] = Variable<String>(tempId);
+    map['server_id'] = Variable<String>(serverId);
+    return map;
+  }
+
+  IdMapCompanion toCompanion(bool nullToAbsent) {
+    return IdMapCompanion(
+      businessId: Value(businessId),
+      tempId: Value(tempId),
+      serverId: Value(serverId),
+    );
+  }
+
+  factory IdMapEntry.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return IdMapEntry(
+      businessId: serializer.fromJson<String>(json['businessId']),
+      tempId: serializer.fromJson<String>(json['tempId']),
+      serverId: serializer.fromJson<String>(json['serverId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'businessId': serializer.toJson<String>(businessId),
+      'tempId': serializer.toJson<String>(tempId),
+      'serverId': serializer.toJson<String>(serverId),
+    };
+  }
+
+  IdMapEntry copyWith({String? businessId, String? tempId, String? serverId}) =>
+      IdMapEntry(
+        businessId: businessId ?? this.businessId,
+        tempId: tempId ?? this.tempId,
+        serverId: serverId ?? this.serverId,
+      );
+  IdMapEntry copyWithCompanion(IdMapCompanion data) {
+    return IdMapEntry(
+      businessId: data.businessId.present
+          ? data.businessId.value
+          : this.businessId,
+      tempId: data.tempId.present ? data.tempId.value : this.tempId,
+      serverId: data.serverId.present ? data.serverId.value : this.serverId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('IdMapEntry(')
+          ..write('businessId: $businessId, ')
+          ..write('tempId: $tempId, ')
+          ..write('serverId: $serverId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(businessId, tempId, serverId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is IdMapEntry &&
+          other.businessId == this.businessId &&
+          other.tempId == this.tempId &&
+          other.serverId == this.serverId);
+}
+
+class IdMapCompanion extends UpdateCompanion<IdMapEntry> {
+  final Value<String> businessId;
+  final Value<String> tempId;
+  final Value<String> serverId;
+  final Value<int> rowid;
+  const IdMapCompanion({
+    this.businessId = const Value.absent(),
+    this.tempId = const Value.absent(),
+    this.serverId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  IdMapCompanion.insert({
+    required String businessId,
+    required String tempId,
+    required String serverId,
+    this.rowid = const Value.absent(),
+  }) : businessId = Value(businessId),
+       tempId = Value(tempId),
+       serverId = Value(serverId);
+  static Insertable<IdMapEntry> custom({
+    Expression<String>? businessId,
+    Expression<String>? tempId,
+    Expression<String>? serverId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (businessId != null) 'business_id': businessId,
+      if (tempId != null) 'temp_id': tempId,
+      if (serverId != null) 'server_id': serverId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  IdMapCompanion copyWith({
+    Value<String>? businessId,
+    Value<String>? tempId,
+    Value<String>? serverId,
+    Value<int>? rowid,
+  }) {
+    return IdMapCompanion(
+      businessId: businessId ?? this.businessId,
+      tempId: tempId ?? this.tempId,
+      serverId: serverId ?? this.serverId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (tempId.present) {
+      map['temp_id'] = Variable<String>(tempId.value);
+    }
+    if (serverId.present) {
+      map['server_id'] = Variable<String>(serverId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('IdMapCompanion(')
+          ..write('businessId: $businessId, ')
+          ..write('tempId: $tempId, ')
+          ..write('serverId: $serverId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $OutboxTable outbox = $OutboxTable(this);
   late final $CacheEntriesTable cacheEntries = $CacheEntriesTable(this);
   late final $MetaTable meta = $MetaTable(this);
+  late final $IdMapTable idMap = $IdMapTable(this);
   late final Index outboxBizStatus = Index(
     'outbox_biz_status',
     'CREATE INDEX outbox_biz_status ON outbox (business_id, status, created_at)',
@@ -1513,6 +1985,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     outbox,
     cacheEntries,
     meta,
+    idMap,
     outboxBizStatus,
   ];
 }
@@ -1531,6 +2004,10 @@ typedef $$OutboxTableCreateCompanionBuilder = OutboxCompanion Function({
   Value<String?> serverId,
   Value<String?> serverNumber,
   required DateTime createdAt,
+  Value<String> userId,
+  Value<String?> dependsOn,
+  Value<String?> warning,
+  Value<String?> receiptJson,
   required DateTime updatedAt,
   Value<int> rowid,
 });
@@ -1548,6 +2025,10 @@ typedef $$OutboxTableUpdateCompanionBuilder = OutboxCompanion Function({
   Value<String?> serverId,
   Value<String?> serverNumber,
   Value<DateTime> createdAt,
+  Value<String> userId,
+  Value<String?> dependsOn,
+  Value<String?> warning,
+  Value<String?> receiptJson,
   Value<DateTime> updatedAt,
   Value<int> rowid,
 });
@@ -1623,6 +2104,26 @@ class $$OutboxTableFilterComposer
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dependsOn => $composableBuilder(
+    column: $table.dependsOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get warning => $composableBuilder(
+    column: $table.warning,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get receiptJson => $composableBuilder(
+    column: $table.receiptJson,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1706,6 +2207,26 @@ class $$OutboxTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dependsOn => $composableBuilder(
+    column: $table.dependsOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get warning => $composableBuilder(
+    column: $table.warning,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get receiptJson => $composableBuilder(
+    column: $table.receiptJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
@@ -1770,6 +2291,20 @@ class $$OutboxTableAnnotationComposer
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<String> get dependsOn =>
+      $composableBuilder(column: $table.dependsOn, builder: (column) => column);
+
+  GeneratedColumn<String> get warning =>
+      $composableBuilder(column: $table.warning, builder: (column) => column);
+
+  GeneratedColumn<String> get receiptJson => $composableBuilder(
+    column: $table.receiptJson,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 }
@@ -1815,6 +2350,10 @@ class $$OutboxTableTableManager
                 Value<String?> serverId = const Value.absent(),
                 Value<String?> serverNumber = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
+                Value<String> userId = const Value.absent(),
+                Value<String?> dependsOn = const Value.absent(),
+                Value<String?> warning = const Value.absent(),
+                Value<String?> receiptJson = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => OutboxCompanion(
@@ -1831,6 +2370,10 @@ class $$OutboxTableTableManager
                 serverId: serverId,
                 serverNumber: serverNumber,
                 createdAt: createdAt,
+                userId: userId,
+                dependsOn: dependsOn,
+                warning: warning,
+                receiptJson: receiptJson,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -1849,6 +2392,10 @@ class $$OutboxTableTableManager
                 Value<String?> serverId = const Value.absent(),
                 Value<String?> serverNumber = const Value.absent(),
                 required DateTime createdAt,
+                Value<String> userId = const Value.absent(),
+                Value<String?> dependsOn = const Value.absent(),
+                Value<String?> warning = const Value.absent(),
+                Value<String?> receiptJson = const Value.absent(),
                 required DateTime updatedAt,
                 Value<int> rowid = const Value.absent(),
               }) => OutboxCompanion.insert(
@@ -1865,6 +2412,10 @@ class $$OutboxTableTableManager
                 serverId: serverId,
                 serverNumber: serverNumber,
                 createdAt: createdAt,
+                userId: userId,
+                dependsOn: dependsOn,
+                warning: warning,
+                receiptJson: receiptJson,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -2284,6 +2835,170 @@ typedef $$MetaTableProcessedTableManager =
       MetaEntry,
       PrefetchHooks Function()
     >;
+typedef $$IdMapTableCreateCompanionBuilder = IdMapCompanion Function({
+  required String businessId,
+  required String tempId,
+  required String serverId,
+  Value<int> rowid,
+});
+typedef $$IdMapTableUpdateCompanionBuilder = IdMapCompanion Function({
+  Value<String> businessId,
+  Value<String> tempId,
+  Value<String> serverId,
+  Value<int> rowid,
+});
+
+class $$IdMapTableFilterComposer extends Composer<_$AppDatabase, $IdMapTable> {
+  $$IdMapTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get businessId => $composableBuilder(
+    column: $table.businessId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tempId => $composableBuilder(
+    column: $table.tempId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get serverId => $composableBuilder(
+    column: $table.serverId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$IdMapTableOrderingComposer
+    extends Composer<_$AppDatabase, $IdMapTable> {
+  $$IdMapTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get businessId => $composableBuilder(
+    column: $table.businessId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tempId => $composableBuilder(
+    column: $table.tempId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get serverId => $composableBuilder(
+    column: $table.serverId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$IdMapTableAnnotationComposer
+    extends Composer<_$AppDatabase, $IdMapTable> {
+  $$IdMapTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get businessId => $composableBuilder(
+    column: $table.businessId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get tempId =>
+      $composableBuilder(column: $table.tempId, builder: (column) => column);
+
+  GeneratedColumn<String> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => column);
+}
+
+class $$IdMapTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $IdMapTable,
+          IdMapEntry,
+          $$IdMapTableFilterComposer,
+          $$IdMapTableOrderingComposer,
+          $$IdMapTableAnnotationComposer,
+          $$IdMapTableCreateCompanionBuilder,
+          $$IdMapTableUpdateCompanionBuilder,
+          (IdMapEntry, BaseReferences<_$AppDatabase, $IdMapTable, IdMapEntry>),
+          IdMapEntry,
+          PrefetchHooks Function()
+        > {
+  $$IdMapTableTableManager(_$AppDatabase db, $IdMapTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$IdMapTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$IdMapTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$IdMapTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> businessId = const Value.absent(),
+                Value<String> tempId = const Value.absent(),
+                Value<String> serverId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => IdMapCompanion(
+                businessId: businessId,
+                tempId: tempId,
+                serverId: serverId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String businessId,
+                required String tempId,
+                required String serverId,
+                Value<int> rowid = const Value.absent(),
+              }) => IdMapCompanion.insert(
+                businessId: businessId,
+                tempId: tempId,
+                serverId: serverId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$IdMapTable, IdMapEntry>(table),
+                  BaseReferences<_$AppDatabase, $IdMapTable, IdMapEntry>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$IdMapTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $IdMapTable,
+      IdMapEntry,
+      $$IdMapTableFilterComposer,
+      $$IdMapTableOrderingComposer,
+      $$IdMapTableAnnotationComposer,
+      $$IdMapTableCreateCompanionBuilder,
+      $$IdMapTableUpdateCompanionBuilder,
+      (IdMapEntry, BaseReferences<_$AppDatabase, $IdMapTable, IdMapEntry>),
+      IdMapEntry,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2293,4 +3008,6 @@ class $AppDatabaseManager {
   $$CacheEntriesTableTableManager get cacheEntries =>
       $$CacheEntriesTableTableManager(_db, _db.cacheEntries);
   $$MetaTableTableManager get meta => $$MetaTableTableManager(_db, _db.meta);
+  $$IdMapTableTableManager get idMap =>
+      $$IdMapTableTableManager(_db, _db.idMap);
 }

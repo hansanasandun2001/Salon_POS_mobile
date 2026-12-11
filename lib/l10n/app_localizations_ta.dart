@@ -815,7 +815,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get coOnlineOnly =>
-      'செக்அவுட் க்கு இணையம் தேவை. ஆஃப்லைன் பில் இன்னும் தயாரில்லை.';
+      'இந்த விற்பனைக்கு இணையம் தேவை (இணைய ஆர்டர்கள், வங்கி அல்லது டிஜிட்டல் கட்டணம்). பணம் மற்றும் அட்டை விற்பனை ஆஃப்லைனில் வேலை செய்யும்.';
 
   @override
   String get coOutOfStock => 'இருப்பு இல்லை';
@@ -2354,4 +2354,334 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get coQtyRemove => 'வண்டியிலிருந்து நீக்கு';
+
+  @override
+  String get coOfflineSaleNote =>
+      'இணையம் இல்லை. இந்த பில் தொலைபேசியில் சேமிக்கப்பட்டு, இணையம் வந்ததும் தானாக அனுப்பப்படும்.';
+
+  @override
+  String coOfflineReceiptNote(String number) {
+    return 'ஆஃப்லைன் பில் $number. இணையம் வந்ததும் அது தானாக சர்வருக்கு அனுப்பப்படும்.';
+  }
+
+  @override
+  String get syncTitle => 'ஆஃப்லைன் பில்கள்';
+
+  @override
+  String syncButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ஆஃப்லைன் பில்கள்',
+      one: '1 ஆஃப்லைன் பில்',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count பில்கள் அனுப்பக் காத்திருக்கின்றன.',
+      one: '1 பில் அனுப்பக் காத்திருக்கிறது.',
+      zero: 'அனுப்ப எதுவும் இல்லை.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncNow => 'இப்போது அனுப்பு';
+
+  @override
+  String get syncRunning => 'அனுப்புகிறது…';
+
+  @override
+  String get syncNeedsInternet => 'அவற்றை அனுப்ப இணையத்துடன் இணைக்கவும்.';
+
+  @override
+  String get syncProblems => 'சிக்கல்கள்';
+
+  @override
+  String get syncNoProblems =>
+      'சிக்கல்கள் இல்லை. ஒவ்வொரு பில்லும் சர்வரை அடைந்தது அல்லது அனுப்பக் காத்திருக்கிறது.';
+
+  @override
+  String get syncStatusFailed => 'ஏற்கப்படவில்லை';
+
+  @override
+  String get syncStatusCheck => 'சரிபார்க்க வேண்டும்';
+
+  @override
+  String get syncStatusWarning => 'குறிப்புடன் அனுப்பப்பட்டது';
+
+  @override
+  String get syncCheckHelp =>
+      'சர்வர் நேரத்தில் பதிலளிக்கவில்லை. இணைய ஆப்பில் இந்த பில்லைத் தேடுங்கள். அது இருந்தால் \"சர்வரில் உள்ளது\" என்பதைத் தட்டவும். இல்லையெனில் \"மீண்டும் அனுப்பு\" என்பதைத் தட்டவும்.';
+
+  @override
+  String get syncWarnStock =>
+      'இந்த பில்லில் ஒரு பொருளின் இருப்பு பூஜ்ஜியத்திற்குக் கீழே சென்றது. இருப்பை எண்ணவும்.';
+
+  @override
+  String get syncWarnPrice =>
+      'சர்வர் மொத்தம் வாடிக்கையாளர் செலுத்தியதிலிருந்து வேறுபடுகிறது (ஆஃப்லைனில் இருந்தபோது விலை மாறியது).';
+
+  @override
+  String get syncSendAgain => 'மீண்டும் அனுப்பு';
+
+  @override
+  String get syncOnServer => 'சர்வரில் உள்ளது';
+
+  @override
+  String get syncViewBill => 'பில்லைப் பார்';
+
+  @override
+  String get syncOk => 'சரி';
+
+  @override
+  String get syncDelete => 'நீக்கு';
+
+  @override
+  String get syncDeleteTitle => 'இந்த ஆஃப்லைன் பில்லை நீக்கவா?';
+
+  @override
+  String syncDeleteMessage(String number) {
+    return 'சர்வர் $number பில்லை ஒருபோதும் ஏற்கவில்லை. இது இந்தத் தொலைபேசியிலிருந்து நிரந்தரமாக நீக்கப்படும்.';
+  }
+
+  @override
+  String syncServerNumber(String number) {
+    return 'சர்வர் எண்: $number';
+  }
+
+  @override
+  String get logoutUnsyncedTitle => 'பில்கள் இன்னும் அனுப்பப்படவில்லை';
+
+  @override
+  String logoutUnsyncedMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ஆஃப்லைன் பில்கள் இன்னும் சர்வரில் இல்லை.',
+      one: '1 ஆஃப்லைன் பில் இன்னும் சர்வரில் இல்லை.',
+    );
+    return '$_temp0 அவை இந்தத் தொலைபேசியில் இருக்கும், நீங்கள் மீண்டும் உள்நுழையும்போது அனுப்பப்படும்.';
+  }
+
+  @override
+  String get logoutUnsyncedStaff =>
+      'முதலில் அனுப்பவும், அல்லது உரிமையாளரிடம் கேட்கவும்.';
+
+  @override
+  String get logoutAnyway => 'எப்படியும் வெளியேறு';
+
+  @override
+  String get offlineCannotDo => 'இணையம் இல்லாததால் இதை இப்போது செய்ய முடியாது.';
+
+  @override
+  String get customerSavedOffline =>
+      'தொலைபேசியில் சேமிக்கப்பட்டது. இணையம் வந்ததும் வாடிக்கையாளர் சர்வருக்கு அனுப்பப்படுவார்.';
+
+  @override
+  String get refundButton => 'பணத்தைத் திருப்பு';
+
+  @override
+  String refundTitle(String number) {
+    return '$number திருப்பிச் செலுத்தல்';
+  }
+
+  @override
+  String get refundItems => 'எவை திரும்பப் போகின்றன?';
+
+  @override
+  String get refundReason => 'காரணம்';
+
+  @override
+  String get refundReasonWrong => 'தவறான பொருள்';
+
+  @override
+  String get refundReasonUnhappy => 'வாடிக்கையாளர் திருப்தியில்லை';
+
+  @override
+  String get refundReasonNotDone => 'சேவை செய்யப்படவில்லை';
+
+  @override
+  String get refundReasonOther => 'மற்றவை';
+
+  @override
+  String get refundReasonHint => 'காரணத்தை எழுதவும்';
+
+  @override
+  String get refundMethod => 'திருப்பிச் செலுத்தும் முறை';
+
+  @override
+  String get refundAmount => 'திருப்பித் தொகை';
+
+  @override
+  String refundLeft(String amount) {
+    return 'இன்னும் திருப்பக்கூடியது: $amount';
+  }
+
+  @override
+  String refundConfirm(String amount) {
+    return '$amount திருப்பவா? இதை மாற்ற முடியாது.';
+  }
+
+  @override
+  String get refundDone => 'திருப்பிச் செலுத்தல் சேமிக்கப்பட்டது';
+
+  @override
+  String get refundTooOld =>
+      'பில்லிலிருந்து 7 நாட்களுக்குள் மட்டுமே திருப்பிச் செலுத்த முடியும்.';
+
+  @override
+  String get refundTooMuch => 'இது இன்னும் திருப்பக்கூடியதை விட அதிகம்.';
+
+  @override
+  String get refundNothing =>
+      'திருப்ப குறைந்தது ஒரு பொருளைத் தேர்ந்தெடுக்கவும்.';
+
+  @override
+  String get refundReasonMissing => 'காரணத்தை எழுதவும்.';
+
+  @override
+  String get refundReceiptTitle => 'திருப்பிச் செலுத்தல்';
+
+  @override
+  String refundOriginal(String number) {
+    return 'அசல் பில் $number';
+  }
+
+  @override
+  String refundBy(String name) {
+    return '$name மூலம்';
+  }
+
+  @override
+  String get refundHistory => 'திருப்பிச் செலுத்தல்கள்';
+
+  @override
+  String get syncOnServerTitle => 'இந்த பில் உண்மையில் சர்வரில் உள்ளதா?';
+
+  @override
+  String syncOnServerMessage(String number, String amount, String time) {
+    return 'இணைய ஆப்பில் $number பில்லை ($amount, $time) கண்டுபிடித்தால் மட்டுமே ஆம் என்பதைத் தட்டவும். இது மீண்டும் அனுப்பப்படாது.';
+  }
+
+  @override
+  String get syncYesOnServer => 'ஆம், அது உள்ளது';
+
+  @override
+  String get printerTitle => 'பிரிண்டர்';
+
+  @override
+  String get printerSub => 'Bluetooth ரசீது பிரிண்டர் (58 / 80 mm)';
+
+  @override
+  String get printerNone => 'பிரிண்டர் தேர்வு செய்யப்படவில்லை';
+
+  @override
+  String get printerChoose => 'இணைக்கப்பட்ட பிரிண்டர்கள்';
+
+  @override
+  String get printerPairHelp =>
+      'முதலில் போனின் Bluetooth அமைப்புகளில் பிரிண்டரை இணைத்து, பின் Refresh தட்டவும்.';
+
+  @override
+  String get printerNoPaired => 'இணைக்கப்பட்ட Bluetooth சாதனங்கள் இல்லை.';
+
+  @override
+  String get printerRefresh => 'Refresh';
+
+  @override
+  String get printerPaper => 'காகித அகலம்';
+
+  @override
+  String get printer58 => '58 mm (சிறியது)';
+
+  @override
+  String get printer80 => '80 mm (அகலம்)';
+
+  @override
+  String get printerAutoPrint => 'ஒவ்வொரு விற்பனைக்குப் பின்னும் அச்சிடு';
+
+  @override
+  String get printerCopies => 'நகல்கள்';
+
+  @override
+  String get printerAlwaysImage => 'எப்போதும் படமாக அச்சிடு';
+
+  @override
+  String get printerAlwaysImageSub =>
+      'ஆங்கில எழுத்துகள் தவறாக அச்சானால் இதை இயக்கவும். சிங்களம் மற்றும் தமிழ் எப்போதும் படமாக அச்சாகும்.';
+
+  @override
+  String get printerTest => 'சோதனை அச்சு';
+
+  @override
+  String get printerPreview => 'முன்னோட்டம்';
+
+  @override
+  String get printerTestText =>
+      'சோதனை அச்சு. இதைப் படிக்க முடிந்தால் பிரிண்டர் வேலை செய்கிறது.';
+
+  @override
+  String get printerPreviewTitle => 'அச்சு முன்னோட்டம்';
+
+  @override
+  String get printPrint => 'அச்சிடு';
+
+  @override
+  String get printDone => 'பிரிண்டருக்கு அனுப்பப்பட்டது';
+
+  @override
+  String get printErrNoPrinter =>
+      'பிரிண்டர் தேர்வு செய்யப்படவில்லை. Settings > Printer இல் தேர்வு செய்யவும்.';
+
+  @override
+  String get printErrPermission =>
+      'அச்சிட Salora POS க்கு \"Nearby devices\" அனுமதி கொடுக்கவும்.';
+
+  @override
+  String get printErrBluetoothOff => 'அச்சிட Bluetooth ஐ இயக்கவும்.';
+
+  @override
+  String get printErrConnect =>
+      'பிரிண்டரை அடைய முடியவில்லை. அது இயக்கத்திலும் அருகிலும் உள்ளதா?';
+
+  @override
+  String get printErrWrite => 'அச்சிடுதல் நின்றது. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get printRetry => 'மீண்டும் முயற்சி';
+
+  @override
+  String get pushAskTitle => 'அறிவிப்புகள் வேண்டுமா?';
+
+  @override
+  String get pushAskMessage =>
+      'புதிய சந்திப்புகள், புதிய இணைய ஆர்டர்கள் மற்றும் குறைந்த இருப்பு பற்றி ஆப் மூடியிருந்தாலும் Salora POS உங்களுக்குத் தெரிவிக்கும். போன் அமைப்புகளில் எப்போது வேண்டுமானாலும் இதை நிறுத்தலாம்.';
+
+  @override
+  String get pushAskAllow => 'அறிவிப்புகளை அனுமதி';
+
+  @override
+  String get pushAskLater => 'இப்போது வேண்டாம்';
+
+  @override
+  String get pushChannelAppointments => 'சந்திப்புகள்';
+
+  @override
+  String get pushChannelOrders => 'இணைய ஆர்டர்கள்';
+
+  @override
+  String get pushChannelStock => 'குறைந்த இருப்பு';
+
+  @override
+  String get devTestCrash => 'DEV: test crash report';
+
+  @override
+  String get devFirebaseOff =>
+      'இந்த build இல் Firebase அமைக்கப்படவில்லை (google-services.json இல்லை).';
 }

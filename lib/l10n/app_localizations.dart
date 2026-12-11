@@ -1627,7 +1627,7 @@ abstract class AppLocalizations {
   /// No description provided for @coOnlineOnly.
   ///
   /// In en, this message translates to:
-  /// **'Checkout needs internet. Offline billing is not ready yet.'**
+  /// **'This sale needs internet (web orders, bank or digital payment). Cash and card sales work offline.'**
   String get coOnlineOnly;
 
   /// No description provided for @coOutOfStock.
@@ -4401,6 +4401,546 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove from cart'**
   String get coQtyRemove;
+
+  /// No description provided for @coOfflineSaleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet. This bill will be saved on the phone and sent automatically when the internet is back.'**
+  String get coOfflineSaleNote;
+
+  /// No description provided for @coOfflineReceiptNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline bill {number}. It is sent to the server automatically when the internet is back.'**
+  String coOfflineReceiptNote(String number);
+
+  /// No description provided for @syncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline bills'**
+  String get syncTitle;
+
+  /// No description provided for @syncButton.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 offline bill} other{{count} offline bills}}'**
+  String syncButton(int count);
+
+  /// No description provided for @syncWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing is waiting.} =1{1 bill is waiting to be sent.} other{{count} bills are waiting to be sent.}}'**
+  String syncWaiting(int count);
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// No description provided for @syncRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get syncRunning;
+
+  /// No description provided for @syncNeedsInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the internet to send them.'**
+  String get syncNeedsInternet;
+
+  /// No description provided for @syncProblems.
+  ///
+  /// In en, this message translates to:
+  /// **'Problems'**
+  String get syncProblems;
+
+  /// No description provided for @syncNoProblems.
+  ///
+  /// In en, this message translates to:
+  /// **'No problems. Every bill reached the server or is waiting to be sent.'**
+  String get syncNoProblems;
+
+  /// No description provided for @syncStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not accepted'**
+  String get syncStatusFailed;
+
+  /// No description provided for @syncStatusCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check needed'**
+  String get syncStatusCheck;
+
+  /// No description provided for @syncStatusWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced with a note'**
+  String get syncStatusWarning;
+
+  /// No description provided for @syncCheckHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not answer in time. Look for this bill in the web app. If it is there, tap \"It is on the server\". If not, tap \"Send again\".'**
+  String get syncCheckHelp;
+
+  /// No description provided for @syncWarnStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock went below zero for a product in this bill. Please count the stock.'**
+  String get syncWarnStock;
+
+  /// No description provided for @syncWarnPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'The server total is different from what the customer paid (a price changed while offline).'**
+  String get syncWarnPrice;
+
+  /// No description provided for @syncSendAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get syncSendAgain;
+
+  /// No description provided for @syncOnServer.
+  ///
+  /// In en, this message translates to:
+  /// **'It is on the server'**
+  String get syncOnServer;
+
+  /// No description provided for @syncViewBill.
+  ///
+  /// In en, this message translates to:
+  /// **'View bill'**
+  String get syncViewBill;
+
+  /// No description provided for @syncOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get syncOk;
+
+  /// No description provided for @syncDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get syncDelete;
+
+  /// No description provided for @syncDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this offline bill?'**
+  String get syncDeleteTitle;
+
+  /// No description provided for @syncDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The server never accepted bill {number}. It is removed from this phone for ever.'**
+  String syncDeleteMessage(String number);
+
+  /// No description provided for @syncServerNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Server number: {number}'**
+  String syncServerNumber(String number);
+
+  /// No description provided for @logoutUnsyncedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills not sent yet'**
+  String get logoutUnsyncedTitle;
+
+  /// No description provided for @logoutUnsyncedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 offline bill is not on the server yet.} other{{count} offline bills are not on the server yet.}} They stay on this phone and are sent when you log in again.'**
+  String logoutUnsyncedMessage(int count);
+
+  /// No description provided for @logoutUnsyncedStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sync first, or ask the owner.'**
+  String get logoutUnsyncedStaff;
+
+  /// No description provided for @logoutAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out anyway'**
+  String get logoutAnyway;
+
+  /// No description provided for @offlineCannotDo.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet, so this cannot be done now.'**
+  String get offlineCannotDo;
+
+  /// No description provided for @customerSavedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on the phone. The customer is sent to the server when the internet is back.'**
+  String get customerSavedOffline;
+
+  /// No description provided for @refundButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get refundButton;
+
+  /// No description provided for @refundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund {number}'**
+  String refundTitle(String number);
+
+  /// No description provided for @refundItems.
+  ///
+  /// In en, this message translates to:
+  /// **'What goes back?'**
+  String get refundItems;
+
+  /// No description provided for @refundReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get refundReason;
+
+  /// No description provided for @refundReasonWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong item'**
+  String get refundReasonWrong;
+
+  /// No description provided for @refundReasonUnhappy.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer unhappy'**
+  String get refundReasonUnhappy;
+
+  /// No description provided for @refundReasonNotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Service not done'**
+  String get refundReasonNotDone;
+
+  /// No description provided for @refundReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get refundReasonOther;
+
+  /// No description provided for @refundReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the reason'**
+  String get refundReasonHint;
+
+  /// No description provided for @refundMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay back by'**
+  String get refundMethod;
+
+  /// No description provided for @refundAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund amount'**
+  String get refundAmount;
+
+  /// No description provided for @refundLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Can still be refunded: {amount}'**
+  String refundLeft(String amount);
+
+  /// No description provided for @refundConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund {amount}? This cannot be undone.'**
+  String refundConfirm(String amount);
+
+  /// No description provided for @refundDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund saved'**
+  String get refundDone;
+
+  /// No description provided for @refundTooOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds are possible only within 7 days of the bill.'**
+  String get refundTooOld;
+
+  /// No description provided for @refundTooMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'That is more than what can still be refunded.'**
+  String get refundTooMuch;
+
+  /// No description provided for @refundNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one item to refund.'**
+  String get refundNothing;
+
+  /// No description provided for @refundReasonMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Please write the reason.'**
+  String get refundReasonMissing;
+
+  /// No description provided for @refundReceiptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'REFUND'**
+  String get refundReceiptTitle;
+
+  /// No description provided for @refundOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original bill {number}'**
+  String refundOriginal(String number);
+
+  /// No description provided for @refundBy.
+  ///
+  /// In en, this message translates to:
+  /// **'By {name}'**
+  String refundBy(String name);
+
+  /// No description provided for @refundHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds'**
+  String get refundHistory;
+
+  /// No description provided for @syncOnServerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this bill really on the server?'**
+  String get syncOnServerTitle;
+
+  /// No description provided for @syncOnServerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Only tap Yes if you found bill {number} ({amount}, {time}) in the web app. It will NOT be sent again.'**
+  String syncOnServerMessage(String number, String amount, String time);
+
+  /// No description provided for @syncYesOnServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, it is there'**
+  String get syncYesOnServer;
+
+  /// No description provided for @printerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Printer'**
+  String get printerTitle;
+
+  /// No description provided for @printerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth receipt printer (58 / 80 mm)'**
+  String get printerSub;
+
+  /// No description provided for @printerNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No printer chosen'**
+  String get printerNone;
+
+  /// No description provided for @printerChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Paired printers'**
+  String get printerChoose;
+
+  /// No description provided for @printerPairHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair the printer first in the phone\'s Bluetooth settings, then tap Refresh.'**
+  String get printerPairHelp;
+
+  /// No description provided for @printerNoPaired.
+  ///
+  /// In en, this message translates to:
+  /// **'No paired Bluetooth devices found.'**
+  String get printerNoPaired;
+
+  /// No description provided for @printerRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get printerRefresh;
+
+  /// No description provided for @printerPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper width'**
+  String get printerPaper;
+
+  /// No description provided for @printer58.
+  ///
+  /// In en, this message translates to:
+  /// **'58 mm (small)'**
+  String get printer58;
+
+  /// No description provided for @printer80.
+  ///
+  /// In en, this message translates to:
+  /// **'80 mm (wide)'**
+  String get printer80;
+
+  /// No description provided for @printerAutoPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print after every sale'**
+  String get printerAutoPrint;
+
+  /// No description provided for @printerCopies.
+  ///
+  /// In en, this message translates to:
+  /// **'Copies'**
+  String get printerCopies;
+
+  /// No description provided for @printerAlwaysImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Always print as a picture'**
+  String get printerAlwaysImage;
+
+  /// No description provided for @printerAlwaysImageSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on if English letters print wrong. Sinhala and Tamil always print as a picture.'**
+  String get printerAlwaysImageSub;
+
+  /// No description provided for @printerTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test print'**
+  String get printerTest;
+
+  /// No description provided for @printerPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get printerPreview;
+
+  /// No description provided for @printerTestText.
+  ///
+  /// In en, this message translates to:
+  /// **'Test print. If you can read this, the printer works.'**
+  String get printerTestText;
+
+  /// No description provided for @printerPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Print preview'**
+  String get printerPreviewTitle;
+
+  /// No description provided for @printPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get printPrint;
+
+  /// No description provided for @printDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to the printer'**
+  String get printDone;
+
+  /// No description provided for @printErrNoPrinter.
+  ///
+  /// In en, this message translates to:
+  /// **'No printer chosen. Choose one in Settings > Printer.'**
+  String get printErrNoPrinter;
+
+  /// No description provided for @printErrPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow \"Nearby devices\" for Salora POS to print.'**
+  String get printErrPermission;
+
+  /// No description provided for @printErrBluetoothOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Bluetooth to print.'**
+  String get printErrBluetoothOff;
+
+  /// No description provided for @printErrConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the printer. Is it on and close by?'**
+  String get printErrConnect;
+
+  /// No description provided for @printErrWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Printing stopped. Try again.'**
+  String get printErrWrite;
+
+  /// No description provided for @printRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get printRetry;
+
+  /// No description provided for @pushAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get alerts?'**
+  String get pushAskTitle;
+
+  /// No description provided for @pushAskMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Salora POS can tell you about new appointments, new web orders and low stock, even when the app is closed. You can turn this off any time in the phone settings.'**
+  String get pushAskMessage;
+
+  /// No description provided for @pushAskAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow alerts'**
+  String get pushAskAllow;
+
+  /// No description provided for @pushAskLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get pushAskLater;
+
+  /// No description provided for @pushChannelAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get pushChannelAppointments;
+
+  /// No description provided for @pushChannelOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Web orders'**
+  String get pushChannelOrders;
+
+  /// No description provided for @pushChannelStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get pushChannelStock;
+
+  /// No description provided for @devTestCrash.
+  ///
+  /// In en, this message translates to:
+  /// **'DEV: test crash report'**
+  String get devTestCrash;
+
+  /// No description provided for @devFirebaseOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase is not set up in this build (no google-services.json).'**
+  String get devFirebaseOff;
 }
 
 class _AppLocalizationsDelegate

@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pos/platform/sync/sync_providers.dart';
+import 'package:pos/modules/salon/features/checkout/data/checkout_repository.dart';
+import 'package:pos/core/network/api_exception.dart';
 import 'package:pos/core/auth/permissions.dart';
 import 'package:pos/core/state/blocking_task.dart';
 import 'package:pos/core/sync/connectivity.dart';
@@ -41,7 +44,8 @@ export 'package:pos/modules/salon/features/checkout/presentation/pos_providers.d
 /// As a tab ([embedded]) it is a walk-in sale that can load an appointment;
 /// pushed from an appointment it checks that booking out.
 /// Phone layout: one scrolling column + sticky Grand Total / Complete bar.
-/// Online only (offline shows the real network error, never a fake invoice).
+/// Online, or offline (walk-in / appointment, cash / card): saved on the phone
+/// and synced later (docs/OFFLINE_SYNC.md). Never a fake server invoice.
 class CheckoutPage extends ConsumerStatefulWidget {
   const CheckoutPage({
     super.key,
@@ -231,32 +235,104 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
     if (ok && mounted) _clearAll();
   }
 
+  /// Offline sales are allowed for walk-in and appointment sales paid by
+  /// cash or card (owner decision); web orders need the internet.
+  bool get _offlineAllowed =>
+      widget.webOrder == null &&
+      _order == null &&
+      offlineMethods.contains(_method);
+
+  CheckoutRequest _request(CartTotals totals) => CheckoutRequest(
+    appointmentId: _appt?.id,
+    customerName: _name.text.trim(),
+    customerPhone: Phone.formatCleanPhone(_phone.text),
+    includeAppointmentServices: _appt != null && _includeAppointment,
+    services: _lines.where((l) => !l.isProduct).toList(),
+    products: _lines.where((l) => l.isProduct).toList(),
+    discount: totals.discount,
+    method: _method,
+    paid: totals.paid,
+    notes: _notes.text,
+    orderId: _order?.id,
+    customerId: _order?.customerId,
+  );
+
+  /// Receipt lines of an offline sale (the server makes them when online).
+  List<InvoiceItem> _receiptItems() => [
+    if (_appt != null && _includeAppointment)
+      for (final s in _appt!.services)
+        InvoiceItem(
+          name: s.name,
+          quantity: s.quantity,
+          unitPrice: s.unitPrice,
+          total: s.unitPrice * s.quantity,
+        ),
+    for (final l in _lines)
+      InvoiceItem(
+        name: l.name,
+        quantity: l.quantity,
+        unitPrice: l.unitPrice,
+        total: l.total,
+      ),
+  ];
+
+  Future<Invoice> _saveOffline(CheckoutRequest request, CartTotals totals) {
+    final store = ref.read(offlineCheckoutStoreProvider);
+    if (store == null) {
+      throw const ApiException(
+        type: ApiErrorType.unauthorized,
+        message: 'Not signed in.',
+      );
+    }
+    return store.save(request, items: _receiptItems(), totals: totals);
+  }
+
   Future<void> _submit() async {
     final totals = _totals;
     if (!totals.canComplete || !_phoneOk || _submitting) return;
     setState(() => _submitting = true);
     final busy = ref.read(blockingTaskProvider.notifier)..set(true);
+    final request = _request(totals);
+    final online = ref.read(isOnlineProvider).value ?? true;
     try {
-      final invoice = await ref
-          .read(checkoutRepositoryProvider)
-          .submit(
-            appointmentId: _appt?.id,
-            customerName: _name.text.trim(),
-            customerPhone: Phone.formatCleanPhone(_phone.text),
-            includeAppointmentServices: _appt != null && _includeAppointment,
-            services: _lines.where((l) => !l.isProduct).toList(),
-            products: _lines.where((l) => l.isProduct).toList(),
-            discount: totals.discount,
-            method: _method,
-            paid: totals.paid,
-            notes: _notes.text,
-            orderId: _order?.id,
-            customerId: _order?.customerId,
-          );
-      // Stock and open appointments changed on the server.
-      ref
-        ..invalidate(sellableProductsProvider)
-        ..invalidate(openAppointmentsProvider);
+      Invoice invoice;
+      if (!online && _offlineAllowed) {
+        invoice = await _saveOffline(request, totals);
+      } else {
+        try {
+          invoice = await ref
+              .read(checkoutRepositoryProvider)
+              .submit(
+                appointmentId: request.appointmentId,
+                customerName: request.customerName,
+                customerPhone: request.customerPhone,
+                includeAppointmentServices: request.includeAppointmentServices,
+                services: request.services,
+                products: request.products,
+                discount: request.discount,
+                method: request.method,
+                paid: request.paid,
+                notes: request.notes,
+                orderId: request.orderId,
+                customerId: request.customerId,
+              );
+        } on ApiException catch (e) {
+          // No connection at all = the server never got it: keep the sale
+          // offline. A timeout is NOT saved (the server may have it).
+          if (e.type != ApiErrorType.network || !_offlineAllowed) rethrow;
+          invoice = await _saveOffline(request, totals);
+        }
+      }
+      if (invoice.isOffline) {
+        // Local stock went down; try to send it at once.
+        ref.invalidate(productLinesProvider);
+        ref.read(syncRunnerProvider.notifier).syncSoon();
+      } else {
+        // Stock and open appointments changed on the server.
+        ref
+          ..invalidate(sellableProductsProvider)
+          ..invalidate(openAppointmentsProvider);
+      }
       busy.set(false);
       // Light tap on the phone: the bill is saved.
       unawaited(HapticFeedback.lightImpact());
@@ -318,13 +394,21 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
         bottomNavigationBar: PosBottomBar(
           grandTotal: totals.grandTotal,
           submitting: _submitting,
-          onComplete: totals.canComplete && _phoneOk && online ? _submit : null,
+          onComplete:
+              totals.canComplete && _phoneOk && (online || _offlineAllowed)
+              ? _submit
+              : null,
         ),
         body: ListView(
           padding: const EdgeInsets.all(AppSpacing.screenPadding),
           children: [
             if (!online) ...[
-              InfoBanner(message: t.coOnlineOnly, kind: BannerKind.warning),
+              // Walk-in / appointment: sold offline, synced later.
+              // Web orders (or bank / digital): need the internet.
+              InfoBanner(
+                message: _offlineAllowed ? t.coOfflineSaleNote : t.coOnlineOnly,
+                kind: _offlineAllowed ? BannerKind.info : BannerKind.warning,
+              ),
               gap,
             ],
             if (order != null)

@@ -19,6 +19,8 @@ import 'package:pos/modules/salon/features/settings/presentation/security_settin
 import 'package:pos/modules/salon/features/settings/presentation/shared_web_page.dart';
 import 'package:pos/modules/salon/features/settings/presentation/staff_settings_page.dart';
 import 'package:pos/modules/salon/salon_permissions.dart';
+import 'package:pos/core/printing/printer_settings.dart';
+import 'package:pos/platform/printer/printer_settings_page.dart';
 import 'package:pos/platform/profile/appearance_page.dart';
 import 'package:pos/platform/shell/shell_header_bar.dart';
 
@@ -38,6 +40,7 @@ class SettingsScreen extends ConsumerWidget {
       planAllowsProvider(PlanFeature.staffSettings),
     );
     final mode = ref.watch(themeModeProvider);
+    final printer = ref.watch(printerSettingsProvider).value;
 
     Widget row(IconData icon, String title, String sub, Widget page) => Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -120,6 +123,12 @@ class SettingsScreen extends ConsumerWidget {
             ThemeMode.dark => t.themeDark,
             ThemeMode.system => t.themeSystem,
           }, const AppearancePage()),
+          row(
+            Icons.print_outlined,
+            t.printerTitle,
+            printer?.hasPrinter ?? false ? printer!.name : t.printerSub,
+            const PrinterSettingsPage(),
+          ),
           const SizedBox(height: AppSpacing.sm),
           Text(t.language, style: AppTextStyles.section),
           const SizedBox(height: AppSpacing.md),

@@ -6,7 +6,10 @@ import 'package:pos/core/auth/session_expired_notice.dart';
 import 'package:pos/core/auth/session_provider.dart';
 import 'package:pos/core/auth/session_scope.dart';
 import 'package:pos/core/config/env.dart';
+import 'package:pos/core/db/database_providers.dart';
+import 'package:pos/core/db/db_offline_get_cache.dart';
 import 'package:pos/core/network/api_exception.dart';
+import 'package:pos/core/network/offline_get_cache.dart';
 import 'package:pos/core/network/token_store.dart';
 import 'package:pos/core/storage/secure_store.dart';
 import 'package:pos/core/utils/logger.dart';
@@ -28,6 +31,7 @@ class ApiClient {
   ApiClient({
     required this.tokens,
     this.onSessionExpired,
+    this.offlineCache,
     String? baseUrl,
     Dio? dio,
   }) : _dio = dio ?? Dio() {
@@ -48,15 +52,47 @@ class ApiClient {
   /// Called when refresh fails: the app must clear the session → Login.
   final void Function()? onSessionExpired;
 
+  /// Last good answer of each business GET, returned when there is no
+  /// internet (read-only offline lists). null = off (logged out, tests).
+  final OfflineGetCache? offlineCache;
+
+  /// Which GETs are kept for offline reading: business data only (never
+  /// auth, never files).
+  static bool keepsOfflineCopy(String path) =>
+      path.startsWith('/api/v1/salon/') && !path.endsWith('pdf');
+
+  static String _copyKey(String path, Map<String, dynamic>? query) {
+    if (query == null || query.isEmpty) return path;
+    final keys = query.keys.toList()..sort();
+    return '$path?${[for (final k in keys) '$k=${query[k]}'].join('&')}';
+  }
+
   Future<void>? _refreshing;
 
+  /// Online: the answer (and an offline copy for business data). No
+  /// internet / no answer: the last copy of the same GET, if any.
   Future<T> get<T>(
     String path, {
     Map<String, dynamic>? query,
     CancelToken? cancelToken,
-  }) => _send<T>(
-    () => _dio.get<T>(path, queryParameters: query, cancelToken: cancelToken),
-  );
+  }) async {
+    final cache = keepsOfflineCopy(path) ? offlineCache : null;
+    try {
+      final v = await _send<T>(
+        () =>
+            _dio.get<T>(path, queryParameters: query, cancelToken: cancelToken),
+      );
+      if (cache != null) unawaited(cache.save(_copyKey(path, query), v));
+      return v;
+    } on ApiException catch (e) {
+      final offline =
+          e.type == ApiErrorType.network || e.type == ApiErrorType.timeout;
+      if (cache == null || !offline) rethrow;
+      final copy = await cache.read(_copyKey(path, query));
+      if (copy is T) return copy;
+      rethrow;
+    }
+  }
 
   /// Downloads a file (PDF ...) as bytes, e.g. an invoice PDF.
   Future<List<int>> getBytes(String path, {Map<String, dynamic>? query}) =>
@@ -230,8 +266,13 @@ final tokenStoreProvider = Provider<TokenStore>(
 /// also rebuilds every repository and drops the old salon's cached data.
 final apiClientProvider = Provider<ApiClient>((ref) {
   ref.watch(sessionScopeProvider);
+  final biz = ref.read(sessionProvider).value?.businessId ?? '';
   return ApiClient(
     tokens: ref.watch(tokenStoreProvider),
+    // Read-only offline lists: last good answer per business.
+    offlineCache: biz.isEmpty
+        ? null
+        : DbOfflineGetCache(ref.read(cacheDaoProvider), biz),
     // Refresh was rejected → forget the session → router sends user to Login,
     // which shows "Your session has expired" (never a broken screen).
     onSessionExpired: () {

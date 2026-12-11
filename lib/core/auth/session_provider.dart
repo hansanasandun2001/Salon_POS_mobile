@@ -58,11 +58,25 @@ class SessionController extends AsyncNotifier<Session?> {
   /// Wipes tokens, session AND the local database (cache, outbox) so the next
   /// user never sees this business's data.
   Future<void> signOut() async {
+    // While the login is still valid (e.g. unregister the push token).
+    for (final hook in ref.read(beforeSignOutProvider)) {
+      try {
+        await hook().timeout(const Duration(seconds: 3));
+      } catch (e) {
+        AppLogger.d('before sign-out step failed: $e', tag: 'auth');
+      }
+    }
     await _store.clear();
     await _wipeLocalCache();
     state = const AsyncData(null);
   }
 }
+
+/// Steps that must run just before logout, while the tokens still work.
+/// Each gets 3 s at most; a failure never stops the logout.
+final beforeSignOutProvider = Provider<List<Future<void> Function()>>(
+  (ref) => [],
+);
 
 final sessionProvider = AsyncNotifierProvider<SessionController, Session?>(
   SessionController.new,
